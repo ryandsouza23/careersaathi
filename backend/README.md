@@ -192,3 +192,13 @@ corrections; WebSocket auth and close codes; event normalisation and output scru
   Refusals are `{"allow": false}`.
 - The browser joins with `@heykoalaai/client`, which needs only the token. Its `transcript` events are relayed to
   `POST /api/sessions/:id/transcript-segments`, because the call events carry no transcript.
+
+### Phone calls
+- **Inbound:** `npm run phone:inbound` registers the event number with `webhook_url` = our config webhook. A caller
+  is matched to exactly one student by registered mobile; unknown numbers get `{"allow": false}`.
+- **Outbound:** `POST /api/students/:id/request-call` with `{ "channel": "phone" }`. Returns
+  `503 PHONE_NOT_CONFIGURED` until the `/call` request fields are added.
+- **Transcripts:** phone calls have no browser, so after `room_finished` the backend asks Hey Koala for the signed
+  transcript/recording URLs (`HEYKOALA_ARTIFACTS_PATH`, retried up to 3 times while the file uploads), stores the
+  transcript as `post_call`, then runs the summary. `GET /api/sessions/:id/recording` (student only) returns a fresh,
+  short-lived recording link.

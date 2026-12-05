@@ -49,6 +49,12 @@ export async function transcriptSegments(req: Request, res: Response) {
   return sendSuccess(res, await counselling.ingestClientTranscript(session, req.body.segments), 'Transcript received');
 }
 
+export async function recording(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  return sendSuccess(res, await counselling.getRecordingLink(session), 'Recording link (expires soon)');
+}
+
 export async function regenerateSummary(req: Request, res: Response) {
   studentOnly(req);
   const session = await load(req);

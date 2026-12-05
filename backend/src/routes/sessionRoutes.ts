@@ -19,3 +19,4 @@ sessionRoutes.post(
   sessions.transcriptSegments,
 );
 sessionRoutes.post('/:sessionId/summary/regenerate', byId, sessions.regenerateSummary);
+sessionRoutes.get('/:sessionId/recording', byId, sessions.recording);

@@ -185,7 +185,7 @@ export function mapSpeaker(role: unknown): NormalisedTurn['speaker'] | undefined
   return undefined;
 }
 
-function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
+export function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
   if (typeof raw === 'string') {
     // "User: …\nAgent: …" style transcript text.
     return raw
@@ -203,7 +203,10 @@ function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
       if (!t || typeof t !== 'object') return null;
       const o = t as Record<string, unknown>;
       const speaker = mapSpeaker(o.speaker ?? o.role ?? o.participant ?? o.from);
-      const text = firstString(o.text, o.content, o.message, o.transcript);
+      const content = Array.isArray(o.content)
+        ? o.content.filter((c): c is string => typeof c === 'string').join(' ')
+        : o.content;
+      const text = firstString(o.text, content, o.message, o.transcript);
       if (!speaker || !text) return null;
       return {
         speaker,

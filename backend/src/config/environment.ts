@@ -58,6 +58,8 @@ const schema = z.object({
   HEYKOALA_PHONE_NUMBER: optionalString,
   HEYKOALA_SIP_TRUNK_ID: optionalString,
   HEYKOALA_DISPATCH_RULE_ID: optionalString,
+  /** Path of Hey Koala's "signed download URLs for a call's recording and transcript" endpoint. */
+  HEYKOALA_ARTIFACTS_PATH: optionalString,
   /** Telephony provider of the event number, as the inbound API expects (its example: plivo). */
   HEYKOALA_PHONE_PROVIDER: z.string().default('plivo'),
   /** Ask Hey Koala to tell callers the call may be recorded (students should know). */

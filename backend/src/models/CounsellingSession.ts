@@ -61,6 +61,10 @@ const counsellingSessionSchema = new Schema(
     transcriptKind: { type: String, enum: ['live', 'post_call'] },
     /** Only set when the provider actually supplies one. */
     recordingUrl: { type: String },
+    /** Hey Koala has a recording for this call (links are fetched fresh, they expire). */
+    recordingAvailable: { type: Boolean, default: false },
+    /** How many times we asked Hey Koala for the post-call transcript. */
+    transcriptFetchAttempts: { type: Number, default: 0 },
     /** Which model the voice agent was configured with (for honest reporting). */
     liveModel: { provider: String, model: String },
     pipelineStatus: {

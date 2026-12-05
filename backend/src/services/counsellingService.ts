@@ -20,6 +20,7 @@ import type { AuthContext } from './authService';
 import { createPhoneCall, createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
 import { lastTenDigits, maskMobile, sameMobile } from '../utils/ids';
 import { applyMemoryUpdate } from './memoryService';
+import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
 import { getTranscriptMessages, hasTranscript, ingestTurns, type IncomingTurn } from './transcriptService';
@@ -47,6 +48,7 @@ export function serializeSession(s: Record<string, any>) {
     summaryAvailable: !!s.summaryId,
     summaryShared: !!s.summaryShared,
     transcriptAvailable: !!s.transcriptKind,
+    recordingAvailable: !!s.recordingAvailable,
     identityVerified: !!s.identityVerified,
     isMock: s.isMock || undefined,
     createdAt: s.createdAt ? new Date(s.createdAt).toISOString() : undefined,
@@ -469,8 +471,19 @@ export async function ingestClientTranscript(
   return { stored };
 }
 
+/** Fresh, short-lived link to the call recording (student only). */
+export async function getRecordingLink(session: CounsellingSessionDoc) {
+  if (!session.roomName || !artifactsConfigured()) {
+    throw new AppError(404, 'RECORDING_NOT_AVAILABLE', 'There is no recording for this session.');
+  }
+  const artifacts = await fetchCallArtifacts(session.roomName, session.sessionId);
+  if (!artifacts?.recordingUrl) throw new AppError(404, 'RECORDING_NOT_AVAILABLE', 'There is no recording for this session.');
+  return { url: artifacts.recordingUrl, expiresIn: artifacts.expiresIn };
+}
+
 // ---------------- Post-call pipeline ----------------
 
+const MAX_TRANSCRIPT_FETCHES = 3;
 const pending = new Set<Promise<unknown>>();
 const timers = new Map<string, NodeJS.Timeout>();
 let finalizeDelayMs = 5000;
@@ -488,7 +501,7 @@ export async function waitForPipelines() {
 }
 
 /** Debounced: late transcript deliveries just push the run back a little. */
-export function scheduleFinalize(sessionId: string) {
+export function scheduleFinalize(sessionId: string, delayMs = finalizeDelayMs) {
   const existing = timers.get(sessionId);
   if (existing) clearTimeout(existing);
   const t = setTimeout(() => {
@@ -496,7 +509,7 @@ export function scheduleFinalize(sessionId: string) {
     const p = finalizeSession(sessionId).catch((err) => logger.error({ err, sessionId }, 'Post-call pipeline failed'));
     pending.add(p);
     p.finally(() => pending.delete(p));
-  }, finalizeDelayMs);
+  }, delayMs);
   t.unref?.();
   timers.set(sessionId, t);
 }
@@ -520,6 +533,18 @@ export async function finalizeSession(sessionId: string, opts: { force?: boolean
   const session = claim;
 
   try {
+    // Phone calls (and web calls whose browser sent nothing): fetch Hey Koala's post-call transcript.
+    if (!(await hasTranscript(sessionId)) && artifactsConfigured() && session.roomName) {
+      const stored = await pullProviderTranscript(session);
+      if (!stored && (session.transcriptFetchAttempts ?? 0) < MAX_TRANSCRIPT_FETCHES) {
+        // The file may not be uploaded yet: try again shortly.
+        session.transcriptFetchAttempts = (session.transcriptFetchAttempts ?? 0) + 1;
+        session.pipelineStatus = 'not_started';
+        await session.save();
+        scheduleFinalize(sessionId, finalizeDelayMs === 0 ? 0 : 30000 * session.transcriptFetchAttempts);
+        return null;
+      }
+    }
     if (!(await hasTranscript(sessionId))) {
       session.pipelineStatus = 'skipped_no_transcript';
       await session.save();

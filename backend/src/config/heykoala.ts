@@ -24,6 +24,7 @@ export const heyKoalaConfig = {
   uninterruptibleGreeting: env.HEYKOALA_UNINTERRUPTIBLE_GREETING,
   bedrockTool: env.HEYKOALA_BEDROCK_TOOL,
   phoneNumber: env.HEYKOALA_PHONE_NUMBER,
+  artifactsPath: env.HEYKOALA_ARTIFACTS_PATH,
   sipTrunkId: env.HEYKOALA_SIP_TRUNK_ID,
   inboundEnabled: env.PHONE_INBOUND_ENABLED,
   maxCallDuration: env.HEYKOALA_MAX_CALL_DURATION,

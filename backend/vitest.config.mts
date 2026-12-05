@@ -18,6 +18,7 @@ export default defineConfig({
       HEYKOALA_WEBHOOK_SECRET: 'test-webhook-secret',
       HEYKOALA_LIVEKIT_URL: 'wss://livekit.test',
       AI_PROVIDER: 'mock',
+      HEYKOALA_ARTIFACTS_PATH: '/test-artifacts',
     },
   },
 });
