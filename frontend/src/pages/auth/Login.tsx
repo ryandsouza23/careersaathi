@@ -174,8 +174,8 @@ export default function Login() {
 
           {env.useMock && (
             <p className="mt-6 rounded-lg border border-dashed border-amber-400 bg-amber-soft p-3 text-xs text-amber-ink">
-              Mock mode: sign in as student <strong>1230024</strong> or staff <strong>admin@nexus.example</strong>{' '}
-              with any password.
+              Mock mode: sign in as student <strong>1230024</strong>, staff <strong>admin@nexus.example</strong> or class
+              teacher <strong>teacher@nexus.example</strong> with any password.
             </p>
           )}
           <p className="mt-8 text-center text-xs text-ink-muted">

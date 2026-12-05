@@ -4,9 +4,9 @@
  */
 import { ApiError } from '../api';
 import { safeSession } from '@/lib/storage';
-import { db, INSTITUTION, mockUsers } from './mockData';
+import { db, INSTITUTION, mockUsers, teacherClasses } from './mockData';
 import type { AuthUser } from '@/types/api';
-import type { InstitutionDashboard, SessionMeta } from '@/types/session';
+import type { InstitutionDashboard, RecordShare, SessionMeta } from '@/types/session';
 import type { Student } from '@/types/student';
 
 const USER_KEY = 'cs.mockUser';
@@ -56,6 +56,33 @@ function findSession(sessionId: string): SessionMeta {
 }
 
 let nextSession = db.sessions.length + 1;
+let nextShare = db.recordShares.length + 1;
+
+function isClassTeacher(u: AuthUser, cls?: string) {
+  return u.role === 'instructor' && !!cls && (teacherClasses[u.id] ?? []).includes(cls);
+}
+
+function classTeachers(cls?: string) {
+  return mockUsers
+    .filter((u) => u.role === 'instructor' && !!cls && (teacherClasses[u.id] ?? []).includes(cls))
+    .map((u) => ({ id: u.id, name: u.name }));
+}
+
+/** What a teacher may read for a session, from approved shares. */
+function teacherAccess(u: AuthUser, sessionId: string) {
+  const approved = db.recordShares.filter((r) => r.sessionId === sessionId && r.teacherId === u.id && r.status === 'approved');
+  return { summary: approved.some((r) => r.summary), transcript: approved.some((r) => r.transcript) };
+}
+
+function requireScope(body: any) {
+  if (!body?.summary && !body?.transcript) fail(400, 'Choose the summary, the transcript or both.', 'VALIDATION_ERROR');
+}
+
+function findShare(id: string): RecordShare {
+  const r = db.recordShares.find((x) => x.id === id);
+  if (!r) fail(404, 'Request not found.', 'SHARE_NOT_FOUND');
+  return r;
+}
 
 type Handler = (params: Record<string, string>, body: any) => unknown;
 const routes: [string, string, Handler][] = [
@@ -221,7 +248,7 @@ const routes: [string, string, Handler][] = [
     const summary = db.summaries[p.sessionId];
     if (!summary) fail(404, 'The summary for this session is not ready yet.', 'SUMMARY_NOT_READY');
     if (u.role !== 'student') {
-      if (!s.summaryShared)
+      if (!s.summaryShared && !teacherAccess(u, s.sessionId).summary)
         fail(403, 'The student has not shared this summary with the institution.', 'SUMMARY_NOT_SHARED');
       // Institution receives the shared version: no private insights / profile changes.
       return { ...summary, studentInsights: [], changesToProfile: [], visibility: 'shared', date: s.startedAt, duration: s.duration };
@@ -231,9 +258,90 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/sessions/:sessionId/transcript', (p) => {
     const u = requireUser();
     findSession(p.sessionId);
-    if (u.role !== 'student')
+    if (u.role !== 'student' && !teacherAccess(u, p.sessionId).transcript)
       fail(403, 'Full transcripts are private to the student by default.', 'TRANSCRIPT_PRIVATE');
     return { sessionId: p.sessionId, kind: 'live', messages: db.transcripts[p.sessionId] ?? [] };
+  }],
+
+  ['GET', '/api/sessions/:sessionId/access', (p) => {
+    const u = requireUser();
+    findSession(p.sessionId);
+    const all = db.recordShares.filter((r) => r.sessionId === p.sessionId).reverse();
+    if (u.role === 'student') return all;
+    if (u.role === 'instructor') return all.filter((r) => r.teacherId === u.id);
+    return [];
+  }],
+  ['POST', '/api/sessions/:sessionId/access-requests', (p, body) => {
+    const u = requireUser();
+    const s = findSession(p.sessionId);
+    if (!isClassTeacher(u, s.studentClass)) fail(403, "Only the student's class teachers can request their records.", 'FORBIDDEN');
+    requireScope(body);
+    if (s.status !== 'completed') fail(409, 'Records can only be shared after the session has finished.', 'SESSION_NOT_COMPLETED');
+    if (db.recordShares.some((r) => r.sessionId === s.sessionId && r.teacherId === u.id && r.status === 'pending'))
+      fail(409, 'You already have a request waiting for the student.', 'REQUEST_PENDING');
+    const access = teacherAccess(u, s.sessionId);
+    if ((!body.summary || access.summary) && (!body.transcript || access.transcript))
+      fail(409, 'The student has already shared this with you.', 'ALREADY_SHARED');
+    const r: RecordShare = {
+      id: `rs-${nextShare++}`, sessionId: s.sessionId, studentId: s.studentId, studentName: s.studentName, studentClass: s.studentClass,
+      teacherId: u.id, teacherName: u.name, summary: !!body.summary, transcript: !!body.transcript,
+      origin: 'teacher_request', reason: body.reason || undefined, status: 'pending', createdAt: new Date().toISOString(),
+    };
+    db.recordShares.push(r);
+    return r;
+  }],
+  ['POST', '/api/sessions/:sessionId/shares', (p, body) => {
+    const u = requireUser();
+    const s = findSession(p.sessionId);
+    if (u.role !== 'student' || u.studentId !== s.studentId) fail(403, 'Only the student can share this.', 'FORBIDDEN');
+    requireScope(body);
+    if (s.status !== 'completed') fail(409, 'Records can only be shared after the session has finished.', 'SESSION_NOT_COMPLETED');
+    const t = classTeachers(s.studentClass).find((x) => x.id === body.teacherId);
+    if (!t) fail(400, 'Choose one of your class teachers.', 'VALIDATION_ERROR');
+    const now = new Date().toISOString();
+    const r: RecordShare = {
+      id: `rs-${nextShare++}`, sessionId: s.sessionId, studentId: s.studentId, studentName: s.studentName, studentClass: s.studentClass,
+      teacherId: t.id, teacherName: t.name, summary: !!body.summary, transcript: !!body.transcript,
+      origin: 'student_share', status: 'approved', createdAt: now, respondedAt: now,
+    };
+    db.recordShares.push(r);
+    return r;
+  }],
+  ['PUT', '/api/record-shares/:shareId/respond', (p, body) => {
+    const u = requireUser();
+    const r = findShare(p.shareId);
+    if (u.role !== 'student' || u.studentId !== r.studentId) fail(403, "You don't have permission to do that.", 'FORBIDDEN');
+    if (r.status !== 'pending') fail(409, 'This request has already been answered.', 'REQUEST_NOT_PENDING');
+    r.status = body?.approve ? 'approved' : 'declined';
+    r.respondedAt = new Date().toISOString();
+    return r;
+  }],
+  ['DELETE', '/api/record-shares/:shareId', (p) => {
+    const u = requireUser();
+    const r = findShare(p.shareId);
+    if (u.role === 'student' && u.studentId === r.studentId) {
+      if (r.status === 'approved') r.status = 'revoked';
+      else if (r.status === 'pending') r.status = 'declined';
+      else fail(409, 'This is no longer shared.', 'SHARE_NOT_ACTIVE');
+    } else if (u.role === 'instructor' && r.teacherId === u.id) {
+      if (r.status !== 'pending') fail(409, 'Only a waiting request can be cancelled.', 'REQUEST_NOT_PENDING');
+      r.status = 'cancelled';
+    } else fail(403, "You don't have permission to do that.", 'FORBIDDEN');
+    r.respondedAt = new Date().toISOString();
+    return r;
+  }],
+  ['GET', '/api/students/:studentId/teachers', (p) => {
+    requireStudentAccess(p.studentId);
+    return classTeachers(findStudent(p.studentId).class);
+  }],
+  ['GET', '/api/students/:studentId/access-requests', (p) => {
+    const u = requireUser();
+    if (u.role !== 'student' || u.studentId !== p.studentId) fail(403, 'Only the student can see their requests.', 'FORBIDDEN');
+    return db.recordShares.filter((r) => r.studentId === p.studentId && r.status === 'pending').reverse();
+  }],
+  ['GET', '/api/institution/record-shares', () => {
+    const u = requireStaff();
+    return u.role === 'instructor' ? db.recordShares.filter((r) => r.teacherId === u.id).reverse() : [];
   }],
   ['GET', '/api/sessions/:sessionId/recommendations', (p) => {
     const s = findSession(p.sessionId);

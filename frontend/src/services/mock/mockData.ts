@@ -11,7 +11,7 @@ import type {
   Student,
   StudentInterests,
 } from '@/types/student';
-import type { SessionMeta, SessionSummary, TranscriptMessage } from '@/types/session';
+import type { RecordShare, SessionMeta, SessionSummary, TranscriptMessage } from '@/types/session';
 
 export const INSTITUTION = { id: 'inst-123', name: 'Nexus International School', code: '123' };
 
@@ -36,7 +36,20 @@ export const mockUsers: (AuthUser & { identifier: string })[] = [
     institutionCode: INSTITUTION.code,
     studentId: '1230024',
   },
+  {
+    id: 'u-teacher-1',
+    identifier: 'teacher@nexus.example',
+    name: 'Kavita Rao',
+    email: 'teacher@nexus.example',
+    role: 'instructor',
+    institutionId: INSTITUTION.id,
+    institutionName: INSTITUTION.name,
+    institutionCode: INSTITUTION.code,
+  },
 ];
+
+/** Classes each instructor is assigned to (the backend keeps this on the user record). */
+export const teacherClasses: Record<string, string[]> = { 'u-teacher-1': ['10'] };
 
 function stu(
   code: string,
@@ -293,4 +306,37 @@ export const db = {
       generatedAt: '2026-11-28T10:47:30.000Z',
     },
   } as Record<string, CareerRecommendations>,
+  /** Teacher requests / student shares. One pending request so the flow is visible in the demo. */
+  recordShares: [
+    {
+      id: 'rs-1',
+      sessionId: 'CS-0002',
+      studentId: '1230024',
+      studentName: 'Aisha Sharma',
+      studentClass: '10',
+      teacherId: 'u-teacher-1',
+      teacherName: 'Kavita Rao',
+      summary: true,
+      transcript: false,
+      origin: 'teacher_request',
+      reason: 'To help plan your subject choices for Class 11',
+      status: 'pending',
+      createdAt: '2026-12-01T09:15:00.000Z',
+    },
+    {
+      id: 'rs-2',
+      sessionId: 'CS-0001',
+      studentId: '1230024',
+      studentName: 'Aisha Sharma',
+      studentClass: '10',
+      teacherId: 'u-teacher-1',
+      teacherName: 'Kavita Rao',
+      summary: true,
+      transcript: true,
+      origin: 'student_share',
+      status: 'approved',
+      createdAt: '2026-11-22T16:00:00.000Z',
+      respondedAt: '2026-11-22T16:00:00.000Z',
+    },
+  ] as RecordShare[],
 };

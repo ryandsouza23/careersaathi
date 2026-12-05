@@ -10,6 +10,8 @@ import { SessionStatusBadge } from '@/components/shared/StatusBadge';
 import { EmptyState, ErrorState, LoadingBlock, QueryState } from '@/components/shared/States';
 import { SessionSummaryView } from '@/components/session/SessionSummaryView';
 import { StaticTranscript } from '@/components/transcript/StaticTranscript';
+import { StudentSharingCard } from '@/components/sharing/Sharing';
+import { useSessionShares } from '@/hooks/useShares';
 import { useSession, useSessionSummary, useSessionTranscript } from '@/hooks/useSessions';
 import { ApiError } from '@/services/api';
 import { formatDateTime } from '@/utils/formatDate';
@@ -22,6 +24,8 @@ export default function StudentSessionDetail() {
   const summary = useSessionSummary(sessionId);
   const transcript = useSessionTranscript(sessionId, tab === 'transcript');
   const back = { to: '/student/sessions', label: 'Session history' };
+  const shares = useSessionShares(sessionId, meta.data?.status === 'completed');
+  const transcriptSharedWith = (shares.data ?? []).filter((r) => r.status === 'approved' && r.transcript).map((r) => r.teacherName ?? 'a teacher');
 
   if (meta.isError) {
     return (
@@ -64,6 +68,8 @@ export default function StudentSessionDetail() {
         </CardBody>
       </Card>
 
+      {s && <StudentSharingCard sessionId={sessionId} studentId={s.studentId} completed={s.status === 'completed'} />}
+
       <Tabs
         className="mb-6"
         value={tab}
@@ -88,7 +94,10 @@ export default function StudentSessionDetail() {
             icon={<FileText />}
             title="Transcript"
             description={
-              <span className="inline-flex items-center gap-1.5"><Lock className="size-3.5" /> Only you can see this.</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="size-3.5" />
+                {transcriptSharedWith.length ? `You and ${transcriptSharedWith.join(', ')} can see this.` : 'Only you can see this.'}
+              </span>
             }
             action={
               transcript.data?.kind === 'post_call' ? <Badge tone="info">Post-call transcript</Badge> : transcript.data ? <Badge tone="teal">Captured live</Badge> : null

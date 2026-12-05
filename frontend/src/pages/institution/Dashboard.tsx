@@ -11,6 +11,7 @@ import { SessionTable } from '@/components/session/SessionTable';
 import { EmptyState, ErrorState } from '@/components/shared/States';
 import { useInstitutionDashboard } from '@/hooks/useStudents';
 import { useAuth } from '@/hooks/useAuth';
+import { TeacherSharesCard } from '@/components/sharing/Sharing';
 
 export default function InstitutionDashboard() {
   const { user } = useAuth();
@@ -59,6 +60,8 @@ export default function InstitutionDashboard() {
               </>
             )}
           </div>
+
+          {user?.role === 'instructor' && <TeacherSharesCard />}
 
           <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
             <Card className="overflow-hidden">
