@@ -1,0 +1,79 @@
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express, { type Express } from 'express';
+import helmet from 'helmet';
+import mongoose from 'mongoose';
+import { pinoHttp } from 'pino-http';
+import { describeReasoningModel, bedrockConfig } from './config/bedrock';
+import { allowedOrigins, env } from './config/environment';
+import { describeLiveVoiceModel, heyKoalaConfig } from './config/heykoala';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler';
+import { academicRoutes } from './routes/academicRoutes';
+import { authRoutes } from './routes/authRoutes';
+import { careerRoutes } from './routes/careerRoutes';
+import { institutionRoutes } from './routes/institutionRoutes';
+import { sessionRoutes } from './routes/sessionRoutes';
+import { studentRoutes } from './routes/studentRoutes';
+import { voiceRoutes } from './routes/voiceRoutes';
+import { sendSuccess } from './utils/apiResponse';
+import { logger } from './utils/logger';
+
+/** Removes secrets that travel in query strings (webhook key, WebSocket token) before logging. */
+export function redactUrl(url: string | undefined) {
+  return (url ?? '').replace(/([?&](?:key|token)=)[^&]*/gi, '$1[redacted]');
+}
+
+export function createApp(): Express {
+  const app = express();
+  app.disable('x-powered-by');
+  if (env.TRUST_PROXY) app.set('trust proxy', 1);
+
+  app.use(
+    pinoHttp({
+      logger,
+      serializers: {
+        req: (req) => ({ id: req.id, method: req.method, url: redactUrl(req.url) }),
+        res: (res) => ({ statusCode: res.statusCode }),
+      },
+      autoLogging: { ignore: (req) => req.url === '/api/health' },
+    }),
+  );
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin.replace(/\/$/, ''))),
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+      maxAge: 600,
+    }),
+  );
+  app.use(express.json({ limit: '256kb' }));
+  app.use(cookieParser());
+
+  app.get('/api/health', (_req, res) =>
+    sendSuccess(res, {
+      status: 'ok',
+      database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+      voiceProvider: heyKoalaConfig.provider,
+      liveVoiceModel: describeLiveVoiceModel(),
+      reasoningEngine: describeReasoningModel(),
+      mock: {
+        voice: heyKoalaConfig.provider === 'mock',
+        reasoning: bedrockConfig.provider === 'mock',
+      },
+    }),
+  );
+
+  app.use('/api/auth', authRoutes);
+  app.use('/api/institution', institutionRoutes);
+  app.use('/api', academicRoutes);
+  app.use('/api', voiceRoutes);
+  app.use('/api', careerRoutes);
+  app.use('/api/students', studentRoutes);
+  app.use('/api/sessions', sessionRoutes);
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}

@@ -1,0 +1,474 @@
+import { analyseConversation } from '../agents/counsellingEngine';
+import { buildAgentConfig } from '../agents/counsellingEngine';
+import { buildStudentContext } from '../agents/studentContextBuilder';
+import { describeLiveVoiceModel, heyKoalaConfig } from '../config/heykoala';
+import {
+  ACTIVE_SESSION_STATUSES,
+  CounsellingSessionModel,
+  ProviderEventModel,
+  StudentMemoryModel,
+  StudentModel,
+  type CallStatus,
+  type CounsellingSessionDoc,
+  type StudentDoc,
+} from '../models';
+import { emitSessionEvent } from '../sockets/sessionSocket';
+import { AppError, Errors } from '../utils/apiResponse';
+import { nextSessionId } from '../utils/idGenerator';
+import { logger } from '../utils/logger';
+import type { AuthContext } from './authService';
+import { createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { applyMemoryUpdate } from './memoryService';
+import { saveRecommendations } from './recommendationService';
+import { saveSummary } from './summaryService';
+import { getTranscriptMessages, hasTranscript, ingestTurns, type IncomingTurn } from './transcriptService';
+
+const ENDED = ['completed', 'failed', 'cancelled'];
+
+// ---------------- Serialisation ----------------
+
+/** shared/types/session.ts → SessionMeta */
+export function serializeSession(s: Record<string, any>) {
+  return {
+    _id: String(s._id),
+    sessionId: s.sessionId,
+    studentId: s.studentId,
+    studentName: s.studentName ?? undefined,
+    studentClass: s.studentClass ?? undefined,
+    institutionId: String(s.institutionId),
+    status: s.status,
+    channel: s.channel ?? 'web',
+    startedAt: s.startedAt ? new Date(s.startedAt).toISOString() : undefined,
+    endedAt: s.endedAt ? new Date(s.endedAt).toISOString() : undefined,
+    duration: s.durationSeconds ?? undefined,
+    topics: s.topics ?? [],
+    summaryAvailable: !!s.summaryId,
+    summaryShared: !!s.summaryShared,
+    transcriptAvailable: !!s.transcriptKind,
+    identityVerified: !!s.identityVerified,
+    isMock: s.isMock || undefined,
+    createdAt: s.createdAt ? new Date(s.createdAt).toISOString() : undefined,
+  };
+}
+
+/** shared/types/voice.ts → VoiceSessionState */
+export function serializeVoiceState(s: CounsellingSessionDoc) {
+  return {
+    ...serializeSession(s),
+    callStatus: s.callStatus,
+    room_name: s.roomName ?? undefined,
+    pipelineStatus: s.pipelineStatus,
+    liveVoiceModel: s.liveModel?.model ? `${s.liveModel.provider} / ${s.liveModel.model}` : undefined,
+  };
+}
+
+function setCallStatus(session: CounsellingSessionDoc, status: CallStatus, extra: Record<string, unknown> = {}) {
+  session.callStatus = status;
+  emitSessionEvent(session.sessionId, 'call_status', { status, ...extra });
+}
+
+// ---------------- Request a call ----------------
+
+/** Closes sessions that can no longer be live, so a student is never blocked by an abandoned call. */
+async function expireStaleSessions(studentId: string) {
+  const now = Date.now();
+  const joinWindow = heyKoalaConfig.sessionStartWindowMinutes * 60_000;
+  const maxCall = (heyKoalaConfig.maxCallDuration + 300) * 1000;
+  const active = await CounsellingSessionModel.find({ studentId, status: { $in: ACTIVE_SESSION_STATUSES } });
+  for (const s of active) {
+    if (s.status !== 'in_progress' && now - +s.requestedAt! > joinWindow) {
+      s.status = 'failed';
+      s.endReason = 'agent_did_not_join';
+      setCallStatus(s, 'failed', { reason: 'The call was not joined in time.' });
+      await s.save();
+    } else if (s.status === 'in_progress' && now - +(s.startedAt ?? s.requestedAt!) > maxCall) {
+      s.status = 'completed';
+      s.endedAt = new Date(+(s.startedAt ?? s.requestedAt!) + heyKoalaConfig.maxCallDuration * 1000);
+      s.endReason = 'no_end_event_received';
+      await s.save();
+      scheduleFinalize(s.sessionId);
+    }
+  }
+}
+
+export async function requestCall(auth: AuthContext, student: StudentDoc) {
+  if (auth.role !== 'student' || auth.studentId !== student.studentId) {
+    throw Errors.forbidden('Only the student can request their own call.');
+  }
+  await expireStaleSessions(student.studentId);
+  const active = await CounsellingSessionModel.findOne({
+    studentId: student.studentId,
+    status: { $in: ACTIVE_SESSION_STATUSES },
+  }).lean();
+  if (active) {
+    throw new AppError(409, 'CALL_IN_PROGRESS', 'You already have a call in progress. End it before starting a new one.', {
+      sessionId: active.sessionId,
+    });
+  }
+
+  const sessionId = await nextSessionId();
+  const isMock = heyKoalaConfig.provider === 'mock';
+  const session = await CounsellingSessionModel.create({
+    sessionId,
+    studentId: student.studentId,
+    institutionId: student.institutionId,
+    studentName: student.name,
+    studentClass: student.class,
+    provider: isMock ? 'mock' : 'heykoala',
+    status: 'pending',
+    callStatus: 'initializing',
+    requestedAt: new Date(),
+    isMock,
+    liveModel: heyKoalaConfig.llm
+      ? { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model }
+      : { provider: isMock ? 'mock' : 'heykoala', model: describeLiveVoiceModel() },
+  });
+
+  try {
+    const call = await createWebCall({
+      participantName: student.name,
+      participantIdentity: `student-${student.studentId}-${sessionId}`,
+      metadata: { studentId: student.studentId, sessionId },
+    });
+    session.roomName = call.roomName;
+    session.agentName = call.agentName;
+    session.providerCallId = call.providerCallId;
+    session.status = 'initiated';
+    session.callStatus = 'connecting';
+    await session.save();
+    logger.info({ sessionId, roomName: call.roomName, mock: call.isMock }, 'Web call created');
+
+    return {
+      sessionId,
+      token: call.token,
+      room_name: call.roomName,
+      agent_name: call.agentName,
+      livekit_url: call.livekitUrl,
+      ...(call.isMock
+        ? { mock: true, notice: 'MOCK MODE: no real voice agent will join this room. For local development only.' }
+        : {}),
+    };
+  } catch (err) {
+    session.status = 'failed';
+    session.callStatus = 'failed';
+    session.endReason = err instanceof AppError ? err.code : 'provider_error';
+    await session.save();
+    throw err;
+  }
+}
+
+// ---------------- Agent configuration webhook ----------------
+
+export interface AgentConfigWebhookBody {
+  room_name?: string;
+  phone_number?: string;
+  metadata?: { studentId?: string; sessionId?: string };
+}
+
+/**
+ * Called by Hey Koala when the agent joins the room. Must answer within 10 s, so it only reads the
+ * database (no model calls).
+ */
+export async function handleAgentConfig(body: AgentConfigWebhookBody) {
+  const sessionId = body.metadata?.sessionId;
+  const studentId = body.metadata?.studentId;
+  const log = (accepted: boolean, note?: string) =>
+    ProviderEventModel.create({ endpoint: 'config', sessionId, eventType: 'agent_config', accepted, note, payload: body }).catch(
+      () => undefined,
+    );
+
+  if (!sessionId || !studentId) {
+    await log(false, 'missing metadata');
+    throw new AppError(400, 'INVALID_METADATA', 'metadata.sessionId and metadata.studentId are required.');
+  }
+  const session = await CounsellingSessionModel.findOne({ sessionId });
+  if (!session) {
+    await log(false, 'unknown session');
+    throw Errors.sessionNotFound();
+  }
+  if (session.studentId !== studentId) {
+    await log(false, 'student mismatch');
+    throw new AppError(403, 'METADATA_MISMATCH', 'The call metadata does not match this session.');
+  }
+  if (session.roomName && body.room_name && session.roomName !== body.room_name) {
+    await log(false, 'room mismatch');
+    throw new AppError(403, 'METADATA_MISMATCH', 'The room does not match this session.');
+  }
+  if (ENDED.includes(session.status) || session.status === 'pending') {
+    await log(false, `session status ${session.status}`);
+    throw new AppError(409, 'SESSION_NOT_ACTIVE', 'This session is not waiting for an agent.');
+  }
+  const windowMs = heyKoalaConfig.sessionStartWindowMinutes * 60_000;
+  if (session.status !== 'in_progress' && Date.now() - +session.requestedAt! > windowMs) {
+    await log(false, 'start window expired');
+    throw new AppError(410, 'SESSION_EXPIRED', 'This session request has expired.');
+  }
+
+  const context = await buildStudentContext(studentId, sessionId);
+  if (!context) {
+    await log(false, 'student missing');
+    throw Errors.studentNotFound();
+  }
+  const config = buildAgentConfig(sessionId, context);
+
+  const firstJoin = !session.agentJoinedAt;
+  session.agentJoinedAt ??= new Date();
+  session.startedAt ??= new Date();
+  session.status = 'in_progress';
+  session.identityVerified = true;
+  session.callStatus = 'connected';
+  await session.save();
+  await log(true);
+
+  if (firstJoin) {
+    // Verified = the call was requested by the signed-in student and the provider's metadata and room match.
+    emitSessionEvent(sessionId, 'identity_verified', { method: 'authenticated_web_session' });
+  }
+  emitSessionEvent(sessionId, 'call_status', { status: 'connected', language: context.preferredLanguage });
+  return config;
+}
+
+// ---------------- Call event webhook ----------------
+
+export async function handleCallEvent(body: Record<string, any>) {
+  const event = normaliseCallEvent(body);
+  const session =
+    (event.sessionId && (await CounsellingSessionModel.findOne({ sessionId: event.sessionId }))) ||
+    (event.roomName && (await CounsellingSessionModel.findOne({ roomName: event.roomName }))) ||
+    (event.providerCallId && (await CounsellingSessionModel.findOne({ providerCallId: event.providerCallId }))) ||
+    null;
+
+  const record = (accepted: boolean, note?: string) =>
+    ProviderEventModel.create({
+      endpoint: 'events',
+      sessionId: session?.sessionId ?? event.sessionId,
+      eventType: event.rawType ?? event.kind,
+      accepted,
+      note,
+      payload: body,
+    }).catch(() => undefined);
+
+  if (!session) {
+    await record(false, 'unknown session');
+    throw Errors.sessionNotFound();
+  }
+  if (event.studentId && event.studentId !== session.studentId) {
+    await record(false, 'student mismatch');
+    throw new AppError(403, 'METADATA_MISMATCH', 'The event metadata does not match this session.');
+  }
+  if (event.roomName && session.roomName && event.roomName !== session.roomName) {
+    await record(false, 'room mismatch');
+    throw new AppError(403, 'METADATA_MISMATCH', 'The room does not match this session.');
+  }
+
+  await applyCallEvent(session, event);
+  await record(true, event.kind === 'unknown' ? 'unrecognised event type: stored only' : undefined);
+  return { sessionId: session.sessionId, kind: event.kind };
+}
+
+async function applyCallEvent(session: CounsellingSessionDoc, event: NormalisedCallEvent) {
+  if (event.providerCallId && !session.providerCallId) session.providerCallId = event.providerCallId;
+  if (event.roomName && !session.roomName) session.roomName = event.roomName;
+  if (event.recordingUrl) session.recordingUrl = event.recordingUrl;
+  const isEnded = ENDED.includes(session.status);
+
+  switch (event.kind) {
+    case 'started':
+      if (!isEnded) {
+        session.status = 'in_progress';
+        session.startedAt = event.startedAt ?? session.startedAt ?? new Date();
+        setCallStatus(session, 'connected');
+      }
+      break;
+    case 'status':
+      if (!isEnded && event.agentState) {
+        const s = event.agentState.includes('listen')
+          ? 'listening'
+          : event.agentState.includes('think')
+            ? 'thinking'
+            : 'speaking';
+        setCallStatus(session, s);
+      }
+      break;
+    case 'ended':
+    case 'failed': {
+      if (!isEnded || event.durationSeconds !== undefined) {
+        const endedAt = event.endedAt ?? session.endedAt ?? new Date();
+        if (event.startedAt) session.startedAt = event.startedAt;
+        session.endedAt = endedAt;
+        session.durationSeconds =
+          event.durationSeconds ??
+          (session.startedAt ? Math.max(0, Math.round((+endedAt - +session.startedAt) / 1000)) : undefined);
+        if (!isEnded) {
+          const failed = event.kind === 'failed' && !session.agentJoinedAt;
+          session.status = failed ? 'failed' : 'completed';
+          session.endReason = event.reason ?? event.rawType;
+          setCallStatus(session, failed ? 'failed' : 'ended', { reason: event.reason });
+        }
+      }
+      break;
+    }
+    default:
+      break;
+  }
+  await session.save();
+
+  if (event.turns.length) {
+    await ingestTurns(session, event.turns.map((t): IncomingTurn => ({ ...t, source: 'heykoala_webhook' })));
+  }
+  if (session.status === 'completed' && (event.kind === 'ended' || event.turns.length)) {
+    scheduleFinalize(session.sessionId);
+  }
+}
+
+// ---------------- Student actions ----------------
+
+/** The student pressed End call. Idempotent. */
+export async function endSessionByStudent(session: CounsellingSessionDoc) {
+  if (!ENDED.includes(session.status)) {
+    const now = new Date();
+    session.endedAt = now;
+    if (session.startedAt) {
+      session.status = 'completed';
+      session.durationSeconds = Math.max(0, Math.round((+now - +session.startedAt) / 1000));
+    } else {
+      session.status = 'cancelled';
+    }
+    session.endReason = 'ended_by_student';
+    setCallStatus(session, 'ended', { reason: 'ended_by_student' });
+    await session.save();
+    if (session.status === 'completed') scheduleFinalize(session.sessionId);
+  }
+  return serializeVoiceState(session);
+}
+
+/**
+ * Transcript segments the student's browser received from LiveKit (published by the provider's
+ * agent) and relays here. Accepted while the call runs and for 10 minutes after it ends.
+ */
+export async function ingestClientTranscript(
+  session: CounsellingSessionDoc,
+  segments: { id?: string; speaker: 'student' | 'assistant'; text: string; final?: boolean; timestamp?: string }[],
+) {
+  if (session.status === 'pending' || session.status === 'cancelled' || session.status === 'failed') {
+    throw new AppError(409, 'SESSION_NOT_ACTIVE', 'This session is not active.');
+  }
+  if (session.endedAt && Date.now() - +session.endedAt > 10 * 60_000) {
+    throw new AppError(409, 'SESSION_NOT_ACTIVE', 'This session ended too long ago to add transcript.');
+  }
+  const stored = await ingestTurns(
+    session,
+    segments.map((s) => ({
+      speaker: s.speaker,
+      text: s.text,
+      final: s.final,
+      providerEventId: s.id ? `lk-${s.id}` : undefined,
+      timestamp: s.timestamp ? new Date(s.timestamp) : undefined,
+      source: 'livekit_transcription',
+    })),
+  );
+  if (stored && session.status === 'completed' && session.pipelineStatus !== 'running') scheduleFinalize(session.sessionId);
+  return { stored };
+}
+
+// ---------------- Post-call pipeline ----------------
+
+const pending = new Set<Promise<unknown>>();
+const timers = new Map<string, NodeJS.Timeout>();
+let finalizeDelayMs = 5000;
+
+export function setFinalizeDelay(ms: number) {
+  finalizeDelayMs = ms;
+}
+
+/** Tests: wait until every scheduled post-call pipeline has finished. */
+export async function waitForPipelines() {
+  while (timers.size || pending.size) {
+    await Promise.allSettled([...pending]);
+    if (timers.size) await new Promise((r) => setTimeout(r, Math.max(10, finalizeDelayMs)));
+  }
+}
+
+/** Debounced: late transcript deliveries just push the run back a little. */
+export function scheduleFinalize(sessionId: string) {
+  const existing = timers.get(sessionId);
+  if (existing) clearTimeout(existing);
+  const t = setTimeout(() => {
+    timers.delete(sessionId);
+    const p = finalizeSession(sessionId).catch((err) => logger.error({ err, sessionId }, 'Post-call pipeline failed'));
+    pending.add(p);
+    p.finally(() => pending.delete(p));
+  }, finalizeDelayMs);
+  t.unref?.();
+  timers.set(sessionId, t);
+}
+
+/**
+ * Generates the summary, memory updates and career recommendations for a finished session using
+ * the reasoning engine (AWS Bedrock). Runs only on real transcript turns; never invents a summary.
+ */
+export async function finalizeSession(sessionId: string, opts: { force?: boolean } = {}) {
+  const claim = await CounsellingSessionModel.findOneAndUpdate(
+    {
+      sessionId,
+      status: 'completed',
+      pipelineStatus: { $ne: 'running' },
+      ...(opts.force ? {} : { summaryId: { $exists: false } }),
+    },
+    { pipelineStatus: 'running', $unset: { pipelineError: 1 } },
+    { new: true },
+  );
+  if (!claim) return null;
+  const session = claim;
+
+  try {
+    if (!(await hasTranscript(sessionId))) {
+      session.pipelineStatus = 'skipped_no_transcript';
+      await session.save();
+      emitSessionEvent(sessionId, 'call_status', {
+        status: 'ended',
+        reason: 'No transcript was received from the voice provider, so a summary could not be generated.',
+      });
+      return null;
+    }
+
+    const student = await StudentModel.findOne({ studentId: session.studentId });
+    if (!student) throw new Error('student missing');
+    const messages = await getTranscriptMessages(sessionId);
+    const memory = await StudentMemoryModel.findOne({ studentId: session.studentId }).lean();
+    const existing = (memory?.memoryItems ?? [])
+      .filter((m) => m.status === 'active')
+      .map((m) => ({ itemId: m.itemId, type: m.type, text: m.text, sourceType: m.sourceType }));
+
+    const { analysis, meta } = await analyseConversation(
+      student.name,
+      messages.map((m) => ({ speaker: m.speaker, text: m.text })),
+      existing,
+    );
+
+    await saveSummary(session, analysis.summary, meta);
+    await saveRecommendations(session, analysis.recommendations, meta);
+    const { added, changes } = await applyMemoryUpdate(student, session, analysis.memory);
+
+    await CounsellingSessionModel.updateOne({ _id: session._id }, { pipelineStatus: 'completed', callStatus: 'summary_ready' });
+
+    for (const c of changes) emitSessionEvent(sessionId, 'profile_updated', { text: c.text, field: 'memory', source: 'student_stated' });
+    for (const m of added.slice(0, 15)) {
+      emitSessionEvent(sessionId, 'memory_saved', {
+        text: m.text,
+        type: m.type,
+        source: m.sourceType,
+        confidence: m.confidence,
+      });
+    }
+    emitSessionEvent(sessionId, 'summary_generated', { generatedBy: meta.provider, model: meta.model, isMock: meta.isMock || undefined });
+    emitSessionEvent(sessionId, 'call_status', { status: 'summary_ready' });
+    logger.info({ sessionId, provider: meta.provider, servedBy: meta.servedBy, model: meta.model }, 'Post-call summary generated');
+    return true;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'unknown error';
+    await CounsellingSessionModel.updateOne({ _id: session._id }, { pipelineStatus: 'failed', pipelineError: message.slice(0, 500) });
+    emitSessionEvent(sessionId, 'error', { message: 'We could not generate the session summary yet. You can try again later.' });
+    throw err;
+  }
+}

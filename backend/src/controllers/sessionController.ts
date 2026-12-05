@@ -1,0 +1,58 @@
+import type { Request, Response } from 'express';
+import { requireAuth } from '../middleware/authenticate';
+import { isStaff, loadAccessibleSession } from '../middleware/authorize';
+import * as counselling from '../services/counsellingService';
+import { getSummaryForViewer } from '../services/summaryService';
+import { getTranscript } from '../services/transcriptService';
+import { AppError, Errors, sendSuccess } from '../utils/apiResponse';
+
+const load = (req: Request) => loadAccessibleSession(requireAuth(req), String(req.params.sessionId));
+
+function studentOnly(req: Request) {
+  if (requireAuth(req).role !== 'student') throw Errors.forbidden('Only the student can do that.');
+}
+
+export async function getSession(req: Request, res: Response) {
+  const session = await load(req);
+  return sendSuccess(res, counselling.serializeSession(session), 'Session retrieved');
+}
+
+export async function getSummary(req: Request, res: Response) {
+  const session = await load(req);
+  return sendSuccess(res, await getSummaryForViewer(requireAuth(req), session), 'Summary retrieved');
+}
+
+export async function getTranscriptHandler(req: Request, res: Response) {
+  const auth = requireAuth(req);
+  const session = await load(req);
+  if (isStaff(auth)) throw Errors.transcriptPrivate();
+  return sendSuccess(res, await getTranscript(session), 'Transcript retrieved');
+}
+
+export async function share(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  session.summaryShared = req.body.shared;
+  await session.save();
+  return sendSuccess(res, counselling.serializeSession(session), req.body.shared ? 'Summary shared with your school' : 'Summary is now private');
+}
+
+export async function end(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  return sendSuccess(res, await counselling.endSessionByStudent(session), 'Call ended');
+}
+
+export async function transcriptSegments(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  return sendSuccess(res, await counselling.ingestClientTranscript(session, req.body.segments), 'Transcript received');
+}
+
+export async function regenerateSummary(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  if (session.status !== 'completed') throw new AppError(409, 'SESSION_NOT_COMPLETED', 'The session has not finished yet.');
+  await counselling.finalizeSession(session.sessionId, { force: true });
+  return sendSuccess(res, await getSummaryForViewer(requireAuth(req), session), 'Summary generated');
+}

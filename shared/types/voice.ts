@@ -10,12 +10,23 @@ export interface RequestCallResponse {
   livekit_url?: string;
   url?: string;
   serverUrl?: string;
+  /** Local development only: no real agent will join. */
+  mock?: boolean;
+  notice?: string;
+}
+
+/** POST /api/sessions/:sessionId/transcript-segments (relay of LiveKit transcription). */
+export interface TranscriptSegmentsRequest {
+  segments: { id?: string; speaker: Speaker; text: string; final?: boolean; timestamp?: string }[];
 }
 
 /** GET /api/voice/sessions/:sessionId */
 export interface VoiceSessionState extends SessionMeta {
   callStatus?: CallStatus;
   room_name?: string;
+  /** Post-call summary pipeline state. */
+  pipelineStatus?: 'not_started' | 'running' | 'completed' | 'failed' | 'skipped_no_transcript';
+  liveVoiceModel?: string;
 }
 
 /** States the UI can show. Each one must come from a backend or provider event. */

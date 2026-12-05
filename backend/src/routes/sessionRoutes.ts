@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import * as sessions from '../controllers/sessionController';
+import { authenticate } from '../middleware/authenticate';
+import { validateRequest } from '../middleware/validateRequest';
+import { sessionIdParam, shareBody, transcriptSegmentsBody } from '../validators/schemas';
+
+export const sessionRoutes = Router();
+sessionRoutes.use(authenticate);
+const byId = validateRequest({ params: sessionIdParam });
+sessionRoutes.get('/:sessionId', byId, sessions.getSession);
+sessionRoutes.get('/:sessionId/summary', byId, sessions.getSummary);
+sessionRoutes.get('/:sessionId/transcript', byId, sessions.getTranscriptHandler);
+// Additions to the contract (student only):
+sessionRoutes.put('/:sessionId/share', validateRequest({ params: sessionIdParam, body: shareBody }), sessions.share);
+sessionRoutes.post('/:sessionId/end', byId, sessions.end);
+sessionRoutes.post(
+  '/:sessionId/transcript-segments',
+  validateRequest({ params: sessionIdParam, body: transcriptSegmentsBody }),
+  sessions.transcriptSegments,
+);
+sessionRoutes.post('/:sessionId/summary/regenerate', byId, sessions.regenerateSummary);

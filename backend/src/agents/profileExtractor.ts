@@ -1,0 +1,164 @@
+import { z } from 'zod';
+import { OFFICIAL_SOURCE_HINTS } from './careerKnowledge';
+import { formatSafetyRules } from './safetyRules';
+
+const str = z.string().trim().min(1).max(600);
+const strList = (max = 12) => z.array(z.string().trim().min(1).max(400)).max(max).default([]);
+const source = z.enum(['student_stated', 'exploratory_inference']).catch('exploratory_inference');
+
+export const postCallAnalysisSchema = z.object({
+  summary: z.object({
+    sessionSummary: z.string().trim().min(1).max(2000),
+    topicsDiscussed: strList(),
+    studentInsights: strList(),
+    careerPathsExplored: strList(),
+    nextSteps: strList(),
+    openQuestions: strList(),
+    changesToProfile: strList(),
+  }),
+  memory: z
+    .object({
+      interests: z.array(z.object({ topic: str, reason: z.string().max(400).optional(), source })).max(10).default([]),
+      goals: strList(8),
+      newDiscoveries: z.array(z.object({ insight: str, source })).max(8).default([]),
+      openQuestions: strList(8),
+      changesSinceLastSession: z
+        .array(z.object({ change: str, supersedesItemIds: z.array(z.string()).max(10).default([]) }))
+        .max(8)
+        .default([]),
+      confirmedItemIds: z.array(z.string()).max(30).default([]),
+      rejectedItemIds: z.array(z.string()).max(30).default([]),
+    })
+    .default({}),
+  recommendations: z
+    .object({
+      pathways: z
+        .array(
+          z.object({
+            title: str,
+            description: z.string().max(800).optional(),
+            rationale: z.string().max(800).optional(),
+            relevantSubjects: strList(),
+            educationRoutes: strList(),
+            requirements: strList(),
+            skills: strList(),
+            nextSteps: strList(),
+            status: z.enum(['exploring', 'interested', 'worth_researching', 'set_aside']).catch('exploring'),
+            sources: z.array(z.object({ label: str, url: z.string().url().optional() })).max(5).default([]),
+          }),
+        )
+        .max(6)
+        .default([]),
+      skillsToDevelop: strList(),
+      nextSteps: strList(),
+      openQuestions: strList(),
+      interestsExplored: strList(),
+      subjectsDiscussed: strList(),
+    })
+    .default({}),
+});
+
+export type PostCallAnalysis = z.infer<typeof postCallAnalysisSchema>;
+
+export interface TranscriptLine {
+  speaker: string;
+  text: string;
+}
+
+export interface ExistingMemoryItem {
+  itemId: string;
+  type: string;
+  text: string;
+  sourceType: string;
+}
+
+export const POST_CALL_SYSTEM_PROMPT = `You analyse a finished CareerSaathi career-guidance conversation between an AI counsellor and a school student in India. You produce a structured record for the student's profile.
+
+STRICT RULES
+- Use ONLY what is in the transcript and the existing memory list. Do not invent anything.
+- Do not save every utterance: keep only information useful for future guidance.
+- source "student_stated" ONLY when the student clearly said it themselves. Anything the AI suggested or inferred is "exploratory_inference".
+- Never turn a guess into a fact. Insights phrased tentatively ("may enjoy…", "seems to…").
+- If the student changed their mind about something in the existing memory, add it to changesSinceLastSession with the old item IDs in supersedesItemIds.
+- If the student confirmed an existing memory item, list its ID in confirmedItemIds. If they said an item is wrong, list it in rejectedItemIds.
+- Career pathways are possibilities explored, never decisions. Include the rationale in the student's own terms.
+- Do not include fees, salaries, cut-offs, eligibility details or exam dates. For sources, name the official body or say "official university websites"; do not invent URLs.
+- Write in plain English that a 14-18 year old understands. Address nothing to the student directly except nextSteps.
+${formatSafetyRules()}
+
+Official bodies you may name as sources: ${OFFICIAL_SOURCE_HINTS.join('; ')}.
+
+Reply with ONE JSON object and nothing else, in exactly this shape:
+{
+  "summary": {
+    "sessionSummary": "2-4 sentences",
+    "topicsDiscussed": [], "studentInsights": [], "careerPathsExplored": [],
+    "nextSteps": [], "openQuestions": [], "changesToProfile": []
+  },
+  "memory": {
+    "interests": [{ "topic": "", "reason": "", "source": "student_stated" }],
+    "goals": [],
+    "newDiscoveries": [{ "insight": "", "source": "exploratory_inference" }],
+    "openQuestions": [],
+    "changesSinceLastSession": [{ "change": "", "supersedesItemIds": [] }],
+    "confirmedItemIds": [], "rejectedItemIds": []
+  },
+  "recommendations": {
+    "pathways": [{ "title": "", "description": "", "rationale": "", "relevantSubjects": [], "educationRoutes": [],
+                   "requirements": [], "skills": [], "nextSteps": [], "status": "exploring", "sources": [{ "label": "" }] }],
+    "skillsToDevelop": [], "nextSteps": [], "openQuestions": [], "interestsExplored": [], "subjectsDiscussed": []
+  }
+}`;
+
+export function buildPostCallPrompt(
+  studentName: string,
+  transcript: TranscriptLine[],
+  existingMemory: ExistingMemoryItem[],
+): string {
+  const mem = existingMemory.length
+    ? existingMemory.map((m) => `- id=${m.itemId} [${m.type}, ${m.sourceType}] ${m.text}`).join('\n')
+    : '(none)';
+  const convo = transcript
+    .map((t) => `${t.speaker === 'student' ? 'STUDENT' : t.speaker === 'assistant' ? 'COUNSELLOR' : 'SYSTEM'}: ${t.text}`)
+    .join('\n');
+  return `Student: ${studentName}
+
+EXISTING MEMORY ITEMS
+${mem}
+
+TRANSCRIPT
+${convo}`;
+}
+
+const VOLATILE = /(₹|\brs\.?\s?\d|\binr\b|\blakhs?\b|\bcrores?\b|\bper annum\b|\bLPA\b|\bcut-?offs? (?:of|is|was)\s+\d|\bpercentile of \d)/i;
+const VOLATILE_REPLACEMENT = 'Check current details on the official website.';
+
+function scrub(text: string): string {
+  return VOLATILE.test(text) ? VOLATILE_REPLACEMENT : text;
+}
+
+/** Removes fee / salary / cut-off figures the model may have produced despite instructions. */
+export function scrubVolatileFacts(analysis: PostCallAnalysis): PostCallAnalysis {
+  const lists = (arr: string[]) => [...new Set(arr.map(scrub))];
+  const r = analysis.recommendations;
+  return {
+    ...analysis,
+    summary: {
+      ...analysis.summary,
+      sessionSummary: analysis.summary.sessionSummary,
+      nextSteps: lists(analysis.summary.nextSteps),
+      careerPathsExplored: lists(analysis.summary.careerPathsExplored),
+    },
+    recommendations: {
+      ...r,
+      pathways: r.pathways.map((p) => ({
+        ...p,
+        description: p.description && scrub(p.description),
+        rationale: p.rationale && scrub(p.rationale),
+        requirements: lists(p.requirements),
+        educationRoutes: lists(p.educationRoutes),
+        nextSteps: lists(p.nextSteps),
+      })),
+    },
+  };
+}

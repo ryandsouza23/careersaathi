@@ -99,6 +99,8 @@ export interface MemoryItem {
   reason?: string;
   source: InfoSource | string;
   confidence?: 'confirmed' | 'tentative' | string;
+  verifiedByStudent?: boolean;
+  status?: 'active' | 'superseded' | 'rejected';
   sessionId?: string;
   createdAt?: string;
 }

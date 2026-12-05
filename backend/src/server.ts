@@ -1,0 +1,46 @@
+import http from 'node:http';
+import { createApp } from './app';
+import { describeReasoningModel } from './config/bedrock';
+import { connectDatabase, disconnectDatabase } from './config/database';
+import { allowedOrigins, env } from './config/environment';
+import { describeLiveVoiceModel, heyKoalaConfig } from './config/heykoala';
+import { attachSessionSocket } from './sockets/sessionSocket';
+import { logger } from './utils/logger';
+
+async function main() {
+  await connectDatabase();
+  const app = createApp();
+  const server = http.createServer(app);
+  attachSessionSocket(server, allowedOrigins);
+
+  server.listen(env.PORT, () => {
+    logger.info(
+      {
+        port: env.PORT,
+        voiceProvider: heyKoalaConfig.provider,
+        liveVoiceModel: describeLiveVoiceModel(),
+        reasoningEngine: describeReasoningModel(),
+      },
+      'CareerSaathi API listening',
+    );
+    if (heyKoalaConfig.provider === 'mock') logger.warn('VOICE_PROVIDER=mock: calls are simulated and no agent joins. Development only.');
+    if (heyKoalaConfig.provider === 'heykoala' && !heyKoalaConfig.llm) {
+      logger.warn('HEYKOALA_LLM_PROVIDER/HEYKOALA_LLM_MODEL not set: the live agent will use the provider default LLM, which is not AWS Bedrock.');
+    }
+    if (!env.PUBLIC_BACKEND_URL) logger.warn('PUBLIC_BACKEND_URL not set: Hey Koala cannot reach the webhooks.');
+  });
+
+  const shutdown = async (signal: string) => {
+    logger.info({ signal }, 'Shutting down');
+    server.close();
+    await disconnectDatabase().catch(() => undefined);
+    process.exit(0);
+  };
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+}
+
+main().catch((err) => {
+  logger.fatal({ err }, 'Failed to start');
+  process.exit(1);
+});

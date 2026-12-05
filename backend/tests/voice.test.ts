@@ -1,0 +1,327 @@
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import {
+  CareerRecommendationModel,
+  ConversationMessageModel,
+  CounsellingSessionModel,
+  SessionSummaryModel,
+  StudentMemoryModel,
+} from '../src/models';
+import { setMockResponder } from '../src/services/bedrockService';
+import { waitForPipelines } from '../src/services/counsellingService';
+import { onSessionEvent, type LiveEvent } from '../src/sockets/sessionSocket';
+import { AISHA, RAHUL, WEBHOOK_KEY, api, as, cannedAnalysis, heyKoalaFetchMock, setupDatabase, teardownDatabase } from './helpers';
+
+beforeAll(setupDatabase);
+afterAll(teardownDatabase);
+afterEach(() => {
+  vi.unstubAllGlobals();
+  setMockResponder(undefined);
+});
+
+const configHook = (body: object, key = WEBHOOK_KEY) => api().post(`/api/voice/config?key=${key}`).send(body);
+const eventHook = (body: object, key = WEBHOOK_KEY) => api().post(`/api/voice/events?key=${key}`).send(body);
+
+async function requestCall(studentId = AISHA) {
+  const mock = heyKoalaFetchMock();
+  vi.stubGlobal('fetch', mock.fn);
+  const res = await (await as(studentId)).post(`/api/students/${studentId}/request-call`, { channel: 'web' });
+  return { res, mock };
+}
+
+describe('request a call', () => {
+  let sessionId: string;
+  let roomName: string;
+
+  it('creates the Hey Koala web call with the documented request and returns join details', async () => {
+    const { res, mock } = await requestCall();
+    expect(res.status).toBe(201);
+    expect(res.body.data).toMatchObject({
+      sessionId: 'CS-0005',
+      token: 'lk-test-token',
+      room_name: 'webcall-heykoala-1',
+      agent_name: 'careersaathi-agent',
+      livekit_url: 'wss://livekit.test',
+    });
+    sessionId = res.body.data.sessionId;
+    roomName = res.body.data.room_name;
+
+    expect(mock.calls).toHaveLength(1);
+    const { url, init } = mock.calls[0];
+    expect(url).toBe('https://heykoala.test/api/webCall');
+    expect(init.method).toBe('POST');
+    expect((init.headers as Record<string, string>)['X-API-Key']).toBe('test-heykoala-key');
+    const body = JSON.parse(String(init.body));
+    expect(body).toEqual({
+      participant_name: 'Aisha Sharma',
+      participant_identity: `student-${AISHA}-CS-0005`,
+      webhook_url: `https://api.careersaathi.test/api/voice/config?key=${WEBHOOK_KEY}`,
+      metadata: { studentId: AISHA, sessionId: 'CS-0005' },
+    });
+
+    // The provider key never reaches the browser.
+    expect(JSON.stringify(res.body)).not.toContain('test-heykoala-key');
+
+    const stored = await CounsellingSessionModel.findOne({ sessionId }).lean();
+    expect(stored).toMatchObject({ status: 'initiated', roomName, provider: 'heykoala', studentId: AISHA });
+  });
+
+  it('refuses a second call while one is active', async () => {
+    const { res, mock } = await requestCall();
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatchObject({ code: 'CALL_IN_PROGRESS', details: { sessionId } });
+    expect(mock.calls).toHaveLength(0);
+  });
+
+  it('only lets the student request their own call', async () => {
+    const res = await (await as(RAHUL)).post(`/api/students/${AISHA}/request-call`, { channel: 'web' });
+    expect(res.status).toBe(403);
+  });
+
+  describe('agent configuration webhook', () => {
+    it('rejects requests without the webhook key', async () => {
+      const res = await configHook({ room_name: roomName, metadata: { studentId: AISHA, sessionId } }, 'wrong');
+      expect(res.status).toBe(401);
+      expect(res.body.error.code).toBe('INVALID_WEBHOOK_KEY');
+    });
+
+    it('rejects metadata that does not match the session', async () => {
+      const wrongStudent = await configHook({ room_name: roomName, metadata: { studentId: RAHUL, sessionId } });
+      expect(wrongStudent.status).toBe(403);
+      const wrongRoom = await configHook({ room_name: 'other-room', metadata: { studentId: AISHA, sessionId } });
+      expect(wrongRoom.status).toBe(403);
+      const unknown = await configHook({ room_name: roomName, metadata: { studentId: AISHA, sessionId: 'CS-9999' } });
+      expect(unknown.status).toBe(404);
+      const missing = await configHook({ room_name: roomName });
+      expect(missing.status).toBe(400);
+    });
+
+    it('returns the agent configuration with source-labelled student context', async () => {
+      const events: LiveEvent[] = [];
+      const off = onSessionEvent((e) => events.push(e));
+      const started = Date.now();
+      const res = await configHook({ room_name: roomName, phone_number: 'unknown', metadata: { studentId: AISHA, sessionId } });
+      off();
+      expect(Date.now() - started).toBeLessThan(10000);
+      expect(res.status).toBe(200);
+
+      const cfg = res.body;
+      expect(cfg.success).toBeUndefined(); // raw config, not the API envelope
+      expect(cfg).toMatchObject({
+        first_message: expect.stringContaining('Aisha'),
+        thinking_sound: true,
+        background_sound: false,
+        max_call_duration: 480,
+        max_silence_seconds: 60,
+        llm_config: { provider: 'openrouter', config: { model: 'test-bedrock-model', temperature: 0.3 } },
+        call_event_webhook: { webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}` },
+        metadata: { sessionId, studentId: AISHA },
+      });
+      expect(cfg.stt_config).toBeUndefined();
+      expect(cfg.tts_config).toBeUndefined();
+
+      const prompt: string = cfg.system_prompt;
+      expect(prompt).toContain('You are CareerSaathi');
+      expect(prompt).toContain('[Institution] Name: Aisha Sharma. Class 10');
+      expect(prompt).toContain('[Institution] Biology: 88/100');
+      expect(prompt).toContain('[Institution] Mathematics: 79/100');
+      expect(prompt).toContain('[Student said] Hobbies: Biology, Music, Painting, Cricket.');
+      expect(prompt).toContain('[AI hypothesis] (insight) May enjoy work that combines scientific and creative skills');
+      expect(prompt).toContain('Compare research and applied science');
+      expect(prompt).toContain('Biotechnology: exploring');
+      expect(prompt).not.toMatch(/\+91|9999900024/); // no phone number in the prompt
+
+      const stored = await CounsellingSessionModel.findOne({ sessionId }).lean();
+      expect(stored).toMatchObject({ status: 'in_progress', identityVerified: true, callStatus: 'connected' });
+      expect(events.map((e) => e.type)).toEqual(['identity_verified', 'call_status']);
+    });
+  });
+
+  describe('call event webhook', () => {
+    it('stores provider transcript turns once and broadcasts them', async () => {
+      const events: LiveEvent[] = [];
+      const off = onSessionEvent((e) => events.push(e));
+      const turn = {
+        event: 'transcript',
+        room_name: roomName,
+        metadata: { sessionId, studentId: AISHA },
+        event_id: 'evt-1',
+        role: 'user',
+        text: 'I really enjoy biology practicals.',
+      };
+      expect((await eventHook(turn)).status).toBe(200);
+      expect((await eventHook(turn)).status).toBe(200); // duplicate delivery
+      await eventHook({ ...turn, event_id: 'evt-2', role: 'assistant', text: 'What do you enjoy most about them?' });
+      await eventHook({ ...turn, event_id: 'evt-3', text: 'I enjoy', final: false }); // interim
+      off();
+
+      const stored = await ConversationMessageModel.find({ sessionId }).sort({ timestamp: 1 }).lean();
+      expect(stored.map((m) => [m.speaker, m.text, m.kind])).toEqual([
+        ['student', 'I really enjoy biology practicals.', 'live'],
+        ['assistant', 'What do you enjoy most about them?', 'live'],
+      ]);
+      expect(events.map((e) => [e.type, e.payload.speaker, e.payload.final])).toEqual([
+        ['transcript', 'student', true],
+        ['ai_response', 'assistant', true],
+        ['transcript', 'student', false],
+      ]);
+      expect(events[0].payload.source).toBe('heykoala_webhook');
+    });
+
+    it('lets the student read the live transcript', async () => {
+      const res = await (await as(AISHA)).get(`/api/sessions/${sessionId}/transcript`);
+      expect(res.status).toBe(200);
+      expect(res.body.data.kind).toBe('live');
+      expect(res.body.data.messages).toHaveLength(2);
+    });
+
+    it('rejects events for another student', async () => {
+      const res = await eventHook({ event: 'call_ended', metadata: { sessionId, studentId: RAHUL } });
+      expect(res.status).toBe(403);
+    });
+
+    it('on call end stores duration and generates summary, memory and recommendations', async () => {
+      setMockResponder(() => cannedAnalysis('m3'));
+      const events: LiveEvent[] = [];
+      const off = onSessionEvent((e) => events.push(e));
+
+      const res = await eventHook({
+        event: 'call_completed',
+        room_name: roomName,
+        call_id: 'hk-call-123',
+        duration: 412,
+        metadata: { sessionId, studentId: AISHA },
+      });
+      expect(res.status).toBe(200);
+      await waitForPipelines();
+      off();
+
+      const session = await CounsellingSessionModel.findOne({ sessionId }).lean();
+      expect(session).toMatchObject({
+        status: 'completed',
+        durationSeconds: 412,
+        providerCallId: 'hk-call-123',
+        pipelineStatus: 'completed',
+        callStatus: 'summary_ready',
+      });
+      expect(session!.summaryId).toBeTruthy();
+      expect(session!.recordingUrl).toBeUndefined();
+
+      const summary = await SessionSummaryModel.findOne({ sessionId }).lean();
+      expect(summary).toMatchObject({ topicsDiscussed: ['Biology', 'Music'], isMock: true });
+
+      // Volatile facts (fees) are scrubbed from recommendations.
+      const rec = await CareerRecommendationModel.findOne({ sessionId }).lean();
+      expect(rec!.pathways[0].requirements).toEqual(['Check current details on the official website.']);
+      expect(rec!.pathways[0].needsVerification).toBe(true);
+
+      const memory = await StudentMemoryModel.findOne({ studentId: AISHA }).lean();
+      const items = memory!.memoryItems;
+      expect(items.find((i) => i.itemId === 'm3')).toMatchObject({ status: 'superseded' });
+      expect(items.find((i) => i.itemId === 'm1')).toMatchObject({ verifiedByStudent: true, confidence: 'confirmed' });
+      const inference = items.find((i) => i.text.startsWith('May enjoy careers that combine science'));
+      expect(inference).toMatchObject({ sourceType: 'exploratory_inference', confidence: 'tentative' });
+
+      const types = events.map((e) => e.type);
+      expect(types[0]).toBe('call_status');
+      expect(events[0].payload.status).toBe('ended');
+      expect(types).toContain('profile_updated');
+      expect(types).toContain('memory_saved');
+      expect(types.slice(-2)).toEqual(['summary_generated', 'call_status']);
+    });
+
+    it('serves the summary, history and recommendations to the student', async () => {
+      const aisha = await as(AISHA);
+      const summary = await aisha.get(`/api/sessions/${sessionId}/summary`);
+      expect(summary.status).toBe(200);
+      expect(summary.body.data).toMatchObject({ visibility: 'full', duration: 412, studentInsights: ['Seems to enjoy hands-on experiments'] });
+
+      const history = await aisha.get(`/api/students/${AISHA}/sessions`);
+      expect(history.body.data[0]).toMatchObject({ sessionId, status: 'completed', summaryAvailable: true, transcriptAvailable: true });
+
+      const recs = await aisha.get(`/api/students/${AISHA}/recommendations`);
+      expect(recs.body.data.pathways[0]).toMatchObject({ title: 'Music therapy', sessionId });
+      expect(recs.body.data.pathways.map((p: any) => p.title)).toContain('Biotechnology');
+
+      const voice = await aisha.get(`/api/voice/sessions/${sessionId}`);
+      expect(voice.body.data).toMatchObject({ callStatus: 'summary_ready', room_name: roomName });
+    });
+
+    it('stays private from staff until the student shares it', async () => {
+      const admin = await as('admin@nexus.example');
+      expect((await admin.get(`/api/sessions/${sessionId}/summary`)).body.error.code).toBe('SUMMARY_NOT_SHARED');
+      expect((await admin.get(`/api/sessions/${sessionId}/recommendations`)).status).toBe(403);
+
+      const share = await (await as(AISHA)).put(`/api/sessions/${sessionId}/share`, { shared: true });
+      expect(share.body.data.summaryShared).toBe(true);
+      const now = await admin.get(`/api/sessions/${sessionId}/summary`);
+      expect(now.status).toBe(200);
+      expect(now.body.data).toMatchObject({ visibility: 'shared', studentInsights: [], changesToProfile: [] });
+    });
+  });
+});
+
+describe('calls without transcripts and provider failures', () => {
+  it('does not invent a summary when no transcript was received', async () => {
+    const { res } = await requestCall(RAHUL);
+    const sessionId = res.body.data.sessionId;
+    await configHook({ room_name: res.body.data.room_name, metadata: { studentId: RAHUL, sessionId } });
+    const end = await (await as(RAHUL)).post(`/api/sessions/${sessionId}/end`);
+    expect(end.body.data).toMatchObject({ status: 'completed', callStatus: 'ended' });
+    await waitForPipelines();
+
+    const session = await CounsellingSessionModel.findOne({ sessionId }).lean();
+    expect(session!.pipelineStatus).toBe('skipped_no_transcript');
+    const summary = await (await as(RAHUL)).get(`/api/sessions/${sessionId}/summary`);
+    expect(summary.status).toBe(404);
+    expect(summary.body.error.code).toBe('SUMMARY_NOT_READY');
+  });
+
+  it('accepts a post-call transcript delivered after the end event and labels it post_call', async () => {
+    setMockResponder(() => cannedAnalysis());
+    const session = await CounsellingSessionModel.findOne({ studentId: RAHUL }).sort({ requestedAt: -1 });
+    const res = await eventHook({
+      event: 'call_ended',
+      metadata: { sessionId: session!.sessionId, studentId: RAHUL },
+      transcript: [
+        { role: 'assistant', content: 'Hello Rahul!' },
+        { role: 'user', content: 'Hi, I like debating.' },
+      ],
+    });
+    expect(res.status).toBe(200);
+    await waitForPipelines();
+    const transcript = await (await as(RAHUL)).get(`/api/sessions/${session!.sessionId}/transcript`);
+    expect(transcript.body.data.kind).toBe('post_call');
+    expect(transcript.body.data.messages).toHaveLength(2);
+    const after = await CounsellingSessionModel.findById(session!._id).lean();
+    expect(after!.pipelineStatus).toBe('completed');
+  });
+
+  it('marks the session failed and returns 502 when Hey Koala rejects the call', async () => {
+    const mock = heyKoalaFetchMock({ status: 500, body: { message: 'boom' } });
+    vi.stubGlobal('fetch', mock.fn);
+    const res = await (await as('1230057')).post('/api/students/1230057/request-call', { channel: 'web' });
+    expect(res.status).toBe(502);
+    expect(res.body.error.code).toBe('VOICE_PROVIDER_ERROR');
+    const s = await CounsellingSessionModel.findOne({ studentId: '1230057' }).sort({ requestedAt: -1 }).lean();
+    expect(s).toMatchObject({ status: 'failed' });
+  });
+
+  it('accepts LiveKit transcript segments relayed by the student during the call', async () => {
+    const { res } = await requestCall('1230057');
+    const sessionId = res.body.data.sessionId;
+    await configHook({ room_name: res.body.data.room_name, metadata: { studentId: '1230057', sessionId } });
+    const fatima = await as('1230057');
+    const sent = await fatima.post(`/api/sessions/${sessionId}/transcript-segments`, {
+      segments: [
+        { id: 'seg-1', speaker: 'assistant', text: 'Hi Fatima!', final: true },
+        { id: 'seg-1', speaker: 'assistant', text: 'Hi Fatima!', final: true },
+        { id: 'seg-2', speaker: 'student', text: 'Hel', final: false },
+      ],
+    });
+    expect(sent.body.data.stored).toBe(1);
+    const other = await (await as(AISHA)).post(`/api/sessions/${sessionId}/transcript-segments`, {
+      segments: [{ speaker: 'student', text: 'not mine', final: true }],
+    });
+    expect(other.status).toBe(403);
+  });
+});

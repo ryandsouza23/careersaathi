@@ -1,0 +1,254 @@
+import crypto from 'node:crypto';
+import { heyKoalaConfig, webhookUrl } from '../config/heykoala';
+import { isProduction } from '../config/environment';
+import { AppError } from '../utils/apiResponse';
+import { logger } from '../utils/logger';
+
+export interface WebCallRequest {
+  participantName: string;
+  participantIdentity: string;
+  metadata: { studentId: string; sessionId: string };
+}
+
+export interface WebCallResult {
+  token: string;
+  roomName: string;
+  agentName?: string;
+  providerCallId?: string;
+  livekitUrl?: string;
+  isMock: boolean;
+}
+
+/** Body sent to POST {HEYKOALA_BASE_URL}/webCall, using only fields documented in the Web Call API guide. */
+export function buildWebCallBody(req: WebCallRequest): Record<string, unknown> {
+  const body: Record<string, unknown> = {
+    participant_name: req.participantName,
+    participant_identity: req.participantIdentity,
+    webhook_url: webhookUrl('/api/voice/config'),
+    metadata: req.metadata,
+  };
+  const nc = heyKoalaConfig.noiseCancellation;
+  if (nc.enabled !== undefined) body.noise_cancellation = ['1', 'true', 'yes', 'on'].includes(nc.enabled.toLowerCase());
+  if (nc.provider) body.noise_cancellation_provider = nc.provider;
+  if (nc.level) body.noise_cancellation_level = nc.level;
+  return body;
+}
+
+function providerError(message: string) {
+  return new AppError(502, 'VOICE_PROVIDER_ERROR', message);
+}
+
+function firstString(...values: unknown[]): string | undefined {
+  for (const v of values) if (typeof v === 'string' && v.trim()) return v.trim();
+  return undefined;
+}
+
+export async function createWebCall(req: WebCallRequest): Promise<WebCallResult> {
+  if (heyKoalaConfig.provider === 'mock') {
+    // MOCK MODE: no provider call is made and nobody will join this room.
+    return {
+      token: `mock-token-${crypto.randomUUID()}`,
+      roomName: `mock-room-${req.metadata.sessionId}`,
+      agentName: 'careersaathi-mock-agent',
+      isMock: true,
+    };
+  }
+
+  const { baseUrl, apiKey, timeoutMs } = heyKoalaConfig;
+  if (!baseUrl || !apiKey) {
+    throw new AppError(503, 'VOICE_NOT_CONFIGURED', 'Voice calling is not configured yet. Please try again later.');
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl}/webCall`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(buildWebCallBody(req)),
+    });
+  } catch (err) {
+    logger.error({ err: (err as Error).message }, 'Hey Koala webCall request failed');
+    throw providerError('We could not reach the voice service. Please try again.');
+  }
+
+  const body = (await res.json().catch(() => null)) as Record<string, any> | null;
+  if (!res.ok || !body) {
+    logger.error({ status: res.status, providerMessage: body?.message ?? body?.error }, 'Hey Koala webCall rejected');
+    throw providerError('The voice service could not start the call. Please try again.');
+  }
+
+  const data = (body.data && typeof body.data === 'object' ? body.data : body) as Record<string, any>;
+  const token = firstString(data.token);
+  const roomName = firstString(data.room_name);
+  if (!token || !roomName) {
+    logger.error({ keys: Object.keys(data) }, 'Hey Koala webCall response missing token or room_name');
+    throw providerError('The voice service returned an incomplete response.');
+  }
+  return {
+    token,
+    roomName,
+    agentName: firstString(data.agent_name),
+    // Not documented in the guide: kept only if the provider happens to return one.
+    providerCallId: firstString(data.call_id, data.callId, data.id),
+    livekitUrl: firstString(data.livekit_url, data.url, data.server_url, data.serverUrl) ?? heyKoalaConfig.livekitUrl,
+    isMock: false,
+  };
+}
+
+/**
+ * Webhook authentication. The guide documents no signature scheme, so the URLs we give Hey Koala
+ * carry a random shared secret (?key=…) that is compared in constant time.
+ */
+export function verifyWebhookKey(provided: unknown): boolean {
+  const secret = heyKoalaConfig.webhookSecret;
+  if (!secret) return !isProduction; // dev convenience only; production refuses to start without it
+  if (typeof provided !== 'string') return false;
+  const a = crypto.createHash('sha256').update(provided).digest();
+  const b = crypto.createHash('sha256').update(secret).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+// ---------------- Call event normalisation ----------------
+
+export type CallEventKind = 'started' | 'ended' | 'failed' | 'transcript' | 'status' | 'unknown';
+
+export interface NormalisedTurn {
+  speaker: 'student' | 'assistant' | 'system';
+  text: string;
+  timestamp?: Date;
+  providerEventId?: string;
+  final?: boolean;
+}
+
+export interface NormalisedCallEvent {
+  kind: CallEventKind;
+  rawType?: string;
+  sessionId?: string;
+  studentId?: string;
+  roomName?: string;
+  providerCallId?: string;
+  durationSeconds?: number;
+  startedAt?: Date;
+  endedAt?: Date;
+  recordingUrl?: string;
+  reason?: string;
+  agentState?: string;
+  turns: NormalisedTurn[];
+}
+
+function toDate(v: unknown): Date | undefined {
+  if (v === undefined || v === null || v === '') return undefined;
+  const d = typeof v === 'number' ? new Date(v < 1e12 ? v * 1000 : v) : new Date(String(v));
+  return Number.isNaN(+d) ? undefined : d;
+}
+
+function toNumber(v: unknown): number | undefined {
+  const n = typeof v === 'string' ? Number(v) : v;
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.round(n) : undefined;
+}
+
+export function mapSpeaker(role: unknown): NormalisedTurn['speaker'] | undefined {
+  const r = String(role ?? '').toLowerCase();
+  if (['user', 'student', 'human', 'participant', 'caller', 'customer'].includes(r)) return 'student';
+  if (['assistant', 'agent', 'ai', 'bot', 'model'].includes(r)) return 'assistant';
+  if (r === 'system') return 'system';
+  return undefined;
+}
+
+function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
+  if (typeof raw === 'string') {
+    // "User: …\nAgent: …" style transcript text.
+    return raw
+      .split(/\n+/)
+      .map((line, i) => {
+        const m = /^\s*([A-Za-z]+)\s*:\s*(.+)$/.exec(line);
+        const speaker = m ? mapSpeaker(m[1]) : undefined;
+        return speaker && m ? { speaker, text: m[2], providerEventId: idPrefix ? `${idPrefix}-${i}` : undefined } : null;
+      })
+      .filter((t): t is NonNullable<typeof t> => !!t);
+  }
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((t, i) => {
+      if (!t || typeof t !== 'object') return null;
+      const o = t as Record<string, unknown>;
+      const speaker = mapSpeaker(o.speaker ?? o.role ?? o.participant ?? o.from);
+      const text = firstString(o.text, o.content, o.message, o.transcript);
+      if (!speaker || !text) return null;
+      return {
+        speaker,
+        text,
+        timestamp: toDate(o.timestamp ?? o.time ?? o.created_at),
+        providerEventId: firstString(o.id, o.event_id, o.segment_id) ?? (idPrefix ? `${idPrefix}-${i}` : undefined),
+        final: typeof o.final === 'boolean' ? o.final : typeof o.is_final === 'boolean' ? o.is_final : undefined,
+      };
+    })
+    .filter((t): t is NonNullable<typeof t> => !!t);
+}
+
+/**
+ * The guide describes the call-event webhook only loosely ("call completion and duration"), so this
+ * accepts the common field spellings and records anything unrecognised as 'unknown' rather than guessing.
+ */
+export function normaliseCallEvent(body: Record<string, any>): NormalisedCallEvent {
+  const data = (body.data && typeof body.data === 'object' ? body.data : {}) as Record<string, any>;
+  const pick = (...keys: string[]) => {
+    for (const k of keys) {
+      if (body[k] !== undefined && body[k] !== null) return body[k];
+      if (data[k] !== undefined && data[k] !== null) return data[k];
+    }
+    return undefined;
+  };
+  const metadata = (pick('metadata') ?? {}) as Record<string, any>;
+  const rawType = firstString(pick('event', 'event_type', 'type', 'status', 'call_status'));
+  const t = (rawType ?? '').toLowerCase();
+
+  let kind: CallEventKind = 'unknown';
+  if (/(end|complete|finish|hangup|hang_up|disconnect|terminat)/.test(t)) kind = 'ended';
+  else if (/(fail|error|reject|busy|no_answer)/.test(t)) kind = 'failed';
+  else if (/(transcri|message|utterance|speech)/.test(t)) kind = 'transcript';
+  else if (/(start|answer|connect|join|in_progress|ongoing)/.test(t)) kind = 'started';
+  else if (/(listen|think|speak|respond)/.test(t)) kind = 'status';
+
+  const providerCallId = firstString(pick('call_id', 'callId'));
+  const eventId = firstString(pick('event_id', 'eventId', 'id'));
+  let turns = parseTurns(pick('transcript', 'messages', 'conversation'), providerCallId ?? eventId ?? undefined);
+  if (!turns.length) {
+    const speaker = mapSpeaker(pick('speaker', 'role'));
+    const text = firstString(pick('text', 'content'));
+    if (speaker && text) {
+      const finalFlag = pick('final', 'is_final');
+      turns = [
+        {
+          speaker,
+          text,
+          timestamp: toDate(pick('timestamp')),
+          providerEventId: eventId,
+          final: typeof finalFlag === 'boolean' ? finalFlag : undefined,
+        },
+      ];
+    }
+  }
+  if (kind === 'unknown' && turns.length) kind = 'transcript';
+
+  // An end event that only carries a duration still counts as the call ending.
+  const durationSeconds = toNumber(pick('duration', 'duration_seconds', 'call_duration', 'durationSeconds'));
+  if (kind === 'unknown' && durationSeconds !== undefined) kind = 'ended';
+
+  return {
+    kind,
+    rawType,
+    sessionId: firstString(metadata.sessionId, metadata.session_id),
+    studentId: firstString(metadata.studentId, metadata.student_id),
+    roomName: firstString(pick('room_name', 'roomName', 'room')),
+    providerCallId,
+    durationSeconds,
+    startedAt: toDate(pick('started_at', 'start_time', 'startedAt')),
+    endedAt: toDate(pick('ended_at', 'end_time', 'endedAt')),
+    recordingUrl: firstString(pick('recording_url', 'recordingUrl', 'recording')),
+    reason: firstString(pick('reason', 'end_reason', 'ended_reason', 'error')),
+    agentState: kind === 'status' ? t : undefined,
+    turns,
+  };
+}

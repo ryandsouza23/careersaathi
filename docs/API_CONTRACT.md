@@ -142,3 +142,42 @@ The UI shows `message` to the user, so keep it short and human-readable (under 2
 4. `request-call` returns `livekit_url` (otherwise the frontend uses `VITE_LIVEKIT_URL`).
 5. CORS: `credentials: true`, the frontend origin allowed, cookies `SameSite=None; Secure` across domains.
 6. No secrets in the frontend. Hey Koala, AWS Bedrock and MongoDB credentials live only in `backend/.env`.
+
+---
+
+## 6. Backend implementation notes (Builder 1)
+
+Answers to section 5:
+
+1. Login body is `{ identifier, password }`. The response has `{ user, token }` **and** sets an httpOnly
+   `cs_session` cookie, so either works.
+2. `user.studentId` is set for student accounts.
+3. Realtime is a plain WebSocket on `/ws/sessions/:sessionId`. Only the student who owns the session may subscribe.
+4. `request-call` returns `livekit_url` when the provider or `HEYKOALA_LIVEKIT_URL` provides one.
+5. CORS allows `FRONTEND_URL` with credentials. For cross-site deployments set `COOKIE_SAMESITE=none` (HTTPS).
+
+Additions (nothing existing was renamed):
+
+| Method | Path | Who | Purpose |
+|---|---|---|---|
+| GET | `/api/students` | staff | Same list as `/api/institution/students` |
+| PUT | `/api/academic-records/:recordId` | staff | Edit a record |
+| DELETE | `/api/academic-records/:recordId` | staff | Delete a record |
+| PUT | `/api/sessions/:sessionId/share` body `{ shared: boolean }` | student | Share or unshare the summary with the school |
+| POST | `/api/sessions/:sessionId/end` | student | Call when the student presses **End call** (starts the summary) |
+| POST | `/api/sessions/:sessionId/transcript-segments` body `{ segments: [{ id, speaker, text, final }] }` | student | Relay LiveKit transcription segments if the provider does not push transcripts to the backend |
+| POST | `/api/sessions/:sessionId/summary/regenerate` | student | Retry the summary |
+| PATCH | `/api/students/:studentId/memory/:itemId` body `{ action: "confirm" \| "reject" \| "edit", text? }` | student | Correct what CareerSaathi remembered |
+| POST | `/api/voice/config`, `/api/voice/events` | Hey Koala only | Provider webhooks (not for the frontend) |
+
+Behaviour worth knowing:
+
+- `POST /api/students` returns `{ student, temporaryPassword? }`. Show the password once so staff can hand it over.
+- `request-call` returns `409 CALL_IN_PROGRESS` (with `error.details.sessionId`) if a call is already active. In
+  mock mode the data includes `mock: true` and a `notice`; show it, because no agent will join.
+- After a call ends, the summary is generated asynchronously. Watch for `summary_generated`, or poll
+  `GET /api/voice/sessions/:id` (`pipelineStatus`). `skipped_no_transcript` means no summary can be produced.
+- `MemoryItem` also carries `verifiedByStudent` and `status`. `SessionMeta` also has `identityVerified`.
+- Every live event has an `eventId`; stored transcript turns use `msg-<providerEventId>`.
+
+Full reference with examples: [backend/docs/API.md](../backend/docs/API.md).

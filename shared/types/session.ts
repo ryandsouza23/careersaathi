@@ -25,6 +25,7 @@ export interface SessionMeta {
   /** True when the student has shared the summary with the institution. */
   summaryShared?: boolean;
   transcriptAvailable?: boolean;
+  identityVerified?: boolean;
   createdAt?: string;
 }
 

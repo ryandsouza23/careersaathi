@@ -1,0 +1,363 @@
+# CareerSaathi API reference
+
+Base path `/api`. JSON in and out. Every response uses the envelope:
+
+```json
+{ "success": true,  "message": "Student retrieved successfully", "data": { }, "error": null }
+{ "success": false, "message": "Student not found.", "data": null, "error": { "code": "STUDENT_NOT_FOUND" } }
+```
+
+`message` is short, human-readable and safe to show. Validation errors carry `error.details: [{ path, message }]`.
+The one exception is `POST /api/voice/config`, which returns the raw agent configuration Hey Koala reads.
+
+**Auth.** `POST /api/auth/login` sets an httpOnly cookie (`cs_session`) **and** returns `token`. Send either the cookie
+(`credentials: 'include'`) or `Authorization: Bearer <token>`. Tokens last `JWT_EXPIRES_IN_HOURS` (8 h) and are revoked by logout.
+
+**Roles.** `student`, `institution_admin`, `instructor` (optionally limited to `assignedClasses`).
+
+**IDs.** `studentId` = institution code + student code, always a string (`"1230024"`). `sessionId` = `"CS-0005"`.
+
+Contents: [Auth](#auth) · [Institution](#institution) · [Students](#students) · [Questionnaire](#questionnaire) ·
+[Academic records](#academic-records) · [Voice](#voice) · [Sessions](#sessions) · [Memory](#memory) ·
+[Career](#career) · [Realtime](#realtime-websocket) · [Errors](#error-codes)
+
+---
+
+## Auth
+
+### `POST /api/auth/login`
+Rate limited (20 / 15 min per IP); an account locks for 15 min after 5 wrong passwords.
+
+```json
+// request
+{ "identifier": "1230024", "password": "••••••••" }
+// 200 data
+{
+  "user": { "id": "665f…", "name": "Aisha Sharma", "role": "student", "institutionId": "665e…",
+            "institutionName": "Nexus International School", "institutionCode": "123", "studentId": "1230024" },
+  "token": "eyJhbGciOi…"
+}
+```
+Errors: `401 INVALID_CREDENTIALS`, `429 ACCOUNT_LOCKED`, `429 RATE_LIMITED`, `400 VALIDATION_ERROR`.
+
+### `POST /api/auth/logout`
+Revokes every token issued to the user and clears the cookie. `data: null`.
+
+### `GET /api/auth/me`
+`data` = the `user` object above. `401 UNAUTHORIZED` if the session is missing, expired or revoked.
+
+---
+
+## Institution
+Staff only (`institution_admin`, `instructor`); students get `403 FORBIDDEN`. Everything is scoped to the caller's
+institution (and an instructor's classes).
+
+### `GET /api/institution/dashboard`
+```json
+{
+  "totals": { "students": 6, "profilesCompleted": 3, "sessions": 4, "needsFollowUp": 2 },
+  "recentActivity": [
+    { "id": "session-CS-0002", "type": "session_completed", "studentId": "1230024", "studentName": "Aisha Sharma",
+      "description": "Aisha Sharma completed a counselling session", "timestamp": "2026-11-28T10:47:05.000Z" }
+  ],
+  "recentSessions": [ /* SessionMeta, newest first, max 5 */ ],
+  "sessionsByMonth": [ { "month": "2026-07", "count": 0 }, …, { "month": "2026-12", "count": 0 } ]
+}
+```
+Activity types: `session_completed`, `student_created`, `profile_completed`, `record_added`.
+
+### `GET /api/institution/students`
+Query (optional): `search` (name or ID), `class`, `profileStatus`, `needsFollowUp=true|false`. `data` = `Student[]`.
+
+### `GET /api/institution/sessions`
+Query (optional): `status`, `studentId`, `from`, `to` (dates), `limit` (≤ 500, default 200). `data` = `SessionMeta[]`.
+
+### `GET /api/institution/students/:studentId`
+```json
+{
+  "student": { /* Student */ },
+  "interests": { /* StudentInterests */ },
+  "aiInsights": [ /* MemoryItem: only from sessions the student shared, never AI hypotheses */ ],
+  "careerPathwaysExplored": [ "Medicine", "Scientific illustration" ]  // from shared summaries only
+}
+```
+
+---
+
+## Students
+
+`Student` (as returned everywhere):
+```json
+{
+  "_id": "665f…", "studentId": "1230024", "institutionId": "665e…", "institutionCode": "123", "studentCode": "0024",
+  "institutionName": "Nexus International School", "name": "Aisha Sharma", "class": "10", "section": "A",
+  "registeredMobile": "+91 ••••• ••024", "preferredLanguage": "English",
+  "profileStatus": "completed", "profileCompletion": 100,
+  "interests": ["Biology", "Music", "Painting", "Cricket"], "favoriteSubjects": ["Biology", "English"],
+  "extracurriculars": ["School choir", "inter-house cricket team"],
+  "needsFollowUp": false, "sessionCount": 2, "lastSessionAt": "2026-11-28T10:30:00.000Z", "createdAt": "…"
+}
+```
+The mobile number is always masked.
+
+| Method & path | Who | Notes |
+|---|---|---|
+| `GET /api/students` | staff | Same as `/api/institution/students` (same query params). |
+| `POST /api/students` | admin | Creates the student **and** their login. |
+| `GET /api/students/:studentId` | owner student, staff | |
+| `PUT /api/students/:studentId` | admin: all fields · instructor: `needsFollowUp` · student: `preferredLanguage` | Other fields → `403`. |
+
+`POST /api/students`
+```json
+// request
+{ "name": "Kiran Rao", "class": "9", "section": "C", "studentCode": "0099",
+  "registeredMobile": "+91 98765 43210", "preferredLanguage": "Kannada", "password": "optional, min 8" }
+// 201 data
+{ "student": { "studentId": "1230099", "studentCode": "0099", … }, "temporaryPassword": "h7Kq2mPw9xZa" }
+```
+`temporaryPassword` is only present when no `password` was sent, and only in this response.
+Errors: `409 DUPLICATE_STUDENT`, `400 VALIDATION_ERROR` (`studentCode` must be digits).
+
+`PUT /api/students/:studentId` body: any of `name, class, section, registeredMobile, preferredLanguage, needsFollowUp`.
+
+---
+
+## Questionnaire
+
+### `GET /api/students/:studentId/interests`
+Owner student, admin, instructor (unless the institution turned that off). Returns an empty questionnaire with
+`status: "not_started"` if nothing has been saved.
+
+### `PUT /api/students/:studentId/interests`
+**Student only.** Partial update: only fields present change, so each step can save on its own.
+```json
+{
+  "preferredLanguage": "English",
+  "hobbies": ["Biology", "Music"], "interests": ["Biology"], "favoriteSubjects": ["Biology"], "difficultSubjects": ["Mathematics"],
+  "enjoyLearningAbout": "…", "extracurriculars": "…", "projects": "…", "competitions": "…", "skills": "…", "practiceExamples": "…",
+  "curiousCareers": ["Doctor"], "wantToExplore": "…", "isUncertain": true, "careerValues": ["Helping people"],
+  "preferredLearningStyle": "…", "constraintsSharedByStudent": "…",
+  "status": "in_progress | completed", "lastCompletedStep": 3
+}
+```
+Aliases accepted: `dislikedSubjects`→`difficultSubjects`, `extracurricularActivities`→`extracurriculars`,
+`strengths`→`skills`, `careerPreferences`→`curiousCareers`, `aspirations`→`wantToExplore`.
+`status` defaults to `in_progress`; it also sets the student's `profileStatus`. Returns the saved questionnaire.
+
+---
+
+## Academic records
+
+`AcademicRecord`: `{ id, _id, studentId, subject, assessmentName, marks, maxMarks, grade, date: "YYYY-MM-DD", source, uploadedBy, notes }`
+
+| Method & path | Who |
+|---|---|
+| `GET /api/students/:studentId/academic-records` | owner student, staff |
+| `POST /api/students/:studentId/academic-records` | staff |
+| `PUT /api/academic-records/:recordId` | staff (partial update) |
+| `DELETE /api/academic-records/:recordId` | staff |
+
+```json
+// POST request
+{ "subject": "Biology", "assessmentName": "Mid-term 2026", "marks": 88, "maxMarks": 100,
+  "date": "2026-09-20", "source": "Mid-term report card", "notes": "optional" }
+```
+Marks or a grade is required; marks cannot exceed `maxMarks`. Errors: `404 RECORD_NOT_FOUND`.
+
+---
+
+## Voice
+
+### `POST /api/students/:studentId/request-call`
+**The student only, for themselves.** Rate limited to 5 per 10 min. Body `{ "channel": "web" }`.
+Creates the session and the Hey Koala web call.
+```json
+// 201 data
+{ "sessionId": "CS-0005", "token": "<LiveKit participant token>", "room_name": "webcall-heykoala-…",
+  "agent_name": "…", "livekit_url": "wss://…" }
+```
+In mock mode the data also has `"mock": true` and a `notice`; nobody joins that room.
+Errors: `409 CALL_IN_PROGRESS` (`error.details.sessionId` = the active session), `502 VOICE_PROVIDER_ERROR`,
+`503 VOICE_NOT_CONFIGURED`, `429 RATE_LIMITED`.
+
+### `GET /api/voice/sessions/:sessionId`
+Polling fallback for the live screen. `data` = `SessionMeta` plus
+`{ callStatus, room_name, pipelineStatus, liveVoiceModel }`.
+`pipelineStatus`: `not_started | running | completed | failed | skipped_no_transcript`.
+
+### `POST /api/voice/config?key=<HEYKOALA_WEBHOOK_SECRET>` (Hey Koala → backend)
+The agent-configuration webhook. Hey Koala sends:
+```json
+{ "room_name": "webcall-heykoala-example", "phone_number": "unknown",
+  "metadata": { "studentId": "1230024", "sessionId": "CS-0005" } }
+```
+Checks: valid key; the session exists, belongs to `metadata.studentId`, matches `room_name`, is waiting for an agent and
+was requested within `SESSION_START_WINDOW_MINUTES`. Responds (raw JSON, no envelope) in well under 10 s:
+```json
+{
+  "system_prompt": "You are CareerSaathi… WHAT YOU KNOW ABOUT THIS STUDENT … [Institution] Biology: 88/100 …",
+  "first_message": "Hello Aisha, welcome back to CareerSaathi! …",
+  "llm_config": { "provider": "<HEYKOALA_LLM_PROVIDER>", "config": { "model": "<HEYKOALA_LLM_MODEL>", "temperature": 0.3 } },
+  "thinking_sound": true, "background_sound": false,
+  "max_call_duration": 480, "max_silence_seconds": 60,
+  "call_event_webhook": { "webhook_url": "https://<PUBLIC_BACKEND_URL>/api/voice/events?key=…" },
+  "metadata": { "sessionId": "CS-0005", "studentId": "1230024" }
+}
+```
+`llm_config` is omitted when not configured; `stt_config`/`tts_config` are omitted so the provider defaults apply.
+Errors: `401 INVALID_WEBHOOK_KEY`, `400 INVALID_METADATA`, `403 METADATA_MISMATCH`, `404 SESSION_NOT_FOUND`,
+`409 SESSION_NOT_ACTIVE`, `410 SESSION_EXPIRED`.
+
+### `POST /api/voice/events?key=<HEYKOALA_WEBHOOK_SECRET>` (Hey Koala → backend)
+The call-event webhook. The guide only says it carries call updates such as completion and duration, so the handler
+accepts common spellings and stores every raw delivery (`providerevents` collection, 30 days):
+
+| Recognised | From |
+|---|---|
+| event type | `event`, `event_type`, `type`, `status`, `call_status` (top level or under `data`) |
+| session | `metadata.sessionId`, else `room_name`, else `call_id` |
+| duration (s) | `duration`, `duration_seconds`, `call_duration` |
+| times | `started_at`/`start_time`, `ended_at`/`end_time` |
+| recording | `recording_url` (stored only if present) |
+| transcript | `transcript` / `messages` (array of `{ role|speaker, content|text, id?, timestamp? }` or `"User: …\nAgent: …"`), or a single turn `{ role, text, event_id, final }` |
+
+Types containing *end/complete/hangup/disconnect* end the call; *fail/error* fail it; *transcript/message* add turns;
+*start/connect/join* start it; *listening/thinking/speaking* update the agent state. A payload with only a duration
+counts as the end. Unrecognised events are stored and acknowledged, nothing else.
+`data`: `{ "sessionId": "CS-0005", "kind": "ended" }`.
+
+---
+
+## Sessions
+
+`SessionMeta`:
+```json
+{ "_id": "…", "sessionId": "CS-0002", "studentId": "1230024", "studentName": "Aisha Sharma", "studentClass": "10",
+  "institutionId": "…", "status": "completed", "channel": "web",
+  "startedAt": "2026-11-28T10:30:00.000Z", "endedAt": "2026-11-28T10:47:05.000Z", "duration": 1025,
+  "topics": ["Biotechnology", "Music"], "summaryAvailable": true, "summaryShared": false, "transcriptAvailable": true,
+  "identityVerified": true, "createdAt": "…" }
+```
+`status`: `pending | initiated | in_progress | completed | failed | cancelled`.
+
+| Method & path | Who | Notes |
+|---|---|---|
+| `GET /api/students/:studentId/sessions` | owner student, staff | Newest first. |
+| `GET /api/sessions/:sessionId` | owner student, staff | |
+| `GET /api/sessions/:sessionId/summary` | owner student; staff if shared | See below. |
+| `GET /api/sessions/:sessionId/transcript` | **owner student only** | Staff → `403 TRANSCRIPT_PRIVATE`. |
+| `PUT /api/sessions/:sessionId/share` | owner student | **Addition.** `{ "shared": true }` shares the summary with the institution. |
+| `POST /api/sessions/:sessionId/end` | owner student | **Addition.** Call when the student presses End call. Idempotent. |
+| `POST /api/sessions/:sessionId/transcript-segments` | owner student | **Addition.** Relay LiveKit transcription segments (see below). |
+| `POST /api/sessions/:sessionId/summary/regenerate` | owner student | **Addition.** Re-runs the post-call analysis (e.g. after an AI outage). |
+
+Summary (`SessionSummary`):
+```json
+{ "sessionId": "CS-0002", "date": "…", "duration": 1025,
+  "sessionSummary": "…", "topicsDiscussed": [], "studentInsights": [], "careerPathsExplored": [],
+  "nextSteps": [], "openQuestions": [], "changesToProfile": [],
+  "generatedAt": "…", "generatedBy": { "provider": "openrouter (Amazon Bedrock)", "model": "…" }, "visibility": "full" }
+```
+Staff get `visibility: "shared"` with `studentInsights: []` and `changesToProfile: []`, or `403 SUMMARY_NOT_SHARED`.
+Not generated yet → `404 SUMMARY_NOT_READY`.
+
+Transcript: `{ "sessionId", "kind": "live" | "post_call", "messages": [{ id, speaker, text, timestamp, providerEventId?, source }] }`.
+`source` is `heykoala_webhook`, `livekit_transcription` or `seed`.
+
+`POST …/transcript-segments`, while the call runs and up to 10 min after:
+```json
+{ "segments": [ { "id": "<LiveKit segment id>", "speaker": "student" | "assistant", "text": "…", "final": true,
+                  "timestamp": "ISO-8601 (optional)" } ] }
+```
+Up to 50 per request. Only `final: true` segments are stored (de-duplicated by `id`); interim ones are just broadcast.
+`data: { "stored": 1 }`.
+
+---
+
+## Memory
+
+### `GET /api/students/:studentId/memory`
+```json
+{ "studentId": "1230024", "updatedAt": "…",
+  "items": [ { "id": "m2", "type": "insight", "text": "May enjoy work that combines scientific and creative skills",
+               "source": "exploratory_inference", "confidence": "tentative", "verifiedByStudent": false,
+               "status": "active", "sessionId": "CS-0001", "createdAt": "…" } ] }
+```
+`type`: `interest | goal | open_question | insight | change | strength | preference`.
+`source`: `student_stated | exploratory_inference | institution`. The student may add `?includeInactive=true` to see
+superseded or rejected items. Staff only get student-stated items from shared sessions.
+
+### `PATCH /api/students/:studentId/memory/:itemId` (addition, student only)
+`{ "action": "confirm" }` · `{ "action": "reject" }` · `{ "action": "edit", "text": "…" }`.
+Confirm makes it student-stated and confirmed; reject hides it; edit supersedes it with the corrected text.
+Returns the resulting item. `404 MEMORY_ITEM_NOT_FOUND`.
+
+---
+
+## Career
+
+### `GET /api/students/:studentId/recommendations`
+Every pathway explored so far (latest discussion of a title wins), plus lists from the most recent session.
+```json
+{ "studentId": "1230024",
+  "pathways": [ { "title": "Biotechnology", "description": "…", "rationale": "…", "relevantSubjects": [], "educationRoutes": [],
+                  "requirements": [], "skills": [], "nextSteps": [], "sources": [{ "label": "…" }],
+                  "needsVerification": true, "status": "exploring", "sessionId": "CS-0002" } ],
+  "nextSteps": [], "skillsToDevelop": [], "openQuestions": [], "interestsExplored": [], "subjectsDiscussed": [],
+  "generatedAt": "…" }
+```
+Staff only see pathways from shared sessions.
+
+### `GET /api/sessions/:sessionId/recommendations`
+The same shape for one session (plus `officialSources`). Staff need the summary to be shared.
+
+---
+
+## Realtime (WebSocket)
+
+`ws(s)://<api>/ws/sessions/:sessionId`. Auth: the `cs_session` cookie, `?token=<jwt>`, or a Bearer header.
+**Only the student who owns the session** may subscribe (events carry transcript text). Close codes: `4401`
+not authenticated, `4403` not authorised; the upgrade is refused (HTTP 403) for origins not in `FRONTEND_URL`.
+Send `"ping"` to get `"pong"`; the server also pings every 30 s.
+
+```json
+{ "type": "transcript", "sessionId": "CS-0005", "timestamp": "2026-12-05T12:30:00.000Z", "eventId": "msg-evt-1",
+  "payload": { "speaker": "student", "text": "I enjoy biology.", "source": "heykoala_webhook", "providerEventId": "evt-1",
+               "final": true, "kind": "live" } }
+```
+
+| type | payload | emitted when |
+|---|---|---|
+| `call_status` | `status`, `reason?`, `language?` | agent joins (`connected`), provider state (`listening/thinking/speaking`), end (`ended`/`failed`), summary done (`summary_ready`) |
+| `identity_verified` | `method: "authenticated_web_session"` | the agent joined a session requested by the signed-in student with matching metadata and room |
+| `transcript` | `speaker: "student"`, `text`, `source`, `providerEventId?`, `final`, `kind?` | provider or relayed LiveKit turn |
+| `ai_response` | `speaker: "assistant"`, same fields | agent turn |
+| `profile_updated` | `text`, `field: "memory"`, `source` | student changed their mind about something remembered |
+| `memory_saved` | `text`, `type`, `source`, `confidence` | post-call memory items |
+| `summary_generated` | `generatedBy`, `model`, `isMock?` | summary stored |
+| `error` | `message` | post-call analysis failed |
+
+Events are only sent for things that actually happened; nothing is simulated. `eventId` is stable for stored turns
+(`msg-<providerEventId>`), so re-delivery can be de-duplicated. On reconnect, back-fill from `GET …/transcript`.
+
+---
+
+## Error codes
+
+| HTTP | code | meaning |
+|---|---|---|
+| 400 | `VALIDATION_ERROR`, `INVALID_JSON`, `INVALID_METADATA` | bad input (`error.details` lists fields) |
+| 401 | `UNAUTHORIZED` | no, expired or revoked session |
+| 401 | `INVALID_CREDENTIALS` | wrong ID or password |
+| 401 | `INVALID_WEBHOOK_KEY` | webhook without the shared secret |
+| 403 | `FORBIDDEN` | role or ownership rule |
+| 403 | `SUMMARY_NOT_SHARED`, `TRANSCRIPT_PRIVATE` | staff privacy rules |
+| 403 | `METADATA_MISMATCH` | webhook metadata does not match the session |
+| 404 | `STUDENT_NOT_FOUND`, `SESSION_NOT_FOUND`, `RECORD_NOT_FOUND`, `MEMORY_ITEM_NOT_FOUND`, `SUMMARY_NOT_READY`, `NOT_FOUND` | |
+| 409 | `DUPLICATE_STUDENT`, `CALL_IN_PROGRESS`, `SESSION_NOT_ACTIVE`, `SESSION_NOT_COMPLETED` | |
+| 410 | `SESSION_EXPIRED` | agent joined too late |
+| 413 | `PAYLOAD_TOO_LARGE` | body over 256 KB |
+| 429 | `RATE_LIMITED`, `ACCOUNT_LOCKED` | |
+| 500 | `INTERNAL_ERROR` | logged server-side; no details returned |
+| 502 | `VOICE_PROVIDER_ERROR` | Hey Koala rejected or failed the call |
+| 503 | `VOICE_NOT_CONFIGURED`, `AI_UNAVAILABLE` | missing configuration / reasoning engine down |

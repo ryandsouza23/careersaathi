@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { redactUrl } from '../src/app';
+import { postCallAnalysisSchema, scrubVolatileFacts } from '../src/agents/profileExtractor';
+import { extractJson } from '../src/services/bedrockService';
+import { buildWebCallBody, mapSpeaker, normaliseCallEvent } from '../src/services/heykoalaService';
+import { buildStudentId, maskMobile } from '../src/utils/ids';
+
+describe('ids', () => {
+  it('combines codes as strings and keeps leading zeros', () => {
+    expect(buildStudentId('123', '0024')).toBe('1230024');
+    expect(buildStudentId('007', '0001')).toBe('0070001');
+  });
+  it('masks mobile numbers', () => {
+    expect(maskMobile('+919876543210')).toBe('+91 ••••• ••210');
+    expect(maskMobile('9876543210')).toBe('••••• ••210');
+    expect(maskMobile(undefined)).toBeUndefined();
+  });
+});
+
+describe('Hey Koala helpers', () => {
+  it('builds the documented webCall body', () => {
+    expect(
+      buildWebCallBody({ participantName: 'A', participantIdentity: 'student-1', metadata: { studentId: '1', sessionId: 'CS-1' } }),
+    ).toEqual({
+      participant_name: 'A',
+      participant_identity: 'student-1',
+      webhook_url: 'https://api.careersaathi.test/api/voice/config?key=test-webhook-secret',
+      metadata: { studentId: '1', sessionId: 'CS-1' },
+    });
+  });
+
+  it('normalises end events with duration', () => {
+    const e = normaliseCallEvent({ event: 'call_ended', duration: '95', room_name: 'r1', metadata: { sessionId: 'CS-1', studentId: '1' } });
+    expect(e).toMatchObject({ kind: 'ended', durationSeconds: 95, roomName: 'r1', sessionId: 'CS-1', studentId: '1' });
+  });
+
+  it('treats a bare duration payload as call completion', () => {
+    expect(normaliseCallEvent({ duration: 30, metadata: { sessionId: 'CS-1' } }).kind).toBe('ended');
+  });
+
+  it('parses transcript arrays and text transcripts', () => {
+    const arr = normaliseCallEvent({ type: 'call_completed', call_id: 'c1', transcript: [{ role: 'agent', content: 'Hi' }, { role: 'user', text: 'Hello' }] });
+    expect(arr.turns).toEqual([
+      expect.objectContaining({ speaker: 'assistant', text: 'Hi', providerEventId: 'c1-0' }),
+      expect.objectContaining({ speaker: 'student', text: 'Hello', providerEventId: 'c1-1' }),
+    ]);
+    const txt = normaliseCallEvent({ event: 'end', transcript: 'Agent: Hi there\nUser: Hey' });
+    expect(txt.turns.map((t) => t.speaker)).toEqual(['assistant', 'student']);
+  });
+
+  it('marks unrecognised events as unknown', () => {
+    expect(normaliseCallEvent({ something: 'else' }).kind).toBe('unknown');
+  });
+
+  it('maps speakers conservatively', () => {
+    expect(mapSpeaker('user')).toBe('student');
+    expect(mapSpeaker('agent')).toBe('assistant');
+    expect(mapSpeaker('moderator')).toBeUndefined();
+  });
+});
+
+describe('post-call analysis guards', () => {
+  it('extracts JSON from fenced model output', () => {
+    expect(extractJson('Sure!\n```json\n{"a":1}\n```')).toEqual({ a: 1 });
+  });
+
+  it('defaults unknown memory sources to exploratory_inference', () => {
+    const parsed = postCallAnalysisSchema.parse({
+      summary: { sessionSummary: 'x' },
+      memory: { newDiscoveries: [{ insight: 'Likes maths', source: 'fact' }] },
+    });
+    expect(parsed.memory.newDiscoveries[0].source).toBe('exploratory_inference');
+  });
+
+  it('scrubs fees and salaries', () => {
+    const parsed = postCallAnalysisSchema.parse({
+      summary: { sessionSummary: 'x', nextSteps: ['Save ₹50,000 for coaching'] },
+      recommendations: { pathways: [{ title: 'Law', description: 'Lawyers earn 12 LPA', requirements: ['CLAT'] }] },
+    });
+    const clean = scrubVolatileFacts(parsed);
+    expect(clean.summary.nextSteps[0]).toMatch(/official website/);
+    expect(clean.recommendations.pathways[0].description).toMatch(/official website/);
+    expect(clean.recommendations.pathways[0].requirements).toEqual(['CLAT']);
+  });
+});
+
+describe('logging', () => {
+  it('redacts secrets in URLs', () => {
+    expect(redactUrl('/api/voice/config?key=abc&x=1')).toBe('/api/voice/config?key=[redacted]&x=1');
+    expect(redactUrl('/ws/sessions/CS-1?token=jwt')).toBe('/ws/sessions/CS-1?token=[redacted]');
+  });
+});

@@ -1,0 +1,97 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+const bool = (def: boolean) =>
+  z
+    .string()
+    .optional()
+    .transform((v) => (v === undefined || v === '' ? def : ['1', 'true', 'yes', 'on'].includes(v.toLowerCase())));
+
+const optionalString = z
+  .string()
+  .optional()
+  .transform((v) => (v && v.trim() !== '' ? v.trim() : undefined));
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().positive().default(5000),
+  LOG_LEVEL: z.string().default('info'),
+
+  MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
+
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  JWT_EXPIRES_IN_HOURS: z.coerce.number().positive().default(8),
+  COOKIE_NAME: z.string().default('cs_session'),
+  /** "lax" when frontend and API share a site (dev proxy); "none" for cross-site deployments (requires HTTPS). */
+  COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+  COOKIE_SECURE: bool(false),
+
+  /** Comma-separated list of allowed browser origins. */
+  FRONTEND_URL: z.string().default('http://localhost:5173'),
+  /** Public HTTPS origin of this API, used to build the webhook URLs given to Hey Koala. */
+  PUBLIC_BACKEND_URL: optionalString,
+  TRUST_PROXY: bool(false),
+
+  // ---- Voice (Hey Koala web call) ----
+  VOICE_PROVIDER: z.enum(['heykoala', 'mock']).default('heykoala'),
+  HEYKOALA_API_KEY: optionalString,
+  HEYKOALA_BASE_URL: optionalString,
+  HEYKOALA_WEBHOOK_SECRET: optionalString,
+  HEYKOALA_LIVEKIT_URL: optionalString,
+  HEYKOALA_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
+  HEYKOALA_NOISE_CANCELLATION: optionalString,
+  HEYKOALA_NOISE_CANCELLATION_PROVIDER: optionalString,
+  HEYKOALA_NOISE_CANCELLATION_LEVEL: optionalString,
+  HEYKOALA_LLM_PROVIDER: optionalString,
+  HEYKOALA_LLM_MODEL: optionalString,
+  HEYKOALA_LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.3),
+  HEYKOALA_MAX_CALL_DURATION: z.coerce.number().int().positive().default(480),
+  HEYKOALA_MAX_SILENCE_SECONDS: z.coerce.number().int().positive().default(60),
+  /** How long after request-call the agent may still join the room. */
+  SESSION_START_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
+
+  // ---- Reasoning (AWS Bedrock) ----
+  AI_PROVIDER: z.enum(['openrouter', 'bedrock', 'mock']).default('openrouter'),
+  OPENROUTER_API_KEY: optionalString,
+  OPENROUTER_BASE_URL: z.string().default('https://openrouter.ai/api/v1'),
+  OPENROUTER_MODEL: optionalString,
+  /** OpenRouter provider routing: only use this upstream provider (no fallbacks). */
+  OPENROUTER_PROVIDER: z.string().default('amazon-bedrock'),
+  AWS_REGION: optionalString,
+  BEDROCK_MODEL_ID: optionalString,
+  AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
+
+  // ---- Seed ----
+  DEMO_STUDENT_MOBILE: optionalString,
+  SEED_DEMO_PASSWORD: optionalString,
+});
+
+export type Env = z.infer<typeof schema>;
+
+function load(): Env {
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    throw new Error(`Invalid environment configuration:\n${issues}`);
+  }
+  const env = parsed.data;
+
+  if (env.NODE_ENV === 'production') {
+    const problems: string[] = [];
+    if (env.VOICE_PROVIDER === 'mock') problems.push('VOICE_PROVIDER=mock is not allowed in production');
+    if (env.AI_PROVIDER === 'mock') problems.push('AI_PROVIDER=mock is not allowed in production');
+    if (!env.HEYKOALA_WEBHOOK_SECRET) problems.push('HEYKOALA_WEBHOOK_SECRET is required in production');
+    if (!env.PUBLIC_BACKEND_URL?.startsWith('https://')) problems.push('PUBLIC_BACKEND_URL must be an https:// URL in production');
+    if (problems.length) throw new Error(`Invalid production configuration:\n  - ${problems.join('\n  - ')}`);
+  }
+  return env;
+}
+
+export const env = load();
+
+export const allowedOrigins = env.FRONTEND_URL.split(',')
+  .map((o) => o.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+export const isTest = env.NODE_ENV === 'test';
+export const isProduction = env.NODE_ENV === 'production';
