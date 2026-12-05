@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* ---------- CareerSaathi design tokens ---------- */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-navy-950: #0b1a2b;
+  --color-navy-900: #14283f;
+  --color-navy-800: #1d3654;
+  --color-navy-700: #2a4868;
+  --color-navy-100: #e6ecf3;
+
+  --color-teal-800: #0a6560;
+  --color-teal-700: #0b7570;
+  --color-teal-600: #0e8a83;
+  --color-teal-500: #13a59c;
+  --color-teal-300: #5fd3c6;
+
+  --color-mint-50: #f2faf7;
+  --color-mint-100: #e7f5f1;
+  --color-mint-200: #cfeae2;
+
+  --color-canvas: #f6f8fa;
+  --color-line: #e3e8ee;
+  --color-ink: #14283f;
+  --color-ink-soft: #4a5b6e;
+  --color-ink-muted: #6b7a8c;
+
+  --color-amber-soft: #fdf4e3;
+  --color-amber-ink: #8a5a06;
+  --color-info-soft: #eaf2fd;
+  --color-info-ink: #1f5fae;
+  --color-ok-soft: #e6f6ec;
+  --color-ok-ink: #1c7a43;
+  --color-danger-soft: #fdecec;
+  --color-danger-ink: #b42323;
+
+  --shadow-card: 0 1px 2px rgb(20 40 63 / 0.04), 0 1px 3px rgb(20 40 63 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(20 40 63 / 0.12);
+
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-fade-up: fade-up 220ms ease-out both;
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600;
+  }
+  h1, h2, h3, h4 { @apply text-ink tracking-tight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

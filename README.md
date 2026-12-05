@@ -5,7 +5,7 @@ A voice-first AI career guidance platform for schools (ForgeX 2026).
 | Folder | Owner | Status |
 |---|---|---|
 | `backend/` | Builder 1 — Node + Express + TypeScript, MongoDB Atlas, AWS Bedrock, Hey Koala Web Call API | to build |
-| `frontend/` | Builder 2 — React + Vite + TypeScript, LiveKit client SDK | built; UI code is pushed after the design is final |
+| `frontend/` | Builder 2 — React + Vite + TypeScript, LiveKit client SDK | built (design may still change) |
 | `shared/types/` | both | TypeScript types for every API response and realtime event |
 | `docs/` | both | API contract and demo seed data |
 
