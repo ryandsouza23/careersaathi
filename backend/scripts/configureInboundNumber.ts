@@ -7,8 +7,8 @@
 import { env } from '../src/config/environment';
 import { heyKoalaConfig, webhookUrl } from '../src/config/heykoala';
 
-/** Path of the endpoint, from https://worker.heykoala.ai/docs (filled in once confirmed). */
-export const INBOUND_CONFIGURE_PATH: string | undefined = undefined;
+/** Hey Koala "Configure a new inbound phone number" (from the organisers). */
+export const INBOUND_CONFIGURE_PATH = '/inbound/configure';
 
 export function buildInboundBody() {
   return {
@@ -24,7 +24,6 @@ export function buildInboundBody() {
 
 async function main() {
   const problems: string[] = [];
-  if (!INBOUND_CONFIGURE_PATH) problems.push('The endpoint path is not filled in yet (scripts/configureInboundNumber.ts).');
   if (!heyKoalaConfig.apiKey) problems.push('HEYKOALA_API_KEY is empty in .env');
   if (!heyKoalaConfig.baseUrl) problems.push('HEYKOALA_BASE_URL is empty in .env');
   if (!heyKoalaConfig.phoneNumber) problems.push('HEYKOALA_PHONE_NUMBER is empty in .env');
@@ -47,6 +46,7 @@ async function main() {
     console.error(`Hey Koala refused (HTTP ${res.status}):`, JSON.stringify(data?.detail ?? data?.message ?? data));
     process.exit(1);
   }
+  if (data?.message) console.log(`Hey Koala: ${data.message}`);
   console.log('\nDone. Calls to this number now reach CareerSaathi.');
   console.log(`  sip_trunk_id:     ${data?.sip_trunk_id}`);
   console.log(`  dispatch_rule_id: ${data?.dispatch_rule_id}`);
