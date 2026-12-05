@@ -57,6 +57,11 @@ const schema = z.object({
   /** Phone calls (SIP): the event's number and SIP trunk id. */
   HEYKOALA_PHONE_NUMBER: optionalString,
   HEYKOALA_SIP_TRUNK_ID: optionalString,
+  HEYKOALA_DISPATCH_RULE_ID: optionalString,
+  /** Telephony provider of the event number, as the inbound API expects (its example: plivo). */
+  HEYKOALA_PHONE_PROVIDER: z.string().default('plivo'),
+  /** Ask Hey Koala to tell callers the call may be recorded (students should know). */
+  HEYKOALA_RECORDING_DISCLOSURE: bool(true),
   /** Answer calls from students who dial the event number, identified by their registered mobile. */
   PHONE_INBOUND_ENABLED: bool(true),
   /** Give the live agent a tool that answers career questions with AWS Bedrock during the call. */
