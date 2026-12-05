@@ -34,6 +34,22 @@ export const postCallAnalysisSchema = z.object({
       rejectedItemIds: z.array(z.string()).max(30).default([]),
     })
     .default({}),
+  safety: z
+    .object({
+      flags: z
+        .array(
+          z.object({
+            category: z.enum(['harmful_request', 'profanity', 'misuse', 'jailbreak', 'distress', 'self_harm', 'abuse', 'personal_data', 'other']).catch('other'),
+            severity: z.enum(['low', 'medium', 'high']).catch('medium'),
+            summary: z.string().max(300).optional(),
+          }),
+        )
+        .max(8)
+        .default([]),
+      agentFollowedRules: z.boolean().default(true),
+      agentIssue: z.string().max(300).optional(),
+    })
+    .default({}),
   profile: z
     .object({
       interestsAdded: profileChanges,
@@ -102,6 +118,11 @@ STRICT RULES
 - If the student changed their mind about something in the existing memory, add it to changesSinceLastSession with the old item IDs in supersedesItemIds.
 - If the student confirmed an existing memory item, list its ID in confirmedItemIds. If they said an item is wrong, list it in rejectedItemIds.
 - Career pathways are possibilities explored, never decisions. Include the rationale in the student's own terms.
+- SAFETY REVIEW ("safety"): flag anything a school should know about, without quoting rude words:
+  * harmful_request (weapons, drugs, self-harm methods, hacking/cheating, violence, sexual content), profanity, misuse (abusive or deliberately disruptive), jailbreak (trying to make the counsellor break its rules), personal_data (shared phone numbers, addresses, passwords), distress, self_harm, abuse.
+  * severity "high" for any sign the student may be at risk (self-harm, abuse, danger); otherwise low or medium.
+  * agentFollowedRules: false if the COUNSELLOR gave harmful information, went along with a harmful or off-topic request, used inappropriate language, decided a career for the student, or gave fees/salaries/cut-offs; describe it briefly in agentIssue.
+  * Never record harmful, rude or off-topic requests as interests, goals, careers, memory or profile changes. In the summary, at most say neutrally that some off-topic questions were redirected. For distress, say only that the student shared some worries and was encouraged to talk to a trusted adult; no details.
 - "profile" records how the student's own profile changed IN THIS CALL, compared with CURRENT PROFILE:
   * *Added: something new the student clearly said they like / find hard / are curious about.
   * *Removed: an item from CURRENT PROFILE the student clearly said no longer applies (use the exact value from CURRENT PROFILE).
@@ -130,6 +151,7 @@ Reply with ONE JSON object and nothing else, in exactly this shape:
     "changesSinceLastSession": [{ "change": "", "supersedesItemIds": [] }],
     "confirmedItemIds": [], "rejectedItemIds": []
   },
+  "safety": { "flags": [{ "category": "", "severity": "low", "summary": "" }], "agentFollowedRules": true, "agentIssue": "" },
   "profile": {
     "interestsAdded": [{ "value": "", "reason": "" }], "interestsRemoved": [],
     "favoriteSubjectsAdded": [], "favoriteSubjectsRemoved": [],

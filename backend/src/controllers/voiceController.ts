@@ -6,6 +6,7 @@ import { verifyWebhookKey } from '../services/heykoalaService';
 import { answerCareerQuestion } from '../services/careerInsightService';
 import { sessionIdForToolRef, verifyPhoneCode } from '../services/phoneVerificationService';
 import { bookFollowUpFromCall } from '../services/followUpService';
+import { agentReportConcern } from '../services/safetyService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
@@ -72,6 +73,14 @@ export async function careerInsightTool(req: Request, res: Response) {
   }
   const result = await answerCareerQuestion(sessionId, req.body.question);
   return res.status(200).json(result);
+}
+
+/** The agent's report_concern tool (guardrails). */
+export async function reportConcernTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const ref = String(req.params.sessionId);
+  const sessionId = await sessionIdForToolRef(ref);
+  return res.status(200).json(await agentReportConcern(sessionId, ref.startsWith('PA-') ? ref : undefined, req.body ?? {}));
 }
 
 /** The agent's schedule_follow_up tool. */

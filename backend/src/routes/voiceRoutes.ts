@@ -51,4 +51,13 @@ voiceRoutes.post(
   }),
   voice.scheduleFollowUpTool,
 );
+voiceRoutes.post(
+  '/voice/tools/:sessionId/report-concern',
+  webhookLimiter,
+  validateRequest({
+    params: sessionIdParam,
+    body: z.object({ category: z.string().max(40), severity: z.string().max(10).optional(), note: z.string().max(1000).optional() }).passthrough(),
+  }),
+  voice.reportConcernTool,
+);
 voiceRoutes.get('/voice/sessions/:sessionId', authenticate, validateRequest({ params: sessionIdParam }), voice.voiceSession);

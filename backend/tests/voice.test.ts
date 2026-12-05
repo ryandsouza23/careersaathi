@@ -130,6 +130,7 @@ describe('request a call', () => {
             parameters: [expect.objectContaining({ name: 'question', required: true, location: 'body' })],
           },
           expect.objectContaining({ name: 'schedule_follow_up', method: 'POST' }),
+          expect.objectContaining({ name: 'report_concern', method: 'POST' }),
         ],
         first_message: expect.stringContaining('Aisha'),
         thinking_sound: true,

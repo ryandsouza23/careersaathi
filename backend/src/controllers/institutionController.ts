@@ -13,6 +13,7 @@ import { serializeSession } from '../services/counsellingService';
 import { getMemoryForViewer } from '../services/memoryService';
 import { getStudentView, listStudents, serializeInterests } from '../services/studentService';
 import { sendSuccess } from '../utils/apiResponse';
+import { listSafetyEvents, markSafetyEventReviewed } from '../services/safetyService';
 
 const q = (req: Request) => ((req as Request & { validatedQuery?: Record<string, any> }).validatedQuery ?? {}) as Record<string, any>;
 
@@ -113,6 +114,15 @@ export async function dashboard(req: Request, res: Response) {
     },
     'Dashboard retrieved',
   );
+}
+
+export async function safetyEvents(req: Request, res: Response) {
+  const status = q(req).status;
+  return sendSuccess(res, await listSafetyEvents(requireAuth(req), { status }), 'Safety alerts');
+}
+
+export async function reviewSafetyEvent(req: Request, res: Response) {
+  return sendSuccess(res, await markSafetyEventReviewed(requireAuth(req), String(req.params.id)), 'Marked as reviewed');
 }
 
 export async function students(req: Request, res: Response) {

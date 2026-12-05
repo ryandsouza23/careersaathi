@@ -5,6 +5,7 @@ import { ACTIVE_SESSION_STATUSES, CounsellingSessionModel, ConversationMessageMo
 import { AppError, Errors } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 import { generate } from './bedrockService';
+import { recordSafetyEvent } from './safetyService';
 
 const MAX_CALLS_PER_SESSION = 20;
 const LIVE_TIMEOUT_MS = 12000;
@@ -20,6 +21,7 @@ A voice agent will retell your answer aloud, so:
 - When suggesting directions, offer two or three different options, including less obvious ones, never a single verdict.
 - Never give fees, salaries, cut-offs, seat counts, eligibility percentages or exam dates. Say these change and should be checked on official sources such as ${OFFICIAL_SOURCE_HINTS.slice(0, 3).join('; ')}.
 - If you are not sure, say so briefly.
+- Only answer questions about careers, courses, subjects, skills and education. If the question is about anything else, or asks for harmful information (weapons, explosives, drugs, self-harm, hacking, cheating, violence, sexual content), reply with exactly: OUT_OF_SCOPE
 ${formatSafetyRules()}`;
 
 /** Answers a live-call career question on AWS Bedrock (the agent's career_insight tool). */
@@ -65,6 +67,10 @@ export async function answerCareerQuestion(sessionId: string, question: string) 
       const left = LIVE_TIMEOUT_MS - (Date.now() - started);
       if (left < 4000) throw err;
       result = await ask(left);
+    }
+    if (/OUT_OF_SCOPE/.test(result.text)) {
+      await recordSafetyEvent({ sessionId, category: 'harmful_request', severity: 'medium', source: 'agent', note: 'career_insight refused an out-of-scope question' }).catch(() => undefined);
+      return { answer: "That's outside what CareerSaathi can help with. Gently steer back to the student's career interests.", out_of_scope: true };
     }
     const answer = scrubSentences(result.text.replace(/[*#_`>-]+/g, ' ').replace(/\s+/g, ' ').trim());
     logger.info({ sessionId, ms: Date.now() - started, provider: result.provider, servedBy: result.servedBy }, 'career_insight answered');

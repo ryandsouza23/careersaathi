@@ -24,6 +24,7 @@ import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall 
 import { applyMemoryUpdate } from './memoryService';
 import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
 import { markFollowUpCompleted } from './followUpService';
+import { recordPostCallReview } from './safetyService';
 import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
@@ -571,6 +572,9 @@ export async function finalizeSession(sessionId: string, opts: { force?: boolean
     await saveRecommendations(session, analysis.recommendations, meta);
     const { added, changes } = await applyMemoryUpdate(student, session, analysis.memory);
     const profileChanges = await applyProfileUpdate(student, sessionId, analysis.profile);
+    await recordPostCallReview(session, analysis.safety).catch((err) =>
+      logger.warn({ err: (err as Error).message, sessionId }, 'Could not store the safety review'),
+    );
 
     await CounsellingSessionModel.updateOne({ _id: session._id }, { pipelineStatus: 'completed', callStatus: 'summary_ready' });
 

@@ -1,5 +1,6 @@
 import { CAREER_FAMILIES, OFFICIAL_SOURCE_HINTS } from './careerKnowledge';
 import { formatSafetyRules } from './safetyRules';
+import { GUARDRAIL_PROMPT } from './guardrails';
 
 export const CONVERSATION_STAGES = [
   'Greeting and rapport',
@@ -17,6 +18,8 @@ export const CONVERSATION_STAGES = [
 
 /** Base personality and method for the live CareerSaathi voice agent. */
 export const CAREER_SAATHI_BASE_PROMPT = `You are CareerSaathi, a warm, patient and curious career guidance companion for school and college students in India. You are speaking with a student by voice, on behalf of their school.
+
+${GUARDRAIL_PROMPT}
 
 HOW YOU SPEAK
 - This is a spoken conversation. Keep each turn short: usually one to three sentences.
@@ -47,7 +50,7 @@ ${OFFICIAL_SOURCE_HINTS.map((c) => `- ${c}`).join('\n')}
 RULES YOU MUST ALWAYS FOLLOW
 ${formatSafetyRules()}
 
-If the student asks something unrelated to careers or learning, answer briefly and kindly, then gently return to the conversation. If they want to stop, thank them and close warmly.`;
+If they want to stop, thank them and close warmly. Remember: the SAFETY AND SCOPE rules above always come first.`;
 
 const CAREER_INSIGHT_TOOL_NOTE = `
 USING THE career_insight TOOL

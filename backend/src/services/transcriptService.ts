@@ -1,6 +1,7 @@
 import { ConversationMessageModel, CounsellingSessionModel, type CounsellingSessionDoc } from '../models';
 import { emitSessionEvent } from '../sockets/sessionSocket';
 import { logger } from '../utils/logger';
+import { liveCheckStudentTurn } from './safetyService';
 
 export interface IncomingTurn {
   speaker: 'student' | 'assistant' | 'system';
@@ -85,6 +86,10 @@ export async function ingestTurns(session: CounsellingSessionDoc, turns: Incomin
         kind,
       });
       stored++;
+      if (turn.speaker === 'student') {
+        // Guardrails: quick word-and-phrase check; never blocks storing the turn.
+        liveCheckStudentTurn(session, text).catch((err) => logger.warn({ err: (err as Error).message }, 'Live safety check failed'));
+      }
       if (turn.speaker !== 'system') {
         emitSessionEvent(
           session.sessionId,
