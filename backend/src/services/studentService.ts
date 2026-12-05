@@ -11,6 +11,7 @@ import {
 import { Errors } from '../utils/apiResponse';
 import { buildStudentId, maskMobile, normaliseMobile } from '../utils/ids';
 import { hashPassword, type AuthContext } from './authService';
+import { buildEvolution, currentLists, serializeFocusAreas } from './profileEvolutionService';
 
 type InterestLike = Partial<StudentInterest> | null | undefined;
 
@@ -63,14 +64,17 @@ function unique(values: string[]): string[] {
 /** Student as the frontend reads it (shared/types/student.ts → Student). Mobile is always masked. */
 export function serializeStudent(
   student: StudentDoc | (Record<string, any> & { studentId: string }),
-  opts: { interests?: InterestLike; stats?: SessionStats; institutionName?: string } = {},
+  opts: { interests?: InterestLike; stats?: SessionStats; institutionName?: string; includeCallChanges?: boolean } = {},
 ) {
   const s = student as Record<string, any>;
-  const interests = opts.interests;
+  // Staff see questionnaire answers only: changes from calls come from the student's private conversations.
+  const interests = opts.includeCallChanges === false ? withoutCallChanges(opts.interests) : opts.interests;
+  // Questionnaire answers with changes from calls applied.
+  const current = currentLists(interests);
   const interestList = interests
-    ? interests.interests?.length
-      ? interests.interests
-      : unique([...(interests.hobbies ?? []), ...(interests.favoriteSubjects ?? [])])
+    ? current.interests.length
+      ? current.interests
+      : unique([...(interests.hobbies ?? []), ...current.favoriteSubjects])
     : [];
   return {
     _id: String(s._id),
@@ -87,7 +91,7 @@ export function serializeStudent(
     profileStatus: s.profileStatus,
     profileCompletion: s.profileStatus === 'completed' ? 100 : computeProfileCompletion(interests),
     interests: interestList,
-    favoriteSubjects: interests?.favoriteSubjects ?? [],
+    favoriteSubjects: current.favoriteSubjects,
     extracurriculars: splitList(interests?.extracurriculars),
     needsFollowUp: !!s.needsFollowUp,
     sessionCount: opts.stats?.sessionCount ?? 0,
@@ -111,7 +115,12 @@ async function institutionName(institutionId: unknown) {
   return inst?.name;
 }
 
-export async function getStudentView(student: StudentDoc) {
+function withoutCallChanges(doc: InterestLike): InterestLike {
+  if (!doc) return doc;
+  return { ...doc, conversationUpdates: [], focusAreas: [] } as unknown as InterestLike;
+}
+
+export async function getStudentView(student: StudentDoc, opts: { includeCallChanges?: boolean } = {}) {
   const [interests, stats, instName] = await Promise.all([
     StudentInterestModel.findOne({ studentId: student.studentId }).lean(),
     statsFor([student.studentId]),
@@ -121,6 +130,7 @@ export async function getStudentView(student: StudentDoc) {
     interests,
     stats: stats.get(student.studentId),
     institutionName: instName,
+    includeCallChanges: opts.includeCallChanges,
   });
 }
 
@@ -157,6 +167,7 @@ export async function listStudents(filter: Record<string, unknown>, query: Stude
       interests: byId.get(s.studentId),
       stats: stats.get(s.studentId),
       institutionName: names.get(String(s.institutionId)),
+      includeCallChanges: false, // staff list
     }),
   );
 }
@@ -268,7 +279,7 @@ export async function updateStudent(auth: AuthContext, student: StudentDoc, inpu
       { studentName: student.name, studentClass: student.class },
     );
   }
-  return getStudentView(student);
+  return getStudentView(student, { includeCallChanges: auth.role === 'student' });
 }
 
 // ---------------- Questionnaire ----------------
@@ -281,7 +292,8 @@ const EMPTY_INTERESTS = {
   careerValues: [] as string[],
 };
 
-export function serializeInterests(studentId: string, doc: InterestLike) {
+export function serializeInterests(studentId: string, doc: InterestLike, opts: { includeCallChanges?: boolean } = {}) {
+  if (opts.includeCallChanges === false) doc = withoutCallChanges(doc);
   if (!doc) return { studentId, ...EMPTY_INTERESTS, interests: [], status: 'not_started', lastCompletedStep: 0 };
   return {
     studentId,
@@ -304,13 +316,16 @@ export function serializeInterests(studentId: string, doc: InterestLike) {
     constraintsSharedByStudent: doc.constraintsSharedByStudent ?? undefined,
     status: doc.status ?? 'in_progress',
     lastCompletedStep: doc.lastCompletedStep ?? 0,
+    /** Questionnaire answers vs. what changed in calls, per field. */
+    profileEvolution: buildEvolution(doc),
+    focusAreas: serializeFocusAreas(doc),
     updatedAt: (doc as { updatedAt?: Date }).updatedAt?.toISOString(),
   };
 }
 
-export async function getInterests(student: StudentDoc) {
+export async function getInterests(student: StudentDoc, opts: { includeCallChanges?: boolean } = {}) {
   const doc = await StudentInterestModel.findOne({ studentId: student.studentId }).lean();
-  return serializeInterests(student.studentId, doc);
+  return serializeInterests(student.studentId, doc, opts);
 }
 
 export type InterestsInput = Partial<Omit<StudentInterest, 'studentId' | 'institutionId'>>;

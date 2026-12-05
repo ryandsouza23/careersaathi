@@ -32,6 +32,8 @@ export interface ProviderTranscript {
   speaker: Speaker;
   text: string;
   timestamp: string;
+  /** false while the segment is still being spoken. */
+  final?: boolean;
 }
 
 export interface VoiceCallValue {
@@ -52,7 +54,7 @@ export interface VoiceCallValue {
   enableAudio: () => Promise<void>;
   /** Current audio levels (0–1) reported by LiveKit; polled by the activity indicator. */
   getLevels: () => { student: number; agent: number };
-  /** Subscribe to LiveKit transcription segments (only if VITE_USE_LIVEKIT_TRANSCRIPTION=true). */
+  /** Subscribe to the call's transcript segments as they are spoken (interim and final). */
   onProviderTranscript: (fn: (t: ProviderTranscript) => void) => () => void;
 }
 

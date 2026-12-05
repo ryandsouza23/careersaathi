@@ -147,7 +147,8 @@ describe('request a call', () => {
       expect(prompt).toContain('[Institution] Name: Aisha Sharma. Class 10');
       expect(prompt).toContain('[Institution] Biology: 88/100');
       expect(prompt).toContain('[Institution] Mathematics: 79/100');
-      expect(prompt).toContain('[Student said] Hobbies: Biology, Music, Painting, Cricket.');
+      expect(prompt).toContain('[Student said] Interests: Biology, Music, Painting, Cricket.');
+      expect(prompt).toContain('[Student said] Hobbies (questionnaire): Biology, Music, Painting, Cricket.');
       expect(prompt).toContain('[AI hypothesis] (insight) May enjoy work that combines scientific and creative skills');
       expect(prompt).toContain('Compare research and applied science');
       expect(prompt).toContain('Biotechnology: exploring');
@@ -301,6 +302,39 @@ describe('request a call', () => {
       expect(voice.body.data).toMatchObject({ callStatus: 'summary_ready', room_name: roomName });
     });
 
+    it('layers the profile changes from the call over the questionnaire', async () => {
+      const aisha = await as(AISHA);
+      const q = await aisha.get(`/api/students/${AISHA}/interests`);
+      // Questionnaire answers themselves are unchanged...
+      expect(q.body.data.difficultSubjects).toEqual(['Mathematics']);
+      expect(q.body.data.curiousCareers).toEqual(['Doctor', 'Biotechnology', 'Music']);
+      const evo = q.body.data.profileEvolution;
+      const pick = (f: string) => evo[f].map((i: any) => `${i.value}:${i.origin}:${i.status}`);
+      // ...and the evolution shows original, new and dropped items.
+      expect(pick('interests')).toEqual([
+        'Biology:questionnaire:current',
+        'Music:questionnaire:current',
+        'Painting:questionnaire:current',
+        'Music therapy:conversation:current',
+        'Cricket:questionnaire:removed',
+      ]);
+      expect(pick('favoriteSubjects')).toContain('Chemistry:conversation:current');
+      expect(pick('difficultSubjects')).toEqual(['Mathematics:questionnaire:removed']);
+      expect(pick('curiousCareers')).toEqual([
+        'Biotechnology:questionnaire:current',
+        'Music:questionnaire:current',
+        'Music therapist:conversation:current',
+        'Doctor:questionnaire:removed',
+      ]);
+      expect(evo.interests.find((i: any) => i.value === 'Cricket')).toMatchObject({ reason: 'Stopped playing', sessionId });
+      expect(q.body.data.focusAreas).toEqual([expect.objectContaining({ area: 'Chemistry practicals', sessionId })]);
+
+      // The student card shows what applies now.
+      const s = await aisha.get(`/api/students/${AISHA}`);
+      expect(s.body.data.interests).toEqual(['Biology', 'Music', 'Painting', 'Music therapy']);
+      expect(s.body.data.favoriteSubjects).toEqual(['Biology', 'English', 'Chemistry']);
+    });
+
     it('stays private from staff until the student shares it', async () => {
       const admin = await as('admin@nexus.example');
       expect((await admin.get(`/api/sessions/${sessionId}/summary`)).body.error.code).toBe('SUMMARY_NOT_SHARED');
@@ -378,5 +412,48 @@ describe('calls without transcripts and provider failures', () => {
       segments: [{ speaker: 'student', text: 'not mine', final: true }],
     });
     expect(other.status).toBe(403);
+  });
+});
+
+describe('streamed segments', () => {
+  it('keeps the fuller text when the same segment is delivered again', async () => {
+    const { res } = await requestCall('1230031');
+    const sessionId = res.body.data.sessionId;
+    await configHook({ room_name: res.body.data.room_name, metadata: { studentId: '1230031', sessionId } });
+    const rahul = await as('1230031');
+    const send = (text: string) =>
+      rahul.post(`/api/sessions/${sessionId}/transcript-segments`, { segments: [{ id: 'agent-1', speaker: 'assistant', text, final: true }] });
+    await send('Hello Rahul,');
+    await send('Hello Rahul, what would you like to explore today?');
+    await send('Hello');
+    const t = await rahul.get(`/api/sessions/${sessionId}/transcript`);
+    expect(t.body.data.messages.map((m: any) => m.text)).toEqual(['Hello Rahul, what would you like to explore today?']);
+    await rahul.post(`/api/sessions/${sessionId}/end`);
+  });
+});
+
+describe('privacy of profile changes from calls', () => {
+  it('staff see questionnaire answers only, not what the student changed in private calls', async () => {
+    const admin = await as('admin@nexus.example');
+    const detail = await admin.get(`/api/institution/students/${AISHA}`);
+    expect(detail.body.data.student.interests).toEqual(['Biology', 'Music', 'Painting', 'Cricket']);
+    expect(detail.body.data.interests.focusAreas).toEqual([]);
+    const evo = detail.body.data.interests.profileEvolution;
+    expect(evo.interests.every((i: any) => i.origin === 'questionnaire' && i.status === 'current')).toBe(true);
+    const q = await admin.get(`/api/students/${AISHA}/interests`);
+    expect(q.body.data.focusAreas).toEqual([]);
+    const list = await admin.get('/api/students');
+    expect(list.body.data.find((s: any) => s.studentId === AISHA).interests).toContain('Cricket');
+  });
+
+  it('the next call starts with the updated profile and what changed', async () => {
+    const { res } = await requestCall(AISHA);
+    const cfg = await configHook({ room_name: res.body.data.room_name, metadata: { studentId: AISHA, sessionId: res.body.data.sessionId } });
+    const prompt: string = cfg.body.system_prompt;
+    expect(prompt).toContain('[Student said] Interests: Biology, Music, Painting, Music therapy.');
+    expect(prompt).toContain('CHANGED IN EARLIER CALLS');
+    expect(prompt).toContain('Interests: no longer Cricket');
+    expect(prompt).toContain('- Chemistry practicals: Needed for biotechnology');
+    await (await as(AISHA)).post(`/api/sessions/${res.body.data.sessionId}/end`);
   });
 });

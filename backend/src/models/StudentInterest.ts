@@ -6,6 +6,24 @@ import { PROFILE_STATUSES } from './Student';
  * Field names follow shared/types/student.ts (StudentInterests); the extra fields
  * (interests, strengths, aspirations, …) are optional and also student-stated.
  */
+/** A change the student stated during a call, layered over the original questionnaire answers. */
+const profileChangeSchema = new Schema(
+  {
+    field: { type: String, enum: ['interests', 'favoriteSubjects', 'difficultSubjects', 'curiousCareers'], required: true },
+    value: { type: String, required: true },
+    change: { type: String, enum: ['added', 'removed'], required: true },
+    reason: { type: String },
+    sessionId: { type: String },
+    at: { type: Date, default: () => new Date() },
+  },
+  { _id: false },
+);
+
+const focusAreaSchema = new Schema(
+  { area: { type: String, required: true }, why: { type: String }, sessionId: { type: String }, at: { type: Date, default: () => new Date() } },
+  { _id: false },
+);
+
 const studentInterestSchema = new Schema(
   {
     studentId: { type: String, required: true, unique: true },
@@ -34,6 +52,10 @@ const studentInterestSchema = new Schema(
     constraintsSharedByStudent: { type: String },
     status: { type: String, enum: PROFILE_STATUSES, default: 'in_progress' },
     lastCompletedStep: { type: Number, default: 0 },
+    /** Student-stated changes from counselling calls. The questionnaire fields above stay as answered. */
+    conversationUpdates: { type: [profileChangeSchema], default: [] },
+    /** Where the student agreed to focus, from the latest call that set any. */
+    focusAreas: { type: [focusAreaSchema], default: [] },
   },
   { timestamps: true },
 );

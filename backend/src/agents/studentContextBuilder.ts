@@ -8,6 +8,7 @@ import {
   StudentMemoryModel,
   StudentModel,
 } from '../models';
+import { FIELD_LABELS, PROFILE_FIELDS, buildEvolution, currentLists } from '../services/profileEvolutionService';
 
 const MAX_MEMORY_ITEMS = 20;
 const MAX_PREVIOUS_SESSIONS = 3;
@@ -92,17 +93,20 @@ export async function buildStudentContext(studentId: string, currentSessionId?: 
   if (interests) {
     out.push('', `QUESTIONNAIRE (${interests.status === 'completed' ? 'completed' : 'partly completed'} by the student)`);
     const s = LABEL.student_stated;
+    // Questionnaire answers with what the student changed in earlier calls applied.
+    const cur = currentLists(interests);
+    const evo = buildEvolution(interests);
     [
-      line(s, list(interests.interests) && `Interests: ${list(interests.interests)}.`),
-      line(s, list(interests.hobbies) && `Hobbies: ${list(interests.hobbies)}.`),
-      line(s, list(interests.favoriteSubjects) && `Favourite subjects: ${list(interests.favoriteSubjects)}.`),
-      line(s, list(interests.difficultSubjects) && `Finds difficult: ${list(interests.difficultSubjects)}.`),
+      line(s, list(cur.interests) && `Interests: ${list(cur.interests)}.`),
+      line(s, list(interests.hobbies) && `Hobbies (questionnaire): ${list(interests.hobbies)}.`),
+      line(s, list(cur.favoriteSubjects) && `Favourite subjects: ${list(cur.favoriteSubjects)}.`),
+      line(s, list(cur.difficultSubjects) && `Finds difficult: ${list(cur.difficultSubjects)}.`),
       line(s, interests.enjoyLearningAbout && `Enjoys learning about: ${interests.enjoyLearningAbout}`),
       line(s, interests.extracurriculars && `Activities: ${interests.extracurriculars}`),
       line(s, interests.projects && `Projects: ${interests.projects}`),
       line(s, interests.competitions && `Competitions: ${interests.competitions}`),
       line(s, interests.skills && `Things they feel good at: ${interests.skills}`),
-      line(s, list(interests.curiousCareers) && `Curious about careers: ${list(interests.curiousCareers)}.`),
+      line(s, list(cur.curiousCareers) && `Curious about careers: ${list(cur.curiousCareers)}.`),
       line(s, interests.wantToExplore && `Wants to explore: ${interests.wantToExplore}`),
       interests.isUncertain ? `${s} Feels unsure about career direction (that is fine).` : null,
       line(s, list(interests.careerValues) && `What matters to them in work: ${list(interests.careerValues)}.`),
@@ -111,6 +115,20 @@ export async function buildStudentContext(studentId: string, currentSessionId?: 
     ]
       .filter((l): l is string => !!l)
       .forEach((l) => out.push(l));
+    const fromCalls = PROFILE_FIELDS.flatMap((f) =>
+      evo[f]
+        .filter((i) => i.origin === 'conversation' || i.status === 'removed')
+        .map((i) => `${FIELD_LABELS[f]}: ${i.status === 'removed' ? `no longer ${i.value}` : `added ${i.value}`}`),
+    );
+    if (fromCalls.length) {
+      out.push('', 'CHANGED IN EARLIER CALLS (the student said this; they may change their mind again)');
+      for (const c of fromCalls.slice(0, 12)) out.push(`${LABEL.student_stated} ${c}`);
+    }
+    const focus = (interests.focusAreas as any[] | undefined) ?? [];
+    if (focus.length) {
+      out.push('', 'AGREED FOCUS AREAS (from the last call; ask how it is going)');
+      for (const f of focus) out.push(`- ${f.area}${f.why ? `: ${f.why}` : ''}`);
+    }
   } else {
     out.push('', 'QUESTIONNAIRE: not completed yet. Learn about their interests through conversation.');
   }

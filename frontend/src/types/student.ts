@@ -76,7 +76,30 @@ export interface CreateAcademicRecordInput {
 }
 
 /** Questionnaire answers (student-provided). Stored in student_interests. */
+/** One item of the student's profile: from the questionnaire or a call, still true or not. */
+export interface ProfileEvolutionItem {
+  value: string;
+  origin: 'questionnaire' | 'conversation';
+  status: 'current' | 'removed';
+  sessionId?: string;
+  changedAt?: string;
+  reason?: string;
+}
+
+export type ProfileEvolutionField = 'interests' | 'favoriteSubjects' | 'difficultSubjects' | 'curiousCareers';
+
+export interface FocusArea {
+  area: string;
+  why?: string;
+  sessionId?: string;
+  at?: string;
+}
+
 export interface StudentInterests {
+  /** Questionnaire answers with changes from calls layered on top (backend-computed). */
+  profileEvolution?: Record<ProfileEvolutionField, ProfileEvolutionItem[]>;
+  /** Where the student agreed to focus in their latest call. */
+  focusAreas?: FocusArea[];
   studentId?: string;
   preferredLanguage?: string;
   hobbies: string[];

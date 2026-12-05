@@ -81,6 +81,17 @@ export function cannedAnalysis(existingItemIdToSupersede?: string) {
       confirmedItemIds: ['m1'],
       rejectedItemIds: [],
     },
+    profile: {
+      interestsAdded: [{ value: 'Music therapy', reason: 'Likes how music helps people' }, { value: 'Cricket' }],
+      interestsRemoved: [{ value: 'cricket', reason: 'Stopped playing' }, { value: 'Astronomy' }],
+      favoriteSubjectsAdded: [{ value: 'Chemistry' }],
+      favoriteSubjectsRemoved: [],
+      difficultSubjectsAdded: [],
+      difficultSubjectsRemoved: [{ value: 'Mathematics', reason: 'Practice is helping' }],
+      careersAdded: [{ value: 'Music therapist' }],
+      careersRemoved: [{ value: 'Doctor' }],
+      focusAreas: [{ area: 'Chemistry practicals', why: 'Needed for biotechnology' }],
+    },
     recommendations: {
       pathways: [
         {

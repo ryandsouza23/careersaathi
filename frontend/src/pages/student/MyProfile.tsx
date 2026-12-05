@@ -81,7 +81,12 @@ export default function MyProfile() {
         </Card>
 
         <Card>
-          <CardHeader icon={<Heart />} title="My interests & answers" action={<SourceBadge source="student_stated" />} />
+          <CardHeader
+            icon={<Heart />}
+            title="My interests & answers"
+            description="What you told us, kept up to date with what you say in your calls."
+            action={<SourceBadge source="student_stated" />}
+          />
           <CardBody>
             {interests.isPending ? (
               <LoadingBlock rows={4} className="p-0" />

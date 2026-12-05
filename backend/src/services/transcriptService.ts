@@ -52,8 +52,21 @@ export async function ingestTurns(session: CounsellingSessionDoc, turns: Incomin
     }
 
     if (turn.providerEventId) {
-      const dup = await ConversationMessageModel.exists({ sessionId: session.sessionId, providerEventId: turn.providerEventId });
-      if (dup) continue;
+      const existing = await ConversationMessageModel.findOne({ sessionId: session.sessionId, providerEventId: turn.providerEventId });
+      if (existing) {
+        // Same segment delivered again with more text (streamed speech): keep the fuller version.
+        if (text.length > existing.text.length && existing.speaker === turn.speaker) {
+          existing.text = text;
+          await existing.save();
+          emitSessionEvent(
+            session.sessionId,
+            turn.speaker === 'assistant' ? 'ai_response' : 'transcript',
+            { speaker: turn.speaker, text, source: turn.source, providerEventId: turn.providerEventId, final: true, kind, updated: true },
+            { eventId: `msg-${turn.providerEventId}-${text.length}`, timestamp: existing.timestamp },
+          );
+        }
+        continue;
+      }
     } else {
       // No provider ID: treat an identical turn at the same moment as a duplicate delivery.
       const dup = await ConversationMessageModel.exists({ sessionId: session.sessionId, speaker: turn.speaker, text, timestamp });

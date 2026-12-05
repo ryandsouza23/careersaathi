@@ -23,7 +23,8 @@ export async function createStudent(req: Request, res: Response) {
 
 export async function getStudent(req: Request, res: Response) {
   const student = await loadAccessibleStudent(requireAuth(req), p(req, 'studentId'));
-  return sendSuccess(res, await students.getStudentView(student), 'Student retrieved successfully');
+  const auth = requireAuth(req);
+  return sendSuccess(res, await students.getStudentView(student, { includeCallChanges: !isStaff(auth) }), 'Student retrieved successfully');
 }
 
 export async function updateStudent(req: Request, res: Response) {
@@ -39,7 +40,7 @@ export async function getInterests(req: Request, res: Response) {
     const inst = await InstitutionModel.findById(auth.institutionId).lean();
     if (inst?.settings?.instructorsCanViewInterests === false) throw Errors.forbidden();
   }
-  return sendSuccess(res, await students.getInterests(student), 'Questionnaire retrieved');
+  return sendSuccess(res, await students.getInterests(student, { includeCallChanges: !isStaff(auth) }), 'Questionnaire retrieved');
 }
 
 export async function saveInterests(req: Request, res: Response) {

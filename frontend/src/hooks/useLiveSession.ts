@@ -69,6 +69,7 @@ type Action =
   | { type: 'event'; event: LiveEvent; key: string }
   | { type: 'history'; messages: LiveMessage[]; kind: 'live' | 'post_call' | null }
   | { type: 'livekit'; message: LiveMessage }
+  | { type: 'live_partial'; speaker: Speaker; text: string }
   | { type: 'polled_status'; status: CallStatus }
   | { type: 'reset' };
 
@@ -108,6 +109,9 @@ function reducer(state: LiveState, action: Action): LiveState {
       for (const m of action.messages) if (!have.has(m.key)) messages = insertSorted(messages, m);
       return { ...state, messages, transcriptKind: action.kind ?? state.transcriptKind };
     }
+    case 'live_partial':
+      if (state.callStatus === 'ended' || state.callStatus === 'summary_ready') return state;
+      return { ...state, partial: { ...state.partial, [action.speaker]: action.text || undefined } };
     case 'livekit':
       if (state.messages.some((m) => m.key === action.message.key)) return state;
       return { ...state, messages: insertSorted(state.messages, action.message), transcriptKind: 'live' };
@@ -128,7 +132,16 @@ function reducer(state: LiveState, action: Action): LiveState {
           if (!p.text?.trim()) return s;
           if (p.final === false) return { ...s, partial: { ...s.partial, [speaker]: p.text } };
           const msgKey = p.providerEventId ?? messageKey(speaker, p.text, ev.timestamp);
-          if (s.messages.some((m) => m.key === msgKey || m.key === key)) return s;
+          const existing = s.messages.find((m) => m.key === msgKey || m.key === key);
+          if (existing) {
+            // Same turn delivered again with more text (streamed speech): show the fuller version.
+            if (p.text.length <= existing.text.length) return { ...s, partial: { ...s.partial, [speaker]: undefined } };
+            return {
+              ...s,
+              partial: { ...s.partial, [speaker]: undefined },
+              messages: s.messages.map((m) => (m === existing ? { ...m, text: p.text } : m)),
+            };
+          }
           return {
             ...s,
             partial: { ...s.partial, [speaker]: undefined },
@@ -278,6 +291,12 @@ export function useLiveSession(sessionId: string) {
     const st = normaliseStatus(meta.data?.callStatus ?? meta.data?.status);
     if (st) dispatch({ type: 'polled_status', status: st });
   }, [meta.data]);
+
+  // What is being said right now (from the call itself), shown until the stored turn arrives.
+  useEffect(() => {
+    if (env.useLivekitTranscription || voice.sessionId !== sessionId) return;
+    return voice.onProviderTranscript((t) => dispatch({ type: 'live_partial', speaker: t.speaker, text: t.text }));
+  }, [voice, sessionId]);
 
   // Optional LiveKit transcription (provider-generated) merged into the same list.
   useEffect(() => {

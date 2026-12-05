@@ -145,7 +145,7 @@ export async function studentDetail(req: Request, res: Response) {
   const auth = requireAuth(req);
   const student = await loadAccessibleStudent(auth, String(req.params.studentId));
   const [view, interests, memory, shared] = await Promise.all([
-    getStudentView(student),
+    getStudentView(student, { includeCallChanges: false }),
     StudentInterestModel.findOne({ studentId: student.studentId }).lean(),
     getMemoryForViewer(auth, student.studentId),
     CounsellingSessionModel.find({ studentId: student.studentId, summaryShared: true }).select('sessionId').lean(),
@@ -157,7 +157,7 @@ export async function studentDetail(req: Request, res: Response) {
     res,
     {
       student: view,
-      interests: interests ? serializeInterests(student.studentId, interests) : null,
+      interests: interests ? serializeInterests(student.studentId, interests, { includeCallChanges: false }) : null,
       aiInsights: memory.items,
       careerPathwaysExplored,
     },

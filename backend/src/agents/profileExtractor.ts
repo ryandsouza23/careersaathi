@@ -5,6 +5,10 @@ import { formatSafetyRules } from './safetyRules';
 const str = z.string().trim().min(1).max(600);
 const strList = (max = 12) => z.array(z.string().trim().min(1).max(400)).max(max).default([]);
 const source = z.enum(['student_stated', 'exploratory_inference']).catch('exploratory_inference');
+const profileChanges = z
+  .array(z.object({ value: z.string().trim().min(1).max(80), reason: z.string().max(300).optional() }))
+  .max(8)
+  .default([]);
 
 export const postCallAnalysisSchema = z.object({
   summary: z.object({
@@ -28,6 +32,22 @@ export const postCallAnalysisSchema = z.object({
         .default([]),
       confirmedItemIds: z.array(z.string()).max(30).default([]),
       rejectedItemIds: z.array(z.string()).max(30).default([]),
+    })
+    .default({}),
+  profile: z
+    .object({
+      interestsAdded: profileChanges,
+      interestsRemoved: profileChanges,
+      favoriteSubjectsAdded: profileChanges,
+      favoriteSubjectsRemoved: profileChanges,
+      difficultSubjectsAdded: profileChanges,
+      difficultSubjectsRemoved: profileChanges,
+      careersAdded: profileChanges,
+      careersRemoved: profileChanges,
+      focusAreas: z
+        .array(z.object({ area: z.string().trim().min(1).max(100), why: z.string().max(300).optional() }))
+        .max(5)
+        .default([]),
     })
     .default({}),
   recommendations: z
@@ -82,6 +102,12 @@ STRICT RULES
 - If the student changed their mind about something in the existing memory, add it to changesSinceLastSession with the old item IDs in supersedesItemIds.
 - If the student confirmed an existing memory item, list its ID in confirmedItemIds. If they said an item is wrong, list it in rejectedItemIds.
 - Career pathways are possibilities explored, never decisions. Include the rationale in the student's own terms.
+- "profile" records how the student's own profile changed IN THIS CALL, compared with CURRENT PROFILE:
+  * *Added: something new the student clearly said they like / find hard / are curious about.
+  * *Removed: an item from CURRENT PROFILE the student clearly said no longer applies (use the exact value from CURRENT PROFILE).
+  * Only what the student said. Never add or remove because the counsellor suggested it. Empty lists when nothing changed.
+  * Interests are short topics ("UX design", "Cricket"); subjects are school subjects; careers are career names.
+  * focusAreas: up to 3 things the student agreed to focus on next (a subject, skill or habit), with a short why.
 - Do not include fees, salaries, cut-offs, eligibility details or exam dates. For sources, name the official body or say "official university websites"; do not invent URLs.
 - Write in plain English that a 14-18 year old understands. Address nothing to the student directly except nextSteps.
 ${formatSafetyRules()}
@@ -104,6 +130,13 @@ Reply with ONE JSON object and nothing else, in exactly this shape:
     "changesSinceLastSession": [{ "change": "", "supersedesItemIds": [] }],
     "confirmedItemIds": [], "rejectedItemIds": []
   },
+  "profile": {
+    "interestsAdded": [{ "value": "", "reason": "" }], "interestsRemoved": [],
+    "favoriteSubjectsAdded": [], "favoriteSubjectsRemoved": [],
+    "difficultSubjectsAdded": [], "difficultSubjectsRemoved": [],
+    "careersAdded": [], "careersRemoved": [],
+    "focusAreas": [{ "area": "", "why": "" }]
+  },
   "recommendations": {
     "pathways": [{ "title": "", "description": "", "rationale": "", "relevantSubjects": [], "educationRoutes": [],
                    "requirements": [], "skills": [], "nextSteps": [], "status": "exploring", "sources": [{ "label": "" }] }],
@@ -115,6 +148,7 @@ export function buildPostCallPrompt(
   studentName: string,
   transcript: TranscriptLine[],
   existingMemory: ExistingMemoryItem[],
+  currentProfile = '(no questionnaire yet)',
 ): string {
   const mem = existingMemory.length
     ? existingMemory.map((m) => `- id=${m.itemId} [${m.type}, ${m.sourceType}] ${m.text}`).join('\n')
@@ -123,6 +157,9 @@ export function buildPostCallPrompt(
     .map((t) => `${t.speaker === 'student' ? 'STUDENT' : t.speaker === 'assistant' ? 'COUNSELLOR' : 'SYSTEM'}: ${t.text}`)
     .join('\n');
   return `Student: ${studentName}
+
+CURRENT PROFILE (what the student has said so far)
+${currentProfile}
 
 EXISTING MEMORY ITEMS
 ${mem}

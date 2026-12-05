@@ -6,6 +6,7 @@ import {
   ACTIVE_SESSION_STATUSES,
   CounsellingSessionModel,
   ProviderEventModel,
+  StudentInterestModel,
   StudentMemoryModel,
   StudentModel,
   type CallStatus,
@@ -20,6 +21,7 @@ import type { AuthContext } from './authService';
 import { createPhoneCall, createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
 import { lastTenDigits, maskMobile, sameMobile } from '../utils/ids';
 import { applyMemoryUpdate } from './memoryService';
+import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
 import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
@@ -563,18 +565,22 @@ export async function finalizeSession(sessionId: string, opts: { force?: boolean
       .filter((m) => m.status === 'active')
       .map((m) => ({ itemId: m.itemId, type: m.type, text: m.text, sourceType: m.sourceType }));
 
+    const interestDoc = await StudentInterestModel.findOne({ studentId: session.studentId }).lean();
     const { analysis, meta } = await analyseConversation(
       student.name,
       messages.map((m) => ({ speaker: m.speaker, text: m.text })),
       existing,
+      describeCurrentProfile(interestDoc),
     );
 
     await saveSummary(session, analysis.summary, meta);
     await saveRecommendations(session, analysis.recommendations, meta);
     const { added, changes } = await applyMemoryUpdate(student, session, analysis.memory);
+    const profileChanges = await applyProfileUpdate(student, sessionId, analysis.profile);
 
     await CounsellingSessionModel.updateOne({ _id: session._id }, { pipelineStatus: 'completed', callStatus: 'summary_ready' });
 
+    for (const c of profileChanges) emitSessionEvent(sessionId, 'profile_updated', { text: c.text, field: c.field, source: 'student_stated' });
     for (const c of changes) emitSessionEvent(sessionId, 'profile_updated', { text: c.text, field: 'memory', source: 'student_stated' });
     for (const m of added.slice(0, 15)) {
       emitSessionEvent(sessionId, 'memory_saved', {

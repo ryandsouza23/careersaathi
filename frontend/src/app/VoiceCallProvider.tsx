@@ -54,6 +54,21 @@ export function VoiceCallProvider({ children }: { children: ReactNode }) {
   const offRef = useRef<(() => void)[]>([]);
   const leavingRef = useRef(false);
   const listeners = useRef(new Set<(t: ProviderTranscript) => void>());
+  /** Segments waiting to be stored: Hey Koala marks the student's speech final, but not the agent's. */
+  const pendingSegs = useRef(new Map<string, { sid: string; t: ProviderTranscript; timer: ReturnType<typeof setTimeout> }>());
+
+  const relay = (sid: string, t: ProviderTranscript) =>
+    sessionService
+      .relayTranscript(sid, [{ id: t.id, speaker: t.speaker, text: t.text.trim(), final: true, timestamp: t.timestamp }])
+      .catch((e) => console.warn('[voice] transcript relay failed', e));
+
+  const flushSegments = () => {
+    for (const [id, p] of pendingSegs.current) {
+      clearTimeout(p.timer);
+      void relay(p.sid, p.t);
+      pendingSegs.current.delete(id);
+    }
+  };
 
   const [phase, setPhase] = useState<VoicePhase>('idle');
   const [error, setError] = useState<VoiceError | null>(null);
@@ -111,6 +126,7 @@ export function VoiceCallProvider({ children }: { children: ReactNode }) {
           setAgentState(status);
           setPhase('connected');
         } else if (status === 'ended') {
+          flushSegments();
           setAgentPresent(false);
           setAgentState(null);
           setPhase((p) => (p === 'failed' ? p : 'ended'));
@@ -125,18 +141,30 @@ export function VoiceCallProvider({ children }: { children: ReactNode }) {
         setPhase('failed');
       }),
       call.on('transcript', (seg: TranscriptSegment) => {
+        const prev = pendingSegs.current.get(seg.id);
         const t: ProviderTranscript = {
           id: seg.id,
           speaker: seg.speaker === 'user' ? 'student' : 'assistant',
           text: seg.text,
-          timestamp: new Date().toISOString(),
+          // Keep the time the segment started, so turns stay in speaking order.
+          timestamp: prev?.t.timestamp ?? new Date().toISOString(),
+          final: seg.final,
         };
         listeners.current.forEach((fn) => fn(t));
-        if (!seg.final || !seg.text.trim()) return;
-        // Store finished segments on the backend (it de-duplicates by id) for the live screen and summary.
-        sessionService
-          .relayTranscript(sid, [{ id: seg.id, speaker: t.speaker, text: seg.text.trim(), final: true, timestamp: t.timestamp }])
-          .catch((e) => console.warn('[voice] transcript relay failed', e));
+        if (prev) clearTimeout(prev.timer);
+        if (!seg.text.trim()) return;
+        // Store each segment on the backend (it keeps the fullest text per id) for the live screen and
+        // summary: right away when final, otherwise once it has stopped changing (agent speech).
+        if (seg.final) {
+          pendingSegs.current.delete(seg.id);
+          void relay(sid, t);
+          return;
+        }
+        const timer = setTimeout(() => {
+          pendingSegs.current.delete(seg.id);
+          void relay(sid, t);
+        }, 1500);
+        pendingSegs.current.set(seg.id, { sid, t, timer });
       }),
     ];
 
@@ -164,6 +192,7 @@ export function VoiceCallProvider({ children }: { children: ReactNode }) {
     callRef.current = null;
     if (call) await call.end().catch(() => undefined);
     detach();
+    flushSegments();
     setPhase('ended');
     // Lets the backend close the session and start the summary now.
     if (sessionId) await sessionService.end(sessionId).catch((e) => console.warn('[voice] end call failed', e));

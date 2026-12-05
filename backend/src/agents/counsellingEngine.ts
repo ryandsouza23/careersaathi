@@ -160,10 +160,11 @@ export async function analyseConversation(
   studentName: string,
   transcript: TranscriptLine[],
   existingMemory: ExistingMemoryItem[],
+  currentProfile?: string,
 ): Promise<{ analysis: PostCallAnalysis; meta: GenerationResult }> {
   const { data, meta } = await generateJson({
     system: POST_CALL_SYSTEM_PROMPT,
-    prompt: buildPostCallPrompt(studentName, transcript, existingMemory),
+    prompt: buildPostCallPrompt(studentName, transcript, existingMemory, currentProfile),
     maxTokens: 8000,
     temperature: 0.2,
   });
