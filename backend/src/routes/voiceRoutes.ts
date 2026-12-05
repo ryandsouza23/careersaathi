@@ -14,7 +14,7 @@ voiceRoutes.post(
   authenticate,
   requireRole('student'),
   callLimiter,
-  validateRequest({ params: studentIdParam, body: z.object({ channel: z.literal('web').optional() }).passthrough() }),
+  validateRequest({ params: studentIdParam, body: z.object({ channel: z.enum(['web', 'phone']).optional() }).passthrough() }),
   voice.requestCall,
 );
 // Provider webhooks: authenticated by the shared secret in ?key=, not by user sessions.

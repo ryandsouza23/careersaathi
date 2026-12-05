@@ -54,6 +54,11 @@ const schema = z.object({
   /** Sarvam speaker name or Cartesia voice id. Empty = the guide's example voice. */
   HEYKOALA_TTS_VOICE: optionalString,
   HEYKOALA_UNINTERRUPTIBLE_GREETING: bool(false),
+  /** Phone calls (SIP): the event's number and SIP trunk id. */
+  HEYKOALA_PHONE_NUMBER: optionalString,
+  HEYKOALA_SIP_TRUNK_ID: optionalString,
+  /** Answer calls from students who dial the event number, identified by their registered mobile. */
+  PHONE_INBOUND_ENABLED: bool(true),
   /** Give the live agent a tool that answers career questions with AWS Bedrock during the call. */
   HEYKOALA_BEDROCK_TOOL: bool(true),
   HEYKOALA_MAX_CALL_DURATION: z.coerce.number().int().positive().default(480),

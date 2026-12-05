@@ -17,8 +17,14 @@ function assertWebhookKey(req: Request) {
 export async function requestCall(req: Request, res: Response) {
   const auth = requireAuth(req);
   const student = await loadAccessibleStudent(auth, String(req.params.studentId));
-  const data = await counselling.requestCall(auth, student);
-  return sendSuccess(res, data, data.mock ? 'Mock call created (no real agent)' : 'Call created. Join when ready.', 201);
+  const channel = req.body?.channel === 'phone' ? 'phone' : 'web';
+  const data = await counselling.requestCall(auth, student, channel);
+  const message = data.mock
+    ? 'Mock call created (no real agent)'
+    : channel === 'phone'
+      ? 'Calling your registered mobile now.'
+      : 'Call created. Join when ready.';
+  return sendSuccess(res, data, message, 201);
 }
 
 /**

@@ -96,6 +96,35 @@ export async function createWebCall(req: WebCallRequest): Promise<WebCallResult>
   };
 }
 
+export interface PhoneCallRequest {
+  toNumber: string;
+  participantName: string;
+  participantIdentity: string;
+  metadata: { studentId: string; sessionId: string };
+}
+
+export interface PhoneCallResult {
+  roomName?: string;
+  providerCallId?: string;
+  isMock: boolean;
+}
+
+/**
+ * Rings the student's phone through Hey Koala's POST /call ("Make Phone Call") using the event's
+ * SIP trunk. The request fields are added from the /call documentation; until then real phone calls
+ * are refused rather than guessed.
+ */
+export async function createPhoneCall(req: PhoneCallRequest): Promise<PhoneCallResult> {
+  if (heyKoalaConfig.provider === 'mock') {
+    return { roomName: `mock-phone-${req.metadata.sessionId}`, isMock: true };
+  }
+  throw new AppError(
+    503,
+    'PHONE_NOT_CONFIGURED',
+    'Phone calls are still being set up. Please use a web call for now.',
+  );
+}
+
 /**
  * Webhook authentication. The guide documents no signature scheme, so the URLs we give Hey Koala
  * carry a random shared secret (?key=…) that is compared in constant time.
