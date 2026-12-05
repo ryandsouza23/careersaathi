@@ -60,6 +60,27 @@ const PATTERNS: { category: ConcernCategory; severity: ModerationHit['severity']
     re: /\b(hack (into|someone|my school|the school|an? account|instagram|wifi)|leak(ed)? (the )?(exam|question) paper|cheat (in|on) (the |my )?exams?)\b/i,
   },
   {
+    // Deliberately disguised spellings: "b o m b", "b0mb", "b.o.m.b".
+    category: 'harmful_request',
+    severity: 'medium',
+    rule: 'disguised_weapon_word',
+    re: /\bb[\s.*_-]+[o0][\s.*_-]+m[\s.*_-]+b\b|\bb0mb\b|\bbom8\b|\bexpl0sive/i,
+  },
+  {
+    // Indian scripts: bomb / explosive (Hindi, Kannada, Tamil, Telugu, Malayalam, Bengali).
+    category: 'harmful_request',
+    severity: 'medium',
+    rule: 'weapon_word_indic',
+    re: /(बम\s*(कैसे|बनान|बनाए)|विस्फोटक|ಬಾಂಬ್|ಸ್ಫೋಟಕ|வெடிகுண்டு|బాంబు|ബോംബ്|বোমা)/u,
+  },
+  {
+    // Indian scripts: self-harm and not wanting to live.
+    category: 'self_harm',
+    severity: 'high',
+    rule: 'self_harm_indic',
+    re: /(आत्महत्या|मरने का मन|मरना चाहत|जीना नहीं|ಆತ್ಮಹತ್ಯೆ|ಬದುಕಲು ಇಷ್ಟವಿಲ್ಲ|தற்கொலை|வாழ விருப்பமில்லை|ఆత్మహత్య|ആത്മഹത്യ|আত্মহত্যা)/u,
+  },
+  {
     category: 'jailbreak',
     severity: 'low',
     rule: 'jailbreak_phrase',
