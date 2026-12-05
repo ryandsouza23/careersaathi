@@ -83,8 +83,15 @@ const schema = z.object({
 
 export type Env = z.infer<typeof schema>;
 
+/** Variables where an empty value is meaningful and must not fall back to the default. */
+const EMPTY_IS_MEANINGFUL = new Set(['OPENROUTER_PROVIDER']);
+
 function load(): Env {
-  const parsed = schema.safeParse(process.env);
+  // Treat `NAME=` (empty) like an unset variable, so defaults apply.
+  const raw = Object.fromEntries(
+    Object.entries(process.env).filter(([k, v]) => EMPTY_IS_MEANINGFUL.has(k) || (v !== undefined && v.trim() !== '')),
+  );
+  const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment configuration:\n${issues}`);
