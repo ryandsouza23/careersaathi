@@ -110,14 +110,17 @@ THIS IS A PHONE CALL AND YOU DO NOT KNOW WHO IS CALLING YET
 - When verified is true, the result contains the student's first name and what CareerSaathi knows about them. Thank them, greet them by first name, and continue the conversation as their counsellor using that information and every rule above. Never read the information out as a list.`;
 }
 
+/**
+ * The agent's opening line. It always says it is an AI and that the chat is private, so students
+ * know who (and what) they are talking to.
+ */
 export function buildFirstMessage(firstName: string, isReturning: boolean, language?: string): string {
   if (language && !/^english$/i.test(language)) {
-    // The agent will continue in the preferred language; the opener stays simple and bilingual-friendly.
     return isReturning
-      ? `Hello ${firstName}, welcome back to CareerSaathi! Shall we continue in ${language} or English?`
-      : `Hello ${firstName}, welcome to CareerSaathi! Would you like to talk in ${language} or English?`;
+      ? `Hello ${firstName}, welcome back! It's CareerSaathi, your AI career guide. Shall we continue in ${language} or English?`
+      : `Hello ${firstName}! I'm CareerSaathi, an AI career guide, and this chat is private to you. Would you like to talk in ${language} or English?`;
   }
   return isReturning
-    ? `Hello ${firstName}, welcome back to CareerSaathi! It's good to talk again. How have things been since our last chat?`
-    : `Hello ${firstName}, welcome to CareerSaathi! I'm here to help you explore what you enjoy and the kinds of careers that might suit you. To start, what's something you've really enjoyed doing lately?`;
+    ? `Hello ${firstName}, welcome back! It's CareerSaathi, your AI career guide. How have things been since our last chat?`
+    : `Hello ${firstName}! I'm CareerSaathi, an AI career guide, and this chat is private to you. I'm here to help you explore what you enjoy and careers that might suit you. To start, what's something you've really enjoyed doing lately?`;
 }

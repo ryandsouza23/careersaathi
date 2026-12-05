@@ -49,6 +49,7 @@ describe('phone call with a one-time code', () => {
     expect(res.status).toBe(200);
     gate = res.body;
     expect(gate.first_message).toMatch(/six-digit code/);
+    expect(gate.first_message).toMatch(/I'm an AI career guide/);
     expect(gate.system_prompt).toContain('verify_code');
     expect(gate.system_prompt).not.toContain('Aisha');
     expect(gate.tools.map((t: any) => t.name)).toEqual(['verify_code', 'report_concern', 'career_insight', 'schedule_follow_up']);

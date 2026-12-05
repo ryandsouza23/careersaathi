@@ -132,7 +132,7 @@ describe('request a call', () => {
           expect.objectContaining({ name: 'schedule_follow_up', method: 'POST' }),
           expect.objectContaining({ name: 'report_concern', method: 'POST' }),
         ],
-        first_message: expect.stringContaining('Aisha'),
+        first_message: expect.stringMatching(/^Hello Aisha, welcome back! It's CareerSaathi, your AI career guide\./),
         thinking_sound: true,
         background_sound: false,
         max_call_duration: 480,

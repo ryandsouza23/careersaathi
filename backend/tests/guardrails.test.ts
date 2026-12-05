@@ -63,6 +63,7 @@ describe('guardrails in the agent configuration', () => {
     expect(p).toContain('Tele-MANAS helpline 14416');
     expect(p).toContain('I can only help as CareerSaathi');
     expect(p).toContain('Main isme madad nahi kar sakta');
+    expect(p).toContain('you are an AI, not a person');
     const t = cfg.tools.find((x: any) => x.name === 'report_concern');
     expect(t.parameters[0].enum).toContain('self_harm');
 

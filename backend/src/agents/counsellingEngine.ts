@@ -229,7 +229,7 @@ export function buildPhoneGateConfig(attemptId: string): AgentConfig {
     ...(sharedSettings() as AgentConfig),
     system_prompt: buildPhoneGatePrompt({ careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
     first_message:
-      'Hello, welcome to CareerSaathi! To keep your conversations private, please tell me the six-digit code shown on your CareerSaathi screen.',
+      "Hello, welcome to CareerSaathi! I'm an AI career guide. To keep your conversations private, please tell me the six-digit code shown on your CareerSaathi screen.",
     stt_config: buildSttConfig(),
     tools,
     metadata: { attemptId },
