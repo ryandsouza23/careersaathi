@@ -85,7 +85,7 @@ export default function StudentDashboard() {
             title="Your conversations"
             action={
               <Link to="/student/sessions" className={LINK}>
-                See all{sessions.data ? ` (${completed.length})` : ''} <ArrowRight className="size-4" />
+                See all{sessions.data ? ` (${sessions.data.length})` : ''} <ArrowRight className="size-4" />
               </Link>
             }
           />
