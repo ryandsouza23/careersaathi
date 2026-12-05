@@ -5,6 +5,7 @@ import { extractJson } from '../src/services/bedrockService';
 import { buildWebCallBody, mapSpeaker, normaliseCallEvent } from '../src/services/heykoalaService';
 import { buildStudentId, maskMobile } from '../src/utils/ids';
 import { buildInboundBody } from '../scripts/configureInboundNumber';
+import { parseTranscriptFile } from '../src/services/callArtifactsService';
 
 describe('ids', () => {
   it('combines codes as strings and keeps leading zeros', () => {
@@ -122,5 +123,32 @@ describe('model output repair', () => {
   });
   it('repairs a missing comma between array items', () => {
     expect(extractJson('{"a":["x" "y"]}')).toEqual({ a: ['x', 'y'] });
+  });
+});
+
+describe("Hey Koala's text transcript format", () => {
+  const file = [
+    '[13:40:12] AGENT: Hello, welcome to CareerSaathi! Please tell me the six-digit code.',
+    '[13:40:20] USER: 5 5 8 9 6 9',
+    '[13:40:21] TOOL CALL: verify_code {"code": "558969"}',
+    '[13:40:21] TOOL RESULT: verify_code (ok, 425.4ms) {"verified":true,"student_context":"[Institution] Name: Aisha"}',
+    '  "more": "tool output on a second line"}',
+    '[13:40:25] AGENT: Thanks Aisha! What have you enjoyed lately?',
+    '[13:40:40] USER: I like designing posters,',
+    'especially movie posters.',
+  ].join('\n');
+
+  it('reads timed AGENT/USER lines, skips tool lines and masks the spoken code', () => {
+    const start = new Date('2026-12-05T13:40:00Z');
+    const turns = parseTranscriptFile(file, 'x', start);
+    expect(turns.map((t) => [t.speaker, t.text])).toEqual([
+      ['assistant', 'Hello, welcome to CareerSaathi! Please tell me the six-digit code.'],
+      ['student', '[one-time code]'],
+      ['assistant', 'Thanks Aisha! What have you enjoyed lately?'],
+      ['student', 'I like designing posters, especially movie posters.'],
+    ]);
+    expect(JSON.stringify(turns)).not.toContain('student_context');
+    // Times keep the call's spacing: 28 seconds between the first and last turn.
+    expect(+turns[3].timestamp! - +turns[0].timestamp!).toBeGreaterThanOrEqual(28000);
   });
 });

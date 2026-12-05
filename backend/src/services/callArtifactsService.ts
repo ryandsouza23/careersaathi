@@ -63,7 +63,7 @@ export async function fetchCallArtifacts(roomName: string, sessionId?: string): 
 }
 
 /** Reads a transcript file: JSON (array, or an object holding items/messages/transcript) or "Speaker: text" lines. */
-export function parseTranscriptFile(text: string, idPrefix: string): NormalisedTurn[] {
+export function parseTranscriptFile(text: string, idPrefix: string, callStartedAt?: Date): NormalisedTurn[] {
   let data: unknown = text;
   try {
     data = JSON.parse(text);
@@ -78,7 +78,13 @@ export function parseTranscriptFile(text: string, idPrefix: string): NormalisedT
       data = inner.items ?? inner.messages ?? data;
     }
   }
-  return parseTurns(data, idPrefix);
+  const turns = parseTurns(data, idPrefix) as (NormalisedTurn & { offsetSeconds?: number })[];
+  // "[13:40:12]"-style times are relative: place them from the call's start, keeping their order.
+  const base = callStartedAt ? +callStartedAt : Date.now();
+  return turns.map(({ offsetSeconds, ...t }, i) => ({
+    ...t,
+    timestamp: t.timestamp ?? new Date(base + (offsetSeconds ?? 0) * 1000 + i),
+  }));
 }
 
 /**
@@ -98,7 +104,7 @@ export async function pullProviderTranscript(session: CounsellingSessionDoc): Pr
     const res = await fetch(artifacts.transcriptUrl, { signal: AbortSignal.timeout(15000) });
     if (!res.ok) return 0;
     const text = (await res.text()).slice(0, MAX_TRANSCRIPT_BYTES);
-    const turns = parseTranscriptFile(text, `hkt-${session.roomName}`);
+    const turns = parseTranscriptFile(text, `hkt-${session.roomName}`, session.startedAt ?? undefined);
     if (!turns.length) {
       logger.warn({ sessionId: session.sessionId, bytes: text.length }, 'Hey Koala transcript had no readable turns');
       return 0;

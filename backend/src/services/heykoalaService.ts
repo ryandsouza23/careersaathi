@@ -185,18 +185,53 @@ export function mapSpeaker(role: unknown): NormalisedTurn['speaker'] | undefined
   return undefined;
 }
 
+/** A spoken one-time code ("5 5 8 9 6 9") is replaced so it never appears in a transcript. */
+function maskSpokenCode(text: string) {
+  return /^[\d\s.,-]+$/.test(text) && text.replace(/\D/g, '').length >= 4 ? '[one-time code]' : text;
+}
+
+/**
+ * Plain-text transcripts: lines like "AGENT: …" / "USER: …", optionally prefixed with a time
+ * ("[13:40:12] AGENT: …", Hey Koala's format). Tool calls and results are left out (they carry the
+ * student context given to the agent), lines without a speaker continue the previous turn, and
+ * `offsetSeconds` gives each turn's time relative to the first.
+ */
+function parseTextTranscript(raw: string, idPrefix?: string): (NormalisedTurn & { offsetSeconds?: number })[] {
+  const turns: (NormalisedTurn & { offsetSeconds?: number })[] = [];
+  let first: number | undefined;
+  let lastWasSkipped = false;
+  raw.split(/\r?\n/).forEach((line, i) => {
+    if (!line.trim()) return;
+    const m = /^\s*(?:\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]\s*)?([A-Za-z][A-Za-z ]{0,20}?)\s*:\s*(.*)$/.exec(line);
+    const label = m?.[4]?.trim().toLowerCase();
+    if (m && label && /^tool( call| result)?$|^function|^system$/.test(label)) {
+      lastWasSkipped = true;
+      return;
+    }
+    const speaker = m ? mapSpeaker(label) : undefined;
+    if (!speaker || !m) {
+      // Continuation of the previous line (unless that one was a tool line we skipped).
+      const prev = turns[turns.length - 1];
+      if (prev && !lastWasSkipped) prev.text = `${prev.text} ${line.trim()}`;
+      return;
+    }
+    lastWasSkipped = false;
+    let offsetSeconds: number | undefined;
+    if (m[1]) {
+      let secs = Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3] ?? 0);
+      first ??= secs;
+      if (secs < first) secs += 24 * 3600; // call crossed midnight
+      offsetSeconds = secs - first;
+    }
+    const text = speaker === 'student' ? maskSpokenCode(m[5].trim()) : m[5].trim();
+    if (!text) return;
+    turns.push({ speaker, text, providerEventId: idPrefix ? `${idPrefix}-${i}` : undefined, offsetSeconds });
+  });
+  return turns;
+}
+
 export function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
-  if (typeof raw === 'string') {
-    // "User: …\nAgent: …" style transcript text.
-    return raw
-      .split(/\n+/)
-      .map((line, i) => {
-        const m = /^\s*([A-Za-z]+)\s*:\s*(.+)$/.exec(line);
-        const speaker = m ? mapSpeaker(m[1]) : undefined;
-        return speaker && m ? { speaker, text: m[2], providerEventId: idPrefix ? `${idPrefix}-${i}` : undefined } : null;
-      })
-      .filter((t): t is NonNullable<typeof t> => !!t);
-  }
+  if (typeof raw === 'string') return parseTextTranscript(raw, idPrefix);
   if (!Array.isArray(raw)) return [];
   return raw
     .map((t, i) => {
