@@ -17,7 +17,8 @@
     "seed": "tsx scripts/seedDemoData.ts",
     "check:bedrock": "tsx scripts/checkBedrock.ts",
     "test": "vitest run",
-    "phone:inbound": "tsx scripts/configureInboundNumber.ts"
+    "phone:inbound": "tsx scripts/configureInboundNumber.ts",
+    "check:recording": "tsx scripts/checkRecording.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1185.0",
