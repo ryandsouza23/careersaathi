@@ -4,6 +4,7 @@ import { loadAccessibleSession, loadAccessibleStudent } from '../middleware/auth
 import * as counselling from '../services/counsellingService';
 import { verifyWebhookKey } from '../services/heykoalaService';
 import { answerCareerQuestion } from '../services/careerInsightService';
+import { sessionIdForToolRef, verifyPhoneCode } from '../services/phoneVerificationService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
@@ -64,6 +65,17 @@ export async function voiceSession(req: Request, res: Response) {
  */
 export async function careerInsightTool(req: Request, res: Response) {
   assertWebhookKey(req);
-  const result = await answerCareerQuestion(String(req.params.sessionId), req.body.question);
+  const sessionId = await sessionIdForToolRef(String(req.params.sessionId));
+  if (!sessionId) {
+    return res.status(200).json({ answer: 'First ask the caller for the six-digit code and check it with verify_code.' });
+  }
+  const result = await answerCareerQuestion(sessionId, req.body.question);
+  return res.status(200).json(result);
+}
+
+/** The phone agent's verify_code tool: checks the one-time code the caller said or typed. */
+export async function verifyCodeTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const result = await verifyPhoneCode(String(req.params.attemptId), req.body.code);
   return res.status(200).json(result);
 }

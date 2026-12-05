@@ -6,14 +6,17 @@ import {
   CheckCircle2,
   Headphones,
   Languages,
+  Laptop,
   Mic,
   MicOff,
   Phone,
   PhoneCall,
   RefreshCw,
   ShieldCheck,
+  Smartphone,
   Timer,
 } from 'lucide-react';
+import { PhoneCallPanel } from '@/components/call/PhoneCallPanel';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardBody } from '@/components/ui/card';
 import { Button, buttonClasses } from '@/components/ui/button';
@@ -25,7 +28,8 @@ import { useVoiceCall } from '@/hooks/useVoiceCall';
 import { voiceService } from '@/services/voiceService';
 import { env } from '@/lib/env';
 import { firstName } from '@/utils/text';
-import type { RequestCallResponse } from '@/types/voice';
+import type { PhoneCallResponse, RequestCallResponse } from '@/types/voice';
+import { cn } from '@/lib/cn';
 
 type MicPermission = 'granted' | 'denied' | 'prompt' | 'unknown';
 
@@ -54,11 +58,26 @@ export default function RequestCall() {
   const navigate = useNavigate();
   const mic = useMicPermission();
   const [joinInfo, setJoinInfo] = useState<RequestCallResponse | null>(null);
+  const [phoneInfo, setPhoneInfo] = useState<PhoneCallResponse | null>(null);
+  const [choosing, setChoosing] = useState(false);
+  const [mode, setMode] = useState<'web' | 'phone'>('web');
 
   const request = useMutation({
     mutationFn: () => voiceService.requestCall(studentId),
     onSuccess: (data) => setJoinInfo(data),
   });
+  const requestPhone = useMutation({
+    mutationFn: () => voiceService.requestPhoneCall(studentId),
+    onSuccess: (data) => setPhoneInfo(data),
+  });
+  const active = mode === 'phone' ? requestPhone : request;
+  const startOver = () => {
+    setJoinInfo(null);
+    setPhoneInfo(null);
+    request.reset();
+    requestPhone.reset();
+    setChoosing(true);
+  };
 
   const inCall = voice.sessionId && ['requesting_microphone', 'connecting', 'connected', 'reconnecting'].includes(voice.phase);
 
@@ -70,11 +89,21 @@ export default function RequestCall() {
   };
 
   const s = student.data;
-  const step = joinInfo ? 'ready' : request.isPending ? 'requesting' : request.isError ? 'error' : 'idle';
+  const step = phoneInfo
+    ? 'phone'
+    : joinInfo
+      ? 'ready'
+      : active.isPending
+        ? 'requesting'
+        : active.isError
+          ? 'error'
+          : choosing
+            ? 'choose'
+            : 'idle';
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Request a Call" description="Talk to CareerSaathi through your browser — no phone needed." />
+      <PageHeader title="Request a Call" description="Talk to CareerSaathi in your browser or from your phone." />
 
       {student.isError ? (
         <Card><ErrorState error={student.error} onRetry={() => student.refetch()} /></Card>
@@ -83,11 +112,17 @@ export default function RequestCall() {
           <Card className="overflow-hidden">
             <div className="bg-mint-50 px-6 py-8 text-center sm:px-10">
               <div className="mx-auto grid size-16 place-items-center rounded-full bg-teal-600 text-white shadow-lg shadow-teal-600/25">
-                {step === 'ready' ? <CheckCircle2 className="size-8" /> : <PhoneCall className="size-7" />}
+                {step === 'ready' ? <CheckCircle2 className="size-8" /> : step === 'phone' ? <Smartphone className="size-7" /> : <PhoneCall className="size-7" />}
               </div>
               {s ? (
                 <h2 className="mt-5 text-2xl font-semibold">
-                  {step === 'ready' ? 'Your session is ready' : `Ready to talk, ${firstName(s.name)}?`}
+                  {step === 'ready'
+                    ? 'Your session is ready'
+                    : step === 'phone'
+                      ? 'Call CareerSaathi from your phone'
+                      : step === 'choose' || step === 'requesting' || step === 'error'
+                        ? 'How would you like to talk?'
+                        : `Ready to talk, ${firstName(s.name)}?`}
                 </h2>
               ) : (
                 <Skeleton className="mx-auto mt-5 h-8 w-64" />
@@ -95,7 +130,11 @@ export default function RequestCall() {
               <p className="mx-auto mt-2 max-w-md text-ink-soft">
                 {step === 'ready'
                   ? 'Press Join call. Your browser may ask to use your microphone — choose Allow.'
-                  : "It's a friendly conversation about what you enjoy, not a test. You can stop whenever you like."}
+                  : step === 'phone'
+                    ? 'Use the code below so CareerSaathi knows it is you.'
+                    : step === 'choose' || step === 'requesting' || step === 'error'
+                      ? 'Both work the same way. Your summary appears here afterwards.'
+                      : "It's a friendly conversation about what you enjoy, not a test. You can stop whenever you like."}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -115,6 +154,8 @@ export default function RequestCall() {
                   <Link to={`/live/${encodeURIComponent(voice.sessionId!)}`} className={buttonClasses('primary', 'lg')}>
                     <PhoneCall /> Return to your call
                   </Link>
+                ) : step === 'phone' && phoneInfo ? (
+                  <PhoneCallPanel info={phoneInfo} onCancel={startOver} />
                 ) : step === 'ready' ? (
                   <div className="flex flex-col items-center gap-3">
                     {joinInfo?.mock && (
@@ -125,24 +166,69 @@ export default function RequestCall() {
                     <Button size="lg" onClick={join} className="min-w-48">
                       <Phone /> Join call
                     </Button>
-                    <button type="button" className="text-sm text-ink-muted hover:text-ink" onClick={() => { setJoinInfo(null); request.reset(); }}>
+                    <button type="button" className="text-sm text-ink-muted hover:text-ink" onClick={startOver}>
                       Cancel
                     </button>
                   </div>
-                ) : (
-                  <Button size="lg" onClick={() => request.mutate()} loading={request.isPending} disabled={!s || mic === 'denied'} className="min-w-48">
-                    {request.isPending ? 'Setting up your session…' : (<><Phone /> Request a Call</>)}
+                ) : step === 'idle' ? (
+                  <Button size="lg" onClick={() => setChoosing(true)} disabled={!s} className="min-w-48">
+                    <Phone /> Request a Call
                   </Button>
+                ) : (
+                  <div className="mx-auto max-w-xl">
+                    <div role="radiogroup" aria-label="How would you like to talk?" className="grid gap-3 text-left sm:grid-cols-2">
+                      {(
+                        [
+                          ['web', Laptop, 'In this browser', "Use your computer's or phone's microphone. Headphones help."],
+                          ['phone', Smartphone, 'From a phone', 'Call a number and enter a one-time code. No internet needed during the call.'],
+                        ] as const
+                      ).map(([value, Icon, title, text]) => (
+                        <button
+                          key={value}
+                          type="button"
+                          role="radio"
+                          aria-checked={mode === value}
+                          onClick={() => setMode(value)}
+                          className={cn(
+                            'flex gap-3 rounded-2xl bg-white p-4 text-left ring-1 transition-shadow',
+                            mode === value ? 'ring-2 ring-teal-600 shadow-card' : 'ring-line hover:ring-teal-300',
+                          )}
+                        >
+                          <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', mode === value ? 'bg-teal-600 text-white' : 'bg-mint-100 text-teal-700')}>
+                            <Icon className="size-5" aria-hidden />
+                          </span>
+                          <span>
+                            <span className="block font-semibold">{title}</span>
+                            <span className="mt-0.5 block text-sm text-ink-soft">{text}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-5 flex flex-col items-center gap-2">
+                      <Button
+                        size="lg"
+                        onClick={() => active.mutate()}
+                        loading={active.isPending}
+                        disabled={!s || (mode === 'web' && mic === 'denied')}
+                        className="min-w-48"
+                      >
+                        {active.isPending ? 'Setting up your session…' : mode === 'phone' ? (<><Smartphone /> Get my code</>) : (<><Phone /> Continue</>)}
+                      </Button>
+                      <button type="button" className="text-sm text-ink-muted hover:text-ink" onClick={() => setChoosing(false)}>
+                        Back
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
 
-              {request.isError && (
+              {active.isError && (
                 <div role="alert" className="mx-auto mt-5 flex max-w-md items-start gap-2 rounded-lg bg-danger-soft p-3 text-left text-sm text-danger-ink">
                   <AlertCircle className="mt-0.5 size-4 shrink-0" />
                   <div>
                     <p className="font-medium">We couldn't start your session.</p>
-                    <p>{(request.error as Error).message}</p>
-                    <button type="button" className="mt-1 inline-flex items-center gap-1 font-medium underline" onClick={() => request.mutate()}>
+                    <p>{(active.error as Error).message}</p>
+                    <button type="button" className="mt-1 inline-flex items-center gap-1 font-medium underline" onClick={() => active.mutate()}>
                       <RefreshCw className="size-3.5" /> Try again
                     </button>
                   </div>
@@ -151,7 +237,8 @@ export default function RequestCall() {
             </div>
           </Card>
 
-          {/* Microphone guidance */}
+          {/* Microphone guidance (browser calls) */}
+          {step !== 'phone' && mode === 'web' && (
           <Card>
             <CardBody className="grid gap-5 sm:grid-cols-3">
               <div className="flex gap-3">
@@ -185,6 +272,7 @@ export default function RequestCall() {
               </div>
             </CardBody>
           </Card>
+          )}
           {env.useMock && (
             <p className="text-center text-xs text-amber-ink">Mock mode: no real voice room is joined; the live screen replays a scripted, labelled event stream.</p>
           )}

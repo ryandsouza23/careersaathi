@@ -18,8 +18,9 @@ import { AppError, Errors } from '../utils/apiResponse';
 import { nextSessionId } from '../utils/idGenerator';
 import { logger } from '../utils/logger';
 import type { AuthContext } from './authService';
-import { createPhoneCall, createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
-import { lastTenDigits, maskMobile, sameMobile } from '../utils/ids';
+import { createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { sameMobile } from '../utils/ids';
+import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall } from './phoneVerificationService';
 import { applyMemoryUpdate } from './memoryService';
 import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
 import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
@@ -124,7 +125,7 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
     studentClass: student.class,
     provider: isMock ? 'mock' : 'heykoala',
     channel,
-    direction: channel === 'phone' ? 'outbound' : undefined,
+    direction: channel === 'phone' ? 'inbound' : undefined,
     status: 'pending',
     callStatus: 'initializing',
     requestedAt: new Date(),
@@ -134,7 +135,7 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
       : { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
   });
 
-  if (channel === 'phone') return placePhoneCall(session, student);
+  if (channel === 'phone') return startDialInPhoneSession(session);
 
   try {
     const call = await createWebCall({
@@ -169,72 +170,41 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
   }
 }
 
-/** Asks Hey Koala to ring the student's registered mobile (POST /call). */
-async function placePhoneCall(session: CounsellingSessionDoc, student: StudentDoc) {
-  try {
-    const call = await createPhoneCall({
-      toNumber: student.registeredMobile,
-      participantName: student.name,
-      participantIdentity: `student-${student.studentId}-${session.sessionId}`,
-      metadata: { studentId: student.studentId, sessionId: session.sessionId },
-    });
-    session.roomName = call.roomName;
-    session.providerCallId = call.providerCallId;
-    session.status = 'initiated';
-    session.callStatus = 'connecting';
-    await session.save();
-    logger.info({ sessionId: session.sessionId, mock: call.isMock }, 'Phone call requested');
-    return {
-      sessionId: session.sessionId,
-      channel: 'phone' as const,
-      status: 'dialing',
-      // Only the last digits, so the student can see which phone will ring.
-      phone: maskMobile(student.registeredMobile),
-      ...(call.isMock ? { mock: true, notice: 'MOCK MODE: no phone will ring. For local development only.' } : {}),
-    };
-  } catch (err) {
-    session.status = 'failed';
-    session.callStatus = 'failed';
-    session.endReason = err instanceof AppError ? err.code : 'provider_error';
-    await session.save();
-    throw err;
-  }
-}
+
 
 /**
- * A student dialled the event number. Hey Koala sends no session metadata, so the caller is
- * identified by matching the caller ID to exactly one student's registered mobile.
+ * Phone: the student dials the event number and proves who they are with the one-time code shown
+ * on screen (see phoneVerificationService).
  */
-async function startInboundPhoneSession(roomName: string | undefined, callerNumber: string) {
-  if (!heyKoalaConfig.inboundEnabled) throw new AppError(403, 'INBOUND_DISABLED', 'Inbound calls are turned off.');
-  const last10 = lastTenDigits(callerNumber);
-  if (!last10) throw new AppError(404, 'UNKNOWN_CALLER', 'The caller number is not registered.');
-  const matches = await StudentModel.find({ registeredMobile: { $regex: `${last10}$` } }).limit(2);
-  if (matches.length === 0) throw new AppError(404, 'UNKNOWN_CALLER', 'The caller number is not registered.');
-  if (matches.length > 1) throw new AppError(409, 'AMBIGUOUS_CALLER', 'More than one student has this number.');
-  const student = matches[0];
-
-  await expireStaleSessions(student.studentId);
-  if (await CounsellingSessionModel.exists({ studentId: student.studentId, status: { $in: ACTIVE_SESSION_STATUSES } })) {
-    throw new AppError(409, 'CALL_IN_PROGRESS', 'This student already has a call in progress.');
+async function startDialInPhoneSession(session: CounsellingSessionDoc) {
+  const { dialNumber } = dialInfo();
+  const isMock = heyKoalaConfig.provider === 'mock';
+  if (!dialNumber || (!isMock && !heyKoalaConfig.inboundEnabled)) {
+    session.status = 'failed';
+    session.callStatus = 'failed';
+    session.endReason = 'PHONE_NOT_CONFIGURED';
+    await session.save();
+    throw new AppError(503, 'PHONE_NOT_CONFIGURED', 'Phone calls are not set up yet. Please use a web call for now.');
   }
-  const session = await CounsellingSessionModel.create({
-    sessionId: await nextSessionId(),
-    studentId: student.studentId,
-    institutionId: student.institutionId,
-    studentName: student.name,
-    studentClass: student.class,
-    provider: 'heykoala',
-    channel: 'phone',
-    direction: 'inbound',
-    roomName,
-    status: 'initiated',
-    callStatus: 'connecting',
-    requestedAt: new Date(),
-    liveModel: { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
-  });
-  logger.info({ sessionId: session.sessionId }, 'Inbound phone call matched to a student');
-  return { sessionId: session.sessionId, studentId: student.studentId };
+  session.status = 'initiated';
+  session.callStatus = 'initializing';
+  const code = await issuePhoneCode(session);
+  logger.info({ sessionId: session.sessionId }, 'Phone session waiting for the student to dial in');
+  return {
+    sessionId: session.sessionId,
+    channel: 'phone' as const,
+    dialNumber,
+    ...code,
+    ...(isMock ? { mock: true, notice: 'MOCK MODE: no real phone line is connected. For local development only.' } : {}),
+  };
+}
+
+/** A new code for a phone session that is still waiting (the old one expired). */
+export async function refreshPhoneCode(session: CounsellingSessionDoc) {
+  if (session.channel !== 'phone' || session.status !== 'initiated') {
+    throw new AppError(409, 'SESSION_NOT_WAITING', 'This call is not waiting for a code.');
+  }
+  return { sessionId: session.sessionId, channel: 'phone' as const, ...dialInfo(), ...(await issuePhoneCode(session)) };
 }
 
 // ---------------- Agent configuration webhook ----------------
@@ -250,18 +220,20 @@ export interface AgentConfigWebhookBody {
  * database (no model calls).
  */
 export async function handleAgentConfig(body: AgentConfigWebhookBody) {
-  let sessionId = body.metadata?.sessionId;
-  let studentId = body.metadata?.studentId;
+  const sessionId = body.metadata?.sessionId;
+  const studentId = body.metadata?.studentId;
   const callerNumber = body.phone_number && body.phone_number !== 'unknown' ? body.phone_number : undefined;
   const log = (accepted: boolean, note?: string) =>
     ProviderEventModel.create({ endpoint: 'config', sessionId, eventType: 'agent_config', accepted, note, payload: body }).catch(
       () => undefined,
     );
 
-  // Inbound phone call: no metadata, only the caller's number.
-  if (!sessionId && !studentId && callerNumber) {
+  // Someone dialled the event number: no metadata. Ask for the one-time code before anything else.
+  if (!sessionId && !studentId && (callerNumber || body.room_name)) {
     try {
-      ({ sessionId, studentId } = await startInboundPhoneSession(body.room_name, callerNumber));
+      const gate = await startUnidentifiedCall(body.room_name, callerNumber);
+      await log(true, 'phone call waiting for one-time code');
+      return gate;
     } catch (err) {
       await log(false, err instanceof AppError ? err.code : 'inbound failed');
       throw err;
@@ -351,6 +323,11 @@ export async function handleCallEvent(body: Record<string, any>) {
     }).catch(() => undefined);
 
   if (!session) {
+    if (await isUnverifiedPhoneRoom(event.roomName)) {
+      // A phone caller who never gave a valid code: nothing to update.
+      await record(true, 'phone call was never verified');
+      return { sessionId: undefined, kind: event.kind, ignored: true };
+    }
     await record(false, 'unknown session');
     throw Errors.sessionNotFound();
   }

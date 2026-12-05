@@ -27,6 +27,8 @@ export const heyKoalaConfig = {
   artifactsPath: env.HEYKOALA_ARTIFACTS_PATH,
   sipTrunkId: env.HEYKOALA_SIP_TRUNK_ID,
   inboundEnabled: env.PHONE_INBOUND_ENABLED,
+  phoneCodeTtlSeconds: env.PHONE_CODE_TTL_SECONDS,
+  phoneCodeMaxTries: env.PHONE_CODE_MAX_TRIES,
   maxCallDuration: env.HEYKOALA_MAX_CALL_DURATION,
   maxSilenceSeconds: env.HEYKOALA_MAX_SILENCE_SECONDS,
   inactivityTimeout: env.HEYKOALA_INACTIVITY_TIMEOUT,
@@ -38,10 +40,13 @@ export function publicBackendUrl(): string | undefined {
   return env.PUBLIC_BACKEND_URL?.replace(/\/$/, '');
 }
 
-/** URL of the Bedrock-backed tool the live agent may call for one session. */
-export function toolUrl(sessionId: string): string {
+/**
+ * URL of a tool the live agent may call. `ref` is the session ID, or for a phone call that is not
+ * verified yet, the call attempt ID.
+ */
+export function toolUrl(ref: string, tool: 'career-insight' | 'verify-code' = 'career-insight'): string {
   const base = publicBackendUrl() ?? `http://localhost:${env.PORT}`;
-  return new URL(`/api/voice/tools/${encodeURIComponent(sessionId)}/career-insight`, base).toString();
+  return new URL(`/api/voice/tools/${encodeURIComponent(ref)}/${tool}`, base).toString();
 }
 
 /** Webhook URL given to Hey Koala. The shared secret travels as a query parameter we control. */

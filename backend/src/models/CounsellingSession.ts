@@ -40,6 +40,10 @@ const counsellingSessionSchema = new Schema(
     channel: { type: String, enum: ['web', 'phone'], default: 'web' },
     /** Phone calls only: we dialled the student (outbound) or the student dialled in (inbound). */
     direction: { type: String, enum: ['outbound', 'inbound'] },
+    /** Dial-in phone calls: HMAC of the one-time code shown to the student, and when it expires. */
+    phoneCodeHash: { type: String, select: false },
+    phoneCodeExpiresAt: { type: Date },
+    phoneVerifiedAt: { type: Date },
     /** Provider identifier for the call, if the provider returns one. */
     providerCallId: { type: String, index: true, sparse: true },
     roomName: { type: String, index: true, sparse: true },

@@ -1,6 +1,6 @@
 import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
-import { buildFirstMessage, buildSystemPrompt } from './careerSaathiPrompt';
+import { buildFirstMessage, buildPhoneGatePrompt, buildSystemPrompt } from './careerSaathiPrompt';
 import {
   POST_CALL_SYSTEM_PROMPT,
   buildPostCallPrompt,
@@ -57,7 +57,7 @@ export interface AgentConfig {
   max_silence_seconds: number;
   inactivity_timeout?: number;
   inactivity_message?: string;
-  metadata: { sessionId: string; studentId: string };
+  metadata: { sessionId?: string; studentId?: string; attemptId?: string };
 }
 
 /** The guide's default VAD settings. */
@@ -104,7 +104,7 @@ export function buildTtsConfig(): ModelConfig {
 }
 
 /** Tool the live agent calls for well-reasoned career information; answered by AWS Bedrock. */
-export function buildCareerInsightTool(sessionId: string): AgentTool {
+export function buildCareerInsightTool(ref: string): AgentTool {
   return {
     name: 'career_insight',
     description:
@@ -112,7 +112,7 @@ export function buildCareerInsightTool(sessionId: string): AgentTool {
       'what a specific career, course, degree, subject combination or exam route involves, or when you want a few ' +
       'well-matched career directions for interests the student has described. Do not call it for small talk.',
     method: 'POST',
-    url: toolUrl(sessionId),
+    url: toolUrl(ref),
     headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
     parameters: [
       {
@@ -126,33 +126,80 @@ export function buildCareerInsightTool(sessionId: string): AgentTool {
   };
 }
 
-export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
-  const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
-  const config: AgentConfig = {
-    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: tools.length > 0 }),
-    model_type: 'standard',
-    first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
+/** Tool the agent calls with the code the caller says or types, before anything else. */
+export function buildVerifyCodeTool(attemptId: string): AgentTool {
+  return {
+    name: 'verify_code',
+    description:
+      'Check the 6-digit code the caller reads out or types from their CareerSaathi screen. Call this as soon as ' +
+      'they give a code. Returns verified true with the student\'s details, or verified false with how many tries are left.',
+    method: 'POST',
+    url: toolUrl(attemptId, 'verify-code'),
+    headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
+    parameters: [
+      {
+        name: 'code',
+        type: 'string',
+        description: 'The code as digits only, without spaces, e.g. "482913".',
+        required: true,
+        location: 'body',
+      },
+    ],
+  };
+}
+
+function sharedSettings() {
+  const config = {
+    model_type: 'standard' as const,
     uninterruptible_greeting: heyKoalaConfig.uninterruptibleGreeting,
-    stt_config: buildSttConfig(context.preferredLanguage),
     llm_config: {
       provider: heyKoalaConfig.llm.provider,
       config: { model: heyKoalaConfig.llm.model, temperature: heyKoalaConfig.llm.temperature },
     },
     tts_config: buildTtsConfig(),
     vad_config: { ...DEFAULT_VAD_CONFIG },
-    tools,
     call_event_webhook: { webhook_url: webhookUrl('/api/voice/events'), call_events: [...CALL_EVENTS] },
     thinking_sound: true,
     background_sound: false,
     max_call_duration: heyKoalaConfig.maxCallDuration,
     max_silence_seconds: heyKoalaConfig.maxSilenceSeconds,
-    metadata: { sessionId, studentId: context.studentId },
-  };
+  } as Partial<AgentConfig>;
   if (heyKoalaConfig.inactivityTimeout > 0 && heyKoalaConfig.inactivityTimeout < heyKoalaConfig.maxSilenceSeconds) {
     config.inactivity_timeout = heyKoalaConfig.inactivityTimeout;
     config.inactivity_message = heyKoalaConfig.inactivityMessage;
   }
   return config;
+}
+
+/**
+ * Configuration for a phone call from an unknown caller. The agent first asks for the one-time code
+ * shown on the student's screen and checks it with verify_code; only then does it receive the
+ * student's context (in the tool result) and start counselling.
+ */
+export function buildPhoneGateConfig(attemptId: string): AgentConfig {
+  const tools = [buildVerifyCodeTool(attemptId)];
+  if (heyKoalaConfig.bedrockTool) tools.push(buildCareerInsightTool(attemptId));
+  return {
+    ...(sharedSettings() as AgentConfig),
+    system_prompt: buildPhoneGatePrompt({ careerInsightTool: heyKoalaConfig.bedrockTool }),
+    first_message:
+      'Hello, welcome to CareerSaathi! To keep your conversations private, please tell me the six-digit code shown on your CareerSaathi screen.',
+    stt_config: buildSttConfig(),
+    tools,
+    metadata: { attemptId },
+  };
+}
+
+export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
+  const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
+  return {
+    ...(sharedSettings() as AgentConfig),
+    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: tools.length > 0 }),
+    first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
+    stt_config: buildSttConfig(context.preferredLanguage),
+    tools,
+    metadata: { sessionId, studentId: context.studentId },
+  };
 }
 
 /** Runs the post-call analysis on the reasoning engine (AWS Bedrock) and validates the result. */

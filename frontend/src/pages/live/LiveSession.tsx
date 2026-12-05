@@ -15,6 +15,7 @@ import {
   PhoneOff,
   RefreshCw,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   UserPen,
   Volume2,
@@ -118,6 +119,7 @@ export default function LiveSession() {
   }, [voiceHere, voice.phase, voice.agentState, state.callStatus, state.summaryReady]);
 
   const isLive = ACTIVE.includes(display);
+  const isPhone = meta.data?.channel === 'phone';
   const isOver = display === 'ended' || display === 'summary_ready' || display === 'failed';
 
   // Post-call summary state from the backend (polled): lets the screen stop waiting when it failed.
@@ -233,7 +235,15 @@ export default function LiveSession() {
             <Button size="sm" onClick={() => voice.enableAudio()}>Turn on sound</Button>
           </div>
         )}
-        {!voiceHere && !isOver && (
+        {isPhone && !isOver && (
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-info-soft px-4 py-3 text-sm text-info-ink">
+            <Smartphone className="size-4" />
+            <span className="flex-1">
+              You're talking on the phone. Keep this page open: when you hang up, the conversation and your summary appear here.
+            </span>
+          </div>
+        )}
+        {!voiceHere && !isPhone && !isOver && (
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-info-soft px-4 py-3 text-sm text-info-ink">
             <Mic className="size-4" />
             <span className="flex-1">The voice call isn't connected in this browser tab. Transcript updates still appear here.</span>
@@ -271,7 +281,11 @@ export default function LiveSession() {
             studentLabel={studentLabel}
             emptyText={
               isOver
-                ? 'No transcript was received for this session.'
+                ? isPhone && meta.data?.pipelineStatus !== 'skipped_no_transcript' && meta.data?.pipelineStatus !== 'completed'
+                  ? 'Fetching the conversation from your phone call…'
+                  : 'No transcript was received for this session.'
+                : isPhone
+                  ? 'On a phone call, the conversation appears here after you hang up.'
                 : display === 'initializing' || display === 'connecting' || display === 'requesting_microphone'
                   ? 'The conversation will appear here once the call connects.'
                   : 'Waiting for the first words…'

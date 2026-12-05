@@ -26,4 +26,13 @@ voiceRoutes.post(
   validateRequest({ params: sessionIdParam, body: z.object({ question: z.string().trim().min(2).max(1000) }).passthrough() }),
   voice.careerInsightTool,
 );
+voiceRoutes.post(
+  '/voice/tools/:attemptId/verify-code',
+  webhookLimiter,
+  validateRequest({
+    params: z.object({ attemptId: z.string().regex(/^PA-[A-Za-z0-9_-]{4,40}$/) }),
+    body: z.object({ code: z.union([z.string().max(40), z.number()]) }).passthrough(),
+  }),
+  voice.verifyCodeTool,
+);
 voiceRoutes.get('/voice/sessions/:sessionId', authenticate, validateRequest({ params: sessionIdParam }), voice.voiceSession);

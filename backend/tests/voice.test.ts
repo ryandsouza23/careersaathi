@@ -92,7 +92,7 @@ describe('request a call', () => {
         [{ room_name: roomName, metadata: { studentId: RAHUL, sessionId } }, 'METADATA_MISMATCH'],
         [{ room_name: 'other-room', metadata: { studentId: AISHA, sessionId } }, 'METADATA_MISMATCH'],
         [{ room_name: roomName, metadata: { studentId: AISHA, sessionId: 'CS-9999' } }, 'SESSION_NOT_FOUND'],
-        [{ room_name: roomName }, 'INVALID_METADATA'],
+        [{}, 'INVALID_METADATA'],
       ];
       for (const [body, reason] of cases) {
         const res = await configHook(body);

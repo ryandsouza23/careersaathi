@@ -1,7 +1,7 @@
 import { io, type Socket } from 'socket.io-client';
 import { api, enc, getAuthToken } from './api';
 import { env } from '@/lib/env';
-import type { LiveEvent, RequestCallResponse, VoiceSessionState } from '@/types/voice';
+import type { LiveEvent, PhoneCallResponse, RequestCallResponse, VoiceSessionState } from '@/types/voice';
 
 export const voiceService = {
   /** Backend creates the Hey Koala web call and returns LiveKit join details. */
@@ -9,6 +9,13 @@ export const voiceService = {
     api.post<RequestCallResponse>(`/api/students/${enc(studentId)}/request-call`, {
       channel: 'web',
     }),
+
+  /** Phone: the backend returns the number to dial and a short-lived one-time code. */
+  requestPhoneCall: (studentId: string) =>
+    api.post<PhoneCallResponse>(`/api/students/${enc(studentId)}/request-call`, { channel: 'phone' }),
+
+  /** A fresh code for a phone call that is still waiting. */
+  refreshPhoneCode: (sessionId: string) => api.post<PhoneCallResponse>(`/api/sessions/${enc(sessionId)}/phone-code`),
 
   sessionState: (sessionId: string) =>
     api.get<VoiceSessionState>(`/api/voice/sessions/${enc(sessionId)}`),

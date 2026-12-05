@@ -20,6 +20,7 @@ sessionRoutes.post(
 );
 sessionRoutes.post('/:sessionId/summary/regenerate', byId, sessions.regenerateSummary);
 sessionRoutes.get('/:sessionId/recording', byId, sessions.recording);
+sessionRoutes.post('/:sessionId/phone-code', byId, sessions.phoneCode);
 // Teacher requests / student shares of the summary and transcript:
 sessionRoutes.get('/:sessionId/access', byId, sessions.listAccess);
 sessionRoutes.post('/:sessionId/access-requests', validateRequest({ params: sessionIdParam, body: recordRequestBody }), sessions.requestAccess);

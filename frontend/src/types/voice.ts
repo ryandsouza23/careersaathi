@@ -15,6 +15,20 @@ export interface RequestCallResponse {
   notice?: string;
 }
 
+/** data returned by request-call with { channel: "phone" } (and by POST /api/sessions/:id/phone-code) */
+export interface PhoneCallResponse {
+  sessionId: string;
+  channel: 'phone';
+  /** The number the student dials. */
+  dialNumber: string;
+  /** One-time code the student says or types when the agent asks. */
+  code: string;
+  expiresAt: string;
+  expiresInSeconds: number;
+  mock?: boolean;
+  notice?: string;
+}
+
 /** POST /api/sessions/:sessionId/transcript-segments (relay of LiveKit transcription). */
 export interface TranscriptSegmentsRequest {
   segments: { id?: string; speaker: Speaker; text: string; final?: boolean; timestamp?: string }[];

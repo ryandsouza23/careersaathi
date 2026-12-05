@@ -19,6 +19,7 @@ export default defineConfig({
       HEYKOALA_LIVEKIT_URL: 'wss://livekit.test',
       AI_PROVIDER: 'mock',
       HEYKOALA_ARTIFACTS_PATH: '/test-artifacts',
+      HEYKOALA_PHONE_NUMBER: '+91 80000 12345',
     },
   },
 });

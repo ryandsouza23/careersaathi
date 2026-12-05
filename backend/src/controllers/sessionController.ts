@@ -50,6 +50,12 @@ export async function transcriptSegments(req: Request, res: Response) {
   return sendSuccess(res, await counselling.ingestClientTranscript(session, req.body.segments), 'Transcript received');
 }
 
+export async function phoneCode(req: Request, res: Response) {
+  studentOnly(req);
+  const session = await load(req);
+  return sendSuccess(res, await counselling.refreshPhoneCode(session), 'New code ready');
+}
+
 export async function recording(req: Request, res: Response) {
   studentOnly(req);
   const session = await load(req);

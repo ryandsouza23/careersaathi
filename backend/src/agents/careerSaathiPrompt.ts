@@ -70,6 +70,19 @@ Each line is labelled with where it came from:
 ${studentContext}`;
 }
 
+/** System prompt for a phone call before the caller is verified. */
+export function buildPhoneGatePrompt(opts: { careerInsightTool?: boolean } = {}): string {
+  return `${CAREER_SAATHI_BASE_PROMPT}
+${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
+
+THIS IS A PHONE CALL AND YOU DO NOT KNOW WHO IS CALLING YET
+- Before anything else, ask for the six-digit code shown on the caller's CareerSaathi screen. They can say it, or type it on the phone keypad.
+- As soon as you have six digits, call verify_code with the digits only (for example "482913"). If they gave fewer or more digits, ask them to read it again slowly.
+- Until verify_code returns verified: true, do not talk about anything else and do not mention any student, school or details.
+- If verified is false, say the code did not match and ask them to check the screen and try again. If attempts_left is 0, apologise, ask them to get a new code on the website, say goodbye and end the call.
+- When verified is true, the result contains the student's first name and what CareerSaathi knows about them. Thank them, greet them by first name, and continue the conversation as their counsellor using that information and every rule above. Never read the information out as a list.`;
+}
+
 export function buildFirstMessage(firstName: string, isReturning: boolean, language?: string): string {
   if (language && !/^english$/i.test(language)) {
     // The agent will continue in the preferred language; the opener stays simple and bilingual-friendly.

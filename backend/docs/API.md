@@ -393,3 +393,41 @@ Events are only sent for things that actually happened; nothing is simulated. `e
 | 500 | `INTERNAL_ERROR` | logged server-side; no details returned |
 | 502 | `VOICE_PROVIDER_ERROR` | Hey Koala rejected or failed the call |
 | 503 | `VOICE_NOT_CONFIGURED`, `AI_UNAVAILABLE` | missing configuration / reasoning engine down |
+
+
+---
+
+## Phone calls with a one-time code
+
+1. `POST /api/students/:studentId/request-call` with `{ "channel": "phone" }` (student only) →
+   `{ sessionId, channel: "phone", dialNumber, code, expiresAt, expiresInSeconds }`. The code is 6 digits, valid
+   `PHONE_CODE_TTL_SECONDS` (300), works once, and is stored only as an HMAC. `503 PHONE_NOT_CONFIGURED` when
+   `HEYKOALA_PHONE_NUMBER` is not set.
+2. `POST /api/sessions/:sessionId/phone-code` (student) → a fresh code while the session is still waiting.
+3. When someone dials the number, Hey Koala calls `/api/voice/config` without our metadata. The backend replies with
+   a gate configuration: the agent asks for the code and has a `verify_code` tool
+   (`POST /api/voice/tools/PA-…/verify-code`, header `x-webhook-key`, body `{ "code": "482913" }`).
+   - Wrong / expired: `{ verified: false, attempts_left, message }`; after `PHONE_CODE_MAX_TRIES` (3) the agent ends the call.
+   - Right: `{ verified: true, student_first_name, returning_student, instructions, student_context }`. The call is linked
+     to the session (`status: in_progress`, `identity_verified` event with `method: "phone_one_time_code"`), and the
+     agent continues as that student's counsellor.
+4. After `room_finished`, the transcript is fetched from Hey Koala (`HEYKOALA_ARTIFACTS_PATH`) and the summary runs.
+
+## Profile changes from calls
+
+`GET /api/students/:studentId/interests` (student) also returns:
+
+```json
+"profileEvolution": {
+  "interests": [
+    { "value": "Biology", "origin": "questionnaire", "status": "current" },
+    { "value": "UX design", "origin": "conversation", "status": "current", "sessionId": "CS-0006", "changedAt": "…", "reason": "Loved designing posters" },
+    { "value": "Cricket", "origin": "questionnaire", "status": "removed", "sessionId": "CS-0006", "reason": "Stopped playing" }
+  ],
+  "favoriteSubjects": [], "difficultSubjects": [], "curiousCareers": []
+},
+"focusAreas": [{ "area": "Sketching practice", "why": "Build a portfolio", "sessionId": "CS-0006", "at": "…" }]
+```
+
+The questionnaire fields themselves are never overwritten. `Student.interests` / `favoriteSubjects` show what applies now.
+Staff responses leave out changes from calls (they come from the student's private conversations).

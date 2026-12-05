@@ -64,8 +64,12 @@ const schema = z.object({
   HEYKOALA_PHONE_PROVIDER: z.string().default('plivo'),
   /** Ask Hey Koala to tell callers the call may be recorded (students should know). */
   HEYKOALA_RECORDING_DISCLOSURE: bool(true),
-  /** Answer calls from students who dial the event number, identified by their registered mobile. */
+  /** Answer calls to the event number; callers prove who they are with a one-time code. */
   PHONE_INBOUND_ENABLED: bool(true),
+  /** How long the one-time code shown on screen stays valid. */
+  PHONE_CODE_TTL_SECONDS: z.coerce.number().int().min(60).max(1800).default(300),
+  /** Wrong codes allowed per phone call before the agent hangs up. */
+  PHONE_CODE_MAX_TRIES: z.coerce.number().int().min(1).max(10).default(3),
   /** Give the live agent a tool that answers career questions with AWS Bedrock during the call. */
   HEYKOALA_BEDROCK_TOOL: bool(true),
   HEYKOALA_MAX_CALL_DURATION: z.coerce.number().int().positive().default(480),
