@@ -20,4 +20,10 @@ voiceRoutes.post(
 // Provider webhooks: authenticated by the shared secret in ?key=, not by user sessions.
 voiceRoutes.post('/voice/config', webhookLimiter, validateRequest({ body: agentConfigBody }), voice.agentConfig);
 voiceRoutes.post('/voice/events', webhookLimiter, voice.callEvents);
+voiceRoutes.post(
+  '/voice/tools/:sessionId/career-insight',
+  webhookLimiter,
+  validateRequest({ params: sessionIdParam, body: z.object({ question: z.string().trim().min(2).max(1000) }).passthrough() }),
+  voice.careerInsightTool,
+);
 voiceRoutes.get('/voice/sessions/:sessionId', authenticate, validateRequest({ params: sessionIdParam }), voice.voiceSession);

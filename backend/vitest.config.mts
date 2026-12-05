@@ -17,8 +17,6 @@ export default defineConfig({
       HEYKOALA_BASE_URL: 'https://heykoala.test/api',
       HEYKOALA_WEBHOOK_SECRET: 'test-webhook-secret',
       HEYKOALA_LIVEKIT_URL: 'wss://livekit.test',
-      HEYKOALA_LLM_PROVIDER: 'openrouter',
-      HEYKOALA_LLM_MODEL: 'test-bedrock-model',
       AI_PROVIDER: 'mock',
     },
   },

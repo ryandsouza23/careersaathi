@@ -16,11 +16,13 @@ export const heyKoalaConfig = {
     provider: env.HEYKOALA_NOISE_CANCELLATION_PROVIDER,
     level: env.HEYKOALA_NOISE_CANCELLATION_LEVEL,
   },
-  /** LLM the live voice agent uses. Unset = provider default (which is NOT Bedrock). */
-  llm:
-    env.HEYKOALA_LLM_PROVIDER && env.HEYKOALA_LLM_MODEL
-      ? { provider: env.HEYKOALA_LLM_PROVIDER, model: env.HEYKOALA_LLM_MODEL, temperature: env.HEYKOALA_LLM_TEMPERATURE }
-      : undefined,
+  /** LLM the live voice agent uses (Hey Koala does not offer Bedrock models here). */
+  llm: { provider: env.HEYKOALA_LLM_PROVIDER, model: env.HEYKOALA_LLM_MODEL, temperature: env.HEYKOALA_LLM_TEMPERATURE },
+  stt: env.HEYKOALA_STT,
+  tts: env.HEYKOALA_TTS,
+  ttsVoice: env.HEYKOALA_TTS_VOICE,
+  uninterruptibleGreeting: env.HEYKOALA_UNINTERRUPTIBLE_GREETING,
+  bedrockTool: env.HEYKOALA_BEDROCK_TOOL,
   maxCallDuration: env.HEYKOALA_MAX_CALL_DURATION,
   maxSilenceSeconds: env.HEYKOALA_MAX_SILENCE_SECONDS,
   inactivityTimeout: env.HEYKOALA_INACTIVITY_TIMEOUT,
@@ -30,6 +32,12 @@ export const heyKoalaConfig = {
 
 export function publicBackendUrl(): string | undefined {
   return env.PUBLIC_BACKEND_URL?.replace(/\/$/, '');
+}
+
+/** URL of the Bedrock-backed tool the live agent may call for one session. */
+export function toolUrl(sessionId: string): string {
+  const base = publicBackendUrl() ?? `http://localhost:${env.PORT}`;
+  return new URL(`/api/voice/tools/${encodeURIComponent(sessionId)}/career-insight`, base).toString();
 }
 
 /** Webhook URL given to Hey Koala. The shared secret travels as a query parameter we control. */
@@ -43,6 +51,6 @@ export function webhookUrl(path: '/api/voice/config' | '/api/voice/events'): str
 /** Plain-language description of which model speaks on the live call. */
 export function describeLiveVoiceModel(): string {
   if (heyKoalaConfig.provider === 'mock') return 'mock voice provider (no live agent)';
-  if (!heyKoalaConfig.llm) return 'Hey Koala default LLM (not configured; NOT AWS Bedrock)';
-  return `${heyKoalaConfig.llm.provider} / ${heyKoalaConfig.llm.model}`;
+  const tool = heyKoalaConfig.bedrockTool ? ' + career_insight tool on AWS Bedrock' : '';
+  return `${heyKoalaConfig.llm.provider} / ${heyKoalaConfig.llm.model}${tool}`;
 }

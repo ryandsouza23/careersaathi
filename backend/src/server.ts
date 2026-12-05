@@ -24,8 +24,8 @@ async function main() {
       'CareerSaathi API listening',
     );
     if (heyKoalaConfig.provider === 'mock') logger.warn('VOICE_PROVIDER=mock: calls are simulated and no agent joins. Development only.');
-    if (heyKoalaConfig.provider === 'heykoala' && !heyKoalaConfig.llm) {
-      logger.warn('HEYKOALA_LLM_PROVIDER/HEYKOALA_LLM_MODEL not set: the live agent will use the provider default LLM, which is not AWS Bedrock.');
+    if (heyKoalaConfig.provider === 'heykoala' && !heyKoalaConfig.bedrockTool) {
+      logger.warn('HEYKOALA_BEDROCK_TOOL=false: AWS Bedrock is used only after calls, not during them.');
     }
     if (!env.PUBLIC_BACKEND_URL) logger.warn('PUBLIC_BACKEND_URL not set: Hey Koala cannot reach the webhooks.');
   });

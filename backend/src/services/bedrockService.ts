@@ -17,6 +17,8 @@ export interface GenerateOptions {
   prompt: string;
   maxTokens?: number;
   temperature?: number;
+  /** Overrides AI_REQUEST_TIMEOUT_MS (e.g. short limits during a live call). */
+  timeoutMs?: number;
 }
 
 type MockResponder = (opts: GenerateOptions) => string;
@@ -57,7 +59,7 @@ async function viaOpenRouter(opts: GenerateOptions): Promise<GenerationResult> {
 
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
-    signal: AbortSignal.timeout(bedrockConfig.timeoutMs),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? bedrockConfig.timeoutMs),
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
@@ -92,7 +94,7 @@ async function viaAwsBedrock(opts: GenerateOptions): Promise<GenerationResult> {
       messages: [{ role: 'user', content: [{ text: opts.prompt }] }],
       inferenceConfig: { maxTokens: opts.maxTokens ?? 2000, temperature: opts.temperature ?? 0.2 },
     }),
-    { abortSignal: AbortSignal.timeout(bedrockConfig.timeoutMs) },
+    { abortSignal: AbortSignal.timeout(opts.timeoutMs ?? bedrockConfig.timeoutMs) },
   );
   const text = out.output?.message?.content?.map((c) => ('text' in c ? c.text : '')).join('') ?? '';
   if (!text) throw aiUnavailable('AWS Bedrock returned an empty response.');

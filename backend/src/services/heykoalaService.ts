@@ -30,7 +30,7 @@ export function buildWebCallBody(req: WebCallRequest): Record<string, unknown> {
   const nc = heyKoalaConfig.noiseCancellation;
   if (nc.enabled !== undefined) body.noise_cancellation = ['1', 'true', 'yes', 'on'].includes(nc.enabled.toLowerCase());
   if (nc.provider) body.noise_cancellation_provider = nc.provider;
-  if (nc.level) body.noise_cancellation_level = nc.level;
+  if (nc.level && Number.isFinite(Number(nc.level))) body.noise_cancellation_level = Number(nc.level);
   return body;
 }
 

@@ -3,11 +3,12 @@ import { requireAuth } from '../middleware/authenticate';
 import { loadAccessibleSession, loadAccessibleStudent } from '../middleware/authorize';
 import * as counselling from '../services/counsellingService';
 import { verifyWebhookKey } from '../services/heykoalaService';
+import { answerCareerQuestion } from '../services/careerInsightService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
 function assertWebhookKey(req: Request) {
-  if (!verifyWebhookKey(req.query.key)) {
+  if (!verifyWebhookKey(req.query.key ?? req.get('x-webhook-key'))) {
     logger.warn({ path: req.path }, 'Rejected webhook with an invalid key');
     throw new AppError(401, 'INVALID_WEBHOOK_KEY', 'Webhook authentication failed.');
   }
@@ -49,4 +50,14 @@ export async function callEvents(req: Request, res: Response) {
 export async function voiceSession(req: Request, res: Response) {
   const session = await loadAccessibleSession(requireAuth(req), String(req.params.sessionId));
   return sendSuccess(res, counselling.serializeVoiceState(session), 'Session status');
+}
+
+/**
+ * The live agent's career_insight tool (declared in the agent config). Authenticated by the
+ * x-webhook-key header; answers with AWS Bedrock. Raw JSON, read by the agent's LLM.
+ */
+export async function careerInsightTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const result = await answerCareerQuestion(String(req.params.sessionId), req.body.question);
+  return res.status(200).json(result);
 }

@@ -118,7 +118,8 @@ tests/          vitest + supertest + mongodb-memory-server
 
 | Path | Model |
 |---|---|
-| Live voice replies | whatever `llm_config` names: `HEYKOALA_LLM_PROVIDER` / `HEYKOALA_LLM_MODEL`. **If unset, Hey Koala's default LLM is used, which is not Bedrock**; the server logs a warning and `/api/health` reports it. |
+| Live voice replies | Hey Koala's `llm_config` (`inference` / `openai/gpt-5.4-mini` by default; the guide offers no Bedrock model). |
+| Live career questions during the call | **AWS Bedrock**, through the agent's `career_insight` tool: Hey Koala calls `POST /api/voice/tools/:sessionId/career-insight`, which answers with the reasoning engine below in under 12 s. |
 | Post-call summary, memory, recommendations | `AI_PROVIDER`: OpenRouter pinned to `amazon-bedrock` with `allow_fallbacks: false`, or Bedrock Converse directly. `npm run check:bedrock` prints the upstream that actually served the request. |
 
 `GET /api/health` shows both (`liveVoiceModel`, `reasoningEngine`), and each summary records `generatedBy`.
@@ -179,3 +180,15 @@ duplicates, one-time password); questionnaire persistence and aliases; academic 
 `webCall` request; agent-config webhook validation and context; transcript de-duplication; call end → summary, memory
 and recommendations; no-transcript handling; post-call transcripts; provider failure; LiveKit segment relay; memory
 corrections; WebSocket auth and close codes; event normalisation and output scrubbing.
+
+## Hey Koala integration (organiser guide)
+
+- `POST https://worker.heykoala.ai/webCall` with `X-API-Key`, `participant_name`, `participant_identity`,
+  `webhook_url`, `metadata` and the three noise-cancellation fields (`true` / `krisp_viva` / `75`).
+- The agent-config webhook returns `model_type: "standard"`, `system_prompt`, `first_message`,
+  `uninterruptible_greeting`, `stt_config` (Sarvam `saaras:v3`, `en-IN`, or `unknown` for non-English students),
+  `llm_config`, `tts_config` (Sarvam `bulbul:v3`), the guide's default `vad_config`, `tools` (`career_insight`)
+  and `call_event_webhook` with `room_started`, `room_finished`, `participant_joined`, `participant_left`.
+  Refusals are `{"allow": false}`.
+- The browser joins with `@heykoalaai/client`, which needs only the token. Its `transcript` events are relayed to
+  `POST /api/sessions/:id/transcript-segments`, because the call events carry no transcript.

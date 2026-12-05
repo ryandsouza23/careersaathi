@@ -119,9 +119,9 @@ export async function requestCall(auth: AuthContext, student: StudentDoc) {
     callStatus: 'initializing',
     requestedAt: new Date(),
     isMock,
-    liveModel: heyKoalaConfig.llm
-      ? { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model }
-      : { provider: isMock ? 'mock' : 'heykoala', model: describeLiveVoiceModel() },
+    liveModel: isMock
+      ? { provider: 'mock', model: describeLiveVoiceModel() }
+      : { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
   });
 
   try {

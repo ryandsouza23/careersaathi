@@ -133,6 +133,12 @@ ${convo}`;
 const VOLATILE = /(₹|\brs\.?\s?\d|\binr\b|\blakhs?\b|\bcrores?\b|\bper annum\b|\bLPA\b|\bcut-?offs? (?:of|is|was)\s+\d|\bpercentile of \d)/i;
 const VOLATILE_REPLACEMENT = 'Check current details on the official website.';
 
+/** Drops sentences that state fees, salaries or cut-offs (used for live, spoken answers). */
+export function scrubSentences(text: string): string {
+  const kept = text.split(/(?<=[.!?])\s+/).filter((s) => !VOLATILE.test(s));
+  return kept.length ? kept.join(' ') : VOLATILE_REPLACEMENT;
+}
+
 function scrub(text: string): string {
   return VOLATILE.test(text) ? VOLATILE_REPLACEMENT : text;
 }

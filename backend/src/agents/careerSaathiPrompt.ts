@@ -49,8 +49,16 @@ ${formatSafetyRules()}
 
 If the student asks something unrelated to careers or learning, answer briefly and kindly, then gently return to the conversation. If they want to stop, thank them and close warmly.`;
 
-export function buildSystemPrompt(studentContext: string): string {
+const CAREER_INSIGHT_TOOL_NOTE = `
+USING THE career_insight TOOL
+- When the student asks what a specific career, course, degree, subject combination or exam route involves, or when you are ready to suggest a few directions that fit what they have told you, call career_insight with their question.
+- Say something brief like "Let me think about that for a second" before calling it.
+- Retell the answer in your own short, spoken words, a little at a time, and check what the student thinks. Never read it out as a list.
+- If the tool fails, carry on with general guidance and suggest checking official sources.`;
+
+export function buildSystemPrompt(studentContext: string, opts: { careerInsightTool?: boolean } = {}): string {
   return `${CAREER_SAATHI_BASE_PROMPT}
+${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
 
 WHAT YOU KNOW ABOUT THIS STUDENT
 Each line is labelled with where it came from:

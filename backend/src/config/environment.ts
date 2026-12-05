@@ -39,12 +39,23 @@ const schema = z.object({
   HEYKOALA_WEBHOOK_SECRET: optionalString,
   HEYKOALA_LIVEKIT_URL: optionalString,
   HEYKOALA_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
-  HEYKOALA_NOISE_CANCELLATION: optionalString,
-  HEYKOALA_NOISE_CANCELLATION_PROVIDER: optionalString,
-  HEYKOALA_NOISE_CANCELLATION_LEVEL: optionalString,
-  HEYKOALA_LLM_PROVIDER: optionalString,
-  HEYKOALA_LLM_MODEL: optionalString,
-  HEYKOALA_LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.3),
+  // Organiser guide: "noise_cancellation: all 3 fields: use as shown" (true / krisp_viva / 75).
+  HEYKOALA_NOISE_CANCELLATION: z.string().default('true'),
+  HEYKOALA_NOISE_CANCELLATION_PROVIDER: z.string().default('krisp_viva'),
+  HEYKOALA_NOISE_CANCELLATION_LEVEL: z.string().default('75'),
+  // Live voice model. The guide offers "inference" with openai/gpt-5.4-mini or gemini-3.1-flash-lite.
+  HEYKOALA_LLM_PROVIDER: z.string().default('inference'),
+  HEYKOALA_LLM_MODEL: z.string().default('openai/gpt-5.4-mini'),
+  HEYKOALA_LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.4),
+  /** Speech-to-text: sarvam (saaras:v3, Indian English / multilingual) or deepgram (nova-3). */
+  HEYKOALA_STT: z.enum(['sarvam', 'deepgram']).default('sarvam'),
+  /** Text-to-speech: sarvam (bulbul:v3) or cartesia (sonic-3). */
+  HEYKOALA_TTS: z.enum(['sarvam', 'cartesia']).default('sarvam'),
+  /** Sarvam speaker name or Cartesia voice id. Empty = the guide's example voice. */
+  HEYKOALA_TTS_VOICE: optionalString,
+  HEYKOALA_UNINTERRUPTIBLE_GREETING: bool(false),
+  /** Give the live agent a tool that answers career questions with AWS Bedrock during the call. */
+  HEYKOALA_BEDROCK_TOOL: bool(true),
   HEYKOALA_MAX_CALL_DURATION: z.coerce.number().int().positive().default(480),
   HEYKOALA_MAX_SILENCE_SECONDS: z.coerce.number().int().positive().default(60),
   /** Seconds of silence before the agent checks in (must be below max silence to be useful). 0 disables. */

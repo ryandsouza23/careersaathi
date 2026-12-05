@@ -1,4 +1,4 @@
-import { heyKoalaConfig, webhookUrl } from '../config/heykoala';
+import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
 import { buildFirstMessage, buildSystemPrompt } from './careerSaathiPrompt';
 import {
@@ -13,44 +13,144 @@ import {
 import type { StudentContext } from './studentContextBuilder';
 
 /**
- * Agent configuration returned to Hey Koala's configuration webhook.
- * Only fields documented in the Web Call API guide are used. stt_config / tts_config are omitted so
- * the provider defaults (AssemblyAI / Cartesia) apply. llm_config is sent only when configured.
+ * Agent configuration returned to Hey Koala's configuration webhook, following the organiser's
+ * "HeyKoala API Integration Guide" (model_type, stt/llm/tts/vad config, tools, call events). Fields
+ * from the earlier Web Call API guide (limits, sounds, inactivity message, metadata) are kept too.
  */
+export interface ModelConfig {
+  provider: string;
+  config: Record<string, unknown>;
+}
+
+export interface ToolParameter {
+  name: string;
+  type: 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';
+  description: string;
+  required?: boolean;
+  enum?: string[];
+  location?: 'query' | 'body' | 'header' | 'path';
+}
+
+export interface AgentTool {
+  name: string;
+  description: string;
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  url: string;
+  headers?: Record<string, string>;
+  parameters?: ToolParameter[];
+}
+
 export interface AgentConfig {
   system_prompt: string;
+  model_type: 'standard';
   first_message: string;
-  llm_config?: { provider: string; config: { model: string; temperature: number } };
+  uninterruptible_greeting: boolean;
+  stt_config: ModelConfig;
+  llm_config: ModelConfig;
+  tts_config: ModelConfig;
+  vad_config: Record<string, number | boolean>;
+  tools: AgentTool[];
+  call_event_webhook: { webhook_url: string; call_events: string[] };
   thinking_sound: boolean;
   background_sound: boolean;
   max_call_duration: number;
   max_silence_seconds: number;
   inactivity_timeout?: number;
   inactivity_message?: string;
-  call_event_webhook: { webhook_url: string };
   metadata: { sessionId: string; studentId: string };
 }
 
+/** The guide's default VAD settings. */
+export const DEFAULT_VAD_CONFIG = {
+  min_silence_duration: 0.55,
+  activation_threshold: 0.5,
+  min_speech_duration: 0.05,
+  prefix_padding_duration: 0.5,
+  min_endpointing_delay: 0.3,
+  max_endpointing_delay: 1.5,
+  min_interruption_duration: 0.5,
+  min_interruption_words: 0,
+  resume_false_interruption: true,
+  false_interruption_timeout: 0.9,
+};
+
+export const CALL_EVENTS = ['room_started', 'room_finished', 'participant_joined', 'participant_left'];
+
+const CARTESIA_DEFAULT_VOICE = '95d51f79-c397-46f9-b49a-23763d3eaa2d';
+
+function isEnglish(language?: string) {
+  return !language || /^english$/i.test(language.trim());
+}
+
+export function buildSttConfig(language?: string): ModelConfig {
+  if (heyKoalaConfig.stt === 'deepgram') {
+    return { provider: 'inference', config: { model: 'deepgram/nova-3', language: 'en' } };
+  }
+  // "unknown" lets Sarvam follow students who switch between languages.
+  return { provider: 'sarvam', config: { model: 'saaras:v3', language: isEnglish(language) ? 'en-IN' : 'unknown' } };
+}
+
+export function buildTtsConfig(): ModelConfig {
+  if (heyKoalaConfig.tts === 'cartesia') {
+    return {
+      provider: 'inference',
+      config: { model: 'cartesia/sonic-3', voice: heyKoalaConfig.ttsVoice ?? CARTESIA_DEFAULT_VOICE, language: 'en' },
+    };
+  }
+  return {
+    provider: 'sarvam',
+    config: { model: 'bulbul:v3', target_language_code: 'en-IN', speaker: heyKoalaConfig.ttsVoice ?? 'shubh' },
+  };
+}
+
+/** Tool the live agent calls for well-reasoned career information; answered by AWS Bedrock. */
+export function buildCareerInsightTool(sessionId: string): AgentTool {
+  return {
+    name: 'career_insight',
+    description:
+      'Get a short, careful explanation from CareerSaathi\'s career knowledge engine. Call this when the student asks ' +
+      'what a specific career, course, degree, subject combination or exam route involves, or when you want a few ' +
+      'well-matched career directions for interests the student has described. Do not call it for small talk.',
+    method: 'POST',
+    url: toolUrl(sessionId),
+    headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
+    parameters: [
+      {
+        name: 'question',
+        type: 'string',
+        description: 'The student\'s question in one sentence, including the career or subject they mean.',
+        required: true,
+        location: 'body',
+      },
+    ],
+  };
+}
+
 export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
+  const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
   const config: AgentConfig = {
-    system_prompt: buildSystemPrompt(context.text),
+    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: tools.length > 0 }),
+    model_type: 'standard',
     first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
+    uninterruptible_greeting: heyKoalaConfig.uninterruptibleGreeting,
+    stt_config: buildSttConfig(context.preferredLanguage),
+    llm_config: {
+      provider: heyKoalaConfig.llm.provider,
+      config: { model: heyKoalaConfig.llm.model, temperature: heyKoalaConfig.llm.temperature },
+    },
+    tts_config: buildTtsConfig(),
+    vad_config: { ...DEFAULT_VAD_CONFIG },
+    tools,
+    call_event_webhook: { webhook_url: webhookUrl('/api/voice/events'), call_events: [...CALL_EVENTS] },
     thinking_sound: true,
     background_sound: false,
     max_call_duration: heyKoalaConfig.maxCallDuration,
     max_silence_seconds: heyKoalaConfig.maxSilenceSeconds,
-    call_event_webhook: { webhook_url: webhookUrl('/api/voice/events') },
     metadata: { sessionId, studentId: context.studentId },
   };
   if (heyKoalaConfig.inactivityTimeout > 0 && heyKoalaConfig.inactivityTimeout < heyKoalaConfig.maxSilenceSeconds) {
     config.inactivity_timeout = heyKoalaConfig.inactivityTimeout;
     config.inactivity_message = heyKoalaConfig.inactivityMessage;
-  }
-  if (heyKoalaConfig.llm) {
-    config.llm_config = {
-      provider: heyKoalaConfig.llm.provider,
-      config: { model: heyKoalaConfig.llm.model, temperature: heyKoalaConfig.llm.temperature },
-    };
   }
   return config;
 }

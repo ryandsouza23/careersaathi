@@ -56,6 +56,9 @@ describe('request a call', () => {
       participant_identity: `student-${AISHA}-CS-0005`,
       webhook_url: `https://api.careersaathi.test/api/voice/config?key=${WEBHOOK_KEY}`,
       metadata: { studentId: AISHA, sessionId: 'CS-0005' },
+      noise_cancellation: true,
+      noise_cancellation_provider: 'krisp_viva',
+      noise_cancellation_level: 75,
     });
 
     // The provider key never reaches the browser.
@@ -110,6 +113,20 @@ describe('request a call', () => {
       const cfg = res.body;
       expect(cfg.success).toBeUndefined(); // raw config, not the API envelope
       expect(cfg).toMatchObject({
+        model_type: 'standard',
+        uninterruptible_greeting: false,
+        stt_config: { provider: 'sarvam', config: { model: 'saaras:v3', language: 'en-IN' } },
+        tts_config: { provider: 'sarvam', config: { model: 'bulbul:v3', target_language_code: 'en-IN', speaker: 'shubh' } },
+        vad_config: { min_silence_duration: 0.55, min_interruption_words: 0, resume_false_interruption: true },
+        tools: [
+          {
+            name: 'career_insight',
+            method: 'POST',
+            url: `https://api.careersaathi.test/api/voice/tools/${sessionId}/career-insight`,
+            headers: { 'x-webhook-key': WEBHOOK_KEY },
+            parameters: [expect.objectContaining({ name: 'question', required: true, location: 'body' })],
+          },
+        ],
         first_message: expect.stringContaining('Aisha'),
         thinking_sound: true,
         background_sound: false,
@@ -117,12 +134,13 @@ describe('request a call', () => {
         max_silence_seconds: 60,
         inactivity_timeout: 20,
         inactivity_message: expect.stringContaining('still there'),
-        llm_config: { provider: 'openrouter', config: { model: 'test-bedrock-model', temperature: 0.3 } },
-        call_event_webhook: { webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}` },
+        llm_config: { provider: 'inference', config: { model: 'openai/gpt-5.4-mini', temperature: 0.4 } },
+        call_event_webhook: {
+          webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}`,
+          call_events: ['room_started', 'room_finished', 'participant_joined', 'participant_left'],
+        },
         metadata: { sessionId, studentId: AISHA },
       });
-      expect(cfg.stt_config).toBeUndefined();
-      expect(cfg.tts_config).toBeUndefined();
 
       const prompt: string = cfg.system_prompt;
       expect(prompt).toContain('You are CareerSaathi');
@@ -134,10 +152,42 @@ describe('request a call', () => {
       expect(prompt).toContain('Compare research and applied science');
       expect(prompt).toContain('Biotechnology: exploring');
       expect(prompt).not.toMatch(/\+91|9999900024/); // no phone number in the prompt
+      expect(prompt).toContain('career_insight');
 
       const stored = await CounsellingSessionModel.findOne({ sessionId }).lean();
       expect(stored).toMatchObject({ status: 'in_progress', identityVerified: true, callStatus: 'connected' });
       expect(events.map((e) => e.type)).toEqual(['identity_verified', 'call_status']);
+    });
+  });
+
+  describe('career_insight tool (AWS Bedrock during the call)', () => {
+    const tool = (body: object, key = WEBHOOK_KEY) =>
+      api().post(`/api/voice/tools/${sessionId}/career-insight`).set('x-webhook-key', key).send(body);
+
+    it('answers with the reasoning engine, scrubbing fees and salaries', async () => {
+      let seenPrompt = '';
+      setMockResponder((opts) => {
+        seenPrompt = opts.prompt;
+        return '**Biotechnology** uses living cells to make medicines and better crops. Fees are about ₹3 lakh a year. Biology and chemistry help most.';
+      });
+      const res = await tool({ question: 'What does a biotechnologist do?' });
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toBe('Biotechnology uses living cells to make medicines and better crops. Biology and chemistry help most.');
+      expect(seenPrompt).toContain('Class 10 student');
+      expect(seenPrompt).toContain('What does a biotechnologist do?');
+      // Not part of the spoken transcript, but kept for the summary.
+      const stored = await ConversationMessageModel.findOne({ sessionId, source: 'bedrock_tool' }).lean();
+      expect(stored!.speaker).toBe('system');
+    });
+
+    it('rejects a wrong key and falls back gracefully when the engine fails', async () => {
+      expect((await tool({ question: 'Hi there' }, 'wrong')).status).toBe(401);
+      setMockResponder(() => {
+        throw new Error('timeout');
+      });
+      const res = await tool({ question: 'What is data science?' });
+      expect(res.status).toBe(200);
+      expect(res.body.answer).toMatch(/official websites/);
     });
   });
 
@@ -159,7 +209,7 @@ describe('request a call', () => {
       await eventHook({ ...turn, event_id: 'evt-3', text: 'I enjoy', final: false }); // interim
       off();
 
-      const stored = await ConversationMessageModel.find({ sessionId }).sort({ timestamp: 1 }).lean();
+      const stored = await ConversationMessageModel.find({ sessionId, speaker: { $ne: 'system' } }).sort({ timestamp: 1 }).lean();
       expect(stored.map((m) => [m.speaker, m.text, m.kind])).toEqual([
         ['student', 'I really enjoy biology practicals.', 'live'],
         ['assistant', 'What do you enjoy most about them?', 'live'],
