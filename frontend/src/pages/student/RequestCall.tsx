@@ -26,6 +26,8 @@ import { useStudentId } from '@/hooks/useAuth';
 import { useStudent } from '@/hooks/useStudents';
 import { useVoiceCall } from '@/hooks/useVoiceCall';
 import { voiceService } from '@/services/voiceService';
+import { sessionService } from '@/services/sessionService';
+import { ApiError } from '@/services/api';
 import { env } from '@/lib/env';
 import { firstName } from '@/utils/text';
 import type { PhoneCallResponse, RequestCallResponse } from '@/types/voice';
@@ -71,6 +73,18 @@ export default function RequestCall() {
     onSuccess: (data) => setPhoneInfo(data),
   });
   const active = mode === 'phone' ? requestPhone : request;
+  // 409 CALL_IN_PROGRESS carries the session that is still running.
+  const busySessionId =
+    active.error instanceof ApiError && active.error.code === 'CALL_IN_PROGRESS'
+      ? (active.error.details?.sessionId as string | undefined)
+      : undefined;
+  const endBusy = useMutation({
+    mutationFn: (sessionId: string) => sessionService.end(sessionId),
+    onSuccess: () => {
+      voice.reset();
+      active.mutate();
+    },
+  });
   const startOver = () => {
     setJoinInfo(null);
     setPhoneInfo(null);
@@ -222,7 +236,21 @@ export default function RequestCall() {
                 )}
               </div>
 
-              {active.isError && (
+              {active.isError && busySessionId && (
+                <div role="alert" className="mx-auto mt-5 max-w-md rounded-lg bg-amber-soft p-4 text-left text-sm text-amber-ink">
+                  <p className="font-medium">You already have a call in progress.</p>
+                  <p className="mt-0.5">You can go back to it, or end it and start a new one.</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link to={`/live/${encodeURIComponent(busySessionId)}`} className={buttonClasses('outline', 'sm', 'bg-white')}>
+                      Open that call
+                    </Link>
+                    <Button size="sm" loading={endBusy.isPending} onClick={() => endBusy.mutate(busySessionId)}>
+                      End it and start a new one
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {active.isError && !busySessionId && (
                 <div role="alert" className="mx-auto mt-5 flex max-w-md items-start gap-2 rounded-lg bg-danger-soft p-3 text-left text-sm text-danger-ink">
                   <AlertCircle className="mt-0.5 size-4 shrink-0" />
                   <div>

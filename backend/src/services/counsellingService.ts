@@ -105,6 +105,21 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
     throw Errors.forbidden('Only the student can request their own call.');
   }
   await expireStaleSessions(student.studentId);
+  // A call that was requested but never connected (not joined, code not used, tab closed) is
+  // simply replaced by the new request.
+  const abandoned = await CounsellingSessionModel.find({
+    studentId: student.studentId,
+    status: { $in: ['pending', 'initiated', 'connecting'] },
+    agentJoinedAt: { $exists: false },
+  });
+  for (const old of abandoned) {
+    old.status = 'cancelled';
+    old.endReason = 'replaced_by_new_request';
+    old.set('phoneCodeHash', undefined);
+    old.phoneCodeExpiresAt = undefined;
+    setCallStatus(old, 'ended', { reason: 'replaced_by_new_request' });
+    await old.save();
+  }
   const active = await CounsellingSessionModel.findOne({
     studentId: student.studentId,
     status: { $in: ACTIVE_SESSION_STATUSES },

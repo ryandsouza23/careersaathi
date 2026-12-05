@@ -68,11 +68,14 @@ describe('request a call', () => {
     expect(stored).toMatchObject({ status: 'initiated', roomName, provider: 'heykoala', studentId: AISHA });
   });
 
-  it('refuses a second call while one is active', async () => {
+  it('replaces a call that was requested but never joined', async () => {
     const { res, mock } = await requestCall();
-    expect(res.status).toBe(409);
-    expect(res.body.error).toMatchObject({ code: 'CALL_IN_PROGRESS', details: { sessionId } });
-    expect(mock.calls).toHaveLength(0);
+    expect(res.status).toBe(201);
+    expect(mock.calls).toHaveLength(1);
+    const old = await CounsellingSessionModel.findOne({ sessionId }).lean();
+    expect(old).toMatchObject({ status: 'cancelled', endReason: 'replaced_by_new_request' });
+    sessionId = res.body.data.sessionId;
+    roomName = res.body.data.room_name;
   });
 
   it('only lets the student request their own call', async () => {
@@ -159,6 +162,13 @@ describe('request a call', () => {
       expect(stored).toMatchObject({ status: 'in_progress', identityVerified: true, callStatus: 'connected' });
       expect(events.map((e) => e.type)).toEqual(['identity_verified', 'call_status']);
     });
+  });
+
+  it('refuses a second call once the first one is connected', async () => {
+    const { res, mock } = await requestCall();
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatchObject({ code: 'CALL_IN_PROGRESS', details: { sessionId } });
+    expect(mock.calls).toHaveLength(0);
   });
 
   describe('career_insight tool (AWS Bedrock during the call)', () => {

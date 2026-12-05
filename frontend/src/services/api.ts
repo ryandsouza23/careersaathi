@@ -5,11 +5,13 @@ import type { ApiEnvelope } from '@/types/api';
 export class ApiError extends Error {
   status: number;
   code: string;
-  constructor(message: string, status: number, code: string) {
+  details?: Record<string, unknown>;
+  constructor(message: string, status: number, code: string, details?: unknown) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    if (details && typeof details === 'object') this.details = details as Record<string, unknown>;
   }
   get isUnauthorized() {
     return this.status === 401;
@@ -112,7 +114,12 @@ async function realRequest<T>(method: Method, path: string, opts: RequestOptions
       (envelope?.message && envelope.message.length < 200 ? envelope.message : undefined) ??
       FRIENDLY[status] ??
       'Something went wrong. Please try again.';
-    throw new ApiError(message, status, envelope?.error?.code ?? `HTTP_${status}`);
+    throw new ApiError(
+      message,
+      status,
+      envelope?.error?.code ?? `HTTP_${status}`,
+      (envelope?.error as { details?: unknown } | null | undefined)?.details,
+    );
   }
 
   if (envelope && 'data' in envelope) return envelope.data as T;
