@@ -26,7 +26,9 @@ export function redactUrl(url: string | undefined) {
 export function createApp(): Express {
   const app = express();
   app.disable('x-powered-by');
-  if (env.TRUST_PROXY) app.set('trust proxy', 1);
+  // Behind a load balancer: trust one hop. Otherwise trust only proxies on this machine (e.g. the
+  // ngrok agent or a dev proxy), so client IPs for rate limits come from X-Forwarded-For correctly.
+  app.set('trust proxy', env.TRUST_PROXY ? 1 : 'loopback');
 
   app.use(
     pinoHttp({

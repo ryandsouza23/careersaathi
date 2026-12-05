@@ -29,6 +29,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
+    "jsonrepair": "^3.15.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.24.12",
     "pino": "^10.4.0",

@@ -114,3 +114,13 @@ describe('inbound phone number setup', () => {
     });
   });
 });
+
+describe('model output repair', () => {
+  it('repairs a reply that was cut off mid-array', () => {
+    const cut = '{"summary":{"sessionSummary":"Talked about design","topicsDiscussed":["Design","Mus';
+    expect(extractJson(cut)).toMatchObject({ summary: { sessionSummary: 'Talked about design', topicsDiscussed: ['Design', 'Mus'] } });
+  });
+  it('repairs a missing comma between array items', () => {
+    expect(extractJson('{"a":["x" "y"]}')).toEqual({ a: ['x', 'y'] });
+  });
+});

@@ -30,6 +30,7 @@ import { ActivityIndicator } from '@/components/session/ActivityIndicator';
 import { LiveTranscript } from '@/components/transcript/LiveTranscript';
 import { AcademicHighlights } from '@/components/profile/AcademicRecordsTable';
 import { useLiveSession } from '@/hooks/useLiveSession';
+import { sessionService } from '@/services/sessionService';
 import { useVoiceCall } from '@/hooks/useVoiceCall';
 import { useAcademicRecords, useStudent, useStudentInterests } from '@/hooks/useStudents';
 import { useAuth } from '@/hooks/useAuth';
@@ -118,6 +119,24 @@ export default function LiveSession() {
 
   const isLive = ACTIVE.includes(display);
   const isOver = display === 'ended' || display === 'summary_ready' || display === 'failed';
+
+  // Post-call summary state from the backend (polled): lets the screen stop waiting when it failed.
+  const pipeline = meta.data?.pipelineStatus;
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
+  const retrySummary = async () => {
+    setRetrying(true);
+    setRetryError(null);
+    try {
+      await sessionService.regenerateSummary(sessionId);
+      navigate(`/student/sessions/${encodeURIComponent(sessionId)}`);
+    } catch (e) {
+      setRetryError((e as Error)?.message || 'Still not ready. Please try again in a minute.');
+    } finally {
+      setRetrying(false);
+      void meta.refetch();
+    }
+  };
 
   const startIso = state.connectedAt ?? meta.data?.startedAt;
   const endIso = state.endedAt ?? meta.data?.endedAt;
@@ -324,6 +343,29 @@ export default function LiveSession() {
                     Try again
                   </Link>
                 </>
+              ) : pipeline === 'failed' && !retrying ? (
+                <>
+                  <AlertTriangle className="size-7 text-amber-300" />
+                  <p className="mt-3 text-lg font-semibold text-white">Summary not ready</p>
+                  <p className="mt-1 text-sm text-navy-100/80">
+                    Your conversation is saved, but we couldn't create the summary just now.
+                  </p>
+                  <Button className="mt-4 w-full bg-teal-500 hover:bg-teal-600" onClick={retrySummary}>
+                    <RefreshCw /> Try again
+                  </Button>
+                  {retryError && <p className="mt-2 text-sm text-amber-200">{retryError}</p>}
+                </>
+              ) : pipeline === 'skipped_no_transcript' ? (
+                <>
+                  <AlertTriangle className="size-7 text-amber-300" />
+                  <p className="mt-3 text-lg font-semibold text-white">No summary for this call</p>
+                  <p className="mt-1 text-sm text-navy-100/80">
+                    No conversation was recorded, so there is nothing to summarise.
+                  </p>
+                  <Link to="/student/request-call" onClick={() => voice.reset()} className={buttonClasses('primary', 'md', 'mt-4 w-full bg-teal-500')}>
+                    Start a new call
+                  </Link>
+                </>
               ) : (
                 <>
                   <Loader2 className="size-7 animate-spin text-teal-300" />
@@ -352,7 +394,7 @@ export default function LiveSession() {
               {voiceHere && (
                 <div className="flex justify-between gap-3">
                   <dt className="text-ink-muted">Agent</dt>
-                  <dd className="font-medium">{voice.agentPresent ? 'In the call' : voice.isMock ? 'Mock' : 'Not joined yet'}</dd>
+                  <dd className="font-medium">{voice.agentPresent ? 'In the call' : voice.isMock ? 'Mock' : isOver ? 'Left the call' : 'Not joined yet'}</dd>
                 </div>
               )}
               <div className="flex justify-between gap-3"><dt className="text-ink-muted">Session ID</dt><dd className="truncate font-mono text-xs">{sessionId}</dd></div>

@@ -47,14 +47,25 @@ export async function answerCareerQuestion(sessionId: string, question: string) 
     .join(' ');
 
   const started = Date.now();
-  try {
-    const result = await generate({
+  const ask = (timeoutMs: number) =>
+    generate({
       system: SYSTEM,
       prompt: `About the student (student-stated, may be incomplete): ${about || 'not known'}\n\nQuestion: ${question}`,
-      maxTokens: 350,
+      // Room for the model's own thinking plus a short answer (the prompt keeps the answer brief).
+      maxTokens: 1200,
       temperature: 0.3,
-      timeoutMs: LIVE_TIMEOUT_MS,
+      timeoutMs,
     });
+  try {
+    let result;
+    try {
+      result = await ask(LIVE_TIMEOUT_MS);
+    } catch (err) {
+      // One quick retry if there is still time (empty replies are usually transient).
+      const left = LIVE_TIMEOUT_MS - (Date.now() - started);
+      if (left < 4000) throw err;
+      result = await ask(left);
+    }
     const answer = scrubSentences(result.text.replace(/[*#_`>-]+/g, ' ').replace(/\s+/g, ' ').trim());
     logger.info({ sessionId, ms: Date.now() - started, provider: result.provider, servedBy: result.servedBy }, 'career_insight answered');
     // Kept for the post-call summary (never shown as a spoken turn).

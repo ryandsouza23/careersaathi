@@ -164,7 +164,7 @@ export async function analyseConversation(
   const { data, meta } = await generateJson({
     system: POST_CALL_SYSTEM_PROMPT,
     prompt: buildPostCallPrompt(studentName, transcript, existingMemory),
-    maxTokens: 3000,
+    maxTokens: 8000,
     temperature: 0.2,
   });
   const parsed = postCallAnalysisSchema.parse(data);

@@ -88,6 +88,7 @@ ${formatSafetyRules()}
 
 Official bodies you may name as sources: ${OFFICIAL_SOURCE_HINTS.join('; ')}.
 
+Keep every list short (at most 6 items, each one sentence). Do not think out loud.
 Reply with ONE JSON object and nothing else, in exactly this shape:
 {
   "summary": {
