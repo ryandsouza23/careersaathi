@@ -5,7 +5,6 @@ import {
   BookOpenCheck,
   CalendarClock,
   Compass,
-  Heart,
   Lightbulb,
   Pencil,
   Phone,
@@ -61,16 +60,6 @@ export default function StudentDashboard() {
             Your personal guidance space. Talk through your interests whenever you're ready — CareerSaathi helps you explore,
             you decide.
           </p>
-          {hobbies.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2" aria-label="Your interests">
-              {hobbies.map((h) => (
-                <span key={h} className="inline-flex h-11 items-center gap-2 rounded-full bg-white pr-4 pl-1.5 text-sm font-medium ring-1 ring-line">
-                  <span className="grid size-8 place-items-center rounded-full bg-mint-100 text-teal-700"><Heart className="size-3.5" /></span>
-                  {h}
-                </span>
-              ))}
-            </div>
-          )}
         </section>
 
         {/* Request a call */}

@@ -1,4 +1,6 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
+import { homePathFor } from '@/app/guards';
 import type { NavItem } from './nav';
 import { cn } from '@/lib/cn';
 
@@ -37,6 +39,7 @@ export function SidebarNav({ items, onNavigate }: { items: NavItem[]; onNavigate
 export function AppSidebar({ items }: { items: NavItem[] }) {
   const main = items.filter((i) => !i.to.endsWith('/settings'));
   const settings = items.find((i) => i.to.endsWith('/settings'));
+  const { user } = useAuth();
   const RailLink = ({ item }: { item: NavItem }) => (
     <NavLink
       to={item.to}
@@ -60,10 +63,12 @@ export function AppSidebar({ items }: { items: NavItem[] }) {
   );
   return (
     <aside className="sticky top-4 hidden h-[calc(100dvh-2rem)] w-[84px] shrink-0 flex-col items-center rounded-[32px] bg-mint-100/70 py-6 lg:flex">
-      <svg viewBox="0 0 32 32" className="size-9" aria-label="CareerSaathi">
+      <Link to={homePathFor(user?.role)} aria-label="CareerSaathi home" className="rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
+      <svg viewBox="0 0 32 32" className="size-9" aria-hidden>
         <rect width="32" height="32" rx="9" fill="#14283F" />
         <path d="M9 19.5c2.5 3 11.5 3 14 0M11 12.5h.01M21 12.5h.01" stroke="#5FD3C6" strokeWidth="2.6" strokeLinecap="round" fill="none" />
       </svg>
+      </Link>
       <nav aria-label="Main" className="my-auto flex flex-col gap-4">
         {main.map((item) => (
           <RailLink key={item.to} item={item} />

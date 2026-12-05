@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Settings, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { homePathFor } from '@/app/guards';
 import { Avatar } from '@/components/ui/misc';
 import { Logo } from './Logo';
 import { SidebarNav } from './AppSidebar';
@@ -60,7 +61,7 @@ export function Topbar({
         >
           <Menu className="size-5" />
         </button>
-        <Logo className="lg:hidden" />
+        <Logo className="lg:hidden" to={homePathFor(user?.role)} />
         <div className="hidden items-center gap-2 lg:flex">
           <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-teal-800 uppercase ring-1 ring-line">
             {portalLabel}
@@ -115,7 +116,7 @@ export function Topbar({
           <div className="absolute inset-0 bg-navy-950/40" onClick={() => setDrawer(false)} />
           <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col rounded-r-[28px] bg-white px-3 py-5 shadow-pop animate-fade-up">
             <div className="mb-6 flex items-center justify-between px-3">
-              <Logo />
+              <Logo to={homePathFor(user?.role)} onClick={() => setDrawer(false)} />
               <button
                 type="button"
                 onClick={() => setDrawer(false)}

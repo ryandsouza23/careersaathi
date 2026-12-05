@@ -1,8 +1,20 @@
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/cn';
 
-export function Logo({ className, light }: { className?: string; light?: boolean }) {
-  return (
-    <div className={cn('flex items-center gap-2.5', className)}>
+/** CareerSaathi mark + name. Pass `to` to make it a link (e.g. back to the user's home page). */
+export function Logo({
+  className,
+  light,
+  to,
+  onClick,
+}: {
+  className?: string;
+  light?: boolean;
+  to?: string;
+  onClick?: () => void;
+}) {
+  const content = (
+    <>
       <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
         <rect width="32" height="32" rx="8" fill={light ? '#ffffff' : '#14283F'} />
         <path
@@ -16,6 +28,19 @@ export function Logo({ className, light }: { className?: string; light?: boolean
       <span className={cn('text-[17px] font-semibold tracking-tight', light ? 'text-white' : 'text-ink')}>
         Career<span className={light ? 'text-teal-300' : 'text-teal-600'}>Saathi</span>
       </span>
-    </div>
+    </>
+  );
+  const classes = cn('flex items-center gap-2.5', className);
+  return to ? (
+    <Link
+      to={to}
+      onClick={onClick}
+      aria-label="CareerSaathi home"
+      className={cn(classes, 'rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600')}
+    >
+      {content}
+    </Link>
+  ) : (
+    <div className={classes}>{content}</div>
   );
 }
