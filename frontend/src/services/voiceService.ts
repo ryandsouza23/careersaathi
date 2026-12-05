@@ -49,6 +49,7 @@ const EVENT_TYPES = new Set([
   'profile_updated',
   'memory_saved',
   'summary_generated',
+  'safety_notice',
   'error',
 ]);
 

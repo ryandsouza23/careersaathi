@@ -40,6 +40,8 @@ export interface VoiceSessionState extends SessionMeta {
   room_name?: string;
   /** Post-call summary pipeline state. */
   pipelineStatus?: 'not_started' | 'running' | 'completed' | 'failed' | 'skipped_no_transcript';
+  /** The student showed distress in this call: show where to get help (student only). */
+  wellbeingSupport?: boolean;
   liveVoiceModel?: string;
 }
 
@@ -65,6 +67,7 @@ export type LiveEventType =
   | 'profile_updated'
   | 'memory_saved'
   | 'summary_generated'
+  | 'safety_notice'
   | 'error';
 
 export interface LiveEvent<P = Record<string, unknown>> {

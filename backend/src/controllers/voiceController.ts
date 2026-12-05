@@ -57,8 +57,9 @@ export async function callEvents(req: Request, res: Response) {
 }
 
 export async function voiceSession(req: Request, res: Response) {
-  const session = await loadAccessibleSession(requireAuth(req), String(req.params.sessionId));
-  return sendSuccess(res, counselling.serializeVoiceState(session), 'Session status');
+  const auth = requireAuth(req);
+  const session = await loadAccessibleSession(auth, String(req.params.sessionId));
+  return sendSuccess(res, counselling.serializeVoiceState(session, { forStudent: auth.role === 'student' }), 'Session status');
 }
 
 /**

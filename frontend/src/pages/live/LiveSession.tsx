@@ -32,6 +32,7 @@ import { LiveTranscript } from '@/components/transcript/LiveTranscript';
 import { AcademicHighlights } from '@/components/profile/AcademicRecordsTable';
 import { useLiveSession } from '@/hooks/useLiveSession';
 import { sessionService } from '@/services/sessionService';
+import { SupportCard } from '@/components/safety/SupportCard';
 import { useVoiceCall } from '@/hooks/useVoiceCall';
 import { useAcademicRecords, useStudent, useStudentInterests } from '@/hooks/useStudents';
 import { useAuth } from '@/hooks/useAuth';
@@ -343,6 +344,7 @@ export default function LiveSession() {
 
         {/* Right — session intelligence */}
         <aside className="order-2 space-y-4 lg:order-3 lg:overflow-y-auto" aria-label="Session details">
+          {(state.wellbeingSupport || meta.data?.wellbeingSupport) && <SupportCard />}
           {isOver && (
             <section className="rounded-3xl bg-navy-900 p-5 text-white">
               {display === 'summary_ready' ? (

@@ -61,9 +61,11 @@ export function serializeSession(s: Record<string, any>) {
 }
 
 /** shared/types/voice.ts → VoiceSessionState */
-export function serializeVoiceState(s: CounsellingSessionDoc) {
+export function serializeVoiceState(s: CounsellingSessionDoc, opts: { forStudent?: boolean } = {}) {
   return {
     ...serializeSession(s),
+    // Only the student sees that support was offered.
+    wellbeingSupport: opts.forStudent ? !!s.wellbeingSupport : undefined,
     callStatus: s.callStatus,
     room_name: s.roomName ?? undefined,
     pipelineStatus: s.pipelineStatus,

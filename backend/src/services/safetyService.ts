@@ -3,6 +3,7 @@ import {
   CONCERN_CATEGORIES,
   HELPLINES,
   MISUSE_CATEGORIES,
+  WELLBEING_NOTICE,
   WELLBEING_CATEGORIES,
   type ConcernCategory,
 } from '../agents/guardrails';
@@ -10,6 +11,7 @@ import { moderate } from '../agents/moderation';
 import { CounsellingSessionModel, SafetyEventModel, type CounsellingSessionDoc } from '../models';
 import { AppError, Errors } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
+import { emitSessionEvent } from '../sockets/sessionSocket';
 import type { AuthContext } from './authService';
 
 type Severity = 'low' | 'medium' | 'high';
@@ -44,6 +46,11 @@ export async function recordSafetyEvent(input: RecordInput, session?: Pick<Couns
     note: input.note?.slice(0, 300),
     agentSlip: !!input.agentSlip,
   });
+  // Distress, self-harm or abuse: show the student where to get help, on screen, right away.
+  if (doc.sessionId && WELLBEING_CATEGORIES.includes(doc.category as ConcernCategory)) {
+    await CounsellingSessionModel.updateOne({ sessionId: doc.sessionId }, { wellbeingSupport: true });
+    emitSessionEvent(doc.sessionId, 'safety_notice', { ...WELLBEING_NOTICE });
+  }
   const level = doc.severity === 'high' ? 'warn' : 'info';
   logger[level]({ sessionId: doc.sessionId, category: doc.category, severity: doc.severity, source: doc.source }, 'Safety event recorded');
   return doc;

@@ -71,6 +71,8 @@ const counsellingSessionSchema = new Schema(
     transcriptFetchAttempts: { type: Number, default: 0 },
     /** Which model the voice agent was configured with (for honest reporting). */
     liveModel: { provider: String, model: String },
+    /** The student showed distress in this call: their screen shows where to get help. Student-only. */
+    wellbeingSupport: { type: Boolean, default: false },
     pipelineStatus: {
       type: String,
       enum: ['not_started', 'running', 'completed', 'failed', 'skipped_no_transcript'],

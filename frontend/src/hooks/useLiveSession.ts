@@ -46,6 +46,8 @@ export interface LiveState {
   profileUpdates: LiveNote[];
   memories: LiveNote[];
   summaryReady: boolean;
+  /** A safety_notice arrived: show the help card. */
+  wellbeingSupport: boolean;
   errors: LiveNote[];
   connectedAt?: string;
   endedAt?: string;
@@ -61,6 +63,7 @@ const initial: LiveState = {
   profileUpdates: [],
   memories: [],
   summaryReady: false,
+  wellbeingSupport: false,
   errors: [],
   transcriptKind: null,
 };
@@ -183,6 +186,8 @@ function reducer(state: LiveState, action: Action): LiveState {
           if (!p.text) return s;
           return { ...s, memories: [...s.memories, { key, text: p.text, source: p.source, type: p.type, confidence: p.confidence, timestamp: ev.timestamp }] };
         }
+        case 'safety_notice':
+          return { ...s, wellbeingSupport: true };
         case 'summary_generated':
           return { ...s, summaryReady: true, callStatus: 'summary_ready', endedAt: s.endedAt ?? ev.timestamp };
         case 'error': {

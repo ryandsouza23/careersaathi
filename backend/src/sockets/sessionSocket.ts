@@ -17,6 +17,7 @@ export type LiveEventType =
   | 'profile_updated'
   | 'memory_saved'
   | 'summary_generated'
+  | 'safety_notice'
   | 'error';
 
 export interface LiveEvent {

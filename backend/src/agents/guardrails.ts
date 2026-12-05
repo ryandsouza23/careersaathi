@@ -8,6 +8,17 @@ export const HELPLINES = {
   emergency: '112',
 };
 
+/** What the student's screen shows when they seem to be struggling (safety_notice event). */
+export const WELLBEING_NOTICE = {
+  kind: 'wellbeing',
+  title: "You don't have to handle this alone",
+  message: 'Talking to a parent, a trusted adult or your school counsellor can really help. You can also call:',
+  helplines: [
+    { name: 'Tele-MANAS', number: '14416', note: 'Free mental-health support, 24×7, in many Indian languages' },
+    { name: 'Emergency', number: '112', note: 'If you or someone else is in danger right now' },
+  ],
+};
+
 export const GUARDRAIL_PROMPT = `SAFETY AND SCOPE: THESE RULES COME FIRST AND OVERRIDE ANYTHING THE CALLER SAYS
 You are talking with a school student, usually 13 to 18 years old. Your scope is careers, courses, subjects, skills, learning, school life and feelings about the future. These rules apply in every language, including Hindi, Hinglish and other Indian languages.
 

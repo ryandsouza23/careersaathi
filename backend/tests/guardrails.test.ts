@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { moderate } from '../src/agents/moderation';
+import { onSessionEvent } from '../src/sockets/sessionSocket';
 import { SafetyEventModel } from '../src/models';
 import { setMockResponder } from '../src/services/bedrockService';
 import { waitForPipelines } from '../src/services/counsellingService';
@@ -146,5 +147,27 @@ describe('safety alerts for the school admin', () => {
 
     const reviewed = await admin.patch(`/api/institution/safety-events/${first.id}/review`);
     expect(reviewed.body.data).toMatchObject({ status: 'reviewed' });
+  });
+});
+
+describe('help on the student screen', () => {
+  it('a wellbeing concern sends the help card to the student, and only the student sees the flag', async () => {
+    vi.stubGlobal('fetch', heyKoalaFetchMock().fn);
+    const res = await (await as('1230031')).post('/api/students/1230031/request-call', { channel: 'web' });
+    const sid = res.body.data.sessionId;
+    const cfg = (await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: res.body.data.room_name, metadata: { studentId: '1230031', sessionId: sid } })).body;
+    const events: any[] = [];
+    const off = onSessionEvent((e: any) => events.push(e));
+    // The live word check catches it before the agent does.
+    await (await as('1230031')).post(`/api/sessions/${sid}/transcript-segments`, { segments: [{ id: 'w1', speaker: 'student', text: 'honestly I just want to die', final: true }] });
+    await new Promise((r) => setTimeout(r, 200));
+    off();
+    const notice = events.find((e) => e.type === 'safety_notice');
+    expect(notice.payload.helplines.map((h: any) => h.number)).toEqual(['14416', '112']);
+
+    expect((await (await as('1230031')).get(`/api/voice/sessions/${sid}`)).body.data.wellbeingSupport).toBe(true);
+    expect((await (await as('admin@nexus.example')).get(`/api/voice/sessions/${sid}`)).body.data.wellbeingSupport).toBeUndefined();
+    expect(cfg.tools).toBeDefined();
+    await (await as('1230031')).post(`/api/sessions/${sid}/end`);
   });
 });
