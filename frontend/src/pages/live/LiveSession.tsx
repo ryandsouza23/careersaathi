@@ -133,7 +133,12 @@ export default function LiveSession() {
       await sessionService.regenerateSummary(sessionId);
       navigate(`/student/sessions/${encodeURIComponent(sessionId)}`);
     } catch (e) {
-      setRetryError((e as Error)?.message || 'Still not ready. Please try again in a minute.');
+      const notReady = e instanceof Error && /not ready/i.test(e.message);
+      setRetryError(
+        notReady && isPhone
+          ? 'Still fetching the conversation from your phone call. Please check again in a minute.'
+          : (e as Error)?.message || 'Still not ready. Please try again in a minute.',
+      );
     } finally {
       setRetrying(false);
       void meta.refetch();
@@ -374,9 +379,21 @@ export default function LiveSession() {
                   <AlertTriangle className="size-7 text-amber-300" />
                   <p className="mt-3 text-lg font-semibold text-white">No summary for this call</p>
                   <p className="mt-1 text-sm text-navy-100/80">
-                    No conversation was recorded, so there is nothing to summarise.
+                    {isPhone
+                      ? "We couldn't get the conversation from your phone call yet."
+                      : 'No conversation was recorded, so there is nothing to summarise.'}
                   </p>
-                  <Link to="/student/request-call" onClick={() => voice.reset()} className={buttonClasses('primary', 'md', 'mt-4 w-full bg-teal-500')}>
+                  {isPhone && (
+                    <Button className="mt-4 w-full bg-teal-500 hover:bg-teal-600" onClick={retrySummary} loading={retrying}>
+                      <RefreshCw /> Check for the conversation again
+                    </Button>
+                  )}
+                  {isPhone && retryError && <p className="mt-2 text-sm text-amber-200">{retryError}</p>}
+                  <Link
+                    to="/student/request-call"
+                    onClick={() => voice.reset()}
+                    className={buttonClasses(isPhone ? 'outline' : 'primary', 'md', cn('mt-3 w-full', isPhone ? 'bg-transparent text-white ring-white/30' : 'bg-teal-500'))}
+                  >
                     Start a new call
                   </Link>
                 </>
