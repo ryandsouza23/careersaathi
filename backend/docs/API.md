@@ -450,3 +450,19 @@ Booking again replaces the earlier booking. A `profile_updated` event (`field: "
 
 `FOLLOWUP_AUTO_CALL` (off) is reserved for ringing the student at the booked time once Hey Koala's outbound
 `POST /call` is wired; today the reminder is the dashboard card.
+
+## Guardrails and safety alerts
+
+- The agent's instructions start with SAFETY AND SCOPE rules (off-topic redirects; refusals for weapons, drugs,
+  self-harm, hacking/cheating, sexual content and hate; cursing → reminder, final warning, goodbye; jailbreak
+  resistance; distress → support with Tele-MANAS 14416 and 112), with English and Hinglish examples.
+- Tool `report_concern` (`POST /api/voice/tools/:sessionId/report-concern`, header `x-webhook-key`,
+  body `{ category, severity?, note? }`) → `{ recorded, action: "support" | "redirect" | "final_warning" | "end_call", guidance }`.
+  Misuse escalates per call: 1st redirect, 2nd final warning, 3rd end the call.
+- Student turns get a word-and-phrase check (English, Hinglish, Devanagari); the post-call analysis adds a safety
+  review, flags AI slips, and keeps harmful content out of memory and the profile.
+- `GET /api/institution/safety-events?status=open|reviewed` (school admin only) → `{ open, openHigh, items }` with
+  student, class, category, severity, source, short note and time. No transcript text.
+  `PATCH /api/institution/safety-events/:id/review` marks one reviewed.
+- `npm run eval:guardrails` runs 30 attack and legitimate-career cases against the agent's instructions on the
+  reasoning engine and prints a pass rate.

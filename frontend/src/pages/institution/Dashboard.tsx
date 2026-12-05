@@ -12,6 +12,7 @@ import { EmptyState, ErrorState } from '@/components/shared/States';
 import { useInstitutionDashboard } from '@/hooks/useStudents';
 import { useAuth } from '@/hooks/useAuth';
 import { TeacherSharesCard } from '@/components/sharing/Sharing';
+import { SafetyAlertsCard } from '@/components/safety/SafetyAlertsCard';
 
 export default function InstitutionDashboard() {
   const { user } = useAuth();
@@ -60,6 +61,8 @@ export default function InstitutionDashboard() {
               </>
             )}
           </div>
+
+          {user?.role === 'institution_admin' && <SafetyAlertsCard />}
 
           {user?.role === 'instructor' && <TeacherSharesCard />}
 
