@@ -156,6 +156,7 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
     provider: isMock ? 'mock' : 'heykoala',
     channel,
     direction: channel === 'phone' ? 'inbound' : undefined,
+    studentLanguage: student.preferredLanguage ?? 'English',
     status: 'pending',
     callStatus: 'initializing',
     requestedAt: new Date(),

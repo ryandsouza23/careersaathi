@@ -234,3 +234,36 @@ describe('backstop: the backend ends abusive web calls itself', () => {
     expect((await (await as(student)).post(`/api/students/${student}/request-call`, { channel: 'web' })).body.error.code).toBe('CALL_COOLDOWN');
   });
 });
+
+describe('language guardrail', () => {
+  it('allows genuine switches, at most 3 languages, no foreign languages or switching games', async () => {
+    vi.stubGlobal('fetch', heyKoalaFetchMock().fn);
+    const student = '1230042';
+    const res = await (await as(student)).post(`/api/students/${student}/request-call`, { channel: 'web' });
+    const sid = res.body.data.sessionId;
+    const cfg = (await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: res.body.data.room_name, metadata: { studentId: student, sessionId: sid } })).body;
+    expect(cfg.system_prompt).toContain('You are not a translator or a language teacher');
+    const path = new URL(cfg.tools.find((t: any) => t.name === 'switch_language').url).pathname;
+    const sw = async (language: string) => (await api().post(path).set('x-webhook-key', WEBHOOK_KEY).send({ language, reason: 'more_comfortable' })).body;
+
+    expect(await sw('French')).toMatchObject({ allowed: false, reason: 'unsupported_language', current_language: 'English' });
+    const events: any[] = [];
+    const off = onSessionEvent((e) => events.push(e));
+    expect(await sw('Hindi')).toMatchObject({ allowed: true, current_language: 'Hindi', languages_used: ['English', 'Hindi'] });
+    off();
+    expect(events.find((e) => e.type === 'call_status')?.payload.language).toBe('Hindi');
+    expect(await sw('தமிழ்')).toMatchObject({ allowed: true, current_language: 'Tamil' });
+    const fourth = await sw('Telugu');
+    expect(fourth).toMatchObject({ allowed: false, reason: 'too_many_languages', current_language: 'Tamil' });
+    expect(fourth.guidance).toMatch(/up to 3 languages/);
+    // Going back to a language already used is fine, until it turns into a game.
+    expect(await sw('English')).toMatchObject({ allowed: true });
+    expect(await sw('Hindi')).toMatchObject({ allowed: true });
+    expect(await sw('Tamil')).toMatchObject({ allowed: false, reason: 'too_many_switches', current_language: 'Hindi' });
+    // A quiet note for the school after repeated attempts; never a strike towards ending the call.
+    const note = await SafetyEventModel.findOne({ sessionId: sid, note: /language/ }).lean();
+    expect(note).toMatchObject({ category: 'other', severity: 'low' });
+    expect((await CounsellingSessionModel.findOne({ sessionId: sid }).lean())!.status).toBe('in_progress');
+    await (await as(student)).post(`/api/sessions/${sid}/end`);
+  });
+});

@@ -148,6 +148,23 @@ export function buildReportConcernTool(ref: string): AgentTool {
   };
 }
 
+/** Tool the agent must call before changing language (language guardrail). */
+export function buildSwitchLanguageTool(ref: string): AgentTool {
+  return {
+    name: 'switch_language',
+    description:
+      'Call BEFORE speaking in a different language. Only when the student genuinely asks to talk in another language ' +
+      'because they are more comfortable or did not understand. Returns allowed true/false and exactly what to do. Never use it to translate.',
+    method: 'POST',
+    url: toolUrl(ref, 'switch-language'),
+    headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
+    parameters: [
+      { name: 'language', type: 'string', description: 'The language the student asked for, in English, e.g. "Hindi".', required: true, location: 'body' },
+      { name: 'reason', type: 'string', description: 'Why they asked.', enum: ['more_comfortable', 'did_not_understand', 'other'], location: 'body' },
+    ],
+  };
+}
+
 /** Tool the agent calls to book a follow-up conversation the student agreed to. */
 export function buildScheduleFollowUpTool(ref: string): AgentTool {
   return {
@@ -222,7 +239,7 @@ function sharedSettings() {
  * student's context (in the tool result) and start counselling.
  */
 export function buildPhoneGateConfig(attemptId: string): AgentConfig {
-  const tools = [buildVerifyCodeTool(attemptId), buildReportConcernTool(attemptId)];
+  const tools = [buildVerifyCodeTool(attemptId), buildReportConcernTool(attemptId), buildSwitchLanguageTool(attemptId)];
   if (heyKoalaConfig.bedrockTool) tools.push(buildCareerInsightTool(attemptId));
   if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(attemptId));
   return {
@@ -239,7 +256,7 @@ export function buildPhoneGateConfig(attemptId: string): AgentConfig {
 export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
   const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
   if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(sessionId));
-  tools.push(buildReportConcernTool(sessionId));
+  tools.push(buildReportConcernTool(sessionId), buildSwitchLanguageTool(sessionId));
   return {
     ...(sharedSettings() as AgentConfig),
     system_prompt: buildSystemPrompt(context.text, { careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),

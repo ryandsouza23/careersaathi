@@ -104,6 +104,8 @@ const schema = z.object({
   SAFETY_MISUSE_COOLDOWN_MINUTES: z.coerce.number().int().min(0).max(1440).default(30),
   /** Abusive or harmful lines (live word check) after which the backend ends a web call itself. 0 = off. */
   SAFETY_MAX_STRIKES: z.coerce.number().int().min(0).max(20).default(4),
+  /** Different languages allowed in one call (English + Indian languages). */
+  SESSION_MAX_LANGUAGES: z.coerce.number().int().min(1).max(5).default(3),
   /** Seconds the agent gets to say goodbye before the backend ends the call. */
   SAFETY_END_CALL_DELAY_SECONDS: z.coerce.number().min(0).max(30).default(6),
 

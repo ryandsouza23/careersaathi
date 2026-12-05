@@ -60,4 +60,10 @@ voiceRoutes.post(
   }),
   voice.reportConcernTool,
 );
+voiceRoutes.post(
+  '/voice/tools/:sessionId/switch-language',
+  webhookLimiter,
+  validateRequest({ params: sessionIdParam, body: z.object({ language: z.string().max(60), reason: z.string().max(40).optional() }).passthrough() }),
+  voice.switchLanguageTool,
+);
 voiceRoutes.get('/voice/sessions/:sessionId', authenticate, validateRequest({ params: sessionIdParam }), voice.voiceSession);

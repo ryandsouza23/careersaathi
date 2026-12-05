@@ -7,6 +7,7 @@ import { answerCareerQuestion } from '../services/careerInsightService';
 import { sessionIdForToolRef, verifyPhoneCode } from '../services/phoneVerificationService';
 import { bookFollowUpFromCall } from '../services/followUpService';
 import { agentReportConcern } from '../services/safetyService';
+import { requestLanguageSwitch } from '../services/languageService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
@@ -74,6 +75,14 @@ export async function careerInsightTool(req: Request, res: Response) {
   }
   const result = await answerCareerQuestion(sessionId, req.body.question);
   return res.status(200).json(result);
+}
+
+/** The agent's switch_language tool (language guardrail). */
+export async function switchLanguageTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const sessionId = await sessionIdForToolRef(String(req.params.sessionId));
+  if (!sessionId) return res.status(200).json({ allowed: false, guidance: 'First ask for the six-digit code and check it with verify_code.' });
+  return res.status(200).json(await requestLanguageSwitch(sessionId, req.body ?? {}));
 }
 
 /** The agent's report_concern tool (guardrails). */
