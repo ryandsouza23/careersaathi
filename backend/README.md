@@ -47,7 +47,7 @@ All names are in [.env.example](.env.example); only placeholders are committed.
 | `HEYKOALA_API_KEY` | for calls | sent as `X-API-Key`; never leaves the server |
 | `HEYKOALA_BASE_URL` | for calls | exact base URL from the Hey Koala guide/event credentials; the code calls `{base}/webCall` |
 | `HEYKOALA_WEBHOOK_SECRET` | prod | random secret appended as `?key=` to both webhook URLs |
-| `HEYKOALA_LIVEKIT_URL` | | LiveKit URL returned to the browser if the webCall response has none |
+| `HEYKOALA_LIVEKIT_URL` | for calls | LiveKit server URL for the browser; the guide's webCall response does not document one |
 | `HEYKOALA_LLM_PROVIDER` / `HEYKOALA_LLM_MODEL` / `HEYKOALA_LLM_TEMPERATURE` | see below | `llm_config` for the live agent |
 | `HEYKOALA_NOISE_CANCELLATION[_PROVIDER/_LEVEL]` | | optional fields documented in the guide |
 | `HEYKOALA_MAX_CALL_DURATION` / `HEYKOALA_MAX_SILENCE_SECONDS` | | default 480 / 60 |
@@ -71,6 +71,7 @@ institution code `123`:
 |---|---|
 | `admin@nexus.example` | institution admin (Meera Nair) |
 | `instructor@nexus.example` | instructor limited to classes 11–12 (Ravi Iyer) |
+| `teacher@nexus.example` | class teacher for class 10 (Kavita Rao), can request Aisha's records |
 | `1230024` | student Aisha Sharma (class 10; Biology 88, Mathematics 79, English 91) |
 | `1230031` | student Rahul Menon |
 
@@ -118,7 +119,8 @@ tests/          vitest + supertest + mongodb-memory-server
 
 | Path | Model |
 |---|---|
-| Live voice replies | whatever `llm_config` names: `HEYKOALA_LLM_PROVIDER` / `HEYKOALA_LLM_MODEL`. **If unset, Hey Koala's default LLM is used, which is not Bedrock**; the server logs a warning and `/api/health` reports it. |
+| Live voice replies | Hey Koala's `llm_config` (`inference` / `openai/gpt-5.4-mini` by default; the guide offers no Bedrock model). |
+| Live career questions during the call | **AWS Bedrock**, through the agent's `career_insight` tool: Hey Koala calls `POST /api/voice/tools/:sessionId/career-insight`, which answers with the reasoning engine below in under 12 s. |
 | Post-call summary, memory, recommendations | `AI_PROVIDER`: OpenRouter pinned to `amazon-bedrock` with `allow_fallbacks: false`, or Bedrock Converse directly. `npm run check:bedrock` prints the upstream that actually served the request. |
 
 `GET /api/health` shows both (`liveVoiceModel`, `reasoningEngine`), and each summary records `generatedBy`.
@@ -149,8 +151,9 @@ Read these before the demo:
    If none arrive, the frontend can relay LiveKit transcription segments to `POST /api/sessions/:id/transcript-segments`
    (they still originate from the provider's agent; the browser only forwards them). With neither, the live screen
    shows status only and no summary is generated.
-4. **Provider call ID and recording.** `webCall` documents only `token`, `room_name` and `agent_name`. A call ID or
-   recording URL is stored only if the provider actually sends one.
+4. **Provider call ID, recording and LiveKit URL.** `webCall` documents only `token`, `room_name` and `agent_name`.
+   The guide says `room_name` can be used to fetch the recording later, but that endpoint is not in the guide. The
+   LiveKit server URL is not in the response either, so it must be configured (`HEYKOALA_LIVEKIT_URL`).
 5. **LLM identifiers.** The provider/model names Hey Koala accepts for a Bedrock-backed route must come from the
    event setup. Until they are confirmed and set, the live agent is **not** on Bedrock (Bedrock still powers post-call
    analysis).
@@ -178,3 +181,25 @@ duplicates, one-time password); questionnaire persistence and aliases; academic 
 `webCall` request; agent-config webhook validation and context; transcript de-duplication; call end → summary, memory
 and recommendations; no-transcript handling; post-call transcripts; provider failure; LiveKit segment relay; memory
 corrections; WebSocket auth and close codes; event normalisation and output scrubbing.
+
+## Hey Koala integration (organiser guide)
+
+- `POST https://worker.heykoala.ai/webCall` with `X-API-Key`, `participant_name`, `participant_identity`,
+  `webhook_url`, `metadata` and the three noise-cancellation fields (`true` / `krisp_viva` / `75`).
+- The agent-config webhook returns `model_type: "standard"`, `system_prompt`, `first_message`,
+  `uninterruptible_greeting`, `stt_config` (Sarvam `saaras:v3`, `en-IN`, or `unknown` for non-English students),
+  `llm_config`, `tts_config` (Sarvam `bulbul:v3`), the guide's default `vad_config`, `tools` (`career_insight`)
+  and `call_event_webhook` with `room_started`, `room_finished`, `participant_joined`, `participant_left`.
+  Refusals are `{"allow": false}`.
+- The browser joins with `@heykoalaai/client`, which needs only the token. Its `transcript` events are relayed to
+  `POST /api/sessions/:id/transcript-segments`, because the call events carry no transcript.
+
+### Phone calls
+- **Inbound:** `npm run phone:inbound` registers the event number with `webhook_url` = our config webhook. A caller
+  is matched to exactly one student by registered mobile; unknown numbers get `{"allow": false}`.
+- **Outbound:** `POST /api/students/:id/request-call` with `{ "channel": "phone" }`. Returns
+  `503 PHONE_NOT_CONFIGURED` until the `/call` request fields are added.
+- **Transcripts:** phone calls have no browser, so after `room_finished` the backend asks Hey Koala for the signed
+  transcript/recording URLs (`HEYKOALA_ARTIFACTS_PATH`, retried up to 3 times while the file uploads), stores the
+  transcript as `post_call`, then runs the summary. `GET /api/sessions/:id/recording` (student only) returns a fresh,
+  short-lived recording link.

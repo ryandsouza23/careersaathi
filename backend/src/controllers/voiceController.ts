@@ -3,11 +3,12 @@ import { requireAuth } from '../middleware/authenticate';
 import { loadAccessibleSession, loadAccessibleStudent } from '../middleware/authorize';
 import * as counselling from '../services/counsellingService';
 import { verifyWebhookKey } from '../services/heykoalaService';
+import { answerCareerQuestion } from '../services/careerInsightService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
 function assertWebhookKey(req: Request) {
-  if (!verifyWebhookKey(req.query.key)) {
+  if (!verifyWebhookKey(req.query.key ?? req.get('x-webhook-key'))) {
     logger.warn({ path: req.path }, 'Rejected webhook with an invalid key');
     throw new AppError(401, 'INVALID_WEBHOOK_KEY', 'Webhook authentication failed.');
   }
@@ -16,8 +17,14 @@ function assertWebhookKey(req: Request) {
 export async function requestCall(req: Request, res: Response) {
   const auth = requireAuth(req);
   const student = await loadAccessibleStudent(auth, String(req.params.studentId));
-  const data = await counselling.requestCall(auth, student);
-  return sendSuccess(res, data, data.mock ? 'Mock call created (no real agent)' : 'Call created. Join when ready.', 201);
+  const channel = req.body?.channel === 'phone' ? 'phone' : 'web';
+  const data = await counselling.requestCall(auth, student, channel);
+  const message = data.mock
+    ? 'Mock call created (no real agent)'
+    : channel === 'phone'
+      ? 'Calling your registered mobile now.'
+      : 'Call created. Join when ready.';
+  return sendSuccess(res, data, message, 201);
 }
 
 /**
@@ -26,8 +33,17 @@ export async function requestCall(req: Request, res: Response) {
  */
 export async function agentConfig(req: Request, res: Response) {
   assertWebhookKey(req);
-  const config = await counselling.handleAgentConfig(req.body ?? {});
-  return res.status(200).json(config);
+  try {
+    const config = await counselling.handleAgentConfig(req.body ?? {});
+    return res.status(200).json(config);
+  } catch (err) {
+    // The guide's documented way to refuse a call is {"allow": false} (HTTP 200).
+    if (err instanceof AppError && err.status < 500) {
+      logger.warn({ code: err.code, sessionId: req.body?.metadata?.sessionId }, 'Agent config refused');
+      return res.status(200).json({ allow: false, reason: err.code });
+    }
+    throw err;
+  }
 }
 
 /** Hey Koala call-event webhook (call_event_webhook.webhook_url). */
@@ -40,4 +56,14 @@ export async function callEvents(req: Request, res: Response) {
 export async function voiceSession(req: Request, res: Response) {
   const session = await loadAccessibleSession(requireAuth(req), String(req.params.sessionId));
   return sendSuccess(res, counselling.serializeVoiceState(session), 'Session status');
+}
+
+/**
+ * The live agent's career_insight tool (declared in the agent config). Authenticated by the
+ * x-webhook-key header; answers with AWS Bedrock. Raw JSON, read by the agent's LLM.
+ */
+export async function careerInsightTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const result = await answerCareerQuestion(String(req.params.sessionId), req.body.question);
+  return res.status(200).json(result);
 }

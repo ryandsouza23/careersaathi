@@ -88,6 +88,7 @@ ${formatSafetyRules()}
 
 Official bodies you may name as sources: ${OFFICIAL_SOURCE_HINTS.join('; ')}.
 
+Keep every list short (at most 6 items, each one sentence). Do not think out loud.
 Reply with ONE JSON object and nothing else, in exactly this shape:
 {
   "summary": {
@@ -132,6 +133,12 @@ ${convo}`;
 
 const VOLATILE = /(₹|\brs\.?\s?\d|\binr\b|\blakhs?\b|\bcrores?\b|\bper annum\b|\bLPA\b|\bcut-?offs? (?:of|is|was)\s+\d|\bpercentile of \d)/i;
 const VOLATILE_REPLACEMENT = 'Check current details on the official website.';
+
+/** Drops sentences that state fees, salaries or cut-offs (used for live, spoken answers). */
+export function scrubSentences(text: string): string {
+  const kept = text.split(/(?<=[.!?])\s+/).filter((s) => !VOLATILE.test(s));
+  return kept.length ? kept.join(' ') : VOLATILE_REPLACEMENT;
+}
 
 function scrub(text: string): string {
   return VOLATILE.test(text) ? VOLATILE_REPLACEMENT : text;

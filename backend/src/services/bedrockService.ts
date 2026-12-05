@@ -1,4 +1,5 @@
 import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
+import { jsonrepair } from 'jsonrepair';
 import { bedrockConfig } from '../config/bedrock';
 import { AppError } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
@@ -9,6 +10,8 @@ export interface GenerationResult {
   model: string;
   /** Upstream that actually served the request, when the gateway reports it. */
   servedBy?: string;
+  /** "stop" when complete; "length" when the reply hit the token limit and was cut off. */
+  finishReason?: string;
   isMock: boolean;
 }
 
@@ -17,6 +20,8 @@ export interface GenerateOptions {
   prompt: string;
   maxTokens?: number;
   temperature?: number;
+  /** Overrides AI_REQUEST_TIMEOUT_MS (e.g. short limits during a live call). */
+  timeoutMs?: number;
 }
 
 type MockResponder = (opts: GenerateOptions) => string;
@@ -57,7 +62,7 @@ async function viaOpenRouter(opts: GenerateOptions): Promise<GenerationResult> {
 
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
-    signal: AbortSignal.timeout(bedrockConfig.timeoutMs),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? bedrockConfig.timeoutMs),
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model,
@@ -68,7 +73,7 @@ async function viaOpenRouter(opts: GenerateOptions): Promise<GenerationResult> {
       temperature: opts.temperature ?? 0.2,
       max_tokens: opts.maxTokens ?? 2000,
       // Route only to AWS Bedrock; fail rather than silently fall back to another provider.
-      provider: { only: [onlyProvider], allow_fallbacks: false },
+      ...(onlyProvider ? { provider: { only: [onlyProvider], allow_fallbacks: false } } : {}),
     }),
   });
   const body = (await res.json().catch(() => null)) as any;
@@ -76,9 +81,19 @@ async function viaOpenRouter(opts: GenerateOptions): Promise<GenerationResult> {
     logger.error({ status: res.status, error: body?.error?.message }, 'OpenRouter request failed');
     throw aiUnavailable('The reasoning engine could not complete the request.');
   }
-  const text: string | undefined = body?.choices?.[0]?.message?.content;
-  if (!text) throw aiUnavailable('The reasoning engine returned an empty response.');
-  return { text, provider: 'openrouter', model: body?.model ?? model, servedBy: body?.provider, isMock: false };
+  const choice = body?.choices?.[0];
+  const text: string | undefined = choice?.message?.content;
+  const finishReason: string | undefined = choice?.finish_reason ?? choice?.native_finish_reason;
+  if (!text) {
+    // Usually the model spent its whole token budget thinking (reasoning) before answering.
+    logger.warn(
+      { finishReason, usage: body?.usage, hadReasoning: !!choice?.message?.reasoning, maxTokens: opts.maxTokens },
+      'OpenRouter returned no text',
+    );
+    throw aiUnavailable('The reasoning engine returned an empty response.');
+  }
+  if (finishReason === 'length') logger.warn({ usage: body?.usage, maxTokens: opts.maxTokens }, 'Model reply was cut off at the token limit');
+  return { text, provider: 'openrouter', model: body?.model ?? model, servedBy: body?.provider, finishReason, isMock: false };
 }
 
 async function viaAwsBedrock(opts: GenerateOptions): Promise<GenerationResult> {
@@ -92,7 +107,7 @@ async function viaAwsBedrock(opts: GenerateOptions): Promise<GenerationResult> {
       messages: [{ role: 'user', content: [{ text: opts.prompt }] }],
       inferenceConfig: { maxTokens: opts.maxTokens ?? 2000, temperature: opts.temperature ?? 0.2 },
     }),
-    { abortSignal: AbortSignal.timeout(bedrockConfig.timeoutMs) },
+    { abortSignal: AbortSignal.timeout(opts.timeoutMs ?? bedrockConfig.timeoutMs) },
   );
   const text = out.output?.message?.content?.map((c) => ('text' in c ? c.text : '')).join('') ?? '';
   if (!text) throw aiUnavailable('AWS Bedrock returned an empty response.');
@@ -113,13 +128,26 @@ export async function generate(opts: GenerateOptions): Promise<GenerationResult>
   }
 }
 
-/** Pulls the first JSON object out of a model reply (tolerates code fences and stray prose). */
+/**
+ * Pulls the JSON object out of a model reply. Tolerates code fences, stray prose, and small syntax
+ * slips or a cut-off ending (repaired with jsonrepair, which closes unfinished arrays and objects).
+ */
 export function extractJson(text: string): unknown {
   const cleaned = text.replace(/```(?:json)?/gi, '');
   const start = cleaned.indexOf('{');
+  if (start === -1) throw new Error('No JSON object in model output');
   const end = cleaned.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new Error('No JSON object in model output');
-  return JSON.parse(cleaned.slice(start, end + 1));
+  const candidate = end > start ? cleaned.slice(start, end + 1) : cleaned.slice(start);
+  try {
+    return JSON.parse(candidate);
+  } catch {
+    try {
+      return JSON.parse(jsonrepair(candidate));
+    } catch {
+      // A cut-off reply can end mid-way, after the last complete "}".
+      return JSON.parse(jsonrepair(cleaned.slice(start)));
+    }
+  }
 }
 
 export async function generateJson(opts: GenerateOptions): Promise<{ data: unknown; meta: GenerationResult }> {

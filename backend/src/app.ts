@@ -13,6 +13,7 @@ import { authRoutes } from './routes/authRoutes';
 import { careerRoutes } from './routes/careerRoutes';
 import { institutionRoutes } from './routes/institutionRoutes';
 import { sessionRoutes } from './routes/sessionRoutes';
+import { shareRoutes } from './routes/shareRoutes';
 import { studentRoutes } from './routes/studentRoutes';
 import { voiceRoutes } from './routes/voiceRoutes';
 import { sendSuccess } from './utils/apiResponse';
@@ -26,7 +27,9 @@ export function redactUrl(url: string | undefined) {
 export function createApp(): Express {
   const app = express();
   app.disable('x-powered-by');
-  if (env.TRUST_PROXY) app.set('trust proxy', 1);
+  // Behind a load balancer: trust one hop. Otherwise trust only proxies on this machine (e.g. the
+  // ngrok agent or a dev proxy), so client IPs for rate limits come from X-Forwarded-For correctly.
+  app.set('trust proxy', env.TRUST_PROXY ? 1 : 'loopback');
 
   app.use(
     pinoHttp({
@@ -72,6 +75,7 @@ export function createApp(): Express {
   app.use('/api', careerRoutes);
   app.use('/api/students', studentRoutes);
   app.use('/api/sessions', sessionRoutes);
+  app.use('/api/record-shares', shareRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

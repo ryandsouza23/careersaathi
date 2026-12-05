@@ -9,6 +9,7 @@ import { Errors } from '../utils/apiResponse';
 import type { AuthContext } from './authService';
 import type { GenerationResult } from './bedrockService';
 import { isStaff } from '../middleware/authorize';
+import { teacherAccess } from './recordShareService';
 
 export function serializeSummary(
   doc: SessionSummary & { _id?: unknown },
@@ -62,7 +63,9 @@ export async function saveSummary(
 
 /** Applies the summary visibility rules from the API contract. */
 export async function getSummaryForViewer(auth: AuthContext, session: CounsellingSessionDoc) {
-  if (isStaff(auth) && !session.summaryShared) throw Errors.summaryNotShared();
+  if (isStaff(auth) && !session.summaryShared && !(await teacherAccess(auth, session.sessionId)).summary) {
+    throw Errors.summaryNotShared();
+  }
   const doc = await SessionSummaryModel.findOne({ sessionId: session.sessionId }).lean();
   if (!doc) throw Errors.summaryNotReady();
   return serializeSummary(doc, session, isStaff(auth) ? 'shared' : 'full');

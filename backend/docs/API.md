@@ -205,8 +205,11 @@ was requested within `SESSION_START_WINDOW_MINUTES`. Responds (raw JSON, no enve
 }
 ```
 `llm_config` is omitted when not configured; `stt_config`/`tts_config` are omitted so the provider defaults apply.
-Errors: `401 INVALID_WEBHOOK_KEY`, `400 INVALID_METADATA`, `403 METADATA_MISMATCH`, `404 SESSION_NOT_FOUND`,
-`409 SESSION_NOT_ACTIVE`, `410 SESSION_EXPIRED`.
+`inactivity_timeout`/`inactivity_message` are included when `HEYKOALA_INACTIVITY_TIMEOUT` is set below the max silence.
+
+Refusals use the guide's documented reply, HTTP 200 `{ "allow": false, "reason": "<code>" }`, with `reason` one of
+`INVALID_METADATA`, `METADATA_MISMATCH`, `SESSION_NOT_FOUND`, `SESSION_NOT_ACTIVE`, `SESSION_EXPIRED`, `STUDENT_NOT_FOUND`.
+A wrong webhook key still gets `401 INVALID_WEBHOOK_KEY`.
 
 ### `POST /api/voice/events?key=<HEYKOALA_WEBHOOK_SECRET>` (Hey Koala → backend)
 The call-event webhook. The guide only says it carries call updates such as completion and duration, so the handler
@@ -244,8 +247,8 @@ counts as the end. Unrecognised events are stored and acknowledged, nothing else
 |---|---|---|
 | `GET /api/students/:studentId/sessions` | owner student, staff | Newest first. |
 | `GET /api/sessions/:sessionId` | owner student, staff | |
-| `GET /api/sessions/:sessionId/summary` | owner student; staff if shared | See below. |
-| `GET /api/sessions/:sessionId/transcript` | **owner student only** | Staff → `403 TRANSCRIPT_PRIVATE`. |
+| `GET /api/sessions/:sessionId/summary` | owner student; staff if shared, or a class teacher with an approved share | See below. |
+| `GET /api/sessions/:sessionId/transcript` | owner student; a class teacher with an approved share covering the transcript | Other staff → `403 TRANSCRIPT_PRIVATE`. |
 | `PUT /api/sessions/:sessionId/share` | owner student | **Addition.** `{ "shared": true }` shares the summary with the institution. |
 | `POST /api/sessions/:sessionId/end` | owner student | **Addition.** Call when the student presses End call. Idempotent. |
 | `POST /api/sessions/:sessionId/transcript-segments` | owner student | **Addition.** Relay LiveKit transcription segments (see below). |
@@ -271,6 +274,35 @@ Transcript: `{ "sessionId", "kind": "live" | "post_call", "messages": [{ id, spe
 ```
 Up to 50 per request. Only `final: true` segments are stored (de-duplicated by `id`); interim ones are just broadcast.
 `data: { "stored": 1 }`.
+
+---
+
+## Record sharing with class teachers (addition)
+
+A **class teacher** is an `instructor` whose `assignedClasses` explicitly includes the student's class
+(an instructor with no assigned classes is not a class teacher). Admins cannot request records.
+Nothing is visible to a teacher until the student approves a request or shares directly; the student can stop sharing at any time.
+Shared summaries are returned with `visibility: "shared"` (private reflections removed). Notifications (SMS / email) are not sent yet.
+
+`RecordShare`:
+```json
+{ "id": "…", "sessionId": "CS-0002", "studentId": "1230024", "studentName": "Aisha Sharma", "studentClass": "10",
+  "teacherId": "…", "teacherName": "Kavita Rao", "summary": true, "transcript": false,
+  "origin": "teacher_request" | "student_share", "reason": "optional, ≤300 chars",
+  "status": "pending" | "approved" | "declined" | "revoked" | "cancelled",
+  "createdAt": "…", "respondedAt": "…" }
+```
+
+| Method & path | Who | Notes |
+|---|---|---|
+| `GET /api/sessions/:sessionId/access` | owner student (all), class teacher (own) | Admins get `[]`. |
+| `POST /api/sessions/:sessionId/access-requests` | class teacher | `{ "summary": bool, "transcript": bool, "reason"?: string }` → `201` pending. `409 REQUEST_PENDING`, `409 ALREADY_SHARED`, `409 SESSION_NOT_COMPLETED`. |
+| `POST /api/sessions/:sessionId/shares` | owner student | `{ "teacherId", "summary", "transcript" }` → `201` approved. `teacherId` must be one of the class teachers. |
+| `PUT /api/record-shares/:shareId/respond` | owner student | `{ "approve": bool }`. `409 REQUEST_NOT_PENDING`. |
+| `DELETE /api/record-shares/:shareId` | owner student; requesting teacher | Student: approved → `revoked`, pending → `declined`. Teacher: own pending → `cancelled`. `409 SHARE_NOT_ACTIVE`. |
+| `GET /api/students/:studentId/teachers` | owner student, staff | `[{ id, name }]` class teachers. |
+| `GET /api/students/:studentId/access-requests` | owner student | Pending teacher requests, newest first. |
+| `GET /api/institution/record-shares` | instructor | Everything the teacher has requested or been sent (admins get `[]`). |
 
 ---
 
@@ -353,8 +385,8 @@ Events are only sent for things that actually happened; nothing is simulated. `e
 | 403 | `FORBIDDEN` | role or ownership rule |
 | 403 | `SUMMARY_NOT_SHARED`, `TRANSCRIPT_PRIVATE` | staff privacy rules |
 | 403 | `METADATA_MISMATCH` | webhook metadata does not match the session |
-| 404 | `STUDENT_NOT_FOUND`, `SESSION_NOT_FOUND`, `RECORD_NOT_FOUND`, `MEMORY_ITEM_NOT_FOUND`, `SUMMARY_NOT_READY`, `NOT_FOUND` | |
-| 409 | `DUPLICATE_STUDENT`, `CALL_IN_PROGRESS`, `SESSION_NOT_ACTIVE`, `SESSION_NOT_COMPLETED` | |
+| 404 | `STUDENT_NOT_FOUND`, `SESSION_NOT_FOUND`, `RECORD_NOT_FOUND`, `MEMORY_ITEM_NOT_FOUND`, `SUMMARY_NOT_READY`, `SHARE_NOT_FOUND`, `NOT_FOUND` | |
+| 409 | `DUPLICATE_STUDENT`, `CALL_IN_PROGRESS`, `SESSION_NOT_ACTIVE`, `SESSION_NOT_COMPLETED`, `REQUEST_PENDING`, `ALREADY_SHARED`, `REQUEST_NOT_PENDING`, `SHARE_NOT_ACTIVE` | |
 | 410 | `SESSION_EXPIRED` | agent joined too late |
 | 413 | `PAYLOAD_TOO_LARGE` | body over 256 KB |
 | 429 | `RATE_LIMITED`, `ACCOUNT_LOCKED` | |

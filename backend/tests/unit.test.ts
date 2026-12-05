@@ -4,6 +4,7 @@ import { postCallAnalysisSchema, scrubVolatileFacts } from '../src/agents/profil
 import { extractJson } from '../src/services/bedrockService';
 import { buildWebCallBody, mapSpeaker, normaliseCallEvent } from '../src/services/heykoalaService';
 import { buildStudentId, maskMobile } from '../src/utils/ids';
+import { buildInboundBody } from '../scripts/configureInboundNumber';
 
 describe('ids', () => {
   it('combines codes as strings and keeps leading zeros', () => {
@@ -26,7 +27,17 @@ describe('Hey Koala helpers', () => {
       participant_identity: 'student-1',
       webhook_url: 'https://api.careersaathi.test/api/voice/config?key=test-webhook-secret',
       metadata: { studentId: '1', sessionId: 'CS-1' },
+      noise_cancellation: true,
+      noise_cancellation_provider: 'krisp_viva',
+      noise_cancellation_level: 75,
     });
+  });
+
+  it('maps the guide\'s call events', () => {
+    expect(normaliseCallEvent({ event: 'room_started' }).kind).toBe('started');
+    expect(normaliseCallEvent({ event: 'participant_joined' }).kind).toBe('started');
+    expect(normaliseCallEvent({ event: 'room_finished' }).kind).toBe('ended');
+    expect(normaliseCallEvent({ event: 'participant_left' }).kind).toBe('unknown');
   });
 
   it('normalises end events with duration', () => {
@@ -88,5 +99,28 @@ describe('logging', () => {
   it('redacts secrets in URLs', () => {
     expect(redactUrl('/api/voice/config?key=abc&x=1')).toBe('/api/voice/config?key=[redacted]&x=1');
     expect(redactUrl('/ws/sessions/CS-1?token=jwt')).toBe('/ws/sessions/CS-1?token=[redacted]');
+  });
+});
+
+describe('inbound phone number setup', () => {
+  it('builds the documented request body', () => {
+    expect(buildInboundBody()).toMatchObject({
+      webhook_url: 'https://api.careersaathi.test/api/voice/config?key=test-webhook-secret',
+      provider: 'plivo',
+      noise_cancellation: true,
+      noise_cancellation_provider: 'krisp_viva',
+      noise_cancellation_level: 75,
+      recording_disclosure: true,
+    });
+  });
+});
+
+describe('model output repair', () => {
+  it('repairs a reply that was cut off mid-array', () => {
+    const cut = '{"summary":{"sessionSummary":"Talked about design","topicsDiscussed":["Design","Mus';
+    expect(extractJson(cut)).toMatchObject({ summary: { sessionSummary: 'Talked about design', topicsDiscussed: ['Design', 'Mus'] } });
+  });
+  it('repairs a missing comma between array items', () => {
+    expect(extractJson('{"a":["x" "y"]}')).toEqual({ a: ['x', 'y'] });
   });
 });

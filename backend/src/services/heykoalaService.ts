@@ -30,7 +30,7 @@ export function buildWebCallBody(req: WebCallRequest): Record<string, unknown> {
   const nc = heyKoalaConfig.noiseCancellation;
   if (nc.enabled !== undefined) body.noise_cancellation = ['1', 'true', 'yes', 'on'].includes(nc.enabled.toLowerCase());
   if (nc.provider) body.noise_cancellation_provider = nc.provider;
-  if (nc.level) body.noise_cancellation_level = nc.level;
+  if (nc.level && Number.isFinite(Number(nc.level))) body.noise_cancellation_level = Number(nc.level);
   return body;
 }
 
@@ -96,6 +96,35 @@ export async function createWebCall(req: WebCallRequest): Promise<WebCallResult>
   };
 }
 
+export interface PhoneCallRequest {
+  toNumber: string;
+  participantName: string;
+  participantIdentity: string;
+  metadata: { studentId: string; sessionId: string };
+}
+
+export interface PhoneCallResult {
+  roomName?: string;
+  providerCallId?: string;
+  isMock: boolean;
+}
+
+/**
+ * Rings the student's phone through Hey Koala's POST /call ("Make Phone Call") using the event's
+ * SIP trunk. The request fields are added from the /call documentation; until then real phone calls
+ * are refused rather than guessed.
+ */
+export async function createPhoneCall(req: PhoneCallRequest): Promise<PhoneCallResult> {
+  if (heyKoalaConfig.provider === 'mock') {
+    return { roomName: `mock-phone-${req.metadata.sessionId}`, isMock: true };
+  }
+  throw new AppError(
+    503,
+    'PHONE_NOT_CONFIGURED',
+    'Phone calls are still being set up. Please use a web call for now.',
+  );
+}
+
 /**
  * Webhook authentication. The guide documents no signature scheme, so the URLs we give Hey Koala
  * carry a random shared secret (?key=…) that is compared in constant time.
@@ -156,7 +185,7 @@ export function mapSpeaker(role: unknown): NormalisedTurn['speaker'] | undefined
   return undefined;
 }
 
-function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
+export function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
   if (typeof raw === 'string') {
     // "User: …\nAgent: …" style transcript text.
     return raw
@@ -174,7 +203,10 @@ function parseTurns(raw: unknown, idPrefix?: string): NormalisedTurn[] {
       if (!t || typeof t !== 'object') return null;
       const o = t as Record<string, unknown>;
       const speaker = mapSpeaker(o.speaker ?? o.role ?? o.participant ?? o.from);
-      const text = firstString(o.text, o.content, o.message, o.transcript);
+      const content = Array.isArray(o.content)
+        ? o.content.filter((c): c is string => typeof c === 'string').join(' ')
+        : o.content;
+      const text = firstString(o.text, content, o.message, o.transcript);
       if (!speaker || !text) return null;
       return {
         speaker,

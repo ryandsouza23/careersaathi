@@ -23,7 +23,7 @@ export const bedrockConfig = {
 export function describeReasoningModel(): string {
   switch (bedrockConfig.provider) {
     case 'openrouter':
-      return `OpenRouter -> ${bedrockConfig.openRouter.onlyProvider} / ${bedrockConfig.openRouter.model ?? '(OPENROUTER_MODEL not set)'}`;
+      return `OpenRouter -> ${bedrockConfig.openRouter.onlyProvider || '(key routing)'} / ${bedrockConfig.openRouter.model ?? '(OPENROUTER_MODEL not set)'}`;
     case 'bedrock':
       return `AWS Bedrock (${bedrockConfig.aws.region ?? 'region not set'}) / ${bedrockConfig.aws.modelId ?? '(BEDROCK_MODEL_ID not set)'}`;
     default:

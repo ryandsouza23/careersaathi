@@ -17,8 +17,10 @@ import { AppError, Errors } from '../utils/apiResponse';
 import { nextSessionId } from '../utils/idGenerator';
 import { logger } from '../utils/logger';
 import type { AuthContext } from './authService';
-import { createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { createPhoneCall, createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { lastTenDigits, maskMobile, sameMobile } from '../utils/ids';
 import { applyMemoryUpdate } from './memoryService';
+import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
 import { getTranscriptMessages, hasTranscript, ingestTurns, type IncomingTurn } from './transcriptService';
@@ -38,6 +40,7 @@ export function serializeSession(s: Record<string, any>) {
     institutionId: String(s.institutionId),
     status: s.status,
     channel: s.channel ?? 'web',
+    direction: s.direction ?? undefined,
     startedAt: s.startedAt ? new Date(s.startedAt).toISOString() : undefined,
     endedAt: s.endedAt ? new Date(s.endedAt).toISOString() : undefined,
     duration: s.durationSeconds ?? undefined,
@@ -45,6 +48,7 @@ export function serializeSession(s: Record<string, any>) {
     summaryAvailable: !!s.summaryId,
     summaryShared: !!s.summaryShared,
     transcriptAvailable: !!s.transcriptKind,
+    recordingAvailable: !!s.recordingAvailable,
     identityVerified: !!s.identityVerified,
     isMock: s.isMock || undefined,
     createdAt: s.createdAt ? new Date(s.createdAt).toISOString() : undefined,
@@ -91,7 +95,9 @@ async function expireStaleSessions(studentId: string) {
   }
 }
 
-export async function requestCall(auth: AuthContext, student: StudentDoc) {
+export type CallChannel = 'web' | 'phone';
+
+export async function requestCall(auth: AuthContext, student: StudentDoc, channel: CallChannel = 'web') {
   if (auth.role !== 'student' || auth.studentId !== student.studentId) {
     throw Errors.forbidden('Only the student can request their own call.');
   }
@@ -115,14 +121,18 @@ export async function requestCall(auth: AuthContext, student: StudentDoc) {
     studentName: student.name,
     studentClass: student.class,
     provider: isMock ? 'mock' : 'heykoala',
+    channel,
+    direction: channel === 'phone' ? 'outbound' : undefined,
     status: 'pending',
     callStatus: 'initializing',
     requestedAt: new Date(),
     isMock,
-    liveModel: heyKoalaConfig.llm
-      ? { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model }
-      : { provider: isMock ? 'mock' : 'heykoala', model: describeLiveVoiceModel() },
+    liveModel: isMock
+      ? { provider: 'mock', model: describeLiveVoiceModel() }
+      : { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
   });
+
+  if (channel === 'phone') return placePhoneCall(session, student);
 
   try {
     const call = await createWebCall({
@@ -157,6 +167,74 @@ export async function requestCall(auth: AuthContext, student: StudentDoc) {
   }
 }
 
+/** Asks Hey Koala to ring the student's registered mobile (POST /call). */
+async function placePhoneCall(session: CounsellingSessionDoc, student: StudentDoc) {
+  try {
+    const call = await createPhoneCall({
+      toNumber: student.registeredMobile,
+      participantName: student.name,
+      participantIdentity: `student-${student.studentId}-${session.sessionId}`,
+      metadata: { studentId: student.studentId, sessionId: session.sessionId },
+    });
+    session.roomName = call.roomName;
+    session.providerCallId = call.providerCallId;
+    session.status = 'initiated';
+    session.callStatus = 'connecting';
+    await session.save();
+    logger.info({ sessionId: session.sessionId, mock: call.isMock }, 'Phone call requested');
+    return {
+      sessionId: session.sessionId,
+      channel: 'phone' as const,
+      status: 'dialing',
+      // Only the last digits, so the student can see which phone will ring.
+      phone: maskMobile(student.registeredMobile),
+      ...(call.isMock ? { mock: true, notice: 'MOCK MODE: no phone will ring. For local development only.' } : {}),
+    };
+  } catch (err) {
+    session.status = 'failed';
+    session.callStatus = 'failed';
+    session.endReason = err instanceof AppError ? err.code : 'provider_error';
+    await session.save();
+    throw err;
+  }
+}
+
+/**
+ * A student dialled the event number. Hey Koala sends no session metadata, so the caller is
+ * identified by matching the caller ID to exactly one student's registered mobile.
+ */
+async function startInboundPhoneSession(roomName: string | undefined, callerNumber: string) {
+  if (!heyKoalaConfig.inboundEnabled) throw new AppError(403, 'INBOUND_DISABLED', 'Inbound calls are turned off.');
+  const last10 = lastTenDigits(callerNumber);
+  if (!last10) throw new AppError(404, 'UNKNOWN_CALLER', 'The caller number is not registered.');
+  const matches = await StudentModel.find({ registeredMobile: { $regex: `${last10}$` } }).limit(2);
+  if (matches.length === 0) throw new AppError(404, 'UNKNOWN_CALLER', 'The caller number is not registered.');
+  if (matches.length > 1) throw new AppError(409, 'AMBIGUOUS_CALLER', 'More than one student has this number.');
+  const student = matches[0];
+
+  await expireStaleSessions(student.studentId);
+  if (await CounsellingSessionModel.exists({ studentId: student.studentId, status: { $in: ACTIVE_SESSION_STATUSES } })) {
+    throw new AppError(409, 'CALL_IN_PROGRESS', 'This student already has a call in progress.');
+  }
+  const session = await CounsellingSessionModel.create({
+    sessionId: await nextSessionId(),
+    studentId: student.studentId,
+    institutionId: student.institutionId,
+    studentName: student.name,
+    studentClass: student.class,
+    provider: 'heykoala',
+    channel: 'phone',
+    direction: 'inbound',
+    roomName,
+    status: 'initiated',
+    callStatus: 'connecting',
+    requestedAt: new Date(),
+    liveModel: { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
+  });
+  logger.info({ sessionId: session.sessionId }, 'Inbound phone call matched to a student');
+  return { sessionId: session.sessionId, studentId: student.studentId };
+}
+
 // ---------------- Agent configuration webhook ----------------
 
 export interface AgentConfigWebhookBody {
@@ -170,13 +248,23 @@ export interface AgentConfigWebhookBody {
  * database (no model calls).
  */
 export async function handleAgentConfig(body: AgentConfigWebhookBody) {
-  const sessionId = body.metadata?.sessionId;
-  const studentId = body.metadata?.studentId;
+  let sessionId = body.metadata?.sessionId;
+  let studentId = body.metadata?.studentId;
+  const callerNumber = body.phone_number && body.phone_number !== 'unknown' ? body.phone_number : undefined;
   const log = (accepted: boolean, note?: string) =>
     ProviderEventModel.create({ endpoint: 'config', sessionId, eventType: 'agent_config', accepted, note, payload: body }).catch(
       () => undefined,
     );
 
+  // Inbound phone call: no metadata, only the caller's number.
+  if (!sessionId && !studentId && callerNumber) {
+    try {
+      ({ sessionId, studentId } = await startInboundPhoneSession(body.room_name, callerNumber));
+    } catch (err) {
+      await log(false, err instanceof AppError ? err.code : 'inbound failed');
+      throw err;
+    }
+  }
   if (!sessionId || !studentId) {
     await log(false, 'missing metadata');
     throw new AppError(400, 'INVALID_METADATA', 'metadata.sessionId and metadata.studentId are required.');
@@ -204,6 +292,17 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
     throw new AppError(410, 'SESSION_EXPIRED', 'This session request has expired.');
   }
 
+  // Phone calls: the number on the line must be the student's registered mobile.
+  let verifiedBy = 'authenticated_web_session';
+  if (session.channel === 'phone') {
+    const student = await StudentModel.findOne({ studentId }).select('registeredMobile').lean();
+    if (callerNumber && !sameMobile(callerNumber, student?.registeredMobile)) {
+      await log(false, 'phone number mismatch');
+      throw new AppError(403, 'PHONE_MISMATCH', 'The phone number does not match the student.');
+    }
+    verifiedBy = callerNumber ? 'registered_mobile_match' : 'requested_by_signed_in_student';
+  }
+
   const context = await buildStudentContext(studentId, sessionId);
   if (!context) {
     await log(false, 'student missing');
@@ -221,8 +320,9 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
   await log(true);
 
   if (firstJoin) {
-    // Verified = the call was requested by the signed-in student and the provider's metadata and room match.
-    emitSessionEvent(sessionId, 'identity_verified', { method: 'authenticated_web_session' });
+    // Web: requested by the signed-in student with matching metadata and room.
+    // Phone: the caller ID matches the student's registered mobile.
+    emitSessionEvent(sessionId, 'identity_verified', { method: verifiedBy });
   }
   emitSessionEvent(sessionId, 'call_status', { status: 'connected', language: context.preferredLanguage });
   return config;
@@ -371,8 +471,19 @@ export async function ingestClientTranscript(
   return { stored };
 }
 
+/** Fresh, short-lived link to the call recording (student only). */
+export async function getRecordingLink(session: CounsellingSessionDoc) {
+  if (!session.roomName || !artifactsConfigured()) {
+    throw new AppError(404, 'RECORDING_NOT_AVAILABLE', 'There is no recording for this session.');
+  }
+  const artifacts = await fetchCallArtifacts(session.roomName, session.sessionId);
+  if (!artifacts?.recordingUrl) throw new AppError(404, 'RECORDING_NOT_AVAILABLE', 'There is no recording for this session.');
+  return { url: artifacts.recordingUrl, expiresIn: artifacts.expiresIn };
+}
+
 // ---------------- Post-call pipeline ----------------
 
+const MAX_TRANSCRIPT_FETCHES = 3;
 const pending = new Set<Promise<unknown>>();
 const timers = new Map<string, NodeJS.Timeout>();
 let finalizeDelayMs = 5000;
@@ -390,7 +501,7 @@ export async function waitForPipelines() {
 }
 
 /** Debounced: late transcript deliveries just push the run back a little. */
-export function scheduleFinalize(sessionId: string) {
+export function scheduleFinalize(sessionId: string, delayMs = finalizeDelayMs) {
   const existing = timers.get(sessionId);
   if (existing) clearTimeout(existing);
   const t = setTimeout(() => {
@@ -398,7 +509,7 @@ export function scheduleFinalize(sessionId: string) {
     const p = finalizeSession(sessionId).catch((err) => logger.error({ err, sessionId }, 'Post-call pipeline failed'));
     pending.add(p);
     p.finally(() => pending.delete(p));
-  }, finalizeDelayMs);
+  }, delayMs);
   t.unref?.();
   timers.set(sessionId, t);
 }
@@ -422,6 +533,18 @@ export async function finalizeSession(sessionId: string, opts: { force?: boolean
   const session = claim;
 
   try {
+    // Phone calls (and web calls whose browser sent nothing): fetch Hey Koala's post-call transcript.
+    if (!(await hasTranscript(sessionId)) && artifactsConfigured() && session.roomName) {
+      const stored = await pullProviderTranscript(session);
+      if (!stored && (session.transcriptFetchAttempts ?? 0) < MAX_TRANSCRIPT_FETCHES) {
+        // The file may not be uploaded yet: try again shortly.
+        session.transcriptFetchAttempts = (session.transcriptFetchAttempts ?? 0) + 1;
+        session.pipelineStatus = 'not_started';
+        await session.save();
+        scheduleFinalize(sessionId, finalizeDelayMs === 0 ? 0 : 30000 * session.transcriptFetchAttempts);
+        return null;
+      }
+    }
     if (!(await hasTranscript(sessionId))) {
       session.pipelineStatus = 'skipped_no_transcript';
       await session.save();

@@ -106,7 +106,7 @@ export async function getTranscriptMessages(sessionId: string) {
 }
 
 export async function getTranscript(session: CounsellingSessionDoc) {
-  const messages = await getTranscriptMessages(session.sessionId);
+  const messages = (await getTranscriptMessages(session.sessionId)).filter((m) => m.speaker !== 'system');
   return {
     sessionId: session.sessionId,
     kind: (session.transcriptKind ?? 'live') as 'live' | 'post_call',

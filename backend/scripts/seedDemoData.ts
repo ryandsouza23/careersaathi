@@ -18,6 +18,7 @@ import {
   ConversationMessageModel,
   CounsellingSessionModel,
   InstitutionModel,
+  RecordShareModel,
   SessionSummaryModel,
   StudentInterestModel,
   StudentMemoryModel,
@@ -69,6 +70,7 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
       SessionSummaryModel.deleteMany(byInst),
       StudentMemoryModel.deleteMany(byInst),
       CareerRecommendationModel.deleteMany(byInst),
+      RecordShareModel.deleteMany(byInst),
     ]);
     await InstitutionModel.deleteOne({ _id: existing._id });
   }
@@ -105,6 +107,17 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
     assignedClasses: ['11', '12'],
   });
   logins.push({ identifier: 'instructor@nexus.example', role: 'instructor (classes 11-12)', name: 'Ravi Iyer' });
+  // Aisha's class teacher (class 10), to demonstrate teacher requests and student shares.
+  await UserModel.create({
+    institutionId,
+    name: 'Kavita Rao',
+    loginId: 'teacher@nexus.example',
+    email: 'teacher@nexus.example',
+    passwordHash,
+    role: 'instructor',
+    assignedClasses: ['10'],
+  });
+  logins.push({ identifier: 'teacher@nexus.example', role: 'instructor (class 10)', name: 'Kavita Rao' });
 
   // ---- Students + student logins ----
   for (const s of seed.students) {

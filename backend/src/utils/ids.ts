@@ -17,6 +17,18 @@ export function maskMobile(mobile: string | undefined | null): string | undefine
   return `${cc}••••• ••${last}`;
 }
 
+/** Last 10 digits of a phone number (Indian mobile numbers are 10 digits after +91). */
+export function lastTenDigits(input: string | undefined | null): string | undefined {
+  const digits = (input ?? '').replace(/\D/g, '');
+  return digits.length >= 10 ? digits.slice(-10) : undefined;
+}
+
+/** True when two numbers are the same mobile (ignores +91, spaces, dashes). */
+export function sameMobile(a: string | undefined | null, b: string | undefined | null): boolean {
+  const x = lastTenDigits(a);
+  return !!x && x === lastTenDigits(b);
+}
+
 export function normaliseMobile(input: string): string {
   const trimmed = input.trim();
   const digits = trimmed.replace(/\D/g, '');

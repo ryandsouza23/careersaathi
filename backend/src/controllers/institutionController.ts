@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { Types } from 'mongoose';
 import { requireAuth } from '../middleware/authenticate';
 import { loadAccessibleStudent, staffSessionFilter, staffStudentFilter } from '../middleware/authorize';
 import {
@@ -38,7 +39,15 @@ export async function dashboard(req: Request, res: Response) {
       StudentModel.countDocuments({ ...sFilter, needsFollowUp: true }),
       CounsellingSessionModel.find(sessFilter).sort({ requestedAt: -1 }).limit(5).lean(),
       CounsellingSessionModel.aggregate<{ _id: string; count: number }>([
-        { $match: { ...sessFilter, status: 'completed', startedAt: { $gte: sixMonthsAgo } } },
+        // Aggregations are not cast by Mongoose: institutionId must be an ObjectId here.
+        {
+          $match: {
+            ...sessFilter,
+            institutionId: new Types.ObjectId(auth.institutionId),
+            status: 'completed',
+            startedAt: { $gte: sixMonthsAgo },
+          },
+        },
         { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$startedAt' } }, count: { $sum: 1 } } },
       ]),
       StudentModel.find(sFilter).sort({ createdAt: -1 }).limit(5).lean(),
@@ -55,7 +64,7 @@ export async function dashboard(req: Request, res: Response) {
       type: 'session_completed',
       studentId: s.studentId,
       studentName: s.studentName ?? undefined,
-      description: `${s.studentName ?? s.studentId} completed a counselling session`,
+      description: 'Completed a counselling session',
       timestamp: new Date(s.endedAt ?? s.startedAt ?? s.requestedAt!).toISOString(),
     })),
     ...newStudents.map((s) => ({
@@ -63,7 +72,7 @@ export async function dashboard(req: Request, res: Response) {
       type: 'student_created',
       studentId: s.studentId,
       studentName: s.name,
-      description: `${s.name} was added to Class ${s.class}`,
+      description: `Added to Class ${s.class}`,
       timestamp: new Date(s.createdAt!).toISOString(),
     })),
     ...completedProfiles.map((i) => ({
@@ -71,7 +80,7 @@ export async function dashboard(req: Request, res: Response) {
       type: 'profile_completed',
       studentId: i.studentId,
       studentName: nameOf.get(i.studentId),
-      description: `${nameOf.get(i.studentId) ?? i.studentId} completed their interests questionnaire`,
+      description: 'Completed the interests questionnaire',
       timestamp: new Date(i.updatedAt!).toISOString(),
     })),
     ...records.map((r) => ({
@@ -79,7 +88,7 @@ export async function dashboard(req: Request, res: Response) {
       type: 'record_added',
       studentId: r.studentId,
       studentName: nameOf.get(r.studentId),
-      description: `${r.subject} result added for ${nameOf.get(r.studentId) ?? r.studentId}`,
+      description: `${r.subject} result added`,
       timestamp: new Date(r.createdAt!).toISOString(),
     })),
   ]

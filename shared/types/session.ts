@@ -85,3 +85,28 @@ export interface ActivityItem {
   description: string;
   timestamp: string;
 }
+
+export type RecordShareStatus = 'pending' | 'approved' | 'declined' | 'revoked' | 'cancelled';
+
+/** A class teacher's request for, or a student's share of, one session's summary and/or transcript. */
+export interface RecordShare {
+  id: string;
+  sessionId: string;
+  studentId: string;
+  studentName?: string;
+  studentClass?: string;
+  teacherId: string;
+  teacherName?: string;
+  summary: boolean;
+  transcript: boolean;
+  origin: 'teacher_request' | 'student_share';
+  reason?: string;
+  status: RecordShareStatus;
+  createdAt?: string;
+  respondedAt?: string;
+}
+
+export interface ClassTeacher {
+  id: string;
+  name: string;
+}

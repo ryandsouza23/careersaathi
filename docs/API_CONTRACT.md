@@ -124,9 +124,11 @@ down, `GET /api/voice/sessions/:id` is polled every 5 s. If the stored transcrip
 | Student accessing another student's data (`/api/students/:id/*`, sessions) | `403`, code `FORBIDDEN` |
 | Student calling `/api/institution/*`, `POST /api/students`, `POST …/academic-records` | `403`, code `FORBIDDEN` |
 | Only the student can request their own call | `403`, code `FORBIDDEN` |
-| Staff reading a summary the student has not shared | `403`, code `SUMMARY_NOT_SHARED` |
+| Staff reading a summary the student has not shared (with the school, or with them as class teacher) | `403`, code `SUMMARY_NOT_SHARED` |
 | Staff reading a shared summary | `200`, with `studentInsights: []`, `changesToProfile: []`, `visibility: "shared"` |
-| Staff reading any transcript | `403`, code `TRANSCRIPT_PRIVATE` |
+| Staff reading a transcript, unless they are a class teacher and the student approved/shared the transcript with them | `403`, code `TRANSCRIPT_PRIVATE` |
+| Requesting records when not a class teacher of the student (admins included) | `403`, code `FORBIDDEN` |
+| Student sharing with someone who is not their class teacher | `400`, code `VALIDATION_ERROR` |
 | Summary not generated yet | `404`, code `SUMMARY_NOT_READY` |
 | Unknown student / session | `404`, `STUDENT_NOT_FOUND` / `SESSION_NOT_FOUND` |
 | Duplicate student code in the same institution | `409`, `DUPLICATE_STUDENT` |
