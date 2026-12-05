@@ -185,6 +185,9 @@ describe('institution dashboard', () => {
     expect(res.body.data.recentSessions.length).toBeGreaterThan(0);
     expect(res.body.data.recentActivity.length).toBeGreaterThan(0);
     expect(res.body.data.sessionsByMonth).toHaveLength(6);
+    const total = res.body.data.sessionsByMonth.reduce((n: number, m: { count: number }) => n + m.count, 0);
+    expect(total).toBe(4); // the four seeded November sessions
+    expect(res.body.data.recentActivity[0].description).not.toContain(res.body.data.recentActivity[0].studentName);
   });
 
   it('shows staff only what the student shared', async () => {
