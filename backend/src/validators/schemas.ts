@@ -130,6 +130,22 @@ export const memoryCorrectionBody = z.discriminatedUnion('action', [
 
 export const shareBody = z.object({ shared: z.boolean() });
 
+export const shareIdParam = z.object({ shareId: z.string().min(1).max(64) });
+
+export const recordRequestBody = z.object({
+  summary: z.boolean(),
+  transcript: z.boolean(),
+  reason: optText(300),
+});
+
+export const recordShareBody = z.object({
+  teacherId: z.string().min(1).max(64),
+  summary: z.boolean(),
+  transcript: z.boolean(),
+});
+
+export const respondBody = z.object({ approve: z.boolean() });
+
 export const transcriptSegmentsBody = z.object({
   segments: z
     .array(

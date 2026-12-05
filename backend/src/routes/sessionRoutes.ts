@@ -2,7 +2,7 @@ import { Router } from 'express';
 import * as sessions from '../controllers/sessionController';
 import { authenticate } from '../middleware/authenticate';
 import { validateRequest } from '../middleware/validateRequest';
-import { sessionIdParam, shareBody, transcriptSegmentsBody } from '../validators/schemas';
+import { recordRequestBody, recordShareBody, sessionIdParam, shareBody, transcriptSegmentsBody } from '../validators/schemas';
 
 export const sessionRoutes = Router();
 sessionRoutes.use(authenticate);
@@ -20,3 +20,7 @@ sessionRoutes.post(
 );
 sessionRoutes.post('/:sessionId/summary/regenerate', byId, sessions.regenerateSummary);
 sessionRoutes.get('/:sessionId/recording', byId, sessions.recording);
+// Teacher requests / student shares of the summary and transcript:
+sessionRoutes.get('/:sessionId/access', byId, sessions.listAccess);
+sessionRoutes.post('/:sessionId/access-requests', validateRequest({ params: sessionIdParam, body: recordRequestBody }), sessions.requestAccess);
+sessionRoutes.post('/:sessionId/shares', validateRequest({ params: sessionIdParam, body: recordShareBody }), sessions.shareWithTeacher);

@@ -9,3 +9,4 @@ export * from './SessionSummary';
 export * from './StudentMemory';
 export * from './CareerRecommendation';
 export * from './ProviderEvent';
+export * from './RecordShare';

@@ -71,6 +71,7 @@ institution code `123`:
 |---|---|
 | `admin@nexus.example` | institution admin (Meera Nair) |
 | `instructor@nexus.example` | instructor limited to classes 11–12 (Ravi Iyer) |
+| `teacher@nexus.example` | class teacher for class 10 (Kavita Rao), can request Aisha's records |
 | `1230024` | student Aisha Sharma (class 10; Biology 88, Mathematics 79, English 91) |
 | `1230031` | student Rahul Menon |
 
