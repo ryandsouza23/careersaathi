@@ -99,6 +99,10 @@ const schema = z.object({
   FOLLOWUP_AUTO_CALL_RETRIES: z.coerce.number().int().min(0).max(5).default(1),
   FOLLOWUP_AUTO_CALL_RETRY_MINUTES: z.coerce.number().int().min(1).max(120).default(10),
 
+  // ---- Guardrails ----
+  /** After the agent ends a call for repeated misuse, the student waits this long before a new call. 0 = off. */
+  SAFETY_MISUSE_COOLDOWN_MINUTES: z.coerce.number().int().min(0).max(1440).default(30),
+
   // ---- Reasoning (AWS Bedrock) ----
   AI_PROVIDER: z.enum(['openrouter', 'bedrock', 'mock']).default('openrouter'),
   OPENROUTER_API_KEY: optionalString,

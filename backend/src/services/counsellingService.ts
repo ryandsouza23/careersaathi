@@ -24,7 +24,8 @@ import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall 
 import { applyMemoryUpdate } from './memoryService';
 import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
 import { markFollowUpCompleted } from './followUpService';
-import { recordPostCallReview } from './safetyService';
+import { misuseCooldownUntil, recordPostCallReview } from './safetyService';
+import { followUpConfig } from '../config/followUp';
 import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
@@ -107,6 +108,14 @@ export type CallChannel = 'web' | 'phone';
 export async function requestCall(auth: AuthContext, student: StudentDoc, channel: CallChannel = 'web') {
   if (auth.role !== 'student' || auth.studentId !== student.studentId) {
     throw Errors.forbidden('Only the student can request their own call.');
+  }
+  // Guardrails: a short break after a call was ended for repeated misuse.
+  const cooldown = await misuseCooldownUntil(student.studentId);
+  if (cooldown) {
+    const at = new Intl.DateTimeFormat('en-IN', { timeZone: followUpConfig.timeZone, hour: 'numeric', minute: '2-digit', hour12: true }).format(cooldown);
+    throw new AppError(429, 'CALL_COOLDOWN', `Let's take a short break. You can start a new call after ${at}.`, {
+      availableAt: cooldown.toISOString(),
+    });
   }
   await expireStaleSessions(student.studentId);
   // A call that was requested but never connected (not joined, code not used, tab closed) is

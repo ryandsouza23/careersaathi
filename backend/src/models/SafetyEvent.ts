@@ -19,6 +19,8 @@ const safetyEventSchema = new Schema(
     source: { type: String, enum: ['agent', 'live_filter', 'post_call_review'], required: true },
     /** Short description without quotes of what was said. */
     note: { type: String, maxlength: 300 },
+    /** What the agent was told to do (report_concern): redirect, final_warning, end_call or support. */
+    actionTaken: { type: String, enum: ['redirect', 'final_warning', 'end_call', 'support'] },
     /** Post-call review: the AI itself did not follow the rules. */
     agentSlip: { type: Boolean, default: false },
     status: { type: String, enum: ['open', 'reviewed'], default: 'open', index: true },

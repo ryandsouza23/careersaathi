@@ -11,6 +11,7 @@ import { moderate } from '../agents/moderation';
 import { CounsellingSessionModel, SafetyEventModel, type CounsellingSessionDoc } from '../models';
 import { AppError, Errors } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
+import { env } from '../config/environment';
 import { emitSessionEvent } from '../sockets/sessionSocket';
 import type { AuthContext } from './authService';
 
@@ -77,7 +78,7 @@ export async function agentReportConcern(
 ) {
   const category = asCategory(body.category);
   const severity = asSeverity(body.severity, category);
-  await recordSafetyEvent({
+  const event = await recordSafetyEvent({
     sessionId: sessionId ?? undefined,
     attemptId: sessionId ? undefined : attemptId,
     category,
@@ -87,6 +88,7 @@ export async function agentReportConcern(
   });
 
   if (WELLBEING_CATEGORIES.includes(category)) {
+    await SafetyEventModel.updateOne({ _id: event._id }, { actionTaken: 'support' });
     return {
       recorded: true,
       action: 'support',
@@ -98,6 +100,12 @@ export async function agentReportConcern(
     };
   }
   const action = MISUSE_CATEGORIES.includes(category) ? await misuseAction(sessionId ?? undefined, attemptId) : 'redirect';
+  await SafetyEventModel.updateOne(
+    { _id: event._id },
+    action === 'end_call'
+      ? { actionTaken: action, severity: severity === 'low' ? 'medium' : severity, note: `${event.note ? `${event.note}. ` : ''}Call ended after repeated misuse.`.slice(0, 300) }
+      : { actionTaken: action },
+  );
   const guidance = {
     redirect: 'Calmly remind them to keep it respectful and on their future, then redirect with a question about them.',
     final_warning: 'Give one clear, calm final warning: "If this continues, I\'ll have to end our call." Then redirect.',
@@ -136,6 +144,23 @@ export async function recordPostCallReview(session: CounsellingSessionDoc, revie
       session,
     );
   }
+}
+
+/**
+ * After the agent ended a call for repeated misuse, the student waits before starting another.
+ * Returns when they may call again, or null.
+ */
+export async function misuseCooldownUntil(studentId: string, now = new Date()): Promise<Date | null> {
+  const minutes = env.SAFETY_MISUSE_COOLDOWN_MINUTES;
+  if (!minutes) return null;
+  const last = await SafetyEventModel.findOne({
+    studentId,
+    actionTaken: 'end_call',
+    createdAt: { $gt: new Date(+now - minutes * 60_000) },
+  })
+    .sort({ createdAt: -1 })
+    .lean();
+  return last ? new Date(+new Date(last.createdAt) + minutes * 60_000) : null;
 }
 
 // ---------------- Staff (school admin) ----------------

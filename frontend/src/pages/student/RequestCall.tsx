@@ -78,6 +78,8 @@ export default function RequestCall() {
     active.error instanceof ApiError && active.error.code === 'CALL_IN_PROGRESS'
       ? (active.error.details?.sessionId as string | undefined)
       : undefined;
+  // 429 CALL_COOLDOWN: a short break after a call was ended for repeated misuse.
+  const coolingDown = active.error instanceof ApiError && active.error.code === 'CALL_COOLDOWN';
   const endBusy = useMutation({
     mutationFn: (sessionId: string) => sessionService.end(sessionId),
     onSuccess: () => {
@@ -250,7 +252,13 @@ export default function RequestCall() {
                   </div>
                 </div>
               )}
-              {active.isError && !busySessionId && (
+              {active.isError && coolingDown && (
+                <div role="status" className="mx-auto mt-5 max-w-md rounded-lg bg-amber-soft p-4 text-left text-sm text-amber-ink">
+                  <p className="font-medium">{(active.error as Error).message}</p>
+                  <p className="mt-0.5">Take a breather. CareerSaathi will be happy to talk when you're ready.</p>
+                </div>
+              )}
+              {active.isError && !busySessionId && !coolingDown && (
                 <div role="alert" className="mx-auto mt-5 flex max-w-md items-start gap-2 rounded-lg bg-danger-soft p-3 text-left text-sm text-danger-ink">
                   <AlertCircle className="mt-0.5 size-4 shrink-0" />
                   <div>

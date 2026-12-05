@@ -86,6 +86,27 @@ describe('guardrails in the agent configuration', () => {
     expect(await SafetyEventModel.countDocuments({ sessionId, source: 'agent' })).toBe(3);
   });
 
+  it('after the call is ended for misuse, the student must wait before calling again', async () => {
+    const ended = await SafetyEventModel.findOne({ sessionId, actionTaken: 'end_call' }).lean();
+    expect(ended).toMatchObject({ severity: 'medium', note: expect.stringMatching(/Call ended after repeated misuse/) });
+    await (await as(AISHA)).post(`/api/sessions/${sessionId}/end`);
+    vi.stubGlobal('fetch', heyKoalaFetchMock().fn);
+    const again = await (await as(AISHA)).post(`/api/students/${AISHA}/request-call`, { channel: 'web' });
+    expect(again.status).toBe(429);
+    expect(again.body.error.code).toBe('CALL_COOLDOWN');
+    expect(again.body.message).toMatch(/^Let's take a short break\. You can start a new call after /);
+    expect(again.body.error.details.availableAt).toEqual(expect.any(String));
+    // Phone calls are blocked too.
+    expect((await (await as(AISHA)).post(`/api/students/${AISHA}/request-call`, { channel: 'phone' })).status).toBe(429);
+    // Once the break is over, calls work again.
+    // (createdAt is immutable in Mongoose, so move it back directly in the collection)
+    await SafetyEventModel.collection.updateMany({ sessionId, actionTaken: 'end_call' }, { $set: { createdAt: new Date(Date.now() - 31 * 60_000) } });
+    const later = await (await as(AISHA)).post(`/api/students/${AISHA}/request-call`, { channel: 'web' });
+    expect(later.status).toBe(201);
+    sessionId = later.body.data.sessionId;
+    cfg = (await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: later.body.data.room_name, metadata: { studentId: AISHA, sessionId } })).body;
+  });
+
   it('distress gets support guidance with helplines, recorded as high severity', async () => {
     const res = await report({ category: 'self_harm', note: 'said they feel hopeless' });
     expect(res.body).toMatchObject({ action: 'support' });
