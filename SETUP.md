@@ -33,9 +33,9 @@ CareerSaathi stores everything in MongoDB Atlas (free, in the browser). The scre
    then **Create Deployment**.
 3. A **Connect** window opens and shows a database **username** and **password**. Click **Copy** next to the
    password and keep it in a note. Click **Create Database User**.
-4. Choose **Drivers**. Copy the connection string. It looks like
-   `mongodb+srv://yourname:<db_password>@cluster0.abc12.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
-5. In your note, replace `<db_password>` (including the `< >`) with the password from step 3.
+4. Choose **Drivers**. Copy the connection string with the copy button. It looks like
+   `mongodb+srv://<db_username>:<db_password>@cluster0.abc12.mongodb.net/`
+5. Keep it exactly as copied. `npm run setup` (Part 4) asks for the username and password and fills them in.
 6. In the left menu open **Network Access**, then **Add IP Address**, then **Allow access from anywhere**, then **Confirm**.
    (Fine for testing at the event. Tighten it before hosting for real.)
 

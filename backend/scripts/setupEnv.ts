@@ -61,10 +61,16 @@ async function main() {
   let mongo = '';
   while (!/^mongodb(\+srv)?:\/\//.test(mongo)) {
     mongo = await ask('1) Paste your MongoDB connection string (starts with mongodb+srv://): ');
-    if (mongo.includes('<db_password>') || mongo.includes('<password>')) {
-      console.log('   It still contains <db_password>. Replace that with your database user password and paste again.');
-      mongo = '';
-    }
+    if (mongo && !/^mongodb(\+srv)?:\/\//.test(mongo)) console.log('   That does not look like a MongoDB connection string. Try again.');
+  }
+  // Fill in Atlas placeholders for the user, URL-encoding so special characters cannot break the address.
+  if (/<db_username>|<username>/.test(mongo)) {
+    const user = await ask('   Database username (from Atlas > Database Access): ');
+    mongo = mongo.replace(/<db_username>|<username>/, encodeURIComponent(user));
+  }
+  if (/<db_password>|<password>/.test(mongo)) {
+    const pw = await ask('   Database user password (it will not be shown): ', { secret: true });
+    mongo = mongo.replace(/<db_password>|<password>/, encodeURIComponent(pw));
   }
   mongo = withDatabaseName(mongo);
 
