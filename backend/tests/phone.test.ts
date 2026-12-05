@@ -51,7 +51,7 @@ describe('phone call with a one-time code', () => {
     expect(gate.first_message).toMatch(/six-digit code/);
     expect(gate.system_prompt).toContain('verify_code');
     expect(gate.system_prompt).not.toContain('Aisha');
-    expect(gate.tools.map((t: any) => t.name)).toEqual(['verify_code', 'career_insight']);
+    expect(gate.tools.map((t: any) => t.name)).toEqual(['verify_code', 'career_insight', 'schedule_follow_up']);
     expect(gate.metadata.attemptId).toMatch(/^PA-/);
 
     const early = await tool(attemptToolUrl(gate, 'career_insight'), { question: 'What is biotech?' });

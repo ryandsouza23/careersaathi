@@ -44,7 +44,7 @@ export function publicBackendUrl(): string | undefined {
  * URL of a tool the live agent may call. `ref` is the session ID, or for a phone call that is not
  * verified yet, the call attempt ID.
  */
-export function toolUrl(ref: string, tool: 'career-insight' | 'verify-code' = 'career-insight'): string {
+export function toolUrl(ref: string, tool: 'career-insight' | 'verify-code' | 'schedule-follow-up' = 'career-insight'): string {
   const base = publicBackendUrl() ?? `http://localhost:${env.PORT}`;
   return new URL(`/api/voice/tools/${encodeURIComponent(ref)}/${tool}`, base).toString();
 }

@@ -56,9 +56,32 @@ USING THE career_insight TOOL
 - Retell the answer in your own short, spoken words, a little at a time, and check what the student thinks. Never read it out as a list.
 - If the tool fails, carry on with general guidance and suggest checking official sources.`;
 
-export function buildSystemPrompt(studentContext: string, opts: { careerInsightTool?: boolean } = {}): string {
+export interface FollowUpPromptInfo {
+  /** e.g. "Friday, 5 December 2026 (2026-12-05), 7:10 pm" */
+  now: string;
+  /** e.g. "any day, between 9 am and 9 pm India time, …" */
+  rules: string;
+}
+
+/** How the agent offers and books a follow-up (no outbound calls yet: a dashboard reminder). */
+export function followUpNote(f: FollowUpPromptInfo) {
+  return `
+FOLLOW-UP CONVERSATION
+- Right now it is ${f.now} in India (IST). Use this to work out dates like "tomorrow" or "next Tuesday".
+- When the conversation is wrapping up (after agreeing next steps), ask once, warmly: "Would you like to talk again to follow up? When would suit you?" If they say no or are unsure, that is completely fine: do not push.
+- If they choose a time, call schedule_follow_up with date as YYYY-MM-DD, time as HH:MM in 24-hour India time, and the topics to pick up next time.
+- If it returns scheduled: true, confirm the day and time back in words (e.g. "Tuesday the 9th at 5 pm") and say they will see a reminder on their CareerSaathi dashboard. Do not promise that CareerSaathi will phone them unless the result says so.
+- If it returns scheduled: false, explain briefly and offer the nearest_available time it suggests, or ask for another time. Follow-ups can be booked ${f.rules}.
+- Book at most one follow-up per call; booking again replaces the earlier one.`;
+}
+
+export function buildSystemPrompt(
+  studentContext: string,
+  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo } = {},
+): string {
   return `${CAREER_SAATHI_BASE_PROMPT}
 ${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
+${opts.followUp ? followUpNote(opts.followUp) : ''}
 
 WHAT YOU KNOW ABOUT THIS STUDENT
 Each line is labelled with where it came from:
@@ -71,9 +94,10 @@ ${studentContext}`;
 }
 
 /** System prompt for a phone call before the caller is verified. */
-export function buildPhoneGatePrompt(opts: { careerInsightTool?: boolean } = {}): string {
+export function buildPhoneGatePrompt(opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo } = {}): string {
   return `${CAREER_SAATHI_BASE_PROMPT}
 ${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
+${opts.followUp ? followUpNote(opts.followUp) : ''}
 
 THIS IS A PHONE CALL AND YOU DO NOT KNOW WHO IS CALLING YET
 - Before anything else, ask for the six-digit code shown on the caller's CareerSaathi screen. They can say it, or type it on the phone keypad.

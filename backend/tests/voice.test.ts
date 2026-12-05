@@ -129,6 +129,7 @@ describe('request a call', () => {
             headers: { 'x-webhook-key': WEBHOOK_KEY },
             parameters: [expect.objectContaining({ name: 'question', required: true, location: 'body' })],
           },
+          expect.objectContaining({ name: 'schedule_follow_up', method: 'POST' }),
         ],
         first_message: expect.stringContaining('Aisha'),
         thinking_sound: true,

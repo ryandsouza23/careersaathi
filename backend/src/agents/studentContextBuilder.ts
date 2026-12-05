@@ -7,7 +7,10 @@ import {
   StudentInterestModel,
   StudentMemoryModel,
   StudentModel,
+  FollowUpModel,
 } from '../models';
+import { dueFollowUp } from '../services/followUpService';
+import { spokenDateTime } from '../utils/timeZone';
 import { FIELD_LABELS, PROFILE_FIELDS, buildEvolution, currentLists } from '../services/profileEvolutionService';
 
 const MAX_MEMORY_ITEMS = 20;
@@ -171,6 +174,20 @@ export async function buildStudentContext(studentId: string, currentSessionId?: 
   if (openQuestions.size) {
     out.push('', 'OPEN QUESTIONS FROM EARLIER (good places to pick up)');
     for (const q of [...openQuestions].slice(0, 6)) out.push(`- ${q}`);
+  }
+
+  // Follow-ups: is this call the one they booked, or is one already booked?
+  const due = await dueFollowUp(studentId);
+  const upcoming = due
+    ? null
+    : await FollowUpModel.findOne({ studentId, status: 'scheduled', scheduledFor: { $gt: new Date() } }).sort({ scheduledFor: 1 }).lean();
+  if (due) {
+    out.push('', 'THIS IS THE FOLLOW-UP THE STUDENT BOOKED LAST TIME');
+    out.push(`- It was booked for ${spokenDateTime(new Date(due.scheduledFor), due.timeZone ?? 'Asia/Kolkata')}.`);
+    if (due.topics?.length) out.push(`- [Student said] Topics agreed to pick up: ${list(due.topics)}.`);
+    out.push('- Start by checking in on those topics and the agreed next steps.');
+  } else if (upcoming) {
+    out.push('', `FOLLOW-UP ALREADY BOOKED for ${spokenDateTime(new Date(upcoming.scheduledFor), upcoming.timeZone ?? 'Asia/Kolkata')}. Only book a new one if the student wants to change it.`);
   }
 
   let text = out.join('\n');

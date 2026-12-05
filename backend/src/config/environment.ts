@@ -80,6 +80,25 @@ const schema = z.object({
   /** How long after request-call the agent may still join the room. */
   SESSION_START_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
 
+  // ---- Follow-ups booked by the agent during a call ----
+  FOLLOWUP_ENABLED: bool(true),
+  /** Time zone the student speaks in ("Tuesday at 5" means 5 pm here). */
+  FOLLOWUP_TIMEZONE: z.string().default('Asia/Kolkata'),
+  /** Allowed local hours, [start, end). */
+  FOLLOWUP_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
+  FOLLOWUP_END_HOUR: z.coerce.number().int().min(1).max(24).default(21),
+  /** Allowed weekdays, 0 = Sunday … 6 = Saturday, comma-separated. */
+  FOLLOWUP_DAYS: z.string().default('0,1,2,3,4,5,6'),
+  FOLLOWUP_MIN_MINUTES_AHEAD: z.coerce.number().int().min(0).default(60),
+  FOLLOWUP_MAX_DAYS_AHEAD: z.coerce.number().int().min(1).default(60),
+  /**
+   * Future: ring the student's registered mobile at the booked time (needs Hey Koala's outbound
+   * POST /call and a running scheduler). Off: the student gets a reminder on their dashboard.
+   */
+  FOLLOWUP_AUTO_CALL: bool(false),
+  FOLLOWUP_AUTO_CALL_RETRIES: z.coerce.number().int().min(0).max(5).default(1),
+  FOLLOWUP_AUTO_CALL_RETRY_MINUTES: z.coerce.number().int().min(1).max(120).default(10),
+
   // ---- Reasoning (AWS Bedrock) ----
   AI_PROVIDER: z.enum(['openrouter', 'bedrock', 'mock']).default('openrouter'),
   OPENROUTER_API_KEY: optionalString,

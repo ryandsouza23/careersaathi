@@ -5,6 +5,7 @@ import * as counselling from '../services/counsellingService';
 import { verifyWebhookKey } from '../services/heykoalaService';
 import { answerCareerQuestion } from '../services/careerInsightService';
 import { sessionIdForToolRef, verifyPhoneCode } from '../services/phoneVerificationService';
+import { bookFollowUpFromCall } from '../services/followUpService';
 import { AppError, sendSuccess } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 
@@ -71,6 +72,16 @@ export async function careerInsightTool(req: Request, res: Response) {
   }
   const result = await answerCareerQuestion(sessionId, req.body.question);
   return res.status(200).json(result);
+}
+
+/** The agent's schedule_follow_up tool. */
+export async function scheduleFollowUpTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  const sessionId = await sessionIdForToolRef(String(req.params.sessionId));
+  if (!sessionId) {
+    return res.status(200).json({ scheduled: false, message: 'First ask the caller for the six-digit code and check it with verify_code.' });
+  }
+  return res.status(200).json(await bookFollowUpFromCall(sessionId, req.body ?? {}));
 }
 
 /** The phone agent's verify_code tool: checks the one-time code the caller said or typed. */

@@ -23,6 +23,7 @@ import { sameMobile } from '../utils/ids';
 import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall } from './phoneVerificationService';
 import { applyMemoryUpdate } from './memoryService';
 import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
+import { markFollowUpCompleted } from './followUpService';
 import { artifactsConfigured, fetchCallArtifacts, pullProviderTranscript } from './callArtifactsService';
 import { saveRecommendations } from './recommendationService';
 import { saveSummary } from './summaryService';
@@ -298,6 +299,7 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
     throw Errors.studentNotFound();
   }
   const config = buildAgentConfig(sessionId, context);
+  await markFollowUpCompleted(studentId, sessionId);
 
   const firstJoin = !session.agentJoinedAt;
   session.agentJoinedAt ??= new Date();

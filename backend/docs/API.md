@@ -431,3 +431,22 @@ Events are only sent for things that actually happened; nothing is simulated. `e
 
 The questionnaire fields themselves are never overwritten. `Student.interests` / `favoriteSubjects` show what applies now.
 Staff responses leave out changes from calls (they come from the student's private conversations).
+
+## Follow-ups booked during a call
+
+Near the end of a call the agent asks whether the student wants a follow-up and, if so, calls its
+`schedule_follow_up` tool (`POST /api/voice/tools/:sessionId/schedule-follow-up`, header `x-webhook-key`,
+body `{ "date": "2026-12-09", "time": "17:00", "topics": "biotechnology, subject choices", "channel": "phone" }`).
+The agent is told today's date and time in `FOLLOWUP_TIMEZONE`. The backend checks the slot (future,
+`FOLLOWUP_START_HOUR`–`FOLLOWUP_END_HOUR`, `FOLLOWUP_DAYS`, within `FOLLOWUP_MAX_DAYS_AHEAD`) and replies
+`{ scheduled: true, when: "Tuesday, 9 December at 5:00 pm", topics }` or
+`{ scheduled: false, reason, message, nearest_available, nearest_available_date, nearest_available_time }`.
+Booking again replaces the earlier booking. A `profile_updated` event (`field: "follow_up"`) goes to the live screen.
+
+- `GET /api/students/:studentId/follow-ups` → `{ upcoming, items }` (`{ id, scheduledFor, whenText, topics, channel, status, reminder }`).
+  Staff get the date and status only (no topics).
+- `DELETE /api/follow-ups/:id` → student cancels.
+- The next call that connects within 12 h of the booking marks it `completed`, and the agent is told the agreed topics.
+
+`FOLLOWUP_AUTO_CALL` (off) is reserved for ringing the student at the booked time once Hey Koala's outbound
+`POST /call` is wired; today the reminder is the dashboard card.

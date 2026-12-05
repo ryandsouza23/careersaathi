@@ -16,6 +16,7 @@ import { SourceBadge } from '@/components/shared/SourceBadge';
 import { ErrorState, QueryState } from '@/components/shared/States';
 import { MarksChart } from '@/components/profile/MarksChart';
 import { PendingRequestsBox } from '@/components/sharing/Sharing';
+import { UpcomingFollowUp } from '@/components/followup/UpcomingFollowUp';
 import { useStudentId } from '@/hooks/useAuth';
 import { useAcademicRecords, useRecommendations, useStudent, useStudentInterests } from '@/hooks/useStudents';
 import { useStudentSessions } from '@/hooks/useSessions';
@@ -78,6 +79,9 @@ export default function StudentDashboard() {
           </div>
           <div aria-hidden className="absolute -right-10 -bottom-24 size-72 rounded-full border-[44px] border-white/[0.05]" />
         </TintCard>
+
+        {/* ---------- Follow-up booked during a call (only when there is one) ---------- */}
+        <UpcomingFollowUp studentId={studentId} />
 
         {/* ---------- Teacher requests (only when there are some) ---------- */}
         <PendingRequestsBox studentId={studentId} />

@@ -14,6 +14,7 @@ import { careerRoutes } from './routes/careerRoutes';
 import { institutionRoutes } from './routes/institutionRoutes';
 import { sessionRoutes } from './routes/sessionRoutes';
 import { shareRoutes } from './routes/shareRoutes';
+import { followUpRoutes } from './routes/followUpRoutes';
 import { studentRoutes } from './routes/studentRoutes';
 import { voiceRoutes } from './routes/voiceRoutes';
 import { sendSuccess } from './utils/apiResponse';
@@ -76,6 +77,7 @@ export function createApp(): Express {
   app.use('/api/students', studentRoutes);
   app.use('/api/sessions', sessionRoutes);
   app.use('/api/record-shares', shareRoutes);
+  app.use('/api/follow-ups', followUpRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -1,6 +1,8 @@
 import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
-import { buildFirstMessage, buildPhoneGatePrompt, buildSystemPrompt } from './careerSaathiPrompt';
+import { buildFirstMessage, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
+import { followUpConfig } from '../config/followUp';
+import { followUpRulesText, nowForAgent } from '../services/followUpService';
 import {
   POST_CALL_SYSTEM_PROMPT,
   buildPostCallPrompt,
@@ -126,6 +128,29 @@ export function buildCareerInsightTool(ref: string): AgentTool {
   };
 }
 
+/** Tool the agent calls to book a follow-up conversation the student agreed to. */
+export function buildScheduleFollowUpTool(ref: string): AgentTool {
+  return {
+    name: 'schedule_follow_up',
+    description:
+      'Book a follow-up CareerSaathi conversation at a time the student chose. Call only after the student has said ' +
+      'they want one and given a day and time. Returns scheduled true with the time in words, or scheduled false with a reason and the nearest available time.',
+    method: 'POST',
+    url: toolUrl(ref, 'schedule-follow-up'),
+    headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
+    parameters: [
+      { name: 'date', type: 'string', description: 'Date in India time as YYYY-MM-DD, e.g. "2026-12-09".', required: true, location: 'body' },
+      { name: 'time', type: 'string', description: 'Time in India time as 24-hour HH:MM, e.g. "17:00".', required: true, location: 'body' },
+      { name: 'topics', type: 'string', description: 'What to pick up next time, comma-separated, e.g. "biotechnology courses, subject choices".', location: 'body' },
+      { name: 'channel', type: 'string', description: 'How the student prefers to talk next time, if they said.', enum: ['phone', 'web'], location: 'body' },
+    ],
+  };
+}
+
+function followUpPrompt(): FollowUpPromptInfo | undefined {
+  return followUpConfig.enabled ? { now: nowForAgent(), rules: followUpRulesText() } : undefined;
+}
+
 /** Tool the agent calls with the code the caller says or types, before anything else. */
 export function buildVerifyCodeTool(attemptId: string): AgentTool {
   return {
@@ -179,9 +204,10 @@ function sharedSettings() {
 export function buildPhoneGateConfig(attemptId: string): AgentConfig {
   const tools = [buildVerifyCodeTool(attemptId)];
   if (heyKoalaConfig.bedrockTool) tools.push(buildCareerInsightTool(attemptId));
+  if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(attemptId));
   return {
     ...(sharedSettings() as AgentConfig),
-    system_prompt: buildPhoneGatePrompt({ careerInsightTool: heyKoalaConfig.bedrockTool }),
+    system_prompt: buildPhoneGatePrompt({ careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
     first_message:
       'Hello, welcome to CareerSaathi! To keep your conversations private, please tell me the six-digit code shown on your CareerSaathi screen.',
     stt_config: buildSttConfig(),
@@ -192,9 +218,10 @@ export function buildPhoneGateConfig(attemptId: string): AgentConfig {
 
 export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
   const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
+  if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(sessionId));
   return {
     ...(sharedSettings() as AgentConfig),
-    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: tools.length > 0 }),
+    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
     first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
     stt_config: buildSttConfig(context.preferredLanguage),
     tools,

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as students from '../controllers/studentController';
 import * as sharing from '../controllers/shareController';
+import * as followUps from '../controllers/followUpController';
 import { authenticate } from '../middleware/authenticate';
 import { requireRole, STAFF_ROLES } from '../middleware/authorize';
 import { validateRequest } from '../middleware/validateRequest';
@@ -34,4 +35,5 @@ studentRoutes.patch(
   students.correctMemory,
 );
 studentRoutes.get('/:studentId/teachers', byId, sharing.classTeachersForStudent);
+studentRoutes.get('/:studentId/follow-ups', byId, followUps.list);
 studentRoutes.get('/:studentId/access-requests', byId, sharing.pendingRequests);

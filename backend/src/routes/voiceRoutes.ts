@@ -35,4 +35,20 @@ voiceRoutes.post(
   }),
   voice.verifyCodeTool,
 );
+voiceRoutes.post(
+  '/voice/tools/:sessionId/schedule-follow-up',
+  webhookLimiter,
+  validateRequest({
+    params: sessionIdParam,
+    body: z
+      .object({
+        date: z.string().max(40),
+        time: z.string().max(20),
+        topics: z.union([z.string().max(600), z.array(z.string().max(120)).max(10)]).optional(),
+        channel: z.string().max(20).optional(),
+      })
+      .passthrough(),
+  }),
+  voice.scheduleFollowUpTool,
+);
 voiceRoutes.get('/voice/sessions/:sessionId', authenticate, validateRequest({ params: sessionIdParam }), voice.voiceSession);

@@ -8,6 +8,7 @@ import { emitSessionEvent } from '../sockets/sessionSocket';
 import { AppError } from '../utils/apiResponse';
 import { lastTenDigits } from '../utils/ids';
 import { logger } from '../utils/logger';
+import { markFollowUpCompleted } from './followUpService';
 
 /**
  * Dial-in phone calls with a one-time code:
@@ -129,6 +130,7 @@ export async function verifyPhoneCode(attemptId: string, rawCode: unknown) {
   logger.info({ attemptId, sessionId: session.sessionId }, 'Phone caller verified with one-time code');
 
   const context = await buildStudentContext(session.studentId, session.sessionId);
+  await markFollowUpCompleted(session.studentId, session.sessionId);
   return {
     verified: true,
     student_first_name: context?.firstName,

@@ -10,4 +10,5 @@ export * from './StudentMemory';
 export * from './CareerRecommendation';
 export * from './ProviderEvent';
 export * from './PhoneCallAttempt';
+export * from './FollowUp';
 export * from './RecordShare';
