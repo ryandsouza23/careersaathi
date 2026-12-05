@@ -54,7 +54,7 @@ export async function answerCareerQuestion(sessionId: string, question: string) 
       system: SYSTEM,
       prompt: `About the student (student-stated, may be incomplete): ${about || 'not known'}\n\nQuestion: ${question}`,
       // Room for the model's own thinking plus a short answer (the prompt keeps the answer brief).
-      maxTokens: 1200,
+      maxTokens: 2500,
       temperature: 0.3,
       timeoutMs,
     });
