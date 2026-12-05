@@ -62,7 +62,7 @@ export function AppSidebar({ items }: { items: NavItem[] }) {
     </NavLink>
   );
   return (
-    <aside className="sticky top-4 hidden h-[calc(100dvh-2rem)] w-[84px] shrink-0 flex-col items-center rounded-[32px] bg-mint-100/70 py-6 lg:flex">
+    <aside className="sticky top-4 z-30 hidden h-[calc(100dvh-2rem)] w-[84px] shrink-0 flex-col items-center rounded-[32px] bg-mint-100/70 py-6 lg:flex">
       <Link to={homePathFor(user?.role)} aria-label="CareerSaathi home" className="rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
       <svg viewBox="0 0 32 32" className="size-9" aria-hidden>
         <rect width="32" height="32" rx="9" fill="#14283F" />
