@@ -42,6 +42,8 @@ export interface VoiceSessionState extends SessionMeta {
   pipelineStatus?: 'not_started' | 'running' | 'completed' | 'failed' | 'skipped_no_transcript';
   /** The student showed distress in this call: show where to get help (student only). */
   wellbeingSupport?: boolean;
+  /** Why the call ended, e.g. "ended_by_student" or "ended_for_misuse" (student only). */
+  endReason?: string;
   liveVoiceModel?: string;
 }
 

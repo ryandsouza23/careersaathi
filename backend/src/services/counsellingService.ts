@@ -19,6 +19,7 @@ import { nextSessionId } from '../utils/idGenerator';
 import { logger } from '../utils/logger';
 import type { AuthContext } from './authService';
 import { createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { env } from '../config/environment';
 import { sameMobile } from '../utils/ids';
 import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall } from './phoneVerificationService';
 import { applyMemoryUpdate } from './memoryService';
@@ -65,8 +66,9 @@ export function serializeSession(s: Record<string, any>) {
 export function serializeVoiceState(s: CounsellingSessionDoc, opts: { forStudent?: boolean } = {}) {
   return {
     ...serializeSession(s),
-    // Only the student sees that support was offered.
+    // Only the student sees that support was offered, and why their call ended.
     wellbeingSupport: opts.forStudent ? !!s.wellbeingSupport : undefined,
+    endReason: opts.forStudent ? s.endReason ?? undefined : undefined,
     callStatus: s.callStatus,
     room_name: s.roomName ?? undefined,
     pipelineStatus: s.pipelineStatus,
@@ -448,6 +450,42 @@ export async function endSessionByStudent(session: CounsellingSessionDoc) {
     if (session.status === 'completed') scheduleFinalize(session.sessionId);
   }
   return serializeVoiceState(session);
+}
+
+export const MISUSE_END_MESSAGE =
+  "This call was ended because the conversation wasn't respectful. You can start a new call after a short break.";
+
+/**
+ * Guardrails: the agent can only say goodbye (Hey Koala gives it no way to hang up), so the backend
+ * closes the session itself after a short pause and tells the student's browser to disconnect.
+ * Phone calls are marked ended too; the phone line itself closes when the agent ends the call.
+ */
+export function endSessionForMisuse(sessionId: string, delayMs = env.SAFETY_END_CALL_DELAY_SECONDS * 1000) {
+  const run = async () => {
+    const session = await CounsellingSessionModel.findOne({ sessionId });
+    if (!session || ENDED.includes(session.status)) return;
+    const now = new Date();
+    session.endedAt = now;
+    session.endedForMisuse = true;
+    if (session.startedAt) {
+      session.status = 'completed';
+      session.durationSeconds = Math.max(0, Math.round((+now - +session.startedAt) / 1000));
+    } else {
+      session.status = 'cancelled';
+    }
+    session.endReason = 'ended_for_misuse';
+    setCallStatus(session, 'ended', { reason: 'ended_for_misuse', message: MISUSE_END_MESSAGE });
+    await session.save();
+    logger.warn({ sessionId }, 'Call ended by the backend after repeated misuse');
+    if (session.status === 'completed') scheduleFinalize(sessionId);
+  };
+  const p = new Promise<void>((resolve) => {
+    const t = setTimeout(() => run().catch((err) => logger.error({ err, sessionId }, 'Ending the call failed')).finally(resolve), delayMs);
+    t.unref?.();
+  });
+  pending.add(p);
+  p.finally(() => pending.delete(p));
+  return p;
 }
 
 /**

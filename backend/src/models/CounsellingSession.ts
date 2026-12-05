@@ -71,6 +71,10 @@ const counsellingSessionSchema = new Schema(
     transcriptFetchAttempts: { type: Number, default: 0 },
     /** Which model the voice agent was configured with (for honest reporting). */
     liveModel: { provider: String, model: String },
+    /** Abusive or harmful lines counted by the live word check in this call. */
+    misuseStrikes: { type: Number, default: 0 },
+    /** The backend ended (or is ending) this call because of repeated misuse. */
+    endedForMisuse: { type: Boolean, default: false },
     /** The student showed distress in this call: their screen shows where to get help. Student-only. */
     wellbeingSupport: { type: Boolean, default: false },
     pipelineStatus: {

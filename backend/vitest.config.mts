@@ -18,6 +18,7 @@ export default defineConfig({
       HEYKOALA_WEBHOOK_SECRET: 'test-webhook-secret',
       HEYKOALA_LIVEKIT_URL: 'wss://livekit.test',
       AI_PROVIDER: 'mock',
+      SAFETY_END_CALL_DELAY_SECONDS: '0',
       HEYKOALA_ARTIFACTS_PATH: '/test-artifacts',
       HEYKOALA_PHONE_NUMBER: '+91 80000 12345',
     },

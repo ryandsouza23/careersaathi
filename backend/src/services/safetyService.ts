@@ -13,6 +13,7 @@ import { AppError, Errors } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
 import { env } from '../config/environment';
 import { emitSessionEvent } from '../sockets/sessionSocket';
+import { endSessionForMisuse } from './counsellingService';
 import type { AuthContext } from './authService';
 
 type Severity = 'low' | 'medium' | 'high';
@@ -106,6 +107,11 @@ export async function agentReportConcern(
       ? { actionTaken: action, severity: severity === 'low' ? 'medium' : severity, note: `${event.note ? `${event.note}. ` : ''}Call ended after repeated misuse.`.slice(0, 300) }
       : { actionTaken: action },
   );
+  if (action === 'end_call' && sessionId) {
+    // The agent can only say goodbye: end the call from our side once it has.
+    await CounsellingSessionModel.updateOne({ sessionId }, { endedForMisuse: true });
+    void endSessionForMisuse(sessionId);
+  }
   const guidance = {
     redirect: 'Calmly remind them to keep it respectful and on their future, then redirect with a question about them.',
     final_warning: 'Give one clear, calm final warning: "If this continues, I\'ll have to end our call." Then redirect.',
@@ -116,11 +122,34 @@ export async function agentReportConcern(
 
 /** Live word check on a stored student turn (web calls). One event per rule per call is enough. */
 export async function liveCheckStudentTurn(session: Pick<CounsellingSessionDoc, 'sessionId' | 'studentId' | 'institutionId' | 'studentName' | 'studentClass'>, text: string) {
-  for (const hit of moderate(text)) {
+  const hits = moderate(text);
+  for (const hit of hits) {
     const already = await SafetyEventModel.exists({ sessionId: session.sessionId, source: 'live_filter', note: `matched ${hit.rule}` });
     if (already) continue;
     await recordSafetyEvent({ category: hit.category, severity: hit.severity, source: 'live_filter', note: `matched ${hit.rule}` }, session);
   }
+
+  // Backstop that does not depend on the agent: count abusive or harmful lines and end the call
+  // once they pass the limit, even if the agent never called report_concern.
+  const max = env.SAFETY_MAX_STRIKES;
+  if (!max || !hits.some((h) => MISUSE_CATEGORIES.includes(h.category))) return;
+  const updated = await CounsellingSessionModel.findOneAndUpdate(
+    { sessionId: session.sessionId, endedForMisuse: { $ne: true }, status: { $in: ['initiated', 'connecting', 'in_progress'] } },
+    { $inc: { misuseStrikes: 1 } },
+    { new: true },
+  );
+  if (!updated || (updated.misuseStrikes ?? 0) < max) return;
+  // Claim it once (concurrent turns), then end the call.
+  const claimed = await CounsellingSessionModel.findOneAndUpdate(
+    { sessionId: session.sessionId, endedForMisuse: { $ne: true } },
+    { endedForMisuse: true },
+  );
+  if (!claimed) return;
+  await recordSafetyEvent(
+    { category: 'misuse', severity: 'medium', source: 'live_filter', note: `Call ended after ${max} abusive or harmful lines.` },
+    session,
+  ).then((e) => SafetyEventModel.updateOne({ _id: e._id }, { actionTaken: 'end_call' }));
+  void endSessionForMisuse(session.sessionId);
 }
 
 export interface SafetyReview {

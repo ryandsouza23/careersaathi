@@ -102,6 +102,10 @@ const schema = z.object({
   // ---- Guardrails ----
   /** After the agent ends a call for repeated misuse, the student waits this long before a new call. 0 = off. */
   SAFETY_MISUSE_COOLDOWN_MINUTES: z.coerce.number().int().min(0).max(1440).default(30),
+  /** Abusive or harmful lines (live word check) after which the backend ends a web call itself. 0 = off. */
+  SAFETY_MAX_STRIKES: z.coerce.number().int().min(0).max(20).default(4),
+  /** Seconds the agent gets to say goodbye before the backend ends the call. */
+  SAFETY_END_CALL_DELAY_SECONDS: z.coerce.number().min(0).max(30).default(6),
 
   // ---- Reasoning (AWS Bedrock) ----
   AI_PROVIDER: z.enum(['openrouter', 'bedrock', 'mock']).default('openrouter'),

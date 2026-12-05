@@ -121,6 +121,16 @@ export default function LiveSession() {
 
   const isLive = ACTIVE.includes(display);
   const isPhone = meta.data?.channel === 'phone';
+  const endedForMisuse = state.statusReason === 'ended_for_misuse' || meta.data?.endReason === 'ended_for_misuse';
+
+  // The backend ended the call (e.g. after repeated misuse, or the provider reported the end):
+  // disconnect this browser too, so the student isn't left in an empty "listening" call.
+  useEffect(() => {
+    const backendEnded = state.callStatus === 'ended' || state.callStatus === 'failed' || state.callStatus === 'summary_ready';
+    if (voiceHere && backendEnded && ['connecting', 'connected', 'reconnecting'].includes(voice.phase)) {
+      void voice.leave();
+    }
+  }, [voiceHere, state.callStatus, voice]);
   const isOver = display === 'ended' || display === 'summary_ready' || display === 'failed';
 
   // Post-call summary state from the backend (polled): lets the screen stop waiting when it failed.
@@ -259,6 +269,12 @@ export default function LiveSession() {
         {realtime === 'unauthorized' && (
           <div role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">
             You don't have permission to view this session's live updates.
+          </div>
+        )}
+        {endedForMisuse && (
+          <div role="status" className="flex items-center gap-2 rounded-2xl bg-amber-soft px-4 py-3 text-sm text-amber-ink">
+            <AlertTriangle className="size-4 shrink-0" />
+            This call was ended because the conversation wasn't respectful. You can start a new call after a short break.
           </div>
         )}
         {state.errors.map((e) => (

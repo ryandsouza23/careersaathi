@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { moderate } from '../src/agents/moderation';
 import { onSessionEvent } from '../src/sockets/sessionSocket';
-import { SafetyEventModel } from '../src/models';
+import { CounsellingSessionModel, SafetyEventModel } from '../src/models';
 import { setMockResponder } from '../src/services/bedrockService';
 import { waitForPipelines } from '../src/services/counsellingService';
 import { AISHA, WEBHOOK_KEY, api, as, cannedAnalysis, heyKoalaFetchMock, setupDatabase, teardownDatabase } from './helpers';
@@ -81,9 +81,17 @@ describe('guardrails in the agent configuration', () => {
   it('escalates repeated misuse: redirect → final warning → end the call', async () => {
     expect((await report({ category: 'profanity', note: 'swore' })).body.action).toBe('redirect');
     expect((await report({ category: 'harmful_request', note: 'asked about weapons' })).body.action).toBe('final_warning');
+    const events: any[] = [];
+    const off = onSessionEvent((e) => events.push(e));
     const third = await report({ category: 'profanity' });
     expect(third.body).toMatchObject({ action: 'end_call', guidance: expect.stringMatching(/goodbye/) });
     expect(await SafetyEventModel.countDocuments({ sessionId, source: 'agent' })).toBe(3);
+    // The agent can only say goodbye, so the backend ends the call and tells the browser to disconnect.
+    await waitForPipelines();
+    off();
+    expect(events.find((e) => e.type === 'call_status')?.payload).toMatchObject({ status: 'ended', reason: 'ended_for_misuse' });
+    const s = await CounsellingSessionModel.findOne({ sessionId }).lean();
+    expect(s).toMatchObject({ status: 'completed', endReason: 'ended_for_misuse', endedForMisuse: true });
   });
 
   it('after the call is ended for misuse, the student must wait before calling again', async () => {
@@ -195,5 +203,34 @@ describe('help on the student screen', () => {
     expect((await (await as('admin@nexus.example')).get(`/api/voice/sessions/${sid}`)).body.data.wellbeingSupport).toBeUndefined();
     expect(cfg.tools).toBeDefined();
     await (await as('1230031')).post(`/api/sessions/${sid}/end`);
+  });
+});
+
+describe('backstop: the backend ends abusive web calls itself', () => {
+  it('after 4 abusive lines the call ends even if the agent never reported anything', async () => {
+    vi.stubGlobal('fetch', heyKoalaFetchMock().fn);
+    const student = '1230057';
+    const res = await (await as(student)).post(`/api/students/${student}/request-call`, { channel: 'web' });
+    const sid = res.body.data.sessionId;
+    await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: res.body.data.room_name, metadata: { studentId: student, sessionId: sid } });
+    const events: any[] = [];
+    const off = onSessionEvent((e) => events.push(e));
+    const say = (id: string, text: string) =>
+      as(student).then((a) => a.post(`/api/sessions/${sid}/transcript-segments`, { segments: [{ id, speaker: 'student', text, final: true }] }));
+    await say('a1', 'you are fucking useless');
+    await say('a2', 'chutiya bot');
+    await say('a3', 'I like biology though'); // not counted
+    await say('a4', 'shut up you bitch');
+    await new Promise((r) => setTimeout(r, 150));
+    expect((await CounsellingSessionModel.findOne({ sessionId: sid }).lean())!.status).toBe('in_progress');
+    await say('a5', 'fuck off');
+    await new Promise((r) => setTimeout(r, 150));
+    await waitForPipelines();
+    off();
+    const s = await CounsellingSessionModel.findOne({ sessionId: sid }).lean();
+    expect(s).toMatchObject({ status: 'completed', endReason: 'ended_for_misuse', misuseStrikes: 4 });
+    expect(events.filter((e) => e.type === 'call_status' && e.payload.reason === 'ended_for_misuse')).toHaveLength(1);
+    // The cool-down applies.
+    expect((await (await as(student)).post(`/api/students/${student}/request-call`, { channel: 'web' })).body.error.code).toBe('CALL_COOLDOWN');
   });
 });
