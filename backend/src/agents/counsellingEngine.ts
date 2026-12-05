@@ -25,6 +25,8 @@ export interface AgentConfig {
   background_sound: boolean;
   max_call_duration: number;
   max_silence_seconds: number;
+  inactivity_timeout?: number;
+  inactivity_message?: string;
   call_event_webhook: { webhook_url: string };
   metadata: { sessionId: string; studentId: string };
 }
@@ -40,6 +42,10 @@ export function buildAgentConfig(sessionId: string, context: StudentContext): Ag
     call_event_webhook: { webhook_url: webhookUrl('/api/voice/events') },
     metadata: { sessionId, studentId: context.studentId },
   };
+  if (heyKoalaConfig.inactivityTimeout > 0 && heyKoalaConfig.inactivityTimeout < heyKoalaConfig.maxSilenceSeconds) {
+    config.inactivity_timeout = heyKoalaConfig.inactivityTimeout;
+    config.inactivity_message = heyKoalaConfig.inactivityMessage;
+  }
   if (heyKoalaConfig.llm) {
     config.llm_config = {
       provider: heyKoalaConfig.llm.provider,

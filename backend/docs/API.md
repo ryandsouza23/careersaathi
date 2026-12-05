@@ -205,8 +205,11 @@ was requested within `SESSION_START_WINDOW_MINUTES`. Responds (raw JSON, no enve
 }
 ```
 `llm_config` is omitted when not configured; `stt_config`/`tts_config` are omitted so the provider defaults apply.
-Errors: `401 INVALID_WEBHOOK_KEY`, `400 INVALID_METADATA`, `403 METADATA_MISMATCH`, `404 SESSION_NOT_FOUND`,
-`409 SESSION_NOT_ACTIVE`, `410 SESSION_EXPIRED`.
+`inactivity_timeout`/`inactivity_message` are included when `HEYKOALA_INACTIVITY_TIMEOUT` is set below the max silence.
+
+Refusals use the guide's documented reply, HTTP 200 `{ "allow": false, "reason": "<code>" }`, with `reason` one of
+`INVALID_METADATA`, `METADATA_MISMATCH`, `SESSION_NOT_FOUND`, `SESSION_NOT_ACTIVE`, `SESSION_EXPIRED`, `STUDENT_NOT_FOUND`.
+A wrong webhook key still gets `401 INVALID_WEBHOOK_KEY`.
 
 ### `POST /api/voice/events?key=<HEYKOALA_WEBHOOK_SECRET>` (Hey Koala → backend)
 The call-event webhook. The guide only says it carries call updates such as completion and duration, so the handler

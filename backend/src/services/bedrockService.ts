@@ -68,7 +68,7 @@ async function viaOpenRouter(opts: GenerateOptions): Promise<GenerationResult> {
       temperature: opts.temperature ?? 0.2,
       max_tokens: opts.maxTokens ?? 2000,
       // Route only to AWS Bedrock; fail rather than silently fall back to another provider.
-      provider: { only: [onlyProvider], allow_fallbacks: false },
+      ...(onlyProvider ? { provider: { only: [onlyProvider], allow_fallbacks: false } } : {}),
     }),
   });
   const body = (await res.json().catch(() => null)) as any;

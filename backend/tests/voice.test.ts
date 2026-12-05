@@ -84,15 +84,18 @@ describe('request a call', () => {
       expect(res.body.error.code).toBe('INVALID_WEBHOOK_KEY');
     });
 
-    it('rejects metadata that does not match the session', async () => {
-      const wrongStudent = await configHook({ room_name: roomName, metadata: { studentId: RAHUL, sessionId } });
-      expect(wrongStudent.status).toBe(403);
-      const wrongRoom = await configHook({ room_name: 'other-room', metadata: { studentId: AISHA, sessionId } });
-      expect(wrongRoom.status).toBe(403);
-      const unknown = await configHook({ room_name: roomName, metadata: { studentId: AISHA, sessionId: 'CS-9999' } });
-      expect(unknown.status).toBe(404);
-      const missing = await configHook({ room_name: roomName });
-      expect(missing.status).toBe(400);
+    it('refuses mismatched metadata with the documented {"allow": false}', async () => {
+      const cases: [object, string][] = [
+        [{ room_name: roomName, metadata: { studentId: RAHUL, sessionId } }, 'METADATA_MISMATCH'],
+        [{ room_name: 'other-room', metadata: { studentId: AISHA, sessionId } }, 'METADATA_MISMATCH'],
+        [{ room_name: roomName, metadata: { studentId: AISHA, sessionId: 'CS-9999' } }, 'SESSION_NOT_FOUND'],
+        [{ room_name: roomName }, 'INVALID_METADATA'],
+      ];
+      for (const [body, reason] of cases) {
+        const res = await configHook(body);
+        expect(res.status).toBe(200);
+        expect(res.body).toEqual({ allow: false, reason });
+      }
     });
 
     it('returns the agent configuration with source-labelled student context', async () => {
@@ -112,6 +115,8 @@ describe('request a call', () => {
         background_sound: false,
         max_call_duration: 480,
         max_silence_seconds: 60,
+        inactivity_timeout: 20,
+        inactivity_message: expect.stringContaining('still there'),
         llm_config: { provider: 'openrouter', config: { model: 'test-bedrock-model', temperature: 0.3 } },
         call_event_webhook: { webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}` },
         metadata: { sessionId, studentId: AISHA },

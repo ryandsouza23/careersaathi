@@ -47,7 +47,7 @@ All names are in [.env.example](.env.example); only placeholders are committed.
 | `HEYKOALA_API_KEY` | for calls | sent as `X-API-Key`; never leaves the server |
 | `HEYKOALA_BASE_URL` | for calls | exact base URL from the Hey Koala guide/event credentials; the code calls `{base}/webCall` |
 | `HEYKOALA_WEBHOOK_SECRET` | prod | random secret appended as `?key=` to both webhook URLs |
-| `HEYKOALA_LIVEKIT_URL` | | LiveKit URL returned to the browser if the webCall response has none |
+| `HEYKOALA_LIVEKIT_URL` | for calls | LiveKit server URL for the browser; the guide's webCall response does not document one |
 | `HEYKOALA_LLM_PROVIDER` / `HEYKOALA_LLM_MODEL` / `HEYKOALA_LLM_TEMPERATURE` | see below | `llm_config` for the live agent |
 | `HEYKOALA_NOISE_CANCELLATION[_PROVIDER/_LEVEL]` | | optional fields documented in the guide |
 | `HEYKOALA_MAX_CALL_DURATION` / `HEYKOALA_MAX_SILENCE_SECONDS` | | default 480 / 60 |
@@ -149,8 +149,9 @@ Read these before the demo:
    If none arrive, the frontend can relay LiveKit transcription segments to `POST /api/sessions/:id/transcript-segments`
    (they still originate from the provider's agent; the browser only forwards them). With neither, the live screen
    shows status only and no summary is generated.
-4. **Provider call ID and recording.** `webCall` documents only `token`, `room_name` and `agent_name`. A call ID or
-   recording URL is stored only if the provider actually sends one.
+4. **Provider call ID, recording and LiveKit URL.** `webCall` documents only `token`, `room_name` and `agent_name`.
+   The guide says `room_name` can be used to fetch the recording later, but that endpoint is not in the guide. The
+   LiveKit server URL is not in the response either, so it must be configured (`HEYKOALA_LIVEKIT_URL`).
 5. **LLM identifiers.** The provider/model names Hey Koala accepts for a Bedrock-backed route must come from the
    event setup. Until they are confirmed and set, the live agent is **not** on Bedrock (Bedrock still powers post-call
    analysis).

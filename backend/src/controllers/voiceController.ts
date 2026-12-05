@@ -26,8 +26,17 @@ export async function requestCall(req: Request, res: Response) {
  */
 export async function agentConfig(req: Request, res: Response) {
   assertWebhookKey(req);
-  const config = await counselling.handleAgentConfig(req.body ?? {});
-  return res.status(200).json(config);
+  try {
+    const config = await counselling.handleAgentConfig(req.body ?? {});
+    return res.status(200).json(config);
+  } catch (err) {
+    // The guide's documented way to refuse a call is {"allow": false} (HTTP 200).
+    if (err instanceof AppError && err.status < 500) {
+      logger.warn({ code: err.code, sessionId: req.body?.metadata?.sessionId }, 'Agent config refused');
+      return res.status(200).json({ allow: false, reason: err.code });
+    }
+    throw err;
+  }
 }
 
 /** Hey Koala call-event webhook (call_event_webhook.webhook_url). */

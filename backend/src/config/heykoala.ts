@@ -23,6 +23,8 @@ export const heyKoalaConfig = {
       : undefined,
   maxCallDuration: env.HEYKOALA_MAX_CALL_DURATION,
   maxSilenceSeconds: env.HEYKOALA_MAX_SILENCE_SECONDS,
+  inactivityTimeout: env.HEYKOALA_INACTIVITY_TIMEOUT,
+  inactivityMessage: env.HEYKOALA_INACTIVITY_MESSAGE,
   sessionStartWindowMinutes: env.SESSION_START_WINDOW_MINUTES,
 };
 

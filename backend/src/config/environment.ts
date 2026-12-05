@@ -47,6 +47,9 @@ const schema = z.object({
   HEYKOALA_LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.3),
   HEYKOALA_MAX_CALL_DURATION: z.coerce.number().int().positive().default(480),
   HEYKOALA_MAX_SILENCE_SECONDS: z.coerce.number().int().positive().default(60),
+  /** Seconds of silence before the agent checks in (must be below max silence to be useful). 0 disables. */
+  HEYKOALA_INACTIVITY_TIMEOUT: z.coerce.number().int().min(0).default(20),
+  HEYKOALA_INACTIVITY_MESSAGE: z.string().default('Are you still there? Take your time, I am listening.'),
   /** How long after request-call the agent may still join the room. */
   SESSION_START_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
 
@@ -56,7 +59,8 @@ const schema = z.object({
   OPENROUTER_BASE_URL: z.string().default('https://openrouter.ai/api/v1'),
   OPENROUTER_MODEL: optionalString,
   /** OpenRouter provider routing: only use this upstream provider (no fallbacks). */
-  OPENROUTER_PROVIDER: z.string().default('amazon-bedrock'),
+  /** Empty = let the key's own routing decide (no provider pin). */
+  OPENROUTER_PROVIDER: z.string().default('amazon-bedrock').transform((v) => v.trim()),
   AWS_REGION: optionalString,
   BEDROCK_MODEL_ID: optionalString,
   AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
