@@ -34,6 +34,10 @@ export const sessionService = {
     return { ...data, sessionId, messages: data?.messages ?? [] };
   },
 
+  /** Asks the backend to build the summary again (e.g. after the AI was briefly unavailable). */
+  regenerateSummary: (sessionId: string) =>
+    api.post<unknown>(`/api/sessions/${enc(sessionId)}/summary/regenerate`),
+
   /** Tells the backend the student pressed End call, so the summary starts right away. */
   end: (sessionId: string) => api.post<unknown>(`/api/sessions/${enc(sessionId)}/end`),
 
