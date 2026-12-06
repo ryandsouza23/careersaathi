@@ -21,6 +21,7 @@ export default defineConfig({
       SAFETY_END_CALL_DELAY_SECONDS: '0',
       HEYKOALA_ARTIFACTS_PATH: '/test-artifacts',
       HEYKOALA_PHONE_NUMBER: '+91 80000 12345',
+      HEYKOALA_OUTBOUND_SIP_TRUNK_ID: 'test-outbound-trunk',
     },
   },
 });

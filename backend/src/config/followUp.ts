@@ -11,7 +11,7 @@ export const followUpConfig = {
     .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6),
   minMinutesAhead: env.FOLLOWUP_MIN_MINUTES_AHEAD,
   maxDaysAhead: env.FOLLOWUP_MAX_DAYS_AHEAD,
-  /** Not active yet: kept so outbound follow-up calls can be switched on later. */
+  /** Ring the student at the booked time (Hey Koala POST /call). See services/followUpScheduler. */
   autoCall: env.FOLLOWUP_AUTO_CALL,
   autoCallRetries: env.FOLLOWUP_AUTO_CALL_RETRIES,
   autoCallRetryMinutes: env.FOLLOWUP_AUTO_CALL_RETRY_MINUTES,

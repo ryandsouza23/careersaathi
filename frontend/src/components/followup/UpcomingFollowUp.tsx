@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * "Follow-up booked" card on the student dashboard. Shown only when CareerSaathi booked a follow-up
- * during a call. For now the reminder is this card: the student starts the call from here.
+ * during a call. When outbound calls are on (reminder "call"), CareerSaathi also rings their phone.
  */
 export function UpcomingFollowUp({ studentId }: { studentId: string }) {
   const qc = useQueryClient();
@@ -41,6 +41,11 @@ export function UpcomingFollowUp({ studentId }: { studentId: string }) {
         <p className="mt-0.5 text-lg font-semibold">{isTime ? when : f.whenText}</p>
         {!!f.topics?.length && (
           <p className={cn('mt-1 text-sm', isTime ? 'text-teal-50' : 'text-ink-soft')}>To pick up: {f.topics.join(', ')}</p>
+        )}
+        {f.reminder === 'call' && f.channel !== 'web' && (
+          <p className={cn('mt-1 text-sm', isTime ? 'text-teal-50' : 'text-ink-soft')}>
+            CareerSaathi will call your registered mobile at this time.
+          </p>
         )}
       </div>
       <div className="flex items-center gap-3">

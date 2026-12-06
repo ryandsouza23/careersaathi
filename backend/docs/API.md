@@ -448,8 +448,11 @@ Booking again replaces the earlier booking. A `profile_updated` event (`field: "
 - `DELETE /api/follow-ups/:id` → student cancels.
 - The next call that connects within 12 h of the booking marks it `completed`, and the agent is told the agreed topics.
 
-`FOLLOWUP_AUTO_CALL` (off) is reserved for ringing the student at the booked time once Hey Koala's outbound
-`POST /call` is wired; today the reminder is the dashboard card.
+With `FOLLOWUP_AUTO_CALL=true` CareerSaathi rings the student's registered mobile at the booked time through Hey
+Koala `POST {HEYKOALA_BASE_URL}/call` (from `HEYKOALA_FROM_NUMBER` or `HEYKOALA_PHONE_NUMBER`, over
+`HEYKOALA_OUTBOUND_SIP_TRUNK_ID` or `HEYKOALA_SIP_TRUNK_ID`). The config and events webhooks for these calls carry
+`?session=CS-…` because `/call` has no metadata. Follow-ups booked with `channel: "web"` are not rung. Without
+auto-call the reminder is the dashboard card.
 
 ## Guardrails and safety alerts
 

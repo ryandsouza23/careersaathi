@@ -19,6 +19,7 @@
     "test": "vitest run",
     "phone:inbound": "tsx scripts/configureInboundNumber.ts",
     "check:recording": "tsx scripts/checkRecording.ts",
+    "call:now": "tsx scripts/callNow.ts",
     "eval:guardrails": "tsx scripts/evalGuardrails.ts"
   },
   "dependencies": {

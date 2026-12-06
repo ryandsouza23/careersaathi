@@ -97,10 +97,9 @@ export async function createWebCall(req: WebCallRequest): Promise<WebCallResult>
 }
 
 export interface PhoneCallRequest {
+  /** Student's registered mobile. */
   toNumber: string;
-  participantName: string;
-  participantIdentity: string;
-  metadata: { studentId: string; sessionId: string };
+  sessionId: string;
 }
 
 export interface PhoneCallResult {
@@ -109,20 +108,88 @@ export interface PhoneCallResult {
   isMock: boolean;
 }
 
+/** "+91 98765-43210" / "9876543210" -> "+919876543210". */
+export function toE164India(input: string): string | undefined {
+  const digits = input.replace(/\D/g, '');
+  if (/^[6-9]\d{9}$/.test(digits)) return `+91${digits}`;
+  if (/^91[6-9]\d{9}$/.test(digits)) return `+${digits}`;
+  if (/^0[6-9]\d{9}$/.test(digits)) return `+91${digits.slice(1)}`;
+  return undefined;
+}
+
+function noiseFields() {
+  const nc = heyKoalaConfig.noiseCancellation;
+  const out: Record<string, unknown> = {};
+  if (nc.enabled !== undefined) out.noise_cancellation = ['1', 'true', 'yes', 'on'].includes(nc.enabled.toLowerCase());
+  if (nc.provider) out.noise_cancellation_provider = nc.provider;
+  if (nc.level && Number.isFinite(Number(nc.level))) out.noise_cancellation_level = Number(nc.level);
+  return out;
+}
+
 /**
- * Rings the student's phone through Hey Koala's POST /call ("Make Phone Call") using the event's
- * SIP trunk. The request fields are added from the /call documentation; until then real phone calls
- * are refused rather than guessed.
+ * Body for POST {HEYKOALA_BASE_URL}/call ("Make Phone Call"), using the fields in the organisers'
+ * example. There is no metadata field, so the session ID rides in the webhook URL (?session=).
  */
+export function buildOutboundCallBody(req: PhoneCallRequest): Record<string, unknown> {
+  const { fromNumber, sipTrunkId, recordingDisclosure } = heyKoalaConfig.outbound;
+  return {
+    phone_numbers: [toE164India(req.toNumber) ?? req.toNumber],
+    from_number: fromNumber ? toE164India(fromNumber) ?? fromNumber.replace(/[^\d+]/g, '') : undefined,
+    sip_trunk_id: sipTrunkId,
+    webhook_url: webhookUrl('/api/voice/config', { session: req.sessionId }),
+    ...noiseFields(),
+    recording_disclosure: recordingDisclosure,
+  };
+}
+
+export function outboundConfigured(): boolean {
+  if (heyKoalaConfig.provider === 'mock') return true;
+  const { fromNumber, sipTrunkId } = heyKoalaConfig.outbound;
+  return !!(heyKoalaConfig.baseUrl && heyKoalaConfig.apiKey && fromNumber && sipTrunkId);
+}
+
+/** Rings the student's phone through Hey Koala's POST /call using the event's SIP trunk. */
 export async function createPhoneCall(req: PhoneCallRequest): Promise<PhoneCallResult> {
   if (heyKoalaConfig.provider === 'mock') {
-    return { roomName: `mock-phone-${req.metadata.sessionId}`, isMock: true };
+    // MOCK MODE: no phone rings.
+    return { roomName: `mock-phone-${req.sessionId}`, isMock: true };
   }
-  throw new AppError(
-    503,
-    'PHONE_NOT_CONFIGURED',
-    'Phone calls are still being set up. Please use a web call for now.',
-  );
+  const { baseUrl, apiKey, timeoutMs } = heyKoalaConfig;
+  if (!outboundConfigured()) {
+    throw new AppError(
+      503,
+      'PHONE_NOT_CONFIGURED',
+      'Outbound calls need HEYKOALA_FROM_NUMBER (or HEYKOALA_PHONE_NUMBER) and HEYKOALA_OUTBOUND_SIP_TRUNK_ID (or HEYKOALA_SIP_TRUNK_ID).',
+    );
+  }
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl}/call`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: { 'X-API-Key': apiKey!, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(buildOutboundCallBody(req)),
+    });
+  } catch (err) {
+    logger.error({ err: (err as Error).message, sessionId: req.sessionId }, 'Hey Koala /call request failed');
+    throw providerError('We could not reach the voice service to place the call.');
+  }
+  const body = (await res.json().catch(() => null)) as Record<string, any> | null;
+  if (!res.ok) {
+    logger.error(
+      { status: res.status, sessionId: req.sessionId, providerMessage: body?.message ?? body?.error ?? body?.detail },
+      'Hey Koala /call rejected',
+    );
+    throw providerError('The voice service could not place the call.');
+  }
+  // The response shape is not documented: read the common places a room or call id could be.
+  const data = (body?.data && typeof body.data === 'object' ? body.data : body ?? {}) as Record<string, any>;
+  const first = (Array.isArray(data.calls) ? data.calls[0] : Array.isArray(data.results) ? data.results[0] : undefined) ?? {};
+  return {
+    roomName: firstString(data.room_name, data.roomName, first.room_name, first.roomName),
+    providerCallId: firstString(data.call_id, data.callId, data.id, first.call_id, first.callId, first.id),
+    isMock: false,
+  };
 }
 
 /**

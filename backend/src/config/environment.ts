@@ -58,6 +58,10 @@ const schema = z.object({
   HEYKOALA_PHONE_NUMBER: optionalString,
   HEYKOALA_SIP_TRUNK_ID: optionalString,
   HEYKOALA_DISPATCH_RULE_ID: optionalString,
+  /** Outbound calls (POST /call): SIP trunk to ring students from. Falls back to HEYKOALA_SIP_TRUNK_ID. */
+  HEYKOALA_OUTBOUND_SIP_TRUNK_ID: optionalString,
+  /** Number shown to the student on an outbound call. Falls back to HEYKOALA_PHONE_NUMBER. */
+  HEYKOALA_FROM_NUMBER: optionalString,
   /** Hey Koala's "presigned recording + transcript URLs for a room" endpoint (GET ?room_name=). */
   HEYKOALA_ARTIFACTS_PATH: z.string().default('/recordings'),
   /** Telephony provider of the event number, as the inbound API expects (its example: plivo). */
@@ -92,8 +96,8 @@ const schema = z.object({
   FOLLOWUP_MIN_MINUTES_AHEAD: z.coerce.number().int().min(0).default(60),
   FOLLOWUP_MAX_DAYS_AHEAD: z.coerce.number().int().min(1).default(60),
   /**
-   * Future: ring the student's registered mobile at the booked time (needs Hey Koala's outbound
-   * POST /call and a running scheduler). Off: the student gets a reminder on their dashboard.
+   * Ring the student's registered mobile at the booked time (Hey Koala POST /call, checked every
+   * minute). Off: the student only gets a reminder on their dashboard.
    */
   FOLLOWUP_AUTO_CALL: bool(false),
   FOLLOWUP_AUTO_CALL_RETRIES: z.coerce.number().int().min(0).max(5).default(1),

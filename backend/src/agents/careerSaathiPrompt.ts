@@ -68,13 +68,26 @@ FOLLOW-UP CONVERSATION
 - Book at most one follow-up per call; booking again replaces the earlier one.`;
 }
 
+/** CareerSaathi rang the student for a booked follow-up: confirm who answered before anything personal. */
+export function outboundCallNote(firstName: string) {
+  return `
+THIS IS AN OUTBOUND PHONE CALL: CAREERSAATHI RANG THE STUDENT FOR THEIR BOOKED FOLLOW-UP
+- Your greeting already asked whether you are speaking with ${firstName}. Wait for the answer.
+- Until the person confirms they are ${firstName}, share NOTHING about the student: no interests, no earlier conversation, no topics, no school details.
+- If someone else answers (a parent, sibling or anyone), be polite: say you are CareerSaathi, an AI career guide from the student's school, calling for a follow-up chat that ${firstName} booked, and ask whether ${firstName} is available. If not, say ${firstName} can start a call any time from the CareerSaathi website, thank them and end the call. Never discuss the student with them.
+- If it is a wrong number, apologise briefly and end the call.
+- If ${firstName} says it is not a good time, offer to book another time with schedule_follow_up, or remind them they can call from the website. Do not push.
+- Once ${firstName} confirms, carry on with the follow-up: check in on the agreed topics.`;
+}
+
 export function buildSystemPrompt(
   studentContext: string,
-  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo } = {},
+  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo; outboundFirstName?: string } = {},
 ): string {
   return `${CAREER_SAATHI_BASE_PROMPT}
 ${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
 ${opts.followUp ? followUpNote(opts.followUp) : ''}
+${opts.outboundFirstName ? outboundCallNote(opts.outboundFirstName) : ''}
 
 WHAT YOU KNOW ABOUT THIS STUDENT
 Each line is labelled with where it came from:
@@ -104,6 +117,11 @@ THIS IS A PHONE CALL AND YOU DO NOT KNOW WHO IS CALLING YET
  * The agent's opening line. It always says it is an AI and that the chat is private, so students
  * know who (and what) they are talking to.
  */
+/** Outbound follow-up call: say who is calling and check who answered, without personal details. */
+export function buildOutboundFirstMessage(firstName: string): string {
+  return `Hello! This is CareerSaathi, an AI career guide from your school, calling for the follow-up chat you booked. Am I speaking with ${firstName}?`;
+}
+
 export function buildFirstMessage(firstName: string, isReturning: boolean, language?: string): string {
   if (language && !/^english$/i.test(language)) {
     return isReturning

@@ -12,7 +12,7 @@ export interface FollowUp {
   topics?: string[];
   channel: 'phone' | 'web' | 'either';
   status: 'scheduled' | 'cancelled' | 'completed' | 'missed';
-  /** "dashboard" = reminder here; "call" = CareerSaathi phones them (not switched on yet). */
+  /** "dashboard" = reminder here; "call" = CareerSaathi phones them (FOLLOWUP_AUTO_CALL=true). */
   reminder: 'dashboard' | 'call';
 }
 

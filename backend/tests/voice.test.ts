@@ -145,7 +145,7 @@ describe('request a call', () => {
         inactivity_message: expect.stringContaining('still there'),
         llm_config: { provider: 'inference', config: { model: 'openai/gpt-5.4-mini', temperature: 0.4 } },
         call_event_webhook: {
-          webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}`,
+          webhook_url: `https://api.careersaathi.test/api/voice/events?key=${WEBHOOK_KEY}&session=${sessionId}`,
           call_events: ['room_started', 'room_finished', 'participant_joined', 'participant_left'],
         },
         metadata: { sessionId, studentId: AISHA },

@@ -1,0 +1,146 @@
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { CounsellingSessionModel, FollowUpModel, ProviderEventModel, StudentModel } from '../src/models';
+import { runFollowUpTick } from '../src/services/followUpScheduler';
+import { buildOutboundCallBody, toE164India } from '../src/services/heykoalaService';
+import { AISHA, RAHUL, WEBHOOK_KEY, api, heyKoalaFetchMock, setupDatabase, teardownDatabase } from './helpers';
+
+beforeAll(async () => {
+  await setupDatabase();
+  await StudentModel.updateOne({ studentId: AISHA }, { registeredMobile: '+91 98765 43210' });
+});
+afterAll(teardownDatabase);
+afterEach(() => vi.unstubAllGlobals());
+
+async function bookDue(studentId: string, minutesAgo = 1) {
+  const s = await StudentModel.findOne({ studentId });
+  return FollowUpModel.create({
+    studentId,
+    institutionId: s!.institutionId,
+    scheduledFor: new Date(Date.now() - minutesAgo * 60_000),
+    topics: ['design colleges', 'portfolio'],
+  });
+}
+
+describe('outbound follow-up call (POST /call)', () => {
+  it('normalises Indian mobiles and rejects placeholders', () => {
+    expect(toE164India('98765 43210')).toBe('+919876543210');
+    expect(toE164India('+91-98765-43210')).toBe('+919876543210');
+    expect(toE164India('09876543210')).toBe('+919876543210');
+    expect(toE164India('+910000012345')).toBeUndefined();
+  });
+
+  it('builds the request from the organisers\' example, with the session in the webhook URL', () => {
+    const body = buildOutboundCallBody({ toNumber: '98765 43210', sessionId: 'CS-0042' });
+    expect(body).toMatchObject({
+      phone_numbers: ['+919876543210'],
+      from_number: '+918000012345',
+      sip_trunk_id: 'test-outbound-trunk',
+      noise_cancellation: true,
+      noise_cancellation_provider: 'krisp_viva',
+      noise_cancellation_level: 75,
+      recording_disclosure: true,
+    });
+    const url = new URL(body.webhook_url as string);
+    expect(url.pathname).toBe('/api/voice/config');
+    expect(url.searchParams.get('session')).toBe('CS-0042');
+    expect(url.searchParams.get('key')).toBe(WEBHOOK_KEY);
+    expect(body).not.toHaveProperty('metadata');
+  });
+
+  let sessionId: string;
+  let followUpId: string;
+
+  it('rings the student when a booked follow-up is due', async () => {
+    const mock = heyKoalaFetchMock({ body: { success: true } });
+    vi.stubGlobal('fetch', mock.fn);
+    followUpId = String((await bookDue(AISHA))._id);
+
+    const r = await runFollowUpTick();
+    expect(r.called).toEqual([followUpId]);
+    expect(mock.calls).toHaveLength(1);
+    expect(mock.calls[0]!.url).toBe('https://heykoala.test/api/call');
+    expect((mock.calls[0]!.init.headers as Record<string, string>)['X-API-Key']).toBe('test-heykoala-key');
+    const sent = JSON.parse(String(mock.calls[0]!.init.body));
+    expect(sent.phone_numbers).toEqual(['+919876543210']);
+
+    const session = await CounsellingSessionModel.findOne({ studentId: AISHA, direction: 'outbound' }).sort({ createdAt: -1 });
+    expect(session).toMatchObject({ channel: 'phone', status: 'initiated' });
+    sessionId = session!.sessionId;
+    expect(new URL(sent.webhook_url).searchParams.get('session')).toBe(sessionId);
+    expect(await ProviderEventModel.countDocuments({ endpoint: 'outbound', sessionId })).toBe(1);
+
+    // The same minute again: already claimed, no second call.
+    expect((await runFollowUpTick()).called).toEqual([]);
+    expect(mock.calls).toHaveLength(1);
+  });
+
+  it('answers the config webhook from ?session= and checks who picked up first', async () => {
+    const res = await api()
+      .post(`/api/voice/config?key=${WEBHOOK_KEY}&session=${sessionId}`)
+      .send({ room_name: 'outbound-room-1', phone_number: '+919876543210' });
+    expect(res.body.allow).toBeUndefined();
+    expect(res.body.first_message).toMatch(/calling for the follow-up chat you booked\. Am I speaking with Aisha\?/);
+    expect(res.body.first_message).not.toMatch(/design/);
+    expect(res.body.system_prompt).toContain('THIS IS AN OUTBOUND PHONE CALL');
+    expect(res.body.system_prompt).toContain('Topics agreed to pick up');
+    expect(new URL(res.body.call_event_webhook.webhook_url).searchParams.get('session')).toBe(sessionId);
+
+    const s = await CounsellingSessionModel.findOne({ sessionId });
+    expect(s).toMatchObject({ status: 'in_progress', roomName: 'outbound-room-1', identityVerified: true });
+    expect((await FollowUpModel.findById(followUpId))!.status).toBe('completed');
+
+    // Events with no metadata find the session through ?session=.
+    const ev = await api()
+      .post(`/api/voice/events?key=${WEBHOOK_KEY}&session=${sessionId}`)
+      .send({ event: 'room_finished', room_name: 'outbound-room-1' });
+    expect(ev.body.data).toMatchObject({ sessionId, kind: 'ended' });
+  });
+
+  it('refuses ?session= for a session that was not an outbound call', async () => {
+    const web = await CounsellingSessionModel.findOne({ direction: { $ne: 'outbound' } });
+    const sid = web?.sessionId ?? 'CS-9999';
+    const res = await api().post(`/api/voice/config?key=${WEBHOOK_KEY}&session=${sid}`).send({});
+    expect(res.body).toMatchObject({ allow: false });
+  });
+
+  it('refuses when someone else\'s number is reported', async () => {
+    vi.stubGlobal('fetch', heyKoalaFetchMock({ body: {} }).fn);
+    const f = await bookDue(AISHA);
+    const r = await runFollowUpTick();
+    expect(r.called).toEqual([String(f._id)]);
+    const s = await CounsellingSessionModel.findOne({ studentId: AISHA, direction: 'outbound', status: 'initiated' });
+    const res = await api()
+      .post(`/api/voice/config?key=${WEBHOOK_KEY}&session=${s!.sessionId}`)
+      .send({ room_name: 'outbound-room-2', phone_number: '+919111111111' });
+    expect(res.body).toMatchObject({ allow: false, reason: 'PHONE_MISMATCH' });
+    await CounsellingSessionModel.updateOne({ sessionId: s!.sessionId }, { status: 'cancelled' });
+    await FollowUpModel.updateOne({ _id: f._id }, { status: 'cancelled' });
+  });
+
+  it('skips students without a real mobile and retries an unanswered call once, then marks it missed', async () => {
+    const mock = heyKoalaFetchMock({ body: {} });
+    vi.stubGlobal('fetch', mock.fn);
+    const noPhone = await bookDue(RAHUL); // seeded placeholder number
+    const unanswered = await bookDue(AISHA);
+
+    const first = await runFollowUpTick();
+    expect(first.skipped).toContainEqual({ followUpId: String(noPhone._id), reason: 'no_valid_mobile' });
+    expect(first.called).toEqual([String(unanswered._id)]);
+
+    // Nobody picked up; 11 minutes later (retry gap 10): one retry.
+    await CounsellingSessionModel.updateMany(
+      { studentId: AISHA, direction: 'outbound', status: 'initiated' },
+      { requestedAt: new Date(Date.now() - 10 * 60_000) },
+    );
+    const later = new Date(Date.now() + 11 * 60_000);
+    const second = await runFollowUpTick(later);
+    expect(second.called).toEqual([String(unanswered._id)]);
+
+    // After the last retry's gap: missed. The no-phone one stays a dashboard reminder.
+    const third = await runFollowUpTick(new Date(Date.now() + 22 * 60_000));
+    expect(third.called).toEqual([]);
+    expect(third.missed).toContain(String(unanswered._id));
+    expect((await FollowUpModel.findById(noPhone._id))!.status).toBe('scheduled');
+    expect(mock.calls.every((c) => c.url.endsWith('/call'))).toBe(true);
+  });
+});

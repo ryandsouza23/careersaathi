@@ -197,8 +197,16 @@ corrections; WebSocket auth and close codes; event normalisation and output scru
 ### Phone calls
 - **Inbound:** `npm run phone:inbound` registers the event number with `webhook_url` = our config webhook. A caller
   is matched to exactly one student by registered mobile; unknown numbers get `{"allow": false}`.
-- **Outbound:** `POST /api/students/:id/request-call` with `{ "channel": "phone" }`. Returns
-  `503 PHONE_NOT_CONFIGURED` until the `/call` request fields are added.
+- **Dial-in from the website:** `POST /api/students/:id/request-call` with `{ "channel": "phone" }` shows the event
+  number and a one-time code the caller says or types.
+- **Outbound follow-up calls:** with `FOLLOWUP_AUTO_CALL=true` a scheduler (every minute) rings the student's
+  registered mobile at their booked follow-up time via Hey Koala `POST /call` (`phone_numbers`, `from_number`,
+  `sip_trunk_id`, `webhook_url`, noise-cancellation fields, `recording_disclosure`). `/call` has no `metadata`, so
+  the session travels as `?session=CS-…` on the webhook URLs. The agent opens with "…calling for the follow-up chat
+  you booked. Am I speaking with <name>?" and shares nothing personal until the student confirms. Unanswered calls
+  are retried `FOLLOWUP_AUTO_CALL_RETRIES` times, `FOLLOWUP_AUTO_CALL_RETRY_MINUTES` apart, then marked `missed`.
+  Placeholder or non-Indian numbers are never rung. `npm run call:now -- <studentId>` rings a student immediately
+  (testing and demo).
 - **Transcripts:** phone calls have no browser, so after `room_finished` the backend asks Hey Koala for the signed
   transcript/recording URLs (`HEYKOALA_ARTIFACTS_PATH`, retried up to 3 times while the file uploads), stores the
   transcript as `post_call`, then runs the summary. `GET /api/sessions/:id/recording` (student only) returns a fresh,

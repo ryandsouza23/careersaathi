@@ -1,6 +1,6 @@
 import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
-import { buildFirstMessage, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
+import { buildFirstMessage, buildOutboundFirstMessage, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
 import { followUpConfig } from '../config/followUp';
 import { CONCERN_CATEGORIES } from './guardrails';
 import { followUpRulesText, nowForAgent } from '../services/followUpService';
@@ -260,16 +260,27 @@ export function buildPhoneGateConfig(attemptId: string): AgentConfig {
   };
 }
 
-export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
+export function buildAgentConfig(sessionId: string, context: StudentContext, opts: { outbound?: boolean } = {}): AgentConfig {
   const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
   if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(sessionId));
   tools.push(buildReportConcernTool(sessionId), buildSwitchLanguageTool(sessionId));
   return {
     ...(sharedSettings() as AgentConfig),
-    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
-    first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
+    system_prompt: buildSystemPrompt(context.text, {
+      careerInsightTool: heyKoalaConfig.bedrockTool,
+      followUp: followUpPrompt(),
+      outboundFirstName: opts.outbound ? context.firstName : undefined,
+    }),
+    first_message: opts.outbound
+      ? buildOutboundFirstMessage(context.firstName)
+      : buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
     stt_config: buildSttConfig(context.preferredLanguage),
     tools,
+    // Outbound calls have no metadata on their events, so the session rides in the events URL too.
+    call_event_webhook: {
+      webhook_url: webhookUrl('/api/voice/events', { session: sessionId }),
+      call_events: [...CALL_EVENTS],
+    },
     metadata: { sessionId, studentId: context.studentId },
   };
 }

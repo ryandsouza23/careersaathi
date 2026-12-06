@@ -4,7 +4,7 @@ export const FOLLOW_UP_STATUSES = ['scheduled', 'cancelled', 'completed', 'misse
 
 /**
  * A follow-up conversation the student agreed to during a call. For now it is a reminder on the
- * student's dashboard; when FOLLOWUP_AUTO_CALL is on (later), a scheduler would ring them.
+ * student's dashboard; when FOLLOWUP_AUTO_CALL is on, the scheduler also rings them.
  */
 const followUpSchema = new Schema(
   {
@@ -22,7 +22,7 @@ const followUpSchema = new Schema(
     /** The call that fulfilled it, once the student talked again. */
     completedSessionId: { type: String },
     cancelledAt: { type: Date },
-    // Reserved for outbound calling (not used while FOLLOWUP_AUTO_CALL is off).
+    // Outbound calling (FOLLOWUP_AUTO_CALL=true): attempts made by the follow-up scheduler.
     autoCallAttempts: { type: Number, default: 0 },
     lastAutoCallAt: { type: Date },
   },

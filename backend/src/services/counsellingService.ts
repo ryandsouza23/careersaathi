@@ -18,7 +18,7 @@ import { AppError, Errors } from '../utils/apiResponse';
 import { nextSessionId } from '../utils/idGenerator';
 import { logger } from '../utils/logger';
 import type { AuthContext } from './authService';
-import { createWebCall, normaliseCallEvent, type NormalisedCallEvent } from './heykoalaService';
+import { createPhoneCall, createWebCall, normaliseCallEvent, toE164India, type NormalisedCallEvent } from './heykoalaService';
 import { env } from '../config/environment';
 import { sameMobile } from '../utils/ids';
 import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall } from './phoneVerificationService';
@@ -238,6 +238,79 @@ export async function refreshPhoneCode(session: CounsellingSessionDoc) {
   return { sessionId: session.sessionId, channel: 'phone' as const, ...dialInfo(), ...(await issuePhoneCode(session)) };
 }
 
+/**
+ * CareerSaathi rings the student (a booked follow-up). Called by the follow-up scheduler or the
+ * call:now script, never by a browser. The student's registered mobile is the only number used.
+ */
+export async function startOutboundPhoneSession(student: StudentDoc, opts: { followUpId?: string } = {}) {
+  const toNumber = toE164India(student.registeredMobile ?? '');
+  if (!toNumber) throw new AppError(422, 'NO_VALID_MOBILE', 'The student has no valid registered Indian mobile number.');
+  if (await misuseCooldownUntil(student.studentId)) {
+    throw new AppError(429, 'CALL_COOLDOWN', 'The student is in a short break after a call was ended for misuse.');
+  }
+  await expireStaleSessions(student.studentId);
+  // An earlier outbound attempt that was never answered (3+ minutes ago: the phone has stopped ringing) gives way to this one.
+  await CounsellingSessionModel.updateMany(
+    {
+      studentId: student.studentId,
+      direction: 'outbound',
+      status: { $in: ['pending', 'initiated', 'connecting'] },
+      agentJoinedAt: { $exists: false },
+      requestedAt: { $lt: new Date(Date.now() - 3 * 60_000) },
+    },
+    { status: 'cancelled', callStatus: 'ended', endReason: 'not_answered' },
+  );
+  const active = await CounsellingSessionModel.findOne({ studentId: student.studentId, status: { $in: ACTIVE_SESSION_STATUSES } }).lean();
+  if (active) throw new AppError(409, 'CALL_IN_PROGRESS', 'The student is already on a call.', { sessionId: active.sessionId });
+
+  const sessionId = await nextSessionId();
+  const isMock = heyKoalaConfig.provider === 'mock';
+  const session = await CounsellingSessionModel.create({
+    sessionId,
+    studentId: student.studentId,
+    institutionId: student.institutionId,
+    studentName: student.name,
+    studentClass: student.class,
+    provider: isMock ? 'mock' : 'heykoala',
+    channel: 'phone',
+    direction: 'outbound',
+    studentLanguage: student.preferredLanguage ?? 'English',
+    status: 'pending',
+    callStatus: 'initializing',
+    requestedAt: new Date(),
+    isMock,
+    liveModel: isMock
+      ? { provider: 'mock', model: describeLiveVoiceModel() }
+      : { provider: heyKoalaConfig.llm.provider, model: heyKoalaConfig.llm.model },
+  });
+  try {
+    // Status first, so the config webhook (which can arrive quickly) finds the session ready.
+    session.status = 'initiated';
+    session.callStatus = 'connecting';
+    await session.save();
+    const call = await createPhoneCall({ toNumber, sessionId });
+    if (call.roomName) session.roomName = call.roomName;
+    if (call.providerCallId) session.providerCallId = call.providerCallId;
+    await session.save();
+    await ProviderEventModel.create({
+      endpoint: 'outbound',
+      sessionId,
+      eventType: 'call_placed',
+      accepted: true,
+      note: opts.followUpId ? `follow-up ${opts.followUpId}` : 'manual',
+      payload: { roomName: call.roomName, providerCallId: call.providerCallId, mock: call.isMock },
+    }).catch(() => undefined);
+    logger.info({ sessionId, followUpId: opts.followUpId, mock: call.isMock }, 'Outbound follow-up call placed');
+    return { sessionId, roomName: call.roomName, isMock: call.isMock };
+  } catch (err) {
+    session.status = 'failed';
+    session.callStatus = 'failed';
+    session.endReason = err instanceof AppError ? err.code : 'provider_error';
+    await session.save();
+    throw err;
+  }
+}
+
 // ---------------- Agent configuration webhook ----------------
 
 export interface AgentConfigWebhookBody {
@@ -250,10 +323,20 @@ export interface AgentConfigWebhookBody {
  * Called by Hey Koala when the agent joins the room. Must answer within 10 s, so it only reads the
  * database (no model calls).
  */
-export async function handleAgentConfig(body: AgentConfigWebhookBody) {
-  const sessionId = body.metadata?.sessionId;
-  const studentId = body.metadata?.studentId;
+export async function handleAgentConfig(body: AgentConfigWebhookBody, querySessionId?: string) {
+  let sessionId = body.metadata?.sessionId;
+  let studentId = body.metadata?.studentId;
   const callerNumber = body.phone_number && body.phone_number !== 'unknown' ? body.phone_number : undefined;
+  // Outbound call (POST /call has no metadata): the session ID is in the webhook URL we gave Hey Koala.
+  let outbound = false;
+  if (!sessionId && !studentId && querySessionId) {
+    const s = await CounsellingSessionModel.findOne({ sessionId: querySessionId }).select('studentId direction').lean();
+    if (s?.direction === 'outbound') {
+      sessionId = querySessionId;
+      studentId = s.studentId;
+      outbound = true;
+    }
+  }
   const log = (accepted: boolean, note?: string) =>
     ProviderEventModel.create({ endpoint: 'config', sessionId, eventType: 'agent_config', accepted, note, payload: body }).catch(
       () => undefined,
@@ -283,6 +366,7 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
     await log(false, 'student mismatch');
     throw new AppError(403, 'METADATA_MISMATCH', 'The call metadata does not match this session.');
   }
+  if (outbound && !session.roomName && body.room_name) session.roomName = body.room_name;
   if (session.roomName && body.room_name && session.roomName !== body.room_name) {
     await log(false, 'room mismatch');
     throw new AppError(403, 'METADATA_MISMATCH', 'The room does not match this session.');
@@ -301,11 +385,17 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
   let verifiedBy = 'authenticated_web_session';
   if (session.channel === 'phone') {
     const student = await StudentModel.findOne({ studentId }).select('registeredMobile').lean();
-    if (callerNumber && !sameMobile(callerNumber, student?.registeredMobile)) {
+    // On an outbound call the number reported may be our own caller ID.
+    const ourNumber = outbound && sameMobile(callerNumber, heyKoalaConfig.outbound.fromNumber);
+    if (callerNumber && !ourNumber && !sameMobile(callerNumber, student?.registeredMobile)) {
       await log(false, 'phone number mismatch');
       throw new AppError(403, 'PHONE_MISMATCH', 'The phone number does not match the student.');
     }
-    verifiedBy = callerNumber ? 'registered_mobile_match' : 'requested_by_signed_in_student';
+    verifiedBy = outbound
+      ? 'outbound_call_to_registered_mobile'
+      : callerNumber
+        ? 'registered_mobile_match'
+        : 'requested_by_signed_in_student';
   }
 
   const context = await buildStudentContext(studentId, sessionId);
@@ -313,7 +403,7 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
     await log(false, 'student missing');
     throw Errors.studentNotFound();
   }
-  const config = buildAgentConfig(sessionId, context);
+  const config = buildAgentConfig(sessionId, context, { outbound });
   await markFollowUpCompleted(studentId, sessionId);
 
   const firstJoin = !session.agentJoinedAt;
@@ -336,10 +426,11 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody) {
 
 // ---------------- Call event webhook ----------------
 
-export async function handleCallEvent(body: Record<string, any>) {
+export async function handleCallEvent(body: Record<string, any>, querySessionId?: string) {
   const event = normaliseCallEvent(body);
   const session =
     (event.sessionId && (await CounsellingSessionModel.findOne({ sessionId: event.sessionId }))) ||
+    (querySessionId && (await CounsellingSessionModel.findOne({ sessionId: querySessionId }))) ||
     (event.roomName && (await CounsellingSessionModel.findOne({ roomName: event.roomName }))) ||
     (event.providerCallId && (await CounsellingSessionModel.findOne({ providerCallId: event.providerCallId }))) ||
     null;

@@ -26,6 +26,12 @@ export const heyKoalaConfig = {
   phoneNumber: env.HEYKOALA_PHONE_NUMBER,
   artifactsPath: env.HEYKOALA_ARTIFACTS_PATH,
   sipTrunkId: env.HEYKOALA_SIP_TRUNK_ID,
+  /** Outbound follow-up calls (POST /call). */
+  outbound: {
+    sipTrunkId: env.HEYKOALA_OUTBOUND_SIP_TRUNK_ID ?? env.HEYKOALA_SIP_TRUNK_ID,
+    fromNumber: env.HEYKOALA_FROM_NUMBER ?? env.HEYKOALA_PHONE_NUMBER,
+    recordingDisclosure: env.HEYKOALA_RECORDING_DISCLOSURE,
+  },
   inboundEnabled: env.PHONE_INBOUND_ENABLED,
   phoneCodeTtlSeconds: env.PHONE_CODE_TTL_SECONDS,
   phoneCodeMaxTries: env.PHONE_CODE_MAX_TRIES,
@@ -50,10 +56,12 @@ export function toolUrl(ref: string, tool: 'career-insight' | 'verify-code' | 's
 }
 
 /** Webhook URL given to Hey Koala. The shared secret travels as a query parameter we control. */
-export function webhookUrl(path: '/api/voice/config' | '/api/voice/events'): string {
+export function webhookUrl(path: '/api/voice/config' | '/api/voice/events', extra: Record<string, string> = {}): string {
   const base = publicBackendUrl() ?? `http://localhost:${env.PORT}`;
   const url = new URL(path, base);
   if (heyKoalaConfig.webhookSecret) url.searchParams.set('key', heyKoalaConfig.webhookSecret);
+  // Outbound calls carry no metadata, so the session travels in the URL we give Hey Koala.
+  for (const [k, v] of Object.entries(extra)) url.searchParams.set(k, v);
   return url.toString();
 }
 

@@ -31,6 +31,12 @@ export async function requestCall(req: Request, res: Response) {
   return sendSuccess(res, data, message, 201);
 }
 
+/** ?session=CS-… on webhook URLs for outbound calls (whose requests carry no metadata). */
+function querySession(req: Request): string | undefined {
+  const v = req.query?.session;
+  return typeof v === 'string' && /^CS-\d{1,10}$/.test(v) ? v : undefined;
+}
+
 /**
  * Hey Koala agent configuration webhook. Responds with the raw agent configuration JSON
  * (not the API envelope), because that is what the provider reads.
@@ -38,7 +44,7 @@ export async function requestCall(req: Request, res: Response) {
 export async function agentConfig(req: Request, res: Response) {
   assertWebhookKey(req);
   try {
-    const config = await counselling.handleAgentConfig(req.body ?? {});
+    const config = await counselling.handleAgentConfig(req.body ?? {}, querySession(req));
     return res.status(200).json(config);
   } catch (err) {
     // The guide's documented way to refuse a call is {"allow": false} (HTTP 200).
@@ -53,7 +59,7 @@ export async function agentConfig(req: Request, res: Response) {
 /** Hey Koala call-event webhook (call_event_webhook.webhook_url). */
 export async function callEvents(req: Request, res: Response) {
   assertWebhookKey(req);
-  const result = await counselling.handleCallEvent(req.body ?? {});
+  const result = await counselling.handleCallEvent(req.body ?? {}, querySession(req));
   return sendSuccess(res, result, 'Event received');
 }
 
