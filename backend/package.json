@@ -22,6 +22,7 @@
     "call:now": "tsx scripts/callNow.ts",
     "set:mobile": "tsx scripts/setMobile.ts",
     "check:call": "tsx scripts/checkCall.ts",
+    "check:followups": "tsx scripts/checkFollowUps.ts",
     "eval:guardrails": "tsx scripts/evalGuardrails.ts"
   },
   "dependencies": {

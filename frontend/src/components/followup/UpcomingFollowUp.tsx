@@ -50,6 +50,7 @@ export function UpcomingFollowUp({ studentId }: { studentId: string }) {
     mutationFn: (id: string) => followUpService.cancel(id),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['students', studentId, 'follow-ups'] }),
   });
+  const callMe = useMutation({ mutationFn: (id: string) => followUpService.callMe(id) });
   const f = q.data?.upcoming;
   const msLeft = f ? Date.parse(f.scheduledFor) - Date.now() : Infinity;
   const now = useNow(msLeft < 3_600_000);
@@ -82,14 +83,31 @@ export function UpcomingFollowUp({ studentId }: { studentId: string }) {
         )}
         {willCall && (
           <p className={cn('mt-1 text-sm', isTime ? 'text-teal-50' : 'text-ink-soft')}>
-            {due
-              ? 'Pick up when your registered mobile rings. If you miss it, CareerSaathi tries once more in a few minutes.'
-              : 'CareerSaathi will call your registered mobile at this time.'}
+            {callMe.isSuccess
+              ? 'Calling your registered mobile now. Pick up when it rings.'
+              : due
+                ? 'Pick up when your registered mobile rings. No call yet? Tap "Call my phone now".'
+                : 'CareerSaathi will call your registered mobile at this time.'}
+          </p>
+        )}
+        {callMe.isError && (
+          <p role="alert" className="mt-2 rounded-xl bg-white/90 px-3 py-2 text-sm font-medium text-red-700">
+            {callMe.error instanceof Error ? callMe.error.message : 'Could not place the call.'}
           </p>
         )}
       </div>
-      <div className="flex items-center gap-3">
-        <Link to="/student/request-call" className={buttonClasses(isTime ? 'outline' : 'primary', 'md', isTime ? 'bg-white text-teal-800' : '')}>
+      <div className="flex flex-wrap items-center gap-3">
+        {due && willCall && (
+          <button
+            type="button"
+            onClick={() => callMe.mutate(f.id)}
+            disabled={callMe.isPending}
+            className={buttonClasses('outline', 'md', 'bg-white text-teal-800')}
+          >
+            <PhoneIncoming /> {callMe.isPending ? 'Calling…' : 'Call my phone now'}
+          </button>
+        )}
+        <Link to="/student/request-call" className={buttonClasses(isTime ? 'outline' : 'primary', 'md', isTime ? (due && willCall ? 'border-white/60 bg-transparent text-white' : 'bg-white text-teal-800') : '')}>
           <Phone /> {due && willCall ? 'Talk in the browser instead' : isTime ? 'Start now' : 'Talk earlier'}
         </Link>
         <button

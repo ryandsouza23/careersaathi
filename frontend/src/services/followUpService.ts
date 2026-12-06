@@ -20,4 +20,6 @@ export const followUpService = {
   list: (studentId: string) =>
     api.get<{ upcoming: FollowUp | null; items: FollowUp[] }>(`/api/students/${enc(studentId)}/follow-ups`),
   cancel: (id: string) => api.delete<FollowUp>(`/api/follow-ups/${enc(id)}`),
+  /** Ring my registered mobile now for this follow-up. */
+  callMe: (id: string) => api.post<{ sessionId: string; message: string }>(`/api/follow-ups/${enc(id)}/call-me`, {}),
 };

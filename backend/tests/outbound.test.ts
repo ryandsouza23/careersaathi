@@ -3,7 +3,7 @@ import { ConversationMessageModel, CounsellingSessionModel, FollowUpModel, Provi
 import { waitForPipelines } from '../src/services/counsellingService';
 import { runFollowUpTick } from '../src/services/followUpScheduler';
 import { buildOutboundCallBody, toE164India } from '../src/services/heykoalaService';
-import { AISHA, RAHUL, WEBHOOK_KEY, api, heyKoalaFetchMock, setupDatabase, teardownDatabase } from './helpers';
+import { AISHA, RAHUL, WEBHOOK_KEY, api, as, heyKoalaFetchMock, setupDatabase, teardownDatabase } from './helpers';
 
 beforeAll(async () => {
   await setupDatabase();
@@ -193,5 +193,41 @@ describe('outbound follow-up call (POST /call)', () => {
     await FollowUpModel.updateOne({ _id: f._id }, { channel: 'web' });
     expect((await runFollowUpTick()).called).toEqual([String(f._id)]);
     expect(mock.calls[0]!.url).toMatch(/\/call$/);
+  });
+
+  it('closes a quiet web call (end event lost) that would block the follow-up call', async () => {
+    await CounsellingSessionModel.updateMany({ studentId: AISHA, status: { $in: ['pending', 'initiated', 'connecting', 'in_progress'] } }, { status: 'cancelled' });
+    await FollowUpModel.updateMany({ studentId: AISHA, status: 'scheduled' }, { status: 'cancelled' });
+    const mock = heyKoalaFetchMock();
+    vi.stubGlobal('fetch', mock.fn);
+    const web = await (await as(AISHA)).post(`/api/students/${AISHA}/request-call`, { channel: 'web' });
+    const webId = web.body.data.sessionId;
+    await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: web.body.data.room_name, metadata: { studentId: AISHA, sessionId: webId } });
+    // The call went quiet 5 minutes ago and its end never arrived.
+    await CounsellingSessionModel.updateOne({ sessionId: webId }, { startedAt: new Date(Date.now() - 5 * 60_000) });
+    const f = await bookDue(AISHA);
+    await FollowUpModel.updateOne({ _id: f._id }, { sessionId: webId });
+
+    expect((await runFollowUpTick()).called).toEqual([String(f._id)]);
+    expect((await CounsellingSessionModel.findOne({ sessionId: webId }))!.endReason).toBe('no_end_event_received');
+    await waitForPipelines();
+  });
+
+  it('"Call my phone now" rings the student from the follow-up card, once a minute at most', async () => {
+    await CounsellingSessionModel.updateMany({ studentId: AISHA, status: { $in: ['pending', 'initiated', 'connecting', 'in_progress'] } }, { status: 'cancelled' });
+    await FollowUpModel.updateMany({ studentId: AISHA, status: 'scheduled' }, { status: 'cancelled' });
+    const mock = heyKoalaFetchMock({ body: {} });
+    vi.stubGlobal('fetch', mock.fn);
+    const f = await bookDue(AISHA);
+    const student = await as(AISHA);
+    const res = await student.post(`/api/follow-ups/${f._id}/call-me`, {});
+    expect(res.status).toBe(200);
+    expect(res.body.data.sessionId).toMatch(/^CS-/);
+    expect(mock.calls.at(-1)!.url).toMatch(/\/call$/);
+    const again = await student.post(`/api/follow-ups/${f._id}/call-me`, {});
+    expect(again.body.error?.code ?? again.body.code).toBeDefined();
+    expect(again.status).toBe(429);
+    const rahul = await as(RAHUL);
+    expect((await rahul.post(`/api/follow-ups/${f._id}/call-me`, {})).status).toBe(403);
   });
 });

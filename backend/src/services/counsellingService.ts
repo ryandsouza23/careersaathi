@@ -106,6 +106,26 @@ async function expireStaleSessions(studentId: string) {
   }
 }
 
+/**
+ * A web call still marked live with no speech for 2+ minutes (the browser closed or the end event was
+ * lost). Closes it and runs its summary, so it does not block a follow-up call. Returns true if closed.
+ */
+export async function closeIfQuietWebCall(sessionId: string, quietMs = 2 * 60_000): Promise<boolean> {
+  const s = await CounsellingSessionModel.findOne({ sessionId });
+  if (!s || (s.channel ?? 'web') !== 'web' || !ACTIVE_SESSION_STATUSES.includes(s.status)) return false;
+  const last = await ConversationMessageModel.findOne({ sessionId }).sort({ timestamp: -1 }).select('timestamp').lean();
+  const lastActivity = new Date(Math.max(+(last?.timestamp ?? 0), +(s.startedAt ?? s.requestedAt ?? 0)));
+  if (Date.now() - +lastActivity < quietMs) return false;
+  s.status = s.agentJoinedAt ? 'completed' : 'cancelled';
+  s.endedAt ??= lastActivity;
+  s.endReason = 'no_end_event_received';
+  setCallStatus(s, 'ended', { reason: 'no_end_event_received' });
+  await s.save();
+  if (s.status === 'completed') scheduleFinalize(sessionId);
+  logger.info({ sessionId }, 'Closed a quiet web call that was still marked live');
+  return true;
+}
+
 export type CallChannel = 'web' | 'phone';
 
 export async function requestCall(auth: AuthContext, student: StudentDoc, channel: CallChannel = 'web') {
@@ -262,7 +282,7 @@ export async function startOutboundPhoneSession(student: StudentDoc, opts: { fol
     { status: 'cancelled', callStatus: 'ended', endReason: 'replaced_by_follow_up_call', $unset: { phoneCodeHash: 1, phoneCodeExpiresAt: 1 } },
   );
   const active = await CounsellingSessionModel.findOne({ studentId: student.studentId, status: { $in: ACTIVE_SESSION_STATUSES } }).lean();
-  if (active) throw new AppError(409, 'CALL_IN_PROGRESS', 'The student is already on a call.', { sessionId: active.sessionId });
+  if (active) throw new AppError(409, 'CALL_IN_PROGRESS', 'A CareerSaathi call is already in progress. End it first, or wait a few minutes if the phone just rang.', { sessionId: active.sessionId });
 
   const sessionId = await nextSessionId();
   const isMock = heyKoalaConfig.provider === 'mock';
