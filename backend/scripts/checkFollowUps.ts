@@ -6,7 +6,7 @@ import mongoose from 'mongoose';
 import { connectDatabase } from '../src/config/database';
 import { followUpConfig } from '../src/config/followUp';
 import { heyKoalaConfig } from '../src/config/heykoala';
-import { ACTIVE_SESSION_STATUSES, CounsellingSessionModel, FollowUpModel, StudentModel } from '../src/models';
+import { ACTIVE_SESSION_STATUSES, CounsellingSessionModel, FollowUpModel, ProviderEventModel, StudentModel } from '../src/models';
 import { outboundConfigured, toE164India } from '../src/services/heykoalaService';
 import { misuseCooldownUntil } from '../src/services/safetyService';
 import { maskMobile } from '../src/utils/ids';
@@ -45,11 +45,25 @@ async function main() {
   console.log(`\nLatest follow-ups (${items.length}):`);
   for (const f of items as Record<string, any>[]) {
     console.log(`  ${String(f._id)}  ${f.status.padEnd(9)} for ${ist(f.scheduledFor)}  channel ${f.channel}  tries ${f.autoCallAttempts ?? 0}, last ${ist(f.lastAutoCallAt)}  booked in ${f.sessionId ?? '-'}`);
+    // Every call placed for this follow-up, and what happened to it.
+    const placed = await ProviderEventModel.find({ endpoint: 'outbound', note: `follow-up ${String(f._id)}` }).sort({ receivedAt: 1 }).lean();
+    for (const p of placed as Record<string, any>[]) {
+      const sess = await CounsellingSessionModel.findOne({ sessionId: p.sessionId }).lean();
+      const ev = await ProviderEventModel.find({ sessionId: p.sessionId, endpoint: { $in: ['config', 'events'] } }).sort({ receivedAt: 1 }).lean();
+      const steps = (ev as Record<string, any>[]).map((e) => `${e.eventType}${e.accepted ? '' : ' REFUSED'}${e.accepted || !e.note ? '' : ` (${e.note})`}`).join(' > ');
+      console.log(
+        `    call ${p.sessionId} ${p.eventType === 'call_failed' ? `FAILED (${p.payload?.code}: ${p.payload?.message})` : 'placed'} ${ist(p.receivedAt)}: ${sess?.status ?? '?'}${sess?.endReason ? ` (${sess.endReason})` : ''}, ` +
+          `student confirmed: ${sess?.identityVerified ? 'yes' : 'no'}; Hey Koala: ${steps || 'never contacted the backend'}`,
+      );
+    }
     if (f.status !== 'scheduled') continue;
     const reasons: string[] = [];
     if (+new Date(f.scheduledFor) > +now) reasons.push('not due yet');
     if (+new Date(f.scheduledFor) < +now - 60 * 60_000) reasons.push('more than an hour late: no longer rung');
     if ((f.autoCallAttempts ?? 0) >= followUpConfig.autoCallRetries + 1) reasons.push('all tries used');
+    else if (f.lastAutoCallAt && +now - +new Date(f.lastAutoCallAt) < followUpConfig.autoCallRetryMinutes * 60_000) {
+      reasons.push(`next try at ${ist(new Date(+new Date(f.lastAutoCallAt) + followUpConfig.autoCallRetryMinutes * 60_000))}`);
+    }
     if (!followUpConfig.autoCall) reasons.push('FOLLOWUP_AUTO_CALL is off');
     if (!outboundConfigured()) reasons.push('outbound phone not set up');
     if (!mobileOk) reasons.push('no valid mobile');

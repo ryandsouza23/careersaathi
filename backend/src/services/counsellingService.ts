@@ -324,6 +324,15 @@ export async function startOutboundPhoneSession(student: StudentDoc, opts: { fol
     logger.info({ sessionId, followUpId: opts.followUpId, mock: call.isMock }, 'Outbound follow-up call placed');
     return { sessionId, roomName: call.roomName, isMock: call.isMock };
   } catch (err) {
+    await ProviderEventModel.create({
+      endpoint: 'outbound',
+      sessionId,
+      eventType: 'call_failed',
+      accepted: false,
+      note: opts.followUpId ? `follow-up ${opts.followUpId}` : 'manual',
+      payload: { code: err instanceof AppError ? err.code : 'error', message: (err as Error).message },
+    }).catch(() => undefined);
+    logger.error({ sessionId, followUpId: opts.followUpId, code: err instanceof AppError ? err.code : undefined, err: (err as Error).message }, 'Outbound follow-up call failed');
     session.status = 'failed';
     session.callStatus = 'failed';
     session.endReason = err instanceof AppError ? err.code : 'provider_error';
