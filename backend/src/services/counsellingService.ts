@@ -366,7 +366,12 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody, querySessi
     await log(false, 'student mismatch');
     throw new AppError(403, 'METADATA_MISMATCH', 'The call metadata does not match this session.');
   }
-  if (outbound && !session.roomName && body.room_name) session.roomName = body.room_name;
+  // Outbound: the request is already tied to this session by the secret webhook URL we gave Hey Koala,
+  // and the room it reports can differ from the name /call returned. Adopt it.
+  if (outbound && body.room_name && session.roomName !== body.room_name) {
+    if (session.roomName) logger.info({ sessionId, returned: session.roomName, reported: body.room_name }, 'Outbound room renamed');
+    session.roomName = body.room_name;
+  }
   if (session.roomName && body.room_name && session.roomName !== body.room_name) {
     await log(false, 'room mismatch');
     throw new AppError(403, 'METADATA_MISMATCH', 'The room does not match this session.');

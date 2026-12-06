@@ -45,11 +45,18 @@ export async function agentConfig(req: Request, res: Response) {
   assertWebhookKey(req);
   try {
     const config = await counselling.handleAgentConfig(req.body ?? {}, querySession(req));
+    logger.info(
+      { sessionId: req.body?.metadata?.sessionId ?? querySession(req), roomName: req.body?.room_name },
+      'Agent config sent to Hey Koala',
+    );
     return res.status(200).json(config);
   } catch (err) {
     // The guide's documented way to refuse a call is {"allow": false} (HTTP 200).
     if (err instanceof AppError && err.status < 500) {
-      logger.warn({ code: err.code, sessionId: req.body?.metadata?.sessionId }, 'Agent config refused');
+      logger.warn(
+        { code: err.code, sessionId: req.body?.metadata?.sessionId ?? querySession(req), roomName: req.body?.room_name },
+        'Agent config refused',
+      );
       return res.status(200).json({ allow: false, reason: err.code });
     }
     throw err;

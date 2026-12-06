@@ -21,6 +21,7 @@
     "check:recording": "tsx scripts/checkRecording.ts",
     "call:now": "tsx scripts/callNow.ts",
     "set:mobile": "tsx scripts/setMobile.ts",
+    "check:call": "tsx scripts/checkCall.ts",
     "eval:guardrails": "tsx scripts/evalGuardrails.ts"
   },
   "dependencies": {
