@@ -9,7 +9,7 @@ import { env } from '../src/config/environment';
 import { heyKoalaConfig } from '../src/config/heykoala';
 import { StudentModel } from '../src/models';
 import { startOutboundPhoneSession } from '../src/services/counsellingService';
-import { outboundConfigured } from '../src/services/heykoalaService';
+import { outboundConfigured, toE164India } from '../src/services/heykoalaService';
 import { AppError } from '../src/utils/apiResponse';
 import { maskMobile } from '../src/utils/ids';
 
@@ -28,6 +28,12 @@ async function main() {
   try {
     const student = await StudentModel.findOne({ studentId });
     if (!student) throw new Error(`No student ${studentId}`);
+    if (!toE164India(student.registeredMobile ?? '')) {
+      throw new Error(
+        `${student.name}'s registered mobile (${maskMobile(student.registeredMobile)}) is not a real Indian mobile, e.g. the seed placeholder. ` +
+          `Set it with: npm run set:mobile -- ${studentId}   (uses DEMO_STUDENT_MOBILE from .env)`,
+      );
+    }
     console.log(`Calling ${student.name} on ${maskMobile(student.registeredMobile)} (${heyKoalaConfig.provider})…`);
     const r = await startOutboundPhoneSession(student);
     console.log(`Call placed. Session ${r.sessionId}${r.roomName ? `, room ${r.roomName}` : ''}${r.isMock ? ' (MOCK: no phone rings)' : ''}.`);
