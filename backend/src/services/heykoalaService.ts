@@ -106,6 +106,18 @@ export interface PhoneCallResult {
   roomName?: string;
   providerCallId?: string;
   isMock: boolean;
+  /** What Hey Koala answered, with phone numbers masked (for check:call). */
+  providerResponse?: unknown;
+}
+
+/** Copies a provider response with every long digit run masked (phone numbers) and size capped. */
+function maskDigits(value: unknown): unknown {
+  try {
+    const text = JSON.stringify(value ?? null).replace(/\+?\d{7,}/g, (m) => `…${m.slice(-3)}`);
+    return JSON.parse(text.length > 4000 ? JSON.stringify(text.slice(0, 4000)) : text);
+  } catch {
+    return undefined;
+  }
 }
 
 /** "+91 98765-43210" / "9876543210" -> "+919876543210". */
@@ -176,10 +188,7 @@ export async function createPhoneCall(req: PhoneCallRequest): Promise<PhoneCallR
   }
   const body = (await res.json().catch(() => null)) as Record<string, any> | null;
   if (!res.ok) {
-    logger.error(
-      { status: res.status, sessionId: req.sessionId, providerMessage: body?.message ?? body?.error ?? body?.detail },
-      'Hey Koala /call rejected',
-    );
+    logger.error({ status: res.status, sessionId: req.sessionId, response: maskDigits(body) }, 'Hey Koala /call rejected');
     throw providerError('The voice service could not place the call.');
   }
   // The response shape is not documented: read the common places a room or call id could be.
@@ -189,6 +198,7 @@ export async function createPhoneCall(req: PhoneCallRequest): Promise<PhoneCallR
     roomName: firstString(data.room_name, data.roomName, first.room_name, first.roomName),
     providerCallId: firstString(data.call_id, data.callId, data.id, first.call_id, first.callId, first.id),
     isMock: false,
+    providerResponse: maskDigits(body),
   };
 }
 

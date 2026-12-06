@@ -298,7 +298,7 @@ export async function startOutboundPhoneSession(student: StudentDoc, opts: { fol
       eventType: 'call_placed',
       accepted: true,
       note: opts.followUpId ? `follow-up ${opts.followUpId}` : 'manual',
-      payload: { roomName: call.roomName, providerCallId: call.providerCallId, mock: call.isMock },
+      payload: { roomName: call.roomName, providerCallId: call.providerCallId, mock: call.isMock, response: call.providerResponse },
     }).catch(() => undefined);
     logger.info({ sessionId, followUpId: opts.followUpId, mock: call.isMock }, 'Outbound follow-up call placed');
     return { sessionId, roomName: call.roomName, isMock: call.isMock };

@@ -21,14 +21,19 @@ async function main() {
     console.log(`  status ${s.status}, callStatus ${s.callStatus}${s.endReason ? `, endReason ${s.endReason}` : ''}`);
     console.log(`  room ${s.roomName ?? '(none)'}, agent joined: ${s.agentJoinedAt ? new Date(s.agentJoinedAt).toLocaleTimeString() : 'no'}`);
     const events = await ProviderEventModel.find({ $or: [{ sessionId }, ...(s.roomName ? [{ 'payload.room_name': s.roomName }] : [])] })
-      .sort({ createdAt: 1 })
+      .sort({ receivedAt: 1 })
       .lean();
     console.log(`\nWhat Hey Koala and the backend exchanged (${events.length}):`);
-    if (!events.length) console.log('  nothing: Hey Koala never reached the backend for this call.');
+    if (!events.some((e) => e.endpoint !== 'outbound')) {
+      console.log('  Hey Koala never reached the backend for this call (no config request, no call events).');
+    }
     for (const e of events as Record<string, any>[]) {
-      const t = new Date(e.createdAt).toLocaleTimeString();
+      const t = new Date(e.receivedAt).toLocaleTimeString();
       const keys = e.payload && typeof e.payload === 'object' ? Object.keys(e.payload).join(', ') : '';
       console.log(`  ${t}  ${e.endpoint.padEnd(8)} ${String(e.eventType ?? '').padEnd(18)} ${e.accepted ? 'accepted' : 'REFUSED '} ${e.note ?? ''}${keys ? `  [fields: ${keys}]` : ''}`);
+      if (e.endpoint === 'outbound' && e.payload?.response !== undefined) {
+        console.log(`           Hey Koala replied to /call: ${JSON.stringify(e.payload.response)}`);
+      }
     }
   }
   await mongoose.disconnect();
