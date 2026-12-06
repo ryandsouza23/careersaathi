@@ -30,6 +30,7 @@ export const heyKoalaConfig = {
   outbound: {
     sipTrunkId: env.HEYKOALA_OUTBOUND_SIP_TRUNK_ID ?? env.HEYKOALA_SIP_TRUNK_ID,
     fromNumber: env.HEYKOALA_FROM_NUMBER ?? env.HEYKOALA_PHONE_NUMBER,
+    fromNumberAsWritten: env.HEYKOALA_FROM_NUMBER,
     recordingDisclosure: env.HEYKOALA_RECORDING_DISCLOSURE,
   },
   inboundEnabled: env.PHONE_INBOUND_ENABLED,

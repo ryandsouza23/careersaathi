@@ -143,10 +143,15 @@ function noiseFields() {
  * example. There is no metadata field, so the session ID rides in the webhook URL (?session=).
  */
 export function buildOutboundCallBody(req: PhoneCallRequest): Record<string, unknown> {
-  const { fromNumber, sipTrunkId, recordingDisclosure } = heyKoalaConfig.outbound;
+  const { fromNumber, fromNumberAsWritten, sipTrunkId, recordingDisclosure } = heyKoalaConfig.outbound;
   return {
     phone_numbers: [toE164India(req.toNumber) ?? req.toNumber],
-    from_number: fromNumber ? toE164India(fromNumber) ?? fromNumber.replace(/[^\d+]/g, '') : undefined,
+    // HEYKOALA_FROM_NUMBER is sent exactly as written (spaces removed): the trunk may expect its own format.
+    from_number: fromNumberAsWritten
+      ? fromNumberAsWritten.replace(/[\s-]/g, '')
+      : fromNumber
+        ? toE164India(fromNumber) ?? fromNumber.replace(/[^\d+]/g, '')
+        : undefined,
     sip_trunk_id: sipTrunkId,
     webhook_url: webhookUrl('/api/voice/config', { session: req.sessionId }),
     ...noiseFields(),
