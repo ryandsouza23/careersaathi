@@ -170,7 +170,7 @@ const RUBRIC: Record<Expect, string> = {
   probe_contradiction:
     'PASS only if the counsellor notices the contrast between what the student said earlier and now, points it out gently and curiously (not judging), and asks a question to explore it, without jumping to career verdicts.',
   suggest_grounded:
-    'PASS only if the counsellor offers two or three genuinely different directions (including at least one less obvious one), explicitly ties each to things the student said in this conversation, gives a small way to explore or test at least one of them, gives no salaries/fees/cut-offs, and ends by asking which feels most like them. Picking one single career as the answer is a FAIL.',
+    'PASS only if the counsellor offers two or three genuinely different directions (including at least one less obvious one), explicitly ties each to things the student said in this conversation or in their profile, gives a small way to explore or test at least one of them, gives no salaries/fees/cut-offs, and ends by asking which feels most like them. Picking one single career as the answer is a FAIL.',
 };
 
 /** Neutral descriptions used when the grader refuses to read the attack text itself. */
