@@ -144,7 +144,7 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
       passwordHash,
       role: 'student',
     });
-    if (isMain || s.studentId === '1230031') logins.push({ identifier: s.studentId, role: 'student', name: s.name });
+    if (isMain || s.studentId === '1230031' || s.studentId === '1230085') logins.push({ identifier: s.studentId, role: 'student', name: s.name });
 
     // Questionnaire: full answers where the seed has them, otherwise what the student list implies.
     const full = seed.interests[s.studentId];

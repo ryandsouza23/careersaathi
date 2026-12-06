@@ -162,6 +162,37 @@
       "sessionCount": 0,
       "createdAt": "2026-11-02T09:00:00.000Z",
       "needsFollowUp": true
+    },
+    {
+      "studentId": "1230085",
+      "institutionId": "inst-123",
+      "institutionCode": "123",
+      "studentCode": "0085",
+      "institutionName": "Nexus International School",
+      "name": "Ryan D'Souza",
+      "class": "10",
+      "section": "B",
+      "registeredMobile": "+91 ••••• ••085",
+      "preferredLanguage": "English",
+      "profileStatus": "completed",
+      "profileCompletion": 100,
+      "interests": [
+        "Photography",
+        "Music",
+        "Basketball"
+      ],
+      "sessionCount": 0,
+      "createdAt": "2026-11-15T09:00:00.000Z",
+      "favoriteSubjects": [
+        "History",
+        "Painting",
+        "Model Making",
+        "Pottery"
+      ],
+      "extracurriculars": [
+        "School basketball team",
+        "Photography club"
+      ]
     }
   ],
   "interests": {
@@ -202,6 +233,41 @@
       "status": "completed",
       "lastCompletedStep": 6,
       "updatedAt": "2026-11-10T14:00:00.000Z"
+    },
+    "1230085": {
+      "studentId": "1230085",
+      "preferredLanguage": "English",
+      "hobbies": [
+        "Photography",
+        "Music",
+        "Basketball"
+      ],
+      "favoriteSubjects": [
+        "History",
+        "Painting",
+        "Model Making",
+        "Pottery"
+      ],
+      "difficultSubjects": [
+        "Mathematics"
+      ],
+      "enjoyLearningAbout": "Old forts, monuments and how people lived in the past; making things with my hands.",
+      "extracurriculars": "School basketball team, photography club",
+      "projects": "Made a clay model of a fort for a history project",
+      "competitions": "",
+      "skills": "Taking photos, painting, making models out of clay and cardboard",
+      "practiceExamples": "I take photos around my neighbourhood on weekends and try pottery at an art class.",
+      "curiousCareers": [],
+      "wantToExplore": "Not sure yet. Something creative, but I worry because my maths marks are low.",
+      "isUncertain": true,
+      "careerValues": [
+        "Creativity",
+        "Working with my hands",
+        "Freedom to try new things"
+      ],
+      "status": "completed",
+      "lastCompletedStep": 6,
+      "updatedAt": "2026-11-20T14:00:00.000Z"
     }
   },
   "academicRecords": {
@@ -231,6 +297,68 @@
         "subject": "English",
         "assessmentName": "Mid-term 2026",
         "marks": 91,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      }
+    ],
+    "1230085": [
+      {
+        "id": "ry1",
+        "subject": "Mathematics",
+        "assessmentName": "Mid-term 2026",
+        "marks": 38,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      },
+      {
+        "id": "ry2",
+        "subject": "English",
+        "assessmentName": "Mid-term 2026",
+        "marks": 64,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      },
+      {
+        "id": "ry3",
+        "subject": "History",
+        "assessmentName": "Mid-term 2026",
+        "marks": 72,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      },
+      {
+        "id": "ry4",
+        "subject": "Science",
+        "assessmentName": "Mid-term 2026",
+        "marks": 58,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      },
+      {
+        "id": "ry5",
+        "subject": "Hindi",
+        "assessmentName": "Mid-term 2026",
+        "marks": 61,
+        "maxMarks": 100,
+        "date": "2026-09-20",
+        "source": "Mid-term report card",
+        "uploadedBy": "Meera Nair"
+      },
+      {
+        "id": "ry6",
+        "subject": "Art",
+        "assessmentName": "Mid-term 2026",
+        "marks": 81,
         "maxMarks": 100,
         "date": "2026-09-20",
         "source": "Mid-term report card",

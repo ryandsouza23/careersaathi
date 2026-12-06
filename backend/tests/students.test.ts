@@ -34,7 +34,7 @@ describe('student records', () => {
     const admin = await as(ADMIN);
     const all = await admin.get('/api/students');
     expect(all.status).toBe(200);
-    expect(all.body.data).toHaveLength(6);
+    expect(all.body.data).toHaveLength(7);
     const followUp = await admin.get('/api/institution/students?needsFollowUp=true');
     expect(followUp.body.data.map((s: { studentId: string }) => s.studentId).sort()).toEqual(['1230031', '1230078']);
     const search = await admin.get('/api/institution/students?search=aisha');
