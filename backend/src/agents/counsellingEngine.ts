@@ -1,6 +1,6 @@
 import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
-import { buildFirstMessage, buildOutboundFirstMessage, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
+import { buildFirstMessage, buildOutboundFirstMessage, buildOutboundGatePrompt, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
 import { followUpConfig } from '../config/followUp';
 import { CONCERN_CATEGORIES } from './guardrails';
 import { followUpRulesText, nowForAgent } from '../services/followUpService';
@@ -260,28 +260,68 @@ export function buildPhoneGateConfig(attemptId: string): AgentConfig {
   };
 }
 
-export function buildAgentConfig(sessionId: string, context: StudentContext, opts: { outbound?: boolean } = {}): AgentConfig {
+export function buildAgentConfig(sessionId: string, context: StudentContext): AgentConfig {
   const tools = heyKoalaConfig.bedrockTool ? [buildCareerInsightTool(sessionId)] : [];
   if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(sessionId));
   tools.push(buildReportConcernTool(sessionId), buildSwitchLanguageTool(sessionId));
   return {
     ...(sharedSettings() as AgentConfig),
-    system_prompt: buildSystemPrompt(context.text, {
-      careerInsightTool: heyKoalaConfig.bedrockTool,
-      followUp: followUpPrompt(),
-      outboundFirstName: opts.outbound ? context.firstName : undefined,
-    }),
-    first_message: opts.outbound
-      ? buildOutboundFirstMessage(context.firstName)
-      : buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
+    system_prompt: buildSystemPrompt(context.text, { careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
+    first_message: buildFirstMessage(context.firstName, context.isReturning, context.preferredLanguage),
     stt_config: buildSttConfig(context.preferredLanguage),
     tools,
-    // Outbound calls have no metadata on their events, so the session rides in the events URL too.
-    call_event_webhook: {
-      webhook_url: webhookUrl('/api/voice/events', { session: sessionId }),
-      call_events: [...CALL_EVENTS],
-    },
+    call_event_webhook: eventWebhook(sessionId),
     metadata: { sessionId, studentId: context.studentId },
+  };
+}
+
+/** Outbound calls carry no metadata on their events, so the session rides in the events URL. */
+function eventWebhook(sessionId: string) {
+  return { webhook_url: webhookUrl('/api/voice/events', { session: sessionId }), call_events: [...CALL_EVENTS] };
+}
+
+/** Tool for outbound calls: checks the last four digits of the student ID before anything personal. */
+export function buildVerifyStudentTool(sessionId: string): AgentTool {
+  return {
+    name: 'verify_student',
+    description:
+      'Check that the person who answered is the student: send the last four digits of their CareerSaathi student ID ' +
+      '(the number they log in with) as soon as they say them. Returns verified true with what CareerSaathi knows ' +
+      'about them, or verified false with how many tries are left.',
+    method: 'POST',
+    url: toolUrl(sessionId, 'verify-student'),
+    headers: heyKoalaConfig.webhookSecret ? { 'x-webhook-key': heyKoalaConfig.webhookSecret } : {},
+    parameters: [
+      {
+        name: 'digits',
+        type: 'string',
+        description: 'The digits they said, digits only without spaces, e.g. "0024".',
+        required: true,
+        location: 'body',
+      },
+    ],
+  };
+}
+
+/**
+ * Outbound follow-up call (CareerSaathi rang the student). Like the dial-in gate: no student details
+ * until verify_student succeeds, so a parent or a wrong number hears nothing private.
+ */
+export function buildOutboundGateConfig(
+  sessionId: string,
+  student: { studentId: string; firstName: string; preferredLanguage?: string },
+): AgentConfig {
+  const tools = [buildVerifyStudentTool(sessionId), buildReportConcernTool(sessionId), buildSwitchLanguageTool(sessionId)];
+  if (heyKoalaConfig.bedrockTool) tools.push(buildCareerInsightTool(sessionId));
+  if (followUpConfig.enabled) tools.push(buildScheduleFollowUpTool(sessionId));
+  return {
+    ...(sharedSettings() as AgentConfig),
+    system_prompt: buildOutboundGatePrompt(student.firstName, { careerInsightTool: heyKoalaConfig.bedrockTool, followUp: followUpPrompt() }),
+    first_message: buildOutboundFirstMessage(student.firstName),
+    stt_config: buildSttConfig(student.preferredLanguage),
+    tools,
+    call_event_webhook: eventWebhook(sessionId),
+    metadata: { sessionId, studentId: student.studentId },
   };
 }
 

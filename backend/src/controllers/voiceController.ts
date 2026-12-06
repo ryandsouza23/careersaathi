@@ -4,7 +4,7 @@ import { loadAccessibleSession, loadAccessibleStudent } from '../middleware/auth
 import * as counselling from '../services/counsellingService';
 import { verifyWebhookKey } from '../services/heykoalaService';
 import { answerCareerQuestion } from '../services/careerInsightService';
-import { sessionIdForToolRef, verifyPhoneCode } from '../services/phoneVerificationService';
+import { sessionIdForToolRef, verifyPhoneCode, verifyOutboundStudent } from '../services/phoneVerificationService';
 import { bookFollowUpFromCall } from '../services/followUpService';
 import { agentReportConcern } from '../services/safetyService';
 import { requestLanguageSwitch } from '../services/languageService';
@@ -114,6 +114,12 @@ export async function scheduleFollowUpTool(req: Request, res: Response) {
     return res.status(200).json({ scheduled: false, message: 'First ask the caller for the six-digit code and check it with verify_code.' });
   }
   return res.status(200).json(await bookFollowUpFromCall(sessionId, req.body ?? {}));
+}
+
+/** The outbound agent's verify_student tool: last four digits of the student ID. */
+export async function verifyStudentTool(req: Request, res: Response) {
+  assertWebhookKey(req);
+  return res.status(200).json(await verifyOutboundStudent(String(req.params.sessionId), req.body.digits ?? req.body.code));
 }
 
 /** The phone agent's verify_code tool: checks the one-time code the caller said or typed. */

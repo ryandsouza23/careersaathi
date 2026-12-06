@@ -141,6 +141,58 @@ export async function verifyPhoneCode(attemptId: string, rawCode: unknown) {
   };
 }
 
+/**
+ * The agent's verify_student tool on an outbound follow-up call: the person who answered says the last
+ * four digits of their student ID (the number they log in with). A match unlocks the student's context.
+ */
+export async function verifyOutboundStudent(sessionId: string, rawDigits: unknown) {
+  const session = await CounsellingSessionModel.findOne({ sessionId });
+  if (!session || session.direction !== 'outbound') throw new AppError(404, 'CALL_NOT_FOUND', 'Unknown call.');
+  if (session.identityVerified) {
+    return { verified: true, message: 'Already verified. Continue the conversation.' };
+  }
+  const maxTries = heyKoalaConfig.phoneCodeMaxTries;
+  if ((session.identityCheckFailures ?? 0) >= maxTries) {
+    return { verified: false, attempts_left: 0, message: 'Too many wrong answers. Apologise, say they can start a call from the CareerSaathi website, say goodbye and end the call.' };
+  }
+  const digits = digitsOnly(rawDigits);
+  const id = session.studentId;
+  const match = digits.length >= 4 && (digits === id || (digits.length === 4 && id.endsWith(digits)));
+  if (!match) {
+    session.identityCheckFailures = (session.identityCheckFailures ?? 0) + 1;
+    await session.save();
+    const left = Math.max(0, maxTries - session.identityCheckFailures);
+    logger.warn({ sessionId, left }, 'Outbound call: identity check did not match');
+    return {
+      verified: false,
+      attempts_left: left,
+      message:
+        digits.length < 4
+          ? 'That was not four digits. Ask them to say the last four digits of their student ID again, slowly.'
+          : left > 0
+            ? 'That did not match. Ask them to check the number they log in with and try once more.'
+            : 'Too many wrong answers. Apologise, say they can start a call from the CareerSaathi website, say goodbye and end the call.',
+    };
+  }
+
+  const now = new Date();
+  session.identityVerified = true;
+  session.phoneVerifiedAt = now;
+  await session.save();
+  emitSessionEvent(sessionId, 'identity_verified', { method: 'outbound_call_student_id' });
+  logger.info({ sessionId }, 'Outbound call: student confirmed their identity');
+
+  const context = await buildStudentContext(session.studentId, sessionId);
+  await markFollowUpCompleted(session.studentId, sessionId);
+  return {
+    verified: true,
+    student_first_name: context?.firstName,
+    instructions:
+      'Verified. Thank them and pick up the follow-up topics in the context below as CareerSaathi, their career guidance companion. Treat [AI hypothesis] lines as questions to check.',
+    student_context: context?.text ?? '',
+  };
+}
+
 /** Tools for an unverified phone call are addressed by attempt ID; resolve it to the session once verified. */
 export async function sessionIdForToolRef(ref: string): Promise<string | null> {
   if (!ref.startsWith('PA-')) return ref;

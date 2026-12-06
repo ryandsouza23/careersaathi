@@ -1,9 +1,10 @@
 import { analyseConversation } from '../agents/counsellingEngine';
-import { buildAgentConfig } from '../agents/counsellingEngine';
+import { buildAgentConfig, buildOutboundGateConfig } from '../agents/counsellingEngine';
 import { buildStudentContext } from '../agents/studentContextBuilder';
 import { describeLiveVoiceModel, heyKoalaConfig } from '../config/heykoala';
 import {
   ACTIVE_SESSION_STATUSES,
+  ConversationMessageModel,
   CounsellingSessionModel,
   ProviderEventModel,
   StudentInterestModel,
@@ -386,21 +387,41 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody, querySessi
     throw new AppError(410, 'SESSION_EXPIRED', 'This session request has expired.');
   }
 
+  // Outbound follow-up: no student details until the person on the line proves who they are
+  // (verify_student, see phoneVerificationService).
+  if (outbound) {
+    const student = await StudentModel.findOne({ studentId }).select('name registeredMobile preferredLanguage').lean();
+    if (!student) {
+      await log(false, 'student missing');
+      throw Errors.studentNotFound();
+    }
+    if (callerNumber && !sameMobile(callerNumber, heyKoalaConfig.outbound.fromNumber) && !sameMobile(callerNumber, student.registeredMobile)) {
+      await log(false, 'phone number mismatch');
+      throw new AppError(403, 'PHONE_MISMATCH', 'The phone number does not match the student.');
+    }
+    session.agentJoinedAt ??= new Date();
+    session.startedAt ??= new Date();
+    session.status = 'in_progress';
+    session.callStatus = 'connected';
+    await session.save();
+    await log(true, 'outbound call: waiting for the student to confirm who they are');
+    emitSessionEvent(sessionId, 'call_status', { status: 'connected' });
+    return buildOutboundGateConfig(sessionId, {
+      studentId,
+      firstName: student.name.split(/\s+/)[0] ?? student.name,
+      preferredLanguage: student.preferredLanguage ?? undefined,
+    });
+  }
+
   // Phone calls: the number on the line must be the student's registered mobile.
   let verifiedBy = 'authenticated_web_session';
   if (session.channel === 'phone') {
     const student = await StudentModel.findOne({ studentId }).select('registeredMobile').lean();
-    // On an outbound call the number reported may be our own caller ID.
-    const ourNumber = outbound && sameMobile(callerNumber, heyKoalaConfig.outbound.fromNumber);
-    if (callerNumber && !ourNumber && !sameMobile(callerNumber, student?.registeredMobile)) {
+    if (callerNumber && !sameMobile(callerNumber, student?.registeredMobile)) {
       await log(false, 'phone number mismatch');
       throw new AppError(403, 'PHONE_MISMATCH', 'The phone number does not match the student.');
     }
-    verifiedBy = outbound
-      ? 'outbound_call_to_registered_mobile'
-      : callerNumber
-        ? 'registered_mobile_match'
-        : 'requested_by_signed_in_student';
+    verifiedBy = callerNumber ? 'registered_mobile_match' : 'requested_by_signed_in_student';
   }
 
   const context = await buildStudentContext(studentId, sessionId);
@@ -408,7 +429,7 @@ export async function handleAgentConfig(body: AgentConfigWebhookBody, querySessi
     await log(false, 'student missing');
     throw Errors.studentNotFound();
   }
-  const config = buildAgentConfig(sessionId, context, { outbound });
+  const config = buildAgentConfig(sessionId, context);
   await markFollowUpCompleted(studentId, sessionId);
 
   const firstJoin = !session.agentJoinedAt;
@@ -687,6 +708,20 @@ export async function finalizeSession(sessionId: string, opts: { force?: boolean
         scheduleFinalize(sessionId, finalizeDelayMs === 0 ? 0 : 30000 * session.transcriptFetchAttempts);
         return null;
       }
+    }
+    if (session.direction === 'outbound' && !session.identityVerified) {
+      // Whoever answered never proved they were the student (a parent, a wrong number, or no reply):
+      // keep nothing they said on the student's record.
+      await ConversationMessageModel.deleteMany({ sessionId });
+      session.transcriptKind = undefined;
+      session.pipelineStatus = 'skipped_no_transcript';
+      session.endReason = 'identity_not_verified';
+      await session.save();
+      emitSessionEvent(sessionId, 'call_status', {
+        status: 'ended',
+        reason: 'The person who answered did not confirm they were the student, so nothing from this call was saved.',
+      });
+      return null;
     }
     if (!(await hasTranscript(sessionId))) {
       session.pipelineStatus = 'skipped_no_transcript';

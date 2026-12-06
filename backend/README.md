@@ -203,7 +203,11 @@ corrections; WebSocket auth and close codes; event normalisation and output scru
   registered mobile at their booked follow-up time via Hey Koala `POST /call` (`phone_numbers`, `from_number`,
   `sip_trunk_id`, `webhook_url`, noise-cancellation fields, `recording_disclosure`). `/call` has no `metadata`, so
   the session travels as `?session=CS-…` on the webhook URLs. The agent opens with "…calling for the follow-up chat
-  you booked. Am I speaking with <name>?" and shares nothing personal until the student confirms. Unanswered calls
+  you booked. Am I speaking with <name>?", then asks for the **last four digits of the student ID** (their login ID)
+  and checks them with the `verify_student` tool (`POST /api/voice/tools/:sessionId/verify-student`, body
+  `{ digits }`, `PHONE_CODE_MAX_TRIES` tries). The agent's prompt holds no student details until that succeeds; the
+  details arrive in the tool result. If nobody verifies, nothing said on the call is kept and no summary is made
+  (`endReason: identity_not_verified`). Unanswered calls
   are retried `FOLLOWUP_AUTO_CALL_RETRIES` times, `FOLLOWUP_AUTO_CALL_RETRY_MINUTES` apart, then marked `missed`.
   Placeholder or non-Indian numbers are never rung. `npm run call:now -- <studentId>` rings a student immediately
   (testing and demo).

@@ -99,6 +99,9 @@ export async function bookFollowUpFromCall(sessionId: string, input: BookInput, 
   }
   const session = await CounsellingSessionModel.findOne({ sessionId }).lean();
   if (!session) throw Errors.sessionNotFound();
+  if (session.direction === 'outbound' && !session.identityVerified) {
+    return { scheduled: false, message: 'First check who you are speaking with: ask for the last four digits of their student ID and call verify_student.' };
+  }
 
   const tz = followUpConfig.timeZone;
   const at = zonedToUtc(String(input.date ?? ''), String(input.time ?? ''), tz);

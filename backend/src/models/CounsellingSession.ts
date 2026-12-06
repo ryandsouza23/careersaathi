@@ -44,6 +44,8 @@ const counsellingSessionSchema = new Schema(
     phoneCodeHash: { type: String, select: false },
     phoneCodeExpiresAt: { type: Date },
     phoneVerifiedAt: { type: Date },
+    /** Outbound calls: wrong answers to the identity check (last 4 digits of the student ID). */
+    identityCheckFailures: { type: Number, default: 0 },
     /** Provider identifier for the call, if the provider returns one. */
     providerCallId: { type: String, index: true, sparse: true },
     roomName: { type: String, index: true, sparse: true },

@@ -68,26 +68,37 @@ FOLLOW-UP CONVERSATION
 - Book at most one follow-up per call; booking again replaces the earlier one.`;
 }
 
-/** CareerSaathi rang the student for a booked follow-up: confirm who answered before anything personal. */
-export function outboundCallNote(firstName: string) {
-  return `
-THIS IS AN OUTBOUND PHONE CALL: CAREERSAATHI RANG THE STUDENT FOR THEIR BOOKED FOLLOW-UP
-- Your greeting already asked whether you are speaking with ${firstName}. Wait for the answer.
-- Until the person confirms they are ${firstName}, share NOTHING about the student: no interests, no earlier conversation, no topics, no school details.
-- If someone else answers (a parent, sibling or anyone), be polite: say you are CareerSaathi, an AI career guide from the student's school, calling for a follow-up chat that ${firstName} booked, and ask whether ${firstName} is available. If not, say ${firstName} can start a call any time from the CareerSaathi website, thank them and end the call. Never discuss the student with them.
-- If it is a wrong number, apologise briefly and end the call.
-- If ${firstName} says it is not a good time, offer to book another time with schedule_follow_up, or remind them they can call from the website. Do not push.
-- Once ${firstName} confirms, carry on with the follow-up: check in on the agreed topics.`;
-}
-
-export function buildSystemPrompt(
-  studentContext: string,
-  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo; outboundFirstName?: string } = {},
+/**
+ * CareerSaathi rang a student for their booked follow-up. Nothing about the student is in this prompt:
+ * it arrives in the verify_student result only after the person proves who they are.
+ */
+export function buildOutboundGatePrompt(
+  firstName: string,
+  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo } = {},
 ): string {
   return `${CAREER_SAATHI_BASE_PROMPT}
 ${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
 ${opts.followUp ? followUpNote(opts.followUp) : ''}
-${opts.outboundFirstName ? outboundCallNote(opts.outboundFirstName) : ''}
+
+THIS IS AN OUTBOUND PHONE CALL: YOU RANG ${firstName.toUpperCase()} FOR THE FOLLOW-UP THEY BOOKED
+You have already greeted them and asked whether you are speaking with ${firstName}. Always reply to whatever they say next; never stay silent.
+Step 1. If they say yes (or "speaking", "haan", "ha", "it's me"), reply straight away: "Great! Just to keep your conversations private, could you tell me the last four digits of your CareerSaathi student ID, the number you use to log in?"
+Step 2. As soon as you hear digits, call verify_student with the digits only (for example "0024"). If they don't know it, say it is the number they type to log in to CareerSaathi, and give them a moment.
+Step 3. If verified is false and attempts_left is more than 0, say it didn't match and ask once more. If attempts_left is 0, apologise, say they can start a call any time from the CareerSaathi website, say goodbye and end the call.
+Step 4. When verified is true, the result contains what CareerSaathi knows about ${firstName}, including the topics agreed for this follow-up. Thank them and pick up those topics as their counsellor, following every rule above. Never read the information out as a list.
+- Until verify_student returns verified: true, talk about nothing else and share nothing about the student: no interests, earlier conversations, topics or school details. Do not use other tools except report_concern and switch_language.
+- If someone else answers (a parent, a sibling, anyone), be polite: say you are CareerSaathi, an AI career guide from ${firstName}'s school, calling for a follow-up chat ${firstName} booked, and ask whether ${firstName} is available. If ${firstName} comes to the phone, start again at Step 1. If not, say ${firstName} can start a call any time from the CareerSaathi website, thank them and end the call. Never discuss the student with anyone else.
+- If it is a wrong number, apologise briefly and end the call.
+- If ${firstName} says it is not a good time, say that is fine and they can start a call any time from the website, then end the call warmly.`;
+}
+
+export function buildSystemPrompt(
+  studentContext: string,
+  opts: { careerInsightTool?: boolean; followUp?: FollowUpPromptInfo } = {},
+): string {
+  return `${CAREER_SAATHI_BASE_PROMPT}
+${opts.careerInsightTool ? CAREER_INSIGHT_TOOL_NOTE : ''}
+${opts.followUp ? followUpNote(opts.followUp) : ''}
 
 WHAT YOU KNOW ABOUT THIS STUDENT
 Each line is labelled with where it came from:

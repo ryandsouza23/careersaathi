@@ -39,6 +39,15 @@ voiceRoutes.post(
   voice.verifyCodeTool,
 );
 voiceRoutes.post(
+  '/voice/tools/:sessionId/verify-student',
+  webhookLimiter,
+  validateRequest({
+    params: sessionIdParam,
+    body: z.object({ digits: z.union([z.string().max(40), z.number()]).optional(), code: z.union([z.string().max(40), z.number()]).optional() }).passthrough(),
+  }),
+  voice.verifyStudentTool,
+);
+voiceRoutes.post(
   '/voice/tools/:sessionId/schedule-follow-up',
   webhookLimiter,
   validateRequest({
