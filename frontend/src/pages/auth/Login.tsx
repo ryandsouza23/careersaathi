@@ -3,15 +3,19 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { AlertCircle, Eye, EyeOff, GraduationCap, Building2, MessageCircleHeart, ShieldCheck, Sparkles } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, GraduationCap, Building2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/form';
 import { Logo } from '@/components/layout/Logo';
+import { LoopsBackdrop } from '@/components/layout/Backdrops';
+import { LoadingScreen } from '@/components/shared/LoadingScreen';
+import mascot from '@/assets/brand/mascot.png';
 import { homePathFor } from '@/app/guards';
 import { ApiError } from '@/services/api';
 import { env } from '@/lib/env';
 import { cn } from '@/lib/cn';
+import { firstName } from '@/utils/text';
 
 const schema = z.object({
   identifier: z.string().trim().min(1, 'Enter your student ID or email'),
@@ -21,6 +25,11 @@ type FormValues = z.infer<typeof schema>;
 
 type Audience = 'student' | 'institution';
 
+/** The loader stays at least this long so it never just flickers. */
+const MIN_LOADER_MS = 3000;
+const FADE_MS = 300;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export default function Login() {
   const { login, status, user, sessionExpired } = useAuth();
   const navigate = useNavigate();
@@ -28,6 +37,7 @@ export default function Login() {
   const [audience, setAudience] = useState<Audience>('student');
   const [showPw, setShowPw] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [entering, setEntering] = useState<{ message: string; leaving: boolean } | null>(null);
 
   const {
     register,
@@ -35,6 +45,8 @@ export default function Login() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
+  // The loader comes first: signing in flips auth status, and we want to finish the hand-off ourselves.
+  if (entering) return <LoadingScreen message={entering.message} leaving={entering.leaving} />;
   if (status === 'authenticated' && user) return <Navigate to={homePathFor(user.role)} replace />;
 
   const onSubmit = async (values: FormValues) => {
@@ -43,6 +55,16 @@ export default function Login() {
       const u = await login(values);
       const from = (location.state as { from?: string } | null)?.from;
       const home = homePathFor(u.role);
+      const isStudent = home === '/student';
+      setEntering({
+        message: isStudent && u.name ? `Getting things ready, ${firstName(u.name)}…` : 'Setting up your dashboard…',
+        leaving: false,
+      });
+      // Fetch the dashboard code while the loader plays, so it appears straight away.
+      const page = isStudent ? import('@/pages/student/Dashboard') : import('@/pages/institution/Dashboard');
+      await Promise.all([page.catch(() => undefined), wait(MIN_LOADER_MS)]);
+      setEntering((e) => e && { ...e, leaving: true });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) await wait(FADE_MS);
       navigate(from && from.startsWith(home) ? from : home, { replace: true });
     } catch (err) {
       setFormError(
@@ -59,40 +81,26 @@ export default function Login() {
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
       <section className="relative hidden overflow-hidden bg-navy-900 p-12 text-white lg:flex lg:flex-col">
-        <Logo light />
-        <div className="my-auto max-w-md">
-          <p className="text-sm font-medium tracking-wide text-teal-300 uppercase">Career guidance, one conversation at a time</p>
-          <h1 className="mt-4 text-4xl leading-tight font-semibold text-white">
+        <Logo light className="relative" />
+        <div className="relative my-auto max-w-md">
+          <div className="mb-8 grid size-36 place-items-center rounded-full bg-[#FBF6EC] shadow-pop">
+            <img src={mascot} alt="" aria-hidden className="size-28 object-contain" />
+          </div>
+          <h1 className="text-4xl leading-tight font-semibold text-white">
             A guidance companion that gets to know every student.
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-navy-100/80">
+          <p className="mt-3 text-sm font-medium tracking-wide text-teal-300 uppercase">Career guidance, one conversation at a time</p>
+          <p className="mt-6 text-lg leading-relaxed text-navy-100/80">
             Students talk through their interests and possibilities by voice. CareerSaathi remembers, explores
             options with them, and never decides for them.
           </p>
-          <ul className="mt-10 space-y-4 text-[15px] text-navy-100/90">
-            {[
-              [MessageCircleHeart, 'Voice conversations personalised to each student'],
-              [Sparkles, 'Explores creative, academic, vocational and emerging paths'],
-              [ShieldCheck, 'Students control who sees their conversations'],
-            ].map(([Icon, text], i) => {
-              const I = Icon as typeof Sparkles;
-              return (
-                <li key={i} className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-lg bg-white/10">
-                    <I className="size-[18px] text-teal-300" aria-hidden />
-                  </span>
-                  {text as string}
-                </li>
-              );
-            })}
-          </ul>
         </div>
-        <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 size-96 rounded-full border-[48px] border-white/[0.03]" />
       </section>
 
       {/* Form */}
-      <section className="flex items-center justify-center px-5 py-10 sm:px-10">
-        <div className="w-full max-w-md">
+      <section className="relative flex items-center justify-center overflow-hidden bg-[#F7F4F2] px-5 py-10 sm:px-10">
+        <LoopsBackdrop />
+        <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-pop ring-1 ring-line sm:p-8">
           <Logo className="mb-10 lg:hidden" />
           <h2 className="text-2xl font-semibold">Sign in</h2>
           <p className="mt-1 text-ink-muted">Use the access details provided by your institution.</p>

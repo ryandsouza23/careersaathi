@@ -6,6 +6,7 @@ import { homePathFor } from '@/app/guards';
 import { Avatar } from '@/components/ui/misc';
 import { Logo } from './Logo';
 import { SidebarNav } from './AppSidebar';
+import { StudentProfilePanel } from './ProfileMenu';
 import type { NavItem } from './nav';
 
 export function Topbar({
@@ -61,7 +62,7 @@ export function Topbar({
         >
           <Menu className="size-5" />
         </button>
-        <Logo className="lg:hidden" to={homePathFor(user?.role)} />
+        <Logo className="lg:hidden pointer-fine:lg:flex" to={homePathFor(user?.role)} />
         <div className="hidden items-center gap-2 lg:flex">
           <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-teal-800 uppercase ring-1 ring-line">
             {portalLabel}
@@ -72,8 +73,9 @@ export function Topbar({
           <button
             type="button"
             onClick={() => setMenu((v) => !v)}
-            aria-haspopup="menu"
+            aria-haspopup={user?.studentId ? 'dialog' : 'menu'}
             aria-expanded={menu}
+            aria-label={user?.studentId ? `${user.name ?? 'Your'} profile` : undefined}
             className="flex items-center gap-2.5 rounded-full py-1 pr-3 pl-1 hover:bg-white lg:bg-white lg:ring-1 lg:ring-line"
           >
             <Avatar name={user?.name} className="size-8 text-xs" />
@@ -85,7 +87,15 @@ export function Topbar({
             </span>
             <ChevronDown className="size-4 text-ink-muted" aria-hidden />
           </button>
-          {menu && (
+          {menu && user?.studentId && (
+            <StudentProfilePanel
+              studentId={user.studentId}
+              settingsPath={settingsPath}
+              onClose={() => setMenu(false)}
+              onLogout={doLogout}
+            />
+          )}
+          {menu && !user?.studentId && (
             <div role="menu" className="absolute right-0 z-50 mt-2 w-52 rounded-2xl border border-line bg-white p-1.5 shadow-pop">
               <button
                 role="menuitem"

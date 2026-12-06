@@ -5,13 +5,11 @@ import {
   ArrowUpRight,
   CalendarClock,
   Lightbulb,
-  Pencil,
   Phone,
-  Settings,
 } from 'lucide-react';
 import { Card, IconBubble, TintCard } from '@/components/ui/card';
 import { buttonClasses } from '@/components/ui/button';
-import { Avatar, Progress, Skeleton } from '@/components/ui/misc';
+import { Skeleton } from '@/components/ui/misc';
 import { SourceBadge } from '@/components/shared/SourceBadge';
 import { ErrorState, QueryState } from '@/components/shared/States';
 import { MarksChart } from '@/components/profile/MarksChart';
@@ -22,7 +20,7 @@ import { useAcademicRecords, useRecommendations, useStudent, useStudentInterests
 import { useStudentSessions } from '@/hooks/useSessions';
 import { formatDate, formatTime } from '@/utils/formatDate';
 import { formatDuration } from '@/utils/formatDuration';
-import { firstName, formatStudentId } from '@/utils/text';
+import { firstName } from '@/utils/text';
 import { cn } from '@/lib/cn';
 
 export default function StudentDashboard() {
@@ -36,7 +34,6 @@ export default function StudentDashboard() {
   if (student.isError) return <Card><ErrorState error={student.error} onRetry={() => student.refetch()} /></Card>;
 
   const s = student.data;
-  const completion = s?.profileCompletion ?? (s?.profileStatus === 'completed' ? 100 : s?.profileStatus === 'in_progress' ? 50 : 0);
   const profileDone = s?.profileStatus === 'completed';
   const completed = [...(sessions.data ?? [])]
     .filter((x) => x.status === 'completed')
@@ -47,7 +44,7 @@ export default function StudentDashboard() {
   const pathways = recs.data?.pathways ?? [];
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[1fr_320px]">
+    <div>
       {/* ================= Main column ================= */}
       <div className="min-w-0 space-y-10">
         <section>
@@ -62,6 +59,16 @@ export default function StudentDashboard() {
             Talk about what you enjoy. CareerSaathi helps you explore — you decide.
           </p>
         </section>
+
+        {hobbies.length === 0 && s && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white/80 p-5 ring-1 ring-line">
+            <div>
+              <p className="text-base font-semibold text-ink">Tell us what you enjoy</p>
+              <p className="mt-1 text-sm text-ink-muted">It helps personalise each conversation.</p>
+            </div>
+            <Link to="/student/interests" className={buttonClasses('outline', 'sm', 'rounded-full')}>Add my interests</Link>
+          </div>
+        )}
 
         {/* Request a call */}
         <TintCard tint="navy" className="relative overflow-hidden p-7 sm:p-8">
@@ -194,51 +201,6 @@ export default function StudentDashboard() {
         )}
       </div>
 
-      {/* ================= Right profile panel ================= */}
-      <aside className="space-y-4 xl:sticky xl:top-4 xl:self-start" aria-label="My profile">
-        <div className="rounded-[32px] bg-mint-100/70 p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-ink">My profile</h2>
-            <Link to="/student/settings" aria-label="Settings" className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-white">
-              <Settings className="size-[18px]" />
-            </Link>
-          </div>
-          <div className="mt-2 flex flex-col items-center text-center">
-            <div className="rounded-full bg-gradient-to-br from-teal-300 to-teal-600 p-1">
-              <Avatar name={s?.name} className="size-20 border-4 border-mint-100 text-xl" />
-            </div>
-            {s ? (
-              <>
-                <p className="mt-3 text-xl font-semibold">{s.name}</p>
-                <p className="text-sm text-ink-muted">
-                  Class {s.class}{s.section ? `-${s.section}` : ''} · <span className="font-mono">{formatStudentId(s.studentId, s.institutionCode)}</span>
-                </p>
-              </>
-            ) : (
-              <Skeleton className="mt-3 h-6 w-40" />
-            )}
-          </div>
-
-          <div className="mt-5 rounded-3xl bg-white p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-base font-semibold text-ink">Profile completion</span>
-              <span className="text-sm tabular-nums text-ink-muted">{completion}%</span>
-            </div>
-            <Progress value={completion} className="mt-2" label="Profile completion" />
-            <Link to="/student/interests" className={cn(LINK, 'mt-3')}>
-              <Pencil className="size-3.5" /> {profileDone ? 'Update my interests' : 'Continue questionnaire'}
-            </Link>
-          </div>
-        </div>
-
-        {hobbies.length === 0 && s && (
-          <div className="rounded-3xl bg-white p-4 ring-1 ring-line">
-            <p className="text-base font-semibold text-ink">Tell us what you enjoy</p>
-            <p className="mt-1 text-sm text-ink-muted">It helps personalise each conversation.</p>
-            <Link to="/student/interests" className={buttonClasses('outline', 'sm', 'mt-3 rounded-full')}>Add my interests</Link>
-          </div>
-        )}
-      </aside>
     </div>
   );
 }

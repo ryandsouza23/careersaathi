@@ -16,6 +16,7 @@
     "@tanstack/react-query": "^5.108.4",
     "clsx": "^2.1.1",
     "livekit-client": "^2.26.2",
+    "lottie-web": "^5.13.0",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { AppSidebar } from './AppSidebar';
 import { Topbar } from './Topbar';
+import { PortalBackdrop } from './Backdrops';
 import { institutionNav, studentNav } from './nav';
 import { cn } from '@/lib/cn';
 
@@ -9,6 +10,7 @@ export function AppShell({ portal }: { portal: 'institution' | 'student' }) {
   const bottom = items.filter((i) => i.bottom);
   return (
     <div className="flex min-h-dvh gap-6 lg:p-4">
+      <PortalBackdrop subtle={portal === 'institution'} />
       <AppSidebar items={items} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar

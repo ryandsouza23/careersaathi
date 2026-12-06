@@ -1,7 +1,22 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/cn';
+import mascotMark from '@/assets/brand/mascot-mark.png';
 
-/** CareerSaathi mark + name. Pass `to` to make it a link (e.g. back to the user's home page). */
+/**
+ * The CareerSaathi mascot on its own. On dark backgrounds (`onDark`) it sits on a soft cream tile,
+ * because the mascot's navy outline would disappear into the navy.
+ */
+export function Mascot({ className, onDark }: { className?: string; onDark?: boolean }) {
+  return onDark ? (
+    <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl bg-[#FBF6EC] p-0.5 shadow-card', className)}>
+      <img src={mascotMark} alt="" aria-hidden className="size-full object-contain" />
+    </span>
+  ) : (
+    <img src={mascotMark} alt="" aria-hidden className={cn('size-10 shrink-0 object-contain', className)} />
+  );
+}
+
+/** CareerSaathi mascot + name. Pass `to` to make it a link (e.g. back to the user's home page). */
 export function Logo({
   className,
   light,
@@ -9,23 +24,15 @@ export function Logo({
   onClick,
 }: {
   className?: string;
+  /** Use on dark backgrounds. */
   light?: boolean;
   to?: string;
   onClick?: () => void;
 }) {
   const content = (
     <>
-      <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="8" fill={light ? '#ffffff' : '#14283F'} />
-        <path
-          d="M9 19.5c2.5 3 11.5 3 14 0M11 12.5h.01M21 12.5h.01"
-          stroke={light ? '#0E8A83' : '#5FD3C6'}
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </svg>
-      <span className={cn('text-[17px] font-semibold tracking-tight', light ? 'text-white' : 'text-ink')}>
+      <Mascot onDark={light} />
+      <span className={cn('text-lg font-bold tracking-tight', light ? 'text-white' : 'text-navy-900')}>
         Career<span className={light ? 'text-teal-300' : 'text-teal-600'}>Saathi</span>
       </span>
     </>
