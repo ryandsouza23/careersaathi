@@ -184,4 +184,14 @@ describe('outbound follow-up call (POST /call)', () => {
     expect((await FollowUpModel.findById(noPhone._id))!.status).toBe('scheduled');
     expect(mock.calls.every((c) => c.url.endsWith('/call'))).toBe(true);
   });
+
+  it('rings for a follow-up booked during a web call (channel "web") too', async () => {
+    await CounsellingSessionModel.updateMany({ studentId: AISHA, status: { $in: ['pending', 'initiated', 'connecting', 'in_progress'] } }, { status: 'cancelled' });
+    const mock = heyKoalaFetchMock({ body: {} });
+    vi.stubGlobal('fetch', mock.fn);
+    const f = await bookDue(AISHA);
+    await FollowUpModel.updateOne({ _id: f._id }, { channel: 'web' });
+    expect((await runFollowUpTick()).called).toEqual([String(f._id)]);
+    expect(mock.calls[0]!.url).toMatch(/\/call$/);
+  });
 });

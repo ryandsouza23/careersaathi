@@ -186,7 +186,7 @@ export function buildScheduleFollowUpTool(ref: string): AgentTool {
       { name: 'date', type: 'string', description: 'Date in India time as YYYY-MM-DD, e.g. "2026-12-09".', required: true, location: 'body' },
       { name: 'time', type: 'string', description: 'Time in India time as 24-hour HH:MM, e.g. "17:00".', required: true, location: 'body' },
       { name: 'topics', type: 'string', description: 'What to pick up next time, comma-separated, e.g. "biotechnology courses, subject choices".', location: 'body' },
-      { name: 'channel', type: 'string', description: 'How the student prefers to talk next time, if they said.', enum: ['phone', 'web'], location: 'body' },
+      { name: 'channel', type: 'string', description: 'How the student prefers to talk next time, if they said. CareerSaathi rings their phone either way when calls are on.', enum: ['phone', 'web'], location: 'body' },
     ],
   };
 }

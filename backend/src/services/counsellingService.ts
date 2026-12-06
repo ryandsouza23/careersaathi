@@ -250,16 +250,16 @@ export async function startOutboundPhoneSession(student: StudentDoc, opts: { fol
     throw new AppError(429, 'CALL_COOLDOWN', 'The student is in a short break after a call was ended for misuse.');
   }
   await expireStaleSessions(student.studentId);
-  // An earlier outbound attempt that was never answered (3+ minutes ago: the phone has stopped ringing) gives way to this one.
+  // Earlier calls that never connected (an unanswered ring, a dial-in code never used, a browser tab
+  // closed before joining), 3+ minutes old, give way to this one.
   await CounsellingSessionModel.updateMany(
     {
       studentId: student.studentId,
-      direction: 'outbound',
       status: { $in: ['pending', 'initiated', 'connecting'] },
       agentJoinedAt: { $exists: false },
       requestedAt: { $lt: new Date(Date.now() - 3 * 60_000) },
     },
-    { status: 'cancelled', callStatus: 'ended', endReason: 'not_answered' },
+    { status: 'cancelled', callStatus: 'ended', endReason: 'replaced_by_follow_up_call', $unset: { phoneCodeHash: 1, phoneCodeExpiresAt: 1 } },
   );
   const active = await CounsellingSessionModel.findOne({ studentId: student.studentId, status: { $in: ACTIVE_SESSION_STATUSES } }).lean();
   if (active) throw new AppError(409, 'CALL_IN_PROGRESS', 'The student is already on a call.', { sessionId: active.sessionId });

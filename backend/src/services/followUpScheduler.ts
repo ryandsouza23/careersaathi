@@ -40,7 +40,7 @@ export async function runFollowUpTick(now = new Date()): Promise<TickResult> {
 
   const due = await FollowUpModel.find({
     status: 'scheduled',
-    channel: { $ne: 'web' },
+    // Every channel: a follow-up booked during a web call is still rung on the phone.
     scheduledFor: { $lte: now, $gte: new Date(+now - LATE_WINDOW_MS) },
     autoCallAttempts: { $lt: maxAttempts },
     $or: [{ lastAutoCallAt: { $exists: false } }, { lastAutoCallAt: { $lte: new Date(+now - retryGapMs) } }],
@@ -72,8 +72,16 @@ export async function runFollowUpTick(now = new Date()): Promise<TickResult> {
       result.called.push(id);
     } catch (err) {
       const reason = err instanceof AppError ? err.code : 'error';
-      // Already talking to CareerSaathi right now: that call fulfils the follow-up.
-      if (reason === 'CALL_IN_PROGRESS') await FollowUpModel.updateOne({ _id: f._id }, { $inc: { autoCallAttempts: -1 } });
+      if (reason === 'CALL_IN_PROGRESS') {
+        // Already talking to CareerSaathi right now: that call fulfils the follow-up.
+        const busy = (err as AppError).details as { sessionId?: string } | undefined;
+        if (busy?.sessionId && busy.sessionId === f.sessionId) {
+          // Still on (or not yet closed) the call in which it was booked: try again next minute.
+          await FollowUpModel.updateOne({ _id: f._id }, { $inc: { autoCallAttempts: -1 }, $unset: { lastAutoCallAt: 1 } });
+        } else {
+          await FollowUpModel.updateOne({ _id: f._id }, { status: 'completed', completedSessionId: busy?.sessionId });
+        }
+      }
       result.skipped.push({ followUpId: id, reason });
       logger.warn({ followUpId: id, reason, err: err instanceof AppError ? undefined : (err as Error).message }, 'Follow-up call not placed');
     }
