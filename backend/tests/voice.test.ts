@@ -127,7 +127,10 @@ describe('request a call', () => {
             method: 'POST',
             url: `https://api.careersaathi.test/api/voice/tools/${sessionId}/career-insight`,
             headers: { 'x-webhook-key': WEBHOOK_KEY },
-            parameters: [expect.objectContaining({ name: 'question', required: true, location: 'body' })],
+            parameters: [
+              expect.objectContaining({ name: 'question', required: true, location: 'body' }),
+              expect.objectContaining({ name: 'what_we_learned', location: 'body' }),
+            ],
           },
           expect.objectContaining({ name: 'schedule_follow_up', method: 'POST' }),
           expect.objectContaining({ name: 'report_concern', method: 'POST' }),
@@ -160,6 +163,8 @@ describe('request a call', () => {
       expect(prompt).toContain('Biotechnology: exploring');
       expect(prompt).not.toMatch(/\+91|9999900024/); // no phone number in the prompt
       expect(prompt).toContain('career_insight');
+      expect(prompt).toContain('UNDERSTAND FIRST, SUGGEST LATER');
+      expect(prompt).toContain('GO THREE LAYERS DEEP');
 
       const stored = await CounsellingSessionModel.findOne({ sessionId }).lean();
       expect(stored).toMatchObject({ status: 'in_progress', identityVerified: true, callStatus: 'connected' });

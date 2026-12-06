@@ -125,6 +125,13 @@ export function buildCareerInsightTool(ref: string): AgentTool {
         required: true,
         location: 'body',
       },
+      {
+        name: 'what_we_learned',
+        type: 'string',
+        description:
+          'What you have understood about the student in THIS call: interests and why they enjoy them, strengths with examples, what drains them, values, constraints. Required when asking for career directions.',
+        location: 'body',
+      },
     ],
   };
 }

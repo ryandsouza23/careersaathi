@@ -267,3 +267,26 @@ describe('language guardrail', () => {
     await (await as(student)).post(`/api/sessions/${sid}/end`);
   });
 });
+
+describe('career_insight uses what the agent learned in the call', () => {
+  it('passes the in-call understanding to the reasoning engine', async () => {
+    vi.stubGlobal('fetch', heyKoalaFetchMock().fn);
+    const student = '1230078';
+    const res = await (await as(student)).post(`/api/students/${student}/request-call`, { channel: 'web' });
+    const sid = res.body.data.sessionId;
+    const cfg = (await api().post(`/api/voice/config?key=${WEBHOOK_KEY}`).send({ room_name: res.body.data.room_name, metadata: { studentId: student, sessionId: sid } })).body;
+    let seen = '';
+    setMockResponder((opts) => {
+      seen = opts.prompt;
+      return 'Because you love explaining things, science communication could fit.';
+    });
+    const path = new URL(cfg.tools.find((t: any) => t.name === 'career_insight').url).pathname;
+    const r = await api().post(path).set('x-webhook-key', WEBHOOK_KEY).send({
+      question: 'What careers could fit me?',
+      what_we_learned: 'Loves explaining biology to friends (tutors her cousin weekly); drawing diagrams; drained by memorising; values helping people.',
+    });
+    expect(r.body.answer).toMatch(/science communication/);
+    expect(seen).toContain('What we learned in this call (most important): Loves explaining biology');
+    await (await as(student)).post(`/api/sessions/${sid}/end`);
+  });
+});

@@ -23,7 +23,10 @@ voiceRoutes.post('/voice/events', webhookLimiter, voice.callEvents);
 voiceRoutes.post(
   '/voice/tools/:sessionId/career-insight',
   webhookLimiter,
-  validateRequest({ params: sessionIdParam, body: z.object({ question: z.string().trim().min(2).max(1000) }).passthrough() }),
+  validateRequest({
+    params: sessionIdParam,
+    body: z.object({ question: z.string().trim().min(2).max(1000), what_we_learned: z.string().max(3000).optional() }).passthrough(),
+  }),
   voice.careerInsightTool,
 );
 voiceRoutes.post(

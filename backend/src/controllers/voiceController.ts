@@ -73,7 +73,7 @@ export async function careerInsightTool(req: Request, res: Response) {
   if (!sessionId) {
     return res.status(200).json({ answer: 'First ask the caller for the six-digit code and check it with verify_code.' });
   }
-  const result = await answerCareerQuestion(sessionId, req.body.question);
+  const result = await answerCareerQuestion(sessionId, req.body.question, req.body.what_we_learned);
   return res.status(200).json(result);
 }
 

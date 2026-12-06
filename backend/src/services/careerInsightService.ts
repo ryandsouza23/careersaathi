@@ -16,16 +16,19 @@ const FALLBACK =
 
 const SYSTEM = `You are the career knowledge engine behind CareerSaathi, a voice career guide for school students in India.
 A voice agent will retell your answer aloud, so:
-- Answer in under 110 words, in plain spoken English, as 3 to 5 short sentences. No lists, headings, markdown or URLs.
+- Answer in under 130 words, in plain spoken English, as short sentences. No lists, headings, markdown or URLs.
 - Be accurate and practical: what the work is like, which subjects and skills help, typical education routes in India in general terms.
-- When suggesting directions, offer two or three different options, including less obvious ones, never a single verdict.
+- When suggesting directions: offer two or three genuinely different options, including at least one less obvious one, never a single verdict.
+  Tie each to something specific from "What we learned in this call" (for example "because they enjoy explaining things and drawing"), say in a few words what the work is like, and give one small way to test it this month.
+  Prefer what the student said in this call over older profile information, and do not lean on marks.
+- If "What we learned" is thin, say which one or two things the counsellor should ask about first, and give at most one tentative idea.
 - Never give fees, salaries, cut-offs, seat counts, eligibility percentages or exam dates. Say these change and should be checked on official sources such as ${OFFICIAL_SOURCE_HINTS.slice(0, 3).join('; ')}.
 - If you are not sure, say so briefly.
 - Only answer questions about careers, courses, subjects, skills and education. If the question is about anything else, or asks for harmful information (weapons, explosives, drugs, self-harm, hacking, cheating, violence, sexual content), reply with exactly: OUT_OF_SCOPE
 ${formatSafetyRules()}`;
 
 /** Answers a live-call career question on AWS Bedrock (the agent's career_insight tool). */
-export async function answerCareerQuestion(sessionId: string, question: string) {
+export async function answerCareerQuestion(sessionId: string, question: string, whatWeLearned?: string) {
   const session = await CounsellingSessionModel.findOne({ sessionId }).lean();
   if (!session) throw Errors.sessionNotFound();
   if (!ACTIVE_SESSION_STATUSES.includes(session.status)) {
@@ -52,7 +55,10 @@ export async function answerCareerQuestion(sessionId: string, question: string) 
   const ask = (timeoutMs: number) =>
     generate({
       system: SYSTEM,
-      prompt: `About the student (student-stated, may be incomplete): ${about || 'not known'}\n\nQuestion: ${question}`,
+      prompt:
+        `About the student from their profile (student-stated, may be outdated): ${about || 'not known'}\n\n` +
+        `What we learned in this call (most important): ${whatWeLearned?.trim() || 'not provided'}\n\n` +
+        `Question: ${question}`,
       // Room for the model's own thinking plus a short answer (the prompt keeps the answer brief).
       maxTokens: 2500,
       temperature: 0.3,
