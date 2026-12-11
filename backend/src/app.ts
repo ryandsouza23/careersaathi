@@ -9,7 +9,9 @@ import { allowedOrigins, env } from './config/environment';
 import { describeLiveVoiceModel, heyKoalaConfig } from './config/heykoala';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { academicRoutes } from './routes/academicRoutes';
-import { authRoutes } from './routes/authRoutes';
+import { adminRoutes } from './routes/adminRoutes';
+import { fileRoutes } from './routes/fileRoutes';
+import { authRoutes, inviteRoutes } from './routes/authRoutes';
 import { careerRoutes } from './routes/careerRoutes';
 import { institutionRoutes } from './routes/institutionRoutes';
 import { sessionRoutes } from './routes/sessionRoutes';
@@ -70,6 +72,9 @@ export function createApp(): Express {
   );
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/invites', inviteRoutes);
+  app.use('/api/admin', adminRoutes);
+  app.use('/api', fileRoutes);
   app.use('/api/institution', institutionRoutes);
   app.use('/api', academicRoutes);
   app.use('/api', voiceRoutes);

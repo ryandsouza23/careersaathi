@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { Types } from 'mongoose';
 import { env } from '../config/environment';
+import { canonicalRole } from '../config/permissions';
 import { InstitutionModel, UserModel, type UserDoc, type UserRole } from '../models';
 import { Errors } from '../utils/apiResponse';
 
@@ -18,7 +19,10 @@ export interface AuthContext {
   role: UserRole;
   institutionId: string;
   studentId?: string;
+  /** Legacy grade-level scope for instructors, e.g. ["11", "12"]. */
   assignedClasses: string[];
+  /** Raahi teachers: classes and subjects they teach. Takes precedence over assignedClasses. */
+  assignments: { classId: string; subjectId: string }[];
 }
 
 interface TokenPayload {
@@ -44,10 +48,11 @@ export function toAuthContext(user: UserDoc): AuthContext {
     userId: String(user._id),
     name: user.name,
     email: user.email ?? undefined,
-    role: user.role as UserRole,
+    role: (canonicalRole(user.role) ?? user.role) as UserRole,
     institutionId: String(user.institutionId),
     studentId: user.studentId ?? undefined,
     assignedClasses: user.assignedClasses ?? [],
+    assignments: (user.assignments ?? []).map((a) => ({ classId: a.classId, subjectId: a.subjectId })),
   };
 }
 
@@ -63,6 +68,10 @@ export async function resolveToken(token: string): Promise<AuthContext> {
   const user = await UserModel.findById(payload.sub);
   if (!user || user.status !== 'active' || (user.tokenVersion ?? 0) !== payload.tv) {
     throw Errors.unauthorized('Your session has ended. Please sign in again.');
+  }
+  // "Last active" for staff lists: at most one write every 5 minutes per user.
+  if (!user.lastActiveAt || Date.now() - +user.lastActiveAt > 5 * 60_000) {
+    await UserModel.updateOne({ _id: user._id }, { lastActiveAt: new Date() }).catch(() => undefined);
   }
   return toAuthContext(user);
 }

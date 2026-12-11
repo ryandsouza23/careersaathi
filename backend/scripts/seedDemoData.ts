@@ -25,7 +25,44 @@ import {
   StudentModel,
   UserModel,
 } from '../src/models';
+import {
+  ActivityEntryModel,
+  AnnouncementModel,
+  AssessmentAssignmentModel,
+  AssessmentModel,
+  BoardResultModel,
+  ColumnMappingModel,
+  ConsentRecordModel,
+  CounsellingBookingModel,
+  CounsellingNoteModel,
+  DataRequestModel,
+  ExamModel,
+  IntegrationConnectionModel,
+  InviteModel,
+  InvoiceModel,
+  MarkEntryModel,
+  MarksSheetModel,
+  MessageTemplateModel,
+  NotificationModel,
+  PendingCredentialModel,
+  PublishRecordModel,
+  ReportCardImportModel,
+  SchoolClassModel,
+  StoredFileModel,
+  StudentDocumentModel,
+  SubjectModel,
+  SyncConflictModel,
+  SyncRunModel,
+} from '../src/models';
 import { hashPassword } from '../src/services/authService';
+import { seedRaahiDemo } from './seedRaahiDemo';
+
+const RAAHI_MODELS = [
+  ActivityEntryModel, AnnouncementModel, AssessmentAssignmentModel, AssessmentModel, BoardResultModel, ColumnMappingModel,
+  ConsentRecordModel, CounsellingBookingModel, CounsellingNoteModel, DataRequestModel, ExamModel, InviteModel, InvoiceModel,
+  MarkEntryModel, MarksSheetModel, MessageTemplateModel, NotificationModel, PublishRecordModel, ReportCardImportModel,
+  SchoolClassModel, StoredFileModel, StudentDocumentModel, SubjectModel, SyncConflictModel, SyncRunModel,
+];
 import { ensureCounterAtLeast } from '../src/utils/idGenerator';
 
 const SEED_FILE = path.resolve(__dirname, '../../docs/seed-data.json');
@@ -71,9 +108,15 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
       StudentMemoryModel.deleteMany(byInst),
       CareerRecommendationModel.deleteMany(byInst),
       RecordShareModel.deleteMany(byInst),
+      // Raahi school admin data
+      ...RAAHI_MODELS.map((m) => (m as any).deleteMany(byInst)),
+      IntegrationConnectionModel.deleteMany(byInst),
+      PendingCredentialModel.deleteMany(byInst),
     ]);
     await InstitutionModel.deleteOne({ _id: existing._id });
   }
+  // The extra schools shown to the Raahi team.
+  await InstitutionModel.deleteMany({ institutionCode: { $in: ['204', '311'] } });
 
   const institution = await InstitutionModel.create({
     name: seed.institution.name,
@@ -84,18 +127,10 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
   const institutionId = institution._id;
 
   // ---- Staff ----
+  // The Raahi staff (admin, teachers with class/subject assignments, counsellor, Raahi team) are
+  // created by seedRaahiDemo below. Ravi Iyer is the CareerSaathi-era instructor with grade-level
+  // access (classes 11 and 12, no subject assignments).
   const logins: SeedResult['logins'] = [];
-  for (const u of seed.users.filter((x: any) => x.role !== 'student')) {
-    await UserModel.create({
-      institutionId,
-      name: u.name,
-      loginId: u.email,
-      email: u.email,
-      passwordHash,
-      role: u.role,
-    });
-    logins.push({ identifier: u.email, role: u.role, name: u.name });
-  }
   // A fictional instructor limited to classes 11 and 12, to demonstrate instructor scoping.
   await UserModel.create({
     institutionId,
@@ -107,17 +142,6 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
     assignedClasses: ['11', '12'],
   });
   logins.push({ identifier: 'instructor@nexus.example', role: 'instructor (classes 11-12)', name: 'Ravi Iyer' });
-  // Aisha's class teacher (class 10), to demonstrate teacher requests and student shares.
-  await UserModel.create({
-    institutionId,
-    name: 'Kavita Rao',
-    loginId: 'teacher@nexus.example',
-    email: 'teacher@nexus.example',
-    passwordHash,
-    role: 'instructor',
-    assignedClasses: ['10'],
-  });
-  logins.push({ identifier: 'teacher@nexus.example', role: 'instructor (class 10)', name: 'Kavita Rao' });
 
   // ---- Students + student logins ----
   for (const s of seed.students) {
@@ -291,6 +315,10 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
       });
     }
   }
+
+  // ---- Raahi School Admin Portal (staff, ≈150 students, marks, consent, integration, …) ----
+  const raahi = await seedRaahiDemo({ institutionId, institutionCode: code, passwordHash });
+  logins.unshift(...raahi.logins);
 
   return { password, passwordGenerated, institutionCode: code, logins };
 }

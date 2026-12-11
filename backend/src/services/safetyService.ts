@@ -213,7 +213,7 @@ export function serializeSafetyEvent(d: Record<string, any>) {
 }
 
 function requireAdmin(auth: AuthContext) {
-  if (auth.role !== 'institution_admin') throw Errors.forbidden('Only the school admin can see safety alerts.');
+  if (auth.role !== 'institution_admin' && auth.role !== 'super_admin') throw Errors.forbidden('Only the school admin can see safety alerts.');
 }
 
 export async function listSafetyEvents(auth: AuthContext, opts: { status?: 'open' | 'reviewed' } = {}) {

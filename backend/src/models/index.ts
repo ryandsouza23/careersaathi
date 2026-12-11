@@ -13,3 +13,4 @@ export * from './PhoneCallAttempt';
 export * from './FollowUp';
 export * from './SafetyEvent';
 export * from './RecordShare';
+export * from './admin';
