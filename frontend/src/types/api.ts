@@ -6,7 +6,17 @@ export interface ApiEnvelope<T> {
   error: { code: string; details?: unknown } | null;
 }
 
-export type Role = 'student' | 'institution_admin' | 'instructor' | 'institution' | 'admin' | 'staff';
+export type Role =
+  | 'student'
+  | 'institution_admin'
+  | 'instructor'
+  | 'institution'
+  | 'admin'
+  | 'staff'
+  /** Raahi team: sees every school. */
+  | 'super_admin'
+  /** Reviews profiles, assessments and counselling follow-ups. Marks are read-only. */
+  | 'counsellor';
 
 export interface AuthUser {
   id: string;
@@ -24,6 +34,22 @@ export interface LoginRequest {
   /** Email for staff, institution student ID for students. */
   identifier: string;
   password: string;
+}
+
+/** Staff sign-in: email → one-time code → (admins) second factor. */
+export interface OtpRequestResponse {
+  challengeId: string;
+  /** e.g. "ad•••@nexus.example" */
+  maskedEmail: string;
+  expiresInSeconds: number;
+}
+
+export interface OtpVerifyResponse {
+  /** Present when the role needs a second step (school admins, Raahi team). */
+  twoFactorRequired?: boolean;
+  challengeId?: string;
+  user?: AuthUser;
+  token?: string;
 }
 
 export interface LoginResponse {

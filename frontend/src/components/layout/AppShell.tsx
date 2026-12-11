@@ -2,21 +2,31 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { AppSidebar } from './AppSidebar';
 import { Topbar } from './Topbar';
 import { PortalBackdrop } from './Backdrops';
-import { institutionNav, studentNav } from './nav';
+import { navForRole, studentNav } from './nav';
 import { cn } from '@/lib/cn';
+import { useAuth } from '@/hooks/useAuth';
+import { useBadges } from '@/hooks/useAdmin';
+import { isAdminRole } from '@/lib/permissions';
 
 export function AppShell({ portal }: { portal: 'institution' | 'student' }) {
-  const items = portal === 'institution' ? institutionNav : studentNav;
+  const { user } = useAuth();
+  const staff = portal === 'institution';
+  const items = staff ? navForRole(user?.role) : studentNav;
+  const badges = useBadges(staff && isAdminRole(user?.role)).data;
+  const brand = staff ? 'raahi' : 'careersaathi';
   const bottom = items.filter((i) => i.bottom);
   return (
     <div className="flex min-h-dvh gap-6 lg:p-4">
       <PortalBackdrop subtle={portal === 'institution'} />
-      <AppSidebar items={items} />
+      <AppSidebar items={items} badges={badges} brand={brand} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
           items={items}
           settingsPath={`/${portal}/settings`}
           portalLabel={portal === 'institution' ? 'Institution portal' : 'Student portal'}
+          badges={badges}
+          brand={brand}
+          tools={staff}
         />
         <main className={cn('mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-2 lg:py-6', bottom.length && 'pb-24 lg:pb-6')}>
           <Outlet />

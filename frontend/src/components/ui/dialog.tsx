@@ -8,12 +8,15 @@ export function Dialog({
   title,
   description,
   children,
+  size = 'md',
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   description?: string;
   children: ReactNode;
+  /** md = forms, lg = previews and tables, xl = side-by-side review. */
+  size?: 'md' | 'lg' | 'xl';
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -27,7 +30,7 @@ export function Dialog({
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[min(560px,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-0 text-ink shadow-pop backdrop:bg-navy-950/40"
+      className={`m-auto ${size === 'xl' ? 'w-[min(1100px,calc(100vw-2rem))]' : size === 'lg' ? 'w-[min(820px,calc(100vw-2rem))]' : 'w-[min(560px,calc(100vw-2rem))]'} rounded-2xl border border-line bg-white p-0 text-ink shadow-pop backdrop:bg-navy-950/40`}
       aria-labelledby="dialog-title"
     >
       {open && (

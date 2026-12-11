@@ -22,7 +22,10 @@ export function Logo({
   light,
   to,
   onClick,
+  brand = 'careersaathi',
 }: {
+  /** The admin portal shows the Raahi wordmark; the mascot stays the same. */
+  brand?: 'careersaathi' | 'raahi';
   className?: string;
   /** Use on dark backgrounds. */
   light?: boolean;
@@ -33,7 +36,15 @@ export function Logo({
     <>
       <Mascot onDark={light} />
       <span className={cn('text-lg font-bold tracking-tight', light ? 'text-white' : 'text-navy-900')}>
-        Career<span className={light ? 'text-teal-300' : 'text-teal-600'}>Saathi</span>
+        {brand === 'raahi' ? (
+          <>
+            Raa<span className={light ? 'text-teal-300' : 'text-teal-600'}>hi</span>
+          </>
+        ) : (
+          <>
+            Career<span className={light ? 'text-teal-300' : 'text-teal-600'}>Saathi</span>
+          </>
+        )}
       </span>
     </>
   );
@@ -42,7 +53,7 @@ export function Logo({
     <Link
       to={to}
       onClick={onClick}
-      aria-label="CareerSaathi home"
+      aria-label={brand === 'raahi' ? 'Raahi home' : 'CareerSaathi home'}
       className={cn(classes, 'rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600')}
     >
       {content}

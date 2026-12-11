@@ -70,3 +70,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Printing (report cards) ---------- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; margin: 0; box-shadow: none !important; border: 0 !important; }
+  @page { margin: 12mm; }
+}

@@ -27,6 +27,39 @@
       "institutionName": "Nexus International School",
       "institutionCode": "123",
       "studentId": "1230024"
+    },
+    {
+      "loginIdentifier": "teacher@nexus.example",
+      "demoPassword": "any 6-digit code (mock only)",
+      "id": "u-teacher-1",
+      "name": "Kavita Rao",
+      "email": "teacher@nexus.example",
+      "role": "instructor",
+      "institutionId": "inst-123",
+      "institutionName": "Nexus International School",
+      "institutionCode": "123"
+    },
+    {
+      "loginIdentifier": "counsellor@nexus.example",
+      "demoPassword": "any 6-digit code (mock only)",
+      "id": "u-counsellor-1",
+      "name": "Farah Khan",
+      "email": "counsellor@nexus.example",
+      "role": "counsellor",
+      "institutionId": "inst-123",
+      "institutionName": "Nexus International School",
+      "institutionCode": "123"
+    },
+    {
+      "loginIdentifier": "team@raahi.example",
+      "demoPassword": "any 6-digit code (mock only)",
+      "id": "u-raahi-1",
+      "name": "Dev Kapoor",
+      "email": "team@raahi.example",
+      "role": "super_admin",
+      "institutionId": "inst-123",
+      "institutionName": "Nexus International School",
+      "institutionCode": "123"
     }
   ],
   "students": [
@@ -59,7 +92,15 @@
         "School choir",
         "Inter-house cricket"
       ],
-      "lastSessionAt": "2026-11-28T10:30:00.000Z"
+      "lastSessionAt": "2026-11-28T10:30:00.000Z",
+      "admissionNo": "0024",
+      "dob": "2011-04-12",
+      "gender": "female",
+      "guardianName": "Sunita Sharma",
+      "guardianMobile": "+91 ••••• ••417",
+      "consentStatus": "accepted",
+      "assessmentStatus": "completed",
+      "dataSource": "synced"
     },
     {
       "studentId": "1230031",
@@ -192,7 +233,15 @@
       "extracurriculars": [
         "School basketball team",
         "Photography club"
-      ]
+      ],
+      "admissionNo": "0085",
+      "dob": "2011-08-30",
+      "gender": "male",
+      "guardianName": "Joseph D'Souza",
+      "guardianMobile": "+91 ••••• ••862",
+      "consentStatus": "sent",
+      "assessmentStatus": "in_progress",
+      "dataSource": "imported"
     }
   ],
   "interests": {
@@ -727,6 +776,402 @@
         "Does biotechnology need mathematics in Class 11–12?"
       ],
       "generatedAt": "2026-11-28T10:47:30.000Z"
+    }
+  },
+  "schoolAdmin": {
+    "_note": "School Admin Portal (Raahi) seed. The frontend mock generates the full set (≈150 students, 14 subjects, 5 exams) from services/mock/adminData.ts; this is the minimum a backend seed needs.",
+    "profile": {
+      "id": "inst-123",
+      "name": "Nexus International School",
+      "code": "123",
+      "board": "CBSE",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "principalName": "Dr. Anil Menon",
+      "academicYear": "2026-27",
+      "grades": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "reportCard": {
+        "showRank": true,
+        "showAttendance": true,
+        "showRemarks": true,
+        "signatureName": "Dr. Anil Menon"
+      },
+      "plan": {
+        "name": "School",
+        "seats": 200,
+        "used": 152,
+        "renewsOn": "2027-06-01"
+      },
+      "onboardingComplete": true
+    },
+    "classes": [
+      {
+        "id": "10-A",
+        "grade": "10",
+        "section": "A",
+        "classTeacherId": "u-teacher-1"
+      },
+      {
+        "id": "10-B",
+        "grade": "10",
+        "section": "B"
+      },
+      {
+        "id": "11-A",
+        "grade": "11",
+        "section": "A",
+        "stream": "Science"
+      },
+      {
+        "id": "11-C",
+        "grade": "11",
+        "section": "C",
+        "stream": "Commerce"
+      }
+    ],
+    "subjects": [
+      {
+        "id": "eng",
+        "name": "English",
+        "grades": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "id": "mat",
+        "name": "Mathematics",
+        "grades": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "id": "sci",
+        "name": "Science",
+        "grades": [
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      {
+        "id": "sst",
+        "name": "Social Science",
+        "grades": [
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      {
+        "id": "hin",
+        "name": "Hindi",
+        "grades": [
+          "8",
+          "9",
+          "10"
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "id": "u-staff-1",
+        "name": "Meera Nair",
+        "email": "admin@nexus.example",
+        "role": "institution_admin",
+        "status": "active",
+        "assignments": []
+      },
+      {
+        "id": "u-teacher-1",
+        "name": "Kavita Rao",
+        "email": "teacher@nexus.example",
+        "role": "instructor",
+        "status": "active",
+        "assignments": [
+          {
+            "classId": "10-A",
+            "subjectId": "mat"
+          },
+          {
+            "classId": "10-B",
+            "subjectId": "mat"
+          },
+          {
+            "classId": "10-C",
+            "subjectId": "mat"
+          },
+          {
+            "classId": "10-D",
+            "subjectId": "mat"
+          }
+        ]
+      },
+      {
+        "id": "u-counsellor-1",
+        "name": "Farah Khan",
+        "email": "counsellor@nexus.example",
+        "role": "counsellor",
+        "status": "active",
+        "assignments": []
+      }
+    ],
+    "gradingScale": {
+      "id": "scale-cbse",
+      "name": "CBSE 9-point",
+      "preset": "CBSE",
+      "bands": [
+        {
+          "grade": "A1",
+          "min": 91,
+          "max": 100
+        },
+        {
+          "grade": "A2",
+          "min": 81,
+          "max": 90
+        },
+        {
+          "grade": "B1",
+          "min": 71,
+          "max": 80
+        },
+        {
+          "grade": "B2",
+          "min": 61,
+          "max": 70
+        },
+        {
+          "grade": "C1",
+          "min": 51,
+          "max": 60
+        },
+        {
+          "grade": "C2",
+          "min": 41,
+          "max": 50
+        },
+        {
+          "grade": "D",
+          "min": 33,
+          "max": 40
+        },
+        {
+          "grade": "E",
+          "min": 0,
+          "max": 32
+        }
+      ]
+    },
+    "exams": [
+      {
+        "id": "ex-ut1-2627",
+        "name": "Unit Test 1",
+        "kind": "unit_test",
+        "academicYear": "2026-27",
+        "grades": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "startDate": "2026-07-20",
+        "maxMarks": 25,
+        "passMarks": 9,
+        "components": [
+          {
+            "id": "th",
+            "label": "Theory",
+            "max": 25
+          }
+        ],
+        "source": "synced"
+      },
+      {
+        "id": "ex-hy-2627",
+        "name": "Half-Yearly",
+        "kind": "half_yearly",
+        "academicYear": "2026-27",
+        "grades": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "startDate": "2026-11-23",
+        "endDate": "2026-12-04",
+        "maxMarks": 100,
+        "passMarks": 33,
+        "components": [
+          {
+            "id": "th",
+            "label": "Theory",
+            "max": 80
+          },
+          {
+            "id": "ia",
+            "label": "Internal",
+            "max": 20
+          }
+        ],
+        "source": "synced"
+      }
+    ],
+    "marksSheets": [
+      {
+        "id": "ex-hy-2627~10-A~mat",
+        "examId": "ex-hy-2627",
+        "classId": "10-A",
+        "subjectId": "mat",
+        "teacherId": "u-teacher-1",
+        "status": "in_progress",
+        "entered": 32,
+        "total": 40,
+        "source": "manual"
+      },
+      {
+        "id": "ex-hy-2627~10-B~mat",
+        "examId": "ex-hy-2627",
+        "classId": "10-B",
+        "subjectId": "mat",
+        "teacherId": "u-teacher-1",
+        "status": "submitted",
+        "source": "manual"
+      }
+    ],
+    "marks": [
+      {
+        "examId": "ex-hy-2627",
+        "subjectId": "mat",
+        "studentId": "1230024",
+        "components": {
+          "th": 68,
+          "ia": 18
+        },
+        "code": null,
+        "source": "manual",
+        "updatedBy": "Kavita Rao"
+      },
+      {
+        "examId": "ex-hy-2627",
+        "subjectId": "eng",
+        "studentId": "1230024",
+        "components": {
+          "th": 71,
+          "ia": 19
+        },
+        "code": null,
+        "source": "synced",
+        "updatedBy": "Nexus School ERP"
+      },
+      {
+        "examId": "ex-hy-2627",
+        "subjectId": "mat",
+        "studentId": "1230085",
+        "components": {
+          "th": null,
+          "ia": null
+        },
+        "code": "ML",
+        "source": "manual",
+        "updatedBy": "Kavita Rao"
+      },
+      {
+        "examId": "ex-ut1-2627",
+        "subjectId": "mat",
+        "studentId": "1230024",
+        "components": {
+          "th": 21
+        },
+        "code": null,
+        "source": "synced"
+      }
+    ],
+    "consent": [
+      {
+        "studentId": "1230024",
+        "status": "accepted",
+        "channel": "whatsapp",
+        "sentAt": "2026-11-03T05:00:00.000Z",
+        "respondedAt": "2026-11-03T08:12:00.000Z",
+        "reminders": 0
+      },
+      {
+        "studentId": "1230085",
+        "status": "sent",
+        "channel": "sms",
+        "sentAt": "2026-12-01T05:00:00.000Z",
+        "reminders": 1
+      }
+    ],
+    "integration": {
+      "connection": {
+        "id": "conn-1",
+        "providerId": "rest-erp",
+        "providerName": "School ERP (REST API)",
+        "displayName": "Nexus School ERP",
+        "status": "connected",
+        "entities": [
+          "students",
+          "classes",
+          "teachers",
+          "subjects",
+          "exams",
+          "marks"
+        ],
+        "direction": "read_only",
+        "frequency": "daily",
+        "lastSyncStatus": "partial",
+        "classMap": {
+          "X-A": "10-A",
+          "X-B": "10-B",
+          "XI-A": "11-A"
+        },
+        "fieldMap": {
+          "adm_no": "admissionNo",
+          "full_name": "name",
+          "cls": "class",
+          "sec": "section",
+          "guardian_phone": "guardianMobile"
+        },
+        "handlesPromotion": false
+      },
+      "conflicts": [
+        {
+          "id": "cf-n1",
+          "studentId": "1230024",
+          "classId": "10-A",
+          "type": "profile",
+          "field": "name",
+          "label": "Name",
+          "raahiValue": "Aisha Sharma",
+          "raahiChangedBy": "Meera Nair (admin)",
+          "schoolValue": "Ayesha Sharma",
+          "schoolChangedBy": "Nexus School ERP",
+          "status": "open"
+        }
+      ]
+    },
+    "invite": {
+      "token": "demo-invite",
+      "email": "pooja.bhat@nexus.example",
+      "name": "Pooja Bhat",
+      "role": "instructor"
     }
   }
 }

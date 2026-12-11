@@ -3,6 +3,9 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { isStudentRole } from '@/types/api';
+import { can, type Capability } from '@/lib/permissions';
+import { ErrorState } from '@/components/shared/States';
+import { ApiError } from '@/services/api';
 
 function FullPageLoader() {
   return (
@@ -42,4 +45,16 @@ export function HomeRedirect() {
   if (status === 'loading') return <FullPageLoader />;
   if (!user) return <Navigate to="/login" replace />;
   return <Navigate to={homePathFor(user.role)} replace />;
+}
+
+/** Hides a whole screen from roles without the capability (the nav already hides the link). */
+export function RequireCap({ cap, children }: { cap: Capability; children: ReactNode }) {
+  const { user } = useAuth();
+  if (!can(user?.role, cap))
+    return (
+      <div className="grid min-h-[50vh] place-items-center">
+        <ErrorState error={new ApiError("This page isn't part of your role. Ask your school admin if you need it.", 403, 'FORBIDDEN')} />
+      </div>
+    );
+  return <>{children}</>;
 }

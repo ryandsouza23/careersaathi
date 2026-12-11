@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './AuthProvider';
 import { VoiceCallProvider } from './VoiceCallProvider';
 import { ApiError } from '@/services/api';
+import { ToastProvider } from '@/components/ui/toast';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,7 +23,9 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <VoiceCallProvider>{children}</VoiceCallProvider>
+        <ToastProvider>
+          <VoiceCallProvider>{children}</VoiceCallProvider>
+        </ToastProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

@@ -8,15 +8,25 @@ import { Logo } from './Logo';
 import { SidebarNav } from './AppSidebar';
 import { StudentProfilePanel } from './ProfileMenu';
 import type { NavItem } from './nav';
+import { GlobalSearch, NotificationsMenu, SchoolSwitcher } from './TopbarTools';
+import { roleLabel } from '@/lib/permissions';
+import type { NavBadges } from '@/types/admin';
 
 export function Topbar({
   items,
   settingsPath,
   portalLabel,
+  badges,
+  brand,
+  tools,
 }: {
   items: NavItem[];
   settingsPath: string;
   portalLabel: string;
+  badges?: Partial<NavBadges>;
+  brand?: 'careersaathi' | 'raahi';
+  /** Global search, notifications and (Raahi team) school switcher. Staff portal only. */
+  tools?: boolean;
 }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -62,14 +72,24 @@ export function Topbar({
         >
           <Menu className="size-5" />
         </button>
-        <Logo className="lg:hidden pointer-fine:lg:flex" to={homePathFor(user?.role)} />
+        <Logo className="lg:hidden pointer-fine:lg:flex" to={homePathFor(user?.role)} brand={brand} />
         <div className="hidden items-center gap-2 lg:flex">
           <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-teal-800 uppercase ring-1 ring-line">
             {portalLabel}
           </span>
-          {user?.institutionName && <span className="text-sm text-ink-muted">{user.institutionName}</span>}
+          {user?.role === 'super_admin' ? (
+            <SchoolSwitcher />
+          ) : (
+            user?.institutionName && <span className="text-sm text-ink-muted">{user.institutionName}</span>
+          )}
         </div>
-        <div className="relative ml-auto" ref={menuRef}>
+        {tools && (
+          <div className="ml-auto flex items-center gap-2">
+            <GlobalSearch items={items} />
+            <NotificationsMenu />
+          </div>
+        )}
+        <div className={tools ? 'relative' : 'relative ml-auto'} ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenu((v) => !v)}
@@ -82,7 +102,7 @@ export function Topbar({
             <span className="hidden text-left sm:block">
               <span className="block text-sm leading-tight font-medium">{user?.name}</span>
               <span className="block text-xs leading-tight text-ink-muted">
-                {user?.role === 'student' ? 'Student' : 'Institution staff'}
+                {roleLabel(user?.role)}
               </span>
             </span>
             <ChevronDown className="size-4 text-ink-muted" aria-hidden />
@@ -124,9 +144,9 @@ export function Topbar({
       {drawer && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
           <div className="absolute inset-0 bg-navy-950/40" onClick={() => setDrawer(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col rounded-r-[28px] bg-white px-3 py-5 shadow-pop animate-fade-up">
+          <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col overflow-hidden rounded-r-[28px] bg-white px-3 py-5 shadow-pop animate-fade-up">
             <div className="mb-6 flex items-center justify-between px-3">
-              <Logo to={homePathFor(user?.role)} onClick={() => setDrawer(false)} />
+              <Logo to={homePathFor(user?.role)} onClick={() => setDrawer(false)} brand={brand} />
               <button
                 type="button"
                 onClick={() => setDrawer(false)}
@@ -136,7 +156,7 @@ export function Topbar({
                 <X className="size-5" />
               </button>
             </div>
-            <SidebarNav items={items} onNavigate={() => setDrawer(false)} />
+            <SidebarNav items={items} badges={badges} onNavigate={() => setDrawer(false)} />
           </div>
         </div>
       )}

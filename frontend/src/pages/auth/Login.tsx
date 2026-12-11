@@ -16,6 +16,9 @@ import { ApiError } from '@/services/api';
 import { env } from '@/lib/env';
 import { cn } from '@/lib/cn';
 import { firstName } from '@/utils/text';
+import { StaffSignIn } from './StaffSignIn';
+import { t } from '@/strings';
+import type { AuthUser } from '@/types/api';
 
 const schema = z.object({
   identifier: z.string().trim().min(1, 'Enter your student ID or email'),
@@ -31,11 +34,13 @@ const FADE_MS = 300;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export default function Login() {
-  const { login, status, user, sessionExpired } = useAuth();
+  const { login, status, user, sessionExpired, completeSignIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [audience, setAudience] = useState<Audience>('student');
   const [showPw, setShowPw] = useState(false);
+  /** Staff can fall back to a password until the backend's one-time-code endpoints are live. */
+  const [staffPassword, setStaffPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [entering, setEntering] = useState<{ message: string; leaving: boolean } | null>(null);
 
@@ -49,10 +54,8 @@ export default function Login() {
   if (entering) return <LoadingScreen message={entering.message} leaving={entering.leaving} />;
   if (status === 'authenticated' && user) return <Navigate to={homePathFor(user.role)} replace />;
 
-  const onSubmit = async (values: FormValues) => {
-    setFormError(null);
-    try {
-      const u = await login(values);
+  /** Plays the loader, then opens the right portal. */
+  const enter = async (u: AuthUser) => {
       const from = (location.state as { from?: string } | null)?.from;
       const home = homePathFor(u.role);
       const isStudent = home === '/student';
@@ -66,6 +69,12 @@ export default function Login() {
       setEntering((e) => e && { ...e, leaving: true });
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) await wait(FADE_MS);
       navigate(from && from.startsWith(home) ? from : home, { replace: true });
+  };
+
+  const onSubmit = async (values: FormValues) => {
+    setFormError(null);
+    try {
+      await enter(await login(values));
     } catch (err) {
       setFormError(
         err instanceof ApiError
@@ -101,9 +110,9 @@ export default function Login() {
       <section className="relative flex items-center justify-center overflow-hidden bg-[#F7F4F2] px-5 py-10 sm:px-10">
         <LoopsBackdrop />
         <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-pop ring-1 ring-line sm:p-8">
-          <Logo className="mb-10 lg:hidden" />
-          <h2 className="text-2xl font-semibold">Sign in</h2>
-          <p className="mt-1 text-ink-muted">Use the access details provided by your institution.</p>
+          <Logo className="mb-10 lg:hidden" brand={audience === 'institution' ? 'raahi' : 'careersaathi'} />
+          <h2 className="text-2xl font-semibold">{audience === 'institution' ? t.auth.staffTitle : 'Sign in'}</h2>
+          <p className="mt-1 text-ink-muted">{audience === 'institution' ? t.auth.staffSubtitle : 'Use the access details provided by your institution.'}</p>
 
           <div role="radiogroup" aria-label="I am" className="mt-7 grid grid-cols-2 gap-2 rounded-xl bg-navy-100/60 p-1">
             {(
@@ -139,6 +148,21 @@ export default function Login() {
             </div>
           )}
 
+          {audience === 'institution' && !staffPassword ? (
+            <>
+            <StaffSignIn
+              onSignedIn={(u, token) => {
+                // Hand off to the loader first so the redirect below doesn't race it.
+                setEntering({ message: 'Setting up your dashboard…', leaving: false });
+                completeSignIn(u, token);
+                void enter(u);
+              }}
+            />
+            <button type="button" onClick={() => setStaffPassword(true)} className="mt-4 text-sm text-ink-muted underline-offset-2 hover:text-ink hover:underline">
+              Use a password instead
+            </button>
+            </>
+          ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5" noValidate>
             <Field
               label={audience === 'student' ? 'Student ID' : 'Email'}
@@ -178,12 +202,27 @@ export default function Login() {
             <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
               Sign in
             </Button>
+            {audience === 'institution' && (
+              <button type="button" onClick={() => setStaffPassword(false)} className="text-sm text-ink-muted underline-offset-2 hover:text-ink hover:underline">
+                Email me a one-time code instead
+              </button>
+            )}
           </form>
+          )}
 
           {env.useMock && (
             <p className="mt-6 rounded-lg border border-dashed border-amber-400 bg-amber-soft p-3 text-xs text-amber-ink">
-              Mock mode: sign in as student <strong>1230024</strong>, staff <strong>admin@nexus.example</strong> or class
-              teacher <strong>teacher@nexus.example</strong> with any password.
+              {audience === 'institution' ? (
+                <>
+                  Mock mode: <strong>admin@nexus.example</strong> (school admin), <strong>teacher@nexus.example</strong> (teacher),{' '}
+                  <strong>counsellor@nexus.example</strong> or <strong>team@raahi.example</strong> (Raahi team). Any 6-digit code.
+                </>
+              ) : (
+                <>
+                  Mock mode: sign in as student <strong>1230024</strong>, staff <strong>admin@nexus.example</strong> or class
+                  teacher <strong>teacher@nexus.example</strong> with any password.
+                </>
+              )}
             </p>
           )}
           <p className="mt-8 text-center text-xs text-ink-muted">

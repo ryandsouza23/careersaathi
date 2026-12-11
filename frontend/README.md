@@ -247,3 +247,17 @@ console errors:
    serve both behind one domain.
 5. Deploy to Vercel with `VITE_API_BASE_URL` set and add an SPA rewrite (`/* → /index.html`).
    `vercel.json` is included.
+
+## 8. Raahi School Admin Portal
+
+The institution portal is branded **Raahi** and extended into a full school admin portal. It reuses the same
+`AppShell`, `institutionNav` (now grouped), UI components, API layer and mock mode.
+
+- **Routes:** see `src/app/router.tsx`. New pages live in `src/pages/admin/` (marks in `marks/`, integrations in `integrations/`).
+- **Permissions:** `src/lib/permissions.ts` maps each role to capabilities; routes use `<RequireCap>`, the sidebar uses `navForRole`.
+- **Data:** `src/services/adminService.ts` + `src/hooks/useAdmin.ts` (every query key starts with `'admin'`).
+  Mock: `src/services/mock/adminData.ts` (deterministic generator) and `adminRoutes.ts`.
+- **Text:** all new UI text is in `src/strings/en.ts`.
+- **Excel:** `src/lib/sheet.ts` loads SheetJS only when a file is read or written.
+- **Demo logins and the SheetJS caveat:** see the repo `README.md`.
+- `VITE_ROUTER=memory` uses an in-memory router (for sandboxed previews that can't change the URL).

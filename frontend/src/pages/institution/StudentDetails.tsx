@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { AlertCircle, BookOpenCheck, Compass, Heart, Lock, MessagesSquare, Plus, Sparkles, UserRound } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonClasses } from '@/components/ui/button';
 import { Chip } from '@/components/ui/badge';
 import { Avatar, KeyValue, Progress, Skeleton } from '@/components/ui/misc';
 import { Tabs } from '@/components/ui/tabs';
@@ -18,8 +18,15 @@ import { useAcademicRecords, useInstitutionStudent } from '@/hooks/useStudents';
 import { useStudentSessions } from '@/hooks/useSessions';
 import { formatStudentId } from '@/utils/text';
 import { formatDate } from '@/utils/formatDate';
+import { AcademicsTab, ActivityTab, AssessmentsTab, DocumentsTab, MatchesTab, NotesTab } from '@/components/admin/StudentTabs';
+import { ConsentBadge } from '@/components/admin/StatusBadges';
+import { Notice } from '@/components/ui/admin';
+import { useAuth } from '@/hooks/useAuth';
+import { can } from '@/lib/permissions';
+import { t } from '@/strings';
+import { Pencil, ShieldAlert } from 'lucide-react';
 
-type Tab = 'overview' | 'academics' | 'interests' | 'sessions';
+type Tab = 'overview' | 'academics' | 'documents' | 'assessments' | 'matches' | 'notes' | 'interests' | 'sessions' | 'activity';
 
 export default function StudentDetails() {
   const { studentId = '' } = useParams();
@@ -28,6 +35,10 @@ export default function StudentDetails() {
   const sessions = useStudentSessions(studentId);
   const [tab, setTab] = useState<Tab>('overview');
   const [addingRecord, setAddingRecord] = useState(false);
+  const { user } = useAuth();
+  const manage = can(user?.role, 'students.manage');
+  // Counselling notes are hidden from teachers (record-share rules unchanged).
+  const seeNotes = can(user?.role, 'counselling.notes');
 
   const back = { to: '/institution/students', label: 'All students' };
 
@@ -63,20 +74,52 @@ export default function StudentDetails() {
           </span>
         }
         actions={
-          <Button variant="outline" onClick={() => setAddingRecord(true)}>
-            <Plus /> Add academic record
-          </Button>
+          <>
+            {manage && (
+              <Link to="edit" className={buttonClasses('outline')}>
+                <Pencil /> Edit details
+              </Link>
+            )}
+            {manage && (
+              <Button variant="outline" onClick={() => setAddingRecord(true)}>
+                <Plus /> Add academic record
+              </Button>
+            )}
+          </>
         }
       />
 
+      {can(user?.role, 'consent.view') && student.consentStatus && student.consentStatus !== 'accepted' && (
+        <Notice tone="amber" icon={<ShieldAlert />} className="mb-6" action={manage ? <Link to={`/institution/consent?q=${encodeURIComponent(student.name)}`} className={buttonClasses('outline', 'sm')}>{student.consentStatus === 'sent' ? t.consent.resend : t.consent.send}</Link> : undefined}>
+          <p className="font-medium">{t.consent.noConsentFlag}</p>
+          <p>{student.consentStatus === 'declined' ? 'The guardian declined. Report cards and messages are not sent to this family.' : 'Raahi waits for parental consent before sharing report cards or messages with this family.'}</p>
+        </Notice>
+      )}
+
       <Card className="mb-6">
         <CardBody>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             <KeyValue label="Institution ID"><span className="font-mono">{formatStudentId(student.studentId, student.institutionCode)}</span></KeyValue>
             <KeyValue label="Class">{student.class}{student.section ? ` – Section ${student.section}` : ''}</KeyValue>
             <KeyValue label="Language">{student.preferredLanguage ?? '—'}</KeyValue>
             <KeyValue label="Registered mobile">{student.registeredMobile ?? '—'}</KeyValue>
             <KeyValue label="Sessions">{sessions.data?.length ?? student.sessionCount ?? '—'}</KeyValue>
+            <KeyValue label="Date of birth">{student.dob ? formatDate(student.dob) : '—'}</KeyValue>
+            <KeyValue label="Parent / guardian">{student.guardianName ?? '—'}</KeyValue>
+            <KeyValue label="Guardian mobile">{student.guardianMobile ?? '—'}</KeyValue>
+            {student.stream && <KeyValue label="Stream">{student.stream}</KeyValue>}
+            {can(user?.role, 'consent.view') && (
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-ink-muted uppercase">Consent</dt>
+                <dd className="mt-1.5"><ConsentBadge status={student.consentStatus} /></dd>
+              </div>
+            )}
+            {student.dataSource && (
+              <div>
+                <dt className="text-xs font-medium tracking-wide text-ink-muted uppercase">Record source</dt>
+                <dd className="mt-1.5"><SourceBadge source={student.dataSource} /></dd>
+              </div>
+            )}
             <div>
               <dt className="text-xs font-medium tracking-wide text-ink-muted uppercase">Profile</dt>
               <dd className="mt-1.5 flex items-center gap-2">
@@ -99,9 +142,14 @@ export default function StudentDetails() {
         onChange={(t) => setTab(t as Tab)}
         items={[
           { id: 'overview', label: 'Overview' },
-          { id: 'academics', label: 'Academic records', count: records.data?.length },
+          { id: 'academics', label: 'Academics' },
+          { id: 'documents', label: 'Documents' },
+          { id: 'assessments', label: 'Assessments & Results' },
+          { id: 'matches', label: 'Career Matches' },
+          ...(seeNotes ? [{ id: 'notes', label: 'Counselling Notes' }] : []),
           { id: 'interests', label: 'Interests' },
           { id: 'sessions', label: 'Counselling history', count: sessions.data?.length },
+          { id: 'activity', label: 'Activity' },
         ]}
       />
 
@@ -186,12 +234,15 @@ export default function StudentDetails() {
       )}
 
       {tab === 'academics' && (
+        <AcademicsTab
+          studentId={studentId}
+          otherRecords={
         <Card>
           <CardHeader
             icon={<BookOpenCheck />}
-            title="Academic records"
-            description="Institution-provided results with source and date."
-            action={<Button size="sm" onClick={() => setAddingRecord(true)}><Plus /> Add</Button>}
+            title="Other academic records"
+            description="Results added one by one (olympiads, entrance tests, older marks)."
+            action={manage ? <Button size="sm" onClick={() => setAddingRecord(true)}><Plus /> Add</Button> : undefined}
           />
           <CardBody>
             <QueryState
@@ -203,7 +254,15 @@ export default function StudentDetails() {
             </QueryState>
           </CardBody>
         </Card>
+          }
+        />
       )}
+
+      {tab === 'documents' && <DocumentsTab studentId={studentId} />}
+      {tab === 'assessments' && <AssessmentsTab studentId={studentId} />}
+      {tab === 'matches' && <MatchesTab studentId={studentId} />}
+      {tab === 'notes' && seeNotes && <NotesTab studentId={studentId} studentName={student.name} />}
+      {tab === 'activity' && <ActivityTab studentId={studentId} />}
 
       {tab === 'interests' && (
         <Card>

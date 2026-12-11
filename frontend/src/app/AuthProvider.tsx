@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { useQueryClient } from '@tanstack/react-query';
 import { AuthContext, type AuthContextValue, type AuthStatus } from '@/hooks/useAuth';
 import { authService } from '@/services/authService';
-import { onUnauthorized } from '@/services/api';
+import { onUnauthorized, setAuthToken } from '@/services/api';
 import type { AuthUser, LoginRequest } from '@/types/api';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -56,6 +56,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [qc],
   );
 
+  const completeSignIn = useCallback(
+    (u: AuthUser, token?: string) => {
+      if (token) setAuthToken(token);
+      qc.clear();
+      setUser(u);
+      setSessionExpired(false);
+      setStatus('authenticated');
+    },
+    [qc],
+  );
+
   const logout = useCallback(async () => {
     try {
       await authService.logout();
@@ -68,8 +79,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [qc]);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ status, user, sessionExpired, login, logout }),
-    [status, user, sessionExpired, login, logout],
+    () => ({ status, user, sessionExpired, login, logout, completeSignIn }),
+    [status, user, sessionExpired, login, logout, completeSignIn],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

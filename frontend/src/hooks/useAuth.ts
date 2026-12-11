@@ -10,6 +10,8 @@ export interface AuthContextValue {
   sessionExpired: boolean;
   login: (input: LoginRequest) => Promise<AuthUser>;
   logout: () => Promise<void>;
+  /** Finishes a sign-in that the caller verified itself (one-time code, 2-step check, invite). */
+  completeSignIn: (user: AuthUser, token?: string) => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);

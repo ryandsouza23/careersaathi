@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpenCheck, ExternalLink, Plus, Search } from 'lucide-react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/form';
@@ -31,7 +30,7 @@ export default function AcademicRecords() {
 
   return (
     <>
-      <PageHeader title="Academic Records" description="Marks and assessment results provided by the institution." />
+      <p className="mb-5 text-sm text-ink-muted">Every academic record for one student, including results added one by one. Exam marks also appear on each student's Academics tab.</p>
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <Card className="overflow-hidden lg:self-start">
           <div className="border-b border-line p-3">

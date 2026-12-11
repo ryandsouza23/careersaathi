@@ -1,5 +1,14 @@
 import {
+  BarChart3,
   BookOpenCheck,
+  Building2,
+  ClipboardList,
+  FolderOpen,
+  Megaphone,
+  PlugZap,
+  ScrollText,
+  ShieldCheck,
+  Upload,
   CalendarDays,
   Compass,
   Heart,
@@ -12,6 +21,10 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import { can, type Capability } from '@/lib/permissions';
+import { t } from '@/strings';
+import type { Role } from '@/types/api';
+import type { NavBadges } from '@/types/admin';
 
 export interface NavItem {
   to: string;
@@ -21,16 +34,37 @@ export interface NavItem {
   /** Short label for the mobile bottom bar. */
   short?: string;
   bottom?: boolean;
+  /** Items with the same group sit together in the rail, with a divider between groups. */
+  group?: string;
+  /** Hidden from roles without this capability. */
+  cap?: Capability;
+  /** Count shown on the icon (e.g. sync conflicts waiting). */
+  badge?: keyof NavBadges;
 }
 
+const n = t.nav;
 export const institutionNav: NavItem[] = [
-  { to: '/institution', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/institution/students', label: 'Students', icon: Users },
-  { to: '/institution/academic-records', label: 'Academic Records', icon: BookOpenCheck },
-  { to: '/institution/sessions', label: 'Counselling Sessions', icon: MessagesSquare },
-  { to: '/institution/calendar', label: 'Calendar', icon: CalendarDays },
-  { to: '/institution/settings', label: 'Settings', icon: Settings },
+  { to: '/institution', label: n.overview, icon: LayoutDashboard, end: true, group: 'home' },
+  { to: '/institution/schools', label: n.schools, icon: Building2, group: 'home', cap: 'schools.manage' },
+  { to: '/institution/students', label: n.students, icon: Users, group: 'students', cap: 'students.view' },
+  { to: '/institution/upload', label: n.upload, icon: Upload, group: 'students', cap: 'upload.students' },
+  { to: '/institution/documents', label: n.documents, icon: FolderOpen, group: 'students', cap: 'documents.view', badge: 'unmatchedDocuments' },
+  { to: '/institution/consent', label: n.consent, icon: ShieldCheck, group: 'students', cap: 'consent.view', badge: 'consentMissing' },
+  { to: '/institution/marks', label: n.marks, icon: BookOpenCheck, group: 'academics', cap: 'marks.view', badge: 'marksToReview' },
+  { to: '/institution/assessments', label: n.assessments, icon: ClipboardList, group: 'academics', cap: 'assessments.view' },
+  { to: '/institution/sessions', label: n.sessions, icon: MessagesSquare, group: 'guidance', cap: 'sessions.view' },
+  { to: '/institution/calendar', label: n.calendar, icon: CalendarDays, group: 'guidance', cap: 'sessions.view' },
+  { to: '/institution/reports', label: n.reports, icon: BarChart3, group: 'school', cap: 'reports.view' },
+  { to: '/institution/communication', label: n.communication, icon: Megaphone, group: 'school', cap: 'communication.send' },
+  { to: '/institution/integrations', label: n.integrations, icon: PlugZap, group: 'school', cap: 'integrations.manage', badge: 'conflicts' },
+  { to: '/institution/activity', label: n.activity, icon: ScrollText, group: 'school', cap: 'activity.view' },
+  { to: '/institution/settings', label: n.settings, icon: Settings },
 ];
+
+/** The institution nav for one role: items the role can't use are hidden, not disabled. */
+export function navForRole(role?: Role) {
+  return institutionNav.filter((i) => !i.cap || can(role, i.cap));
+}
 
 export const studentNav: NavItem[] = [
   { to: '/student', label: 'My Dashboard', short: 'Home', icon: LayoutDashboard, end: true, bottom: true },

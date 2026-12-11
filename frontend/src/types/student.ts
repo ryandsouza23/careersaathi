@@ -32,6 +32,23 @@ export interface Student {
   lastSessionAt?: string;
   sessionCount?: number;
   createdAt?: string;
+  // ---- School admin fields (all optional so the student portal is unaffected) ----
+  /** Admission number used by the school. Same as studentCode for Nexus. */
+  admissionNo?: string;
+  dob?: string;
+  gender?: 'female' | 'male' | 'other';
+  stream?: 'Science' | 'Commerce' | 'Humanities';
+  guardianName?: string;
+  /** Always masked by the backend. */
+  guardianMobile?: string;
+  guardianEmail?: string;
+  consentStatus?: import('./admin').ConsentStatus;
+  assessmentStatus?: import('./admin').AssessmentStatus;
+  /** Where the record came from: Synced / Imported / Entered manually. */
+  dataSource?: import('./admin').DataSource;
+  archived?: boolean;
+  /** "Alumni" after Grade 12 promotion. */
+  alumni?: boolean;
 }
 
 export interface CreateStudentInput {
@@ -62,6 +79,7 @@ export interface AcademicRecord {
   source?: string;
   uploadedBy?: string;
   notes?: string;
+  dataSource?: import('./admin').DataSource;
 }
 
 export interface CreateAcademicRecordInput {

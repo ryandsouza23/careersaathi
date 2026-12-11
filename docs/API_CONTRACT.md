@@ -183,3 +183,112 @@ Behaviour worth knowing:
 - Every live event has an `eventId`; stored transcript turns use `msg-<providerEventId>`.
 
 Full reference with examples: [backend/docs/API.md](../backend/docs/API.md).
+
+## 7. School Admin Portal (Raahi)
+
+The institution portal is now the **Raahi School Admin Portal**. Everything below is implemented in the
+frontend mock (`frontend/src/services/mock/adminRoutes.ts`); the backend needs to build the same routes.
+Types: `shared/types/admin.ts` (copied from `frontend/src/types/admin.ts`). Seed: `docs/seed-data.json` → `schoolAdmin`.
+Every response uses the same envelope. Every list record that can come from more than one place carries
+`source` / `dataSource`: `"synced" | "imported" | "manual"`. Guardian mobiles are **always masked** by the backend.
+
+### Roles
+
+| Role | Who | Sees |
+|---|---|---|
+| `super_admin` | Raahi team | Everything in every school, plus `/api/admin/schools`. School switcher. |
+| `institution_admin` (also `institution`, `admin`) | School admin | Everything in their school. |
+| `instructor` (also `staff`) | Teacher | **Only their classes and subjects** (from staff assignments). Can enter marks on their own sheets until submitted. No consent, no counselling notes, no integrations. |
+| `counsellor` | Counsellor | Students, consent (read), assessments, counselling notes and bookings, **marks read-only**. |
+| `student` | Student | Unchanged. |
+
+Capability map used by the UI: `frontend/src/lib/permissions.ts`. The backend must enforce the same rules: `403 FORBIDDEN`
+for anything a role can't do, and teachers must get filtered lists (not a 403) for students and marks sheets.
+
+### Auth
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/auth/otp/request` `{ email }` → `{ challengeId, maskedEmail, expiresInSeconds }` | Always `200` (don't reveal whether the email exists). |
+| POST | `/api/auth/otp/verify` `{ challengeId, code }` → `{ user, token? }` or `{ twoFactorRequired: true, challengeId }` | Admins and super admins need a second factor. `401 INVALID_CODE`, `429 TOO_MANY_ATTEMPTS`. |
+| POST | `/api/auth/2fa/verify` `{ challengeId, code }` → `{ user, token? }` | Authenticator app code. |
+| GET | `/api/invites/:token` → `{ email, name?, role, schoolName, invitedBy, assignments }` | `404 INVITE_NOT_FOUND`, `410 INVITE_EXPIRED`. |
+| POST | `/api/invites/:token/accept` `{ name, agree }` → `{ user }` | Then the user signs in with OTP. |
+
+`POST /api/auth/login` (password) stays for students and as a staff fallback until OTP is live.
+
+### School structure, dashboard, settings
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/admin/structure` → `{ profile, classes, subjects, staff, scale, exams, currentExamId, myAssignments }` | Loaded once per session; teachers get their own `myAssignments`. |
+| GET | `/api/admin/dashboard` → `AdminDashboard` | Admin, counsellor. |
+| GET | `/api/admin/badges` → `{ conflicts, marksToReview, consentMissing, unmatchedDocuments }` | Nav counts; polled every 60 s. |
+| GET / POST | `/api/admin/notifications`, `/api/admin/notifications/read` | |
+| GET / PUT | `/api/admin/onboarding` | Wizard state, saved per step. |
+| PUT | `/api/admin/school` `Partial<SchoolProfile>` | `settings.manage`. |
+| POST / DELETE | `/api/admin/classes`, `/api/admin/classes/:id` | `409 CLASS_HAS_STUDENTS` when deleting a class with students. |
+| POST / PUT | `/api/admin/subjects`, `/api/admin/subjects/:id` | |
+| POST | `/api/admin/staff/invite` `{ name, email, role, assignments }` | Sends the invite email. `409 DUPLICATE_EMAIL`. |
+| PUT | `/api/admin/staff/:id` `{ role?, assignments?, status? }` | |
+| GET | `/api/admin/invoices` | |
+| POST | `/api/admin/data-requests` `{ type: 'export' \| 'deletion' }` → `{ id, eta }` | Logged. |
+| GET / PUT | `/api/admin/mappings/:type` | Remembered Excel column mapping per import type. |
+
+### Students, documents, consent
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/admin/students` → `{ student, temporaryPassword? }` | `409 DUPLICATE_STUDENT`. |
+| PUT | `/api/admin/students/:id` | Synced fields may be overwritten by the next sync unless a conflict is raised. |
+| POST | `/api/admin/students/bulk` `{ action, studentIds, channel? }` → `{ done, skipped }` | `assign_assessment`, `send_consent`, `promote`, `archive`. |
+| POST | `/api/admin/students/import` `{ rows, fileName, skipped, failed }` → `ImportSummary` | Rows are already validated in the browser; the backend validates again. Matches on admission number. |
+| GET | `/api/admin/students/:id/{results,documents,board-results,notes,matches,activity,assessments}` | `notes` is `counselling.notes` only. |
+| POST | `/api/admin/students/:id/notes` · PUT `/api/admin/notes/:id` | |
+| GET | `/api/admin/documents` · POST `/api/admin/documents/upload` · PUT/DELETE `/api/admin/documents/:id` | Upload matches by admission number in the file name. |
+| GET | `/api/admin/consent` · POST `/api/admin/consent/send` `{ studentIds, channel }` | Students with consent are skipped. |
+
+### Marks and report cards
+
+| Method | Path | Notes |
+|---|---|---|
+| POST / PUT / DELETE | `/api/admin/exams`, `/api/admin/exams/:id` | `marks.setup`. `409 EXAM_LOCKED` when deleting an exam with locked marks. |
+| GET / PUT | `/api/admin/grading` → `{ scale, presets }` | The UI blocks overlapping bands and gaps; the backend should too. |
+| GET | `/api/admin/marks/sheets?examId=` → `MarksSheet[]` | Teachers: only their sheets. |
+| GET | `/api/admin/marks/sheets/:id` → `{ sheet, exam, students, entries, scale }` | Sheet id `examId~classId~subjectId`. |
+| PUT | `/api/admin/marks/sheets/:id` `{ entries, reason? }` → `{ sheet, savedAt }` | Autosave (partial rows are fine). `400 MARKS_OUT_OF_RANGE` with a row-level message; `409 SHEET_LOCKED` unless an admin sends `reason` (logged). |
+| POST | `/api/admin/marks/sheets/:id/{submit,approve,lock,return}` `{ reason? }` | Teacher: submit. Admin: approve, lock, return (reason required). |
+| POST | `/api/admin/marks/bulk` `{ sheetIds, action }` | Approve / lock many. |
+| POST | `/api/admin/marks/import` `{ examId, fileName, failed, rows }` → `ImportSummary` | Skips locked sheets and sheets the teacher doesn't own. Source `imported`. |
+| GET / POST / PUT | `/api/admin/report-card-imports`, `/:id` `{ studentId?, fields?, approve? }` | Scanned report cards: extracted fields with `confidence`; approving writes marks with source `imported`. |
+| GET / POST | `/api/admin/board-results` | |
+| GET | `/api/admin/report-card/:studentId?examId=` → `{ student, school, exam, attendance, classSize, remarks }` | Not for teachers. |
+| GET / POST | `/api/admin/publish?classId=` · `{ studentIds, channel, examName }` → `{ done, blocked }` | **Never publish without parental consent** (`blocked`). |
+| GET | `/api/admin/analytics?classId=&examId=` → `ClassAnalytics` | |
+
+### Integrations (read-only sync)
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/admin/integrations` → `{ providers, connection }` | Admin only. |
+| POST | `/api/admin/integrations/test` → `{ ok, checks, remoteClasses, remoteFields }` | API keys are stored encrypted and never returned. |
+| POST | `/api/admin/integrations/preview` `{ classMap, entities }` → `SyncPreview` | |
+| POST | `/api/admin/integrations/connect` | Runs the first sync. |
+| PUT | `/api/admin/integrations/settings` `{ frequency?, entities?, handlesPromotion? }` | |
+| POST | `/api/admin/integrations/sync` → `SyncRun` | |
+| DELETE | `/api/admin/integrations` | Revokes access; keeps every record already synced. |
+| GET | `/api/admin/integrations/runs` | Includes per-record errors. |
+| GET | `/api/admin/integrations/conflicts` · POST `…/conflicts/resolve` `{ ids, choice: 'raahi' \| 'school' \| 'custom', value?, note? }` | **A sync never silently overwrites a value edited in Raahi**: it raises a conflict and the admin decides. Raahi never writes back to the school system. |
+
+### Assessments, counselling, communication, activity, promotion, schools
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/admin/assessments` · POST `/:id/assign` `{ grades, sections, dueDate? }` · POST `/:id/remind` · GET `/:id/results` | |
+| GET / POST / PUT | `/api/admin/bookings`, `/api/admin/bookings/:id` · GET `/api/admin/followups` | Counsellor, admin. |
+| POST | `/api/admin/reports/preview` `{ type, filters }` → `{ title, columns, rows }` | Excel/PDF export happens in the browser. |
+| GET / POST | `/api/admin/announcements` | |
+| GET / POST / PUT | `/api/admin/templates`, `/api/admin/templates/:id` | |
+| GET | `/api/admin/activity` | Every write above adds an entry, with `reason` where one was given. |
+| GET | `/api/admin/promotion/preview` · POST `/api/admin/promotion/confirm` `{ holdIds, confirmText: 'PROMOTE' }` | `400` unless `confirmText` is exactly `PROMOTE`. |
+| GET | `/api/admin/schools` · POST `/api/admin/schools/:id/{approve,suspend}` | `super_admin` only. |

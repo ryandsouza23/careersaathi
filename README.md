@@ -1,28 +1,53 @@
-# CareerSaathi
+# Raahi — School Admin Portal
 
-A voice-first AI career guidance platform for schools (ForgeX 2026).
+Raahi (formerly CareerSaathi) is a voice-first career guidance platform for Indian schools. This repo holds the
+**School Admin Portal**: the staff side where schools bring in students, marks and documents once, and counsellors
+and teachers use them.
 
-| Folder | Owner | Status |
+## What's in this branch
+
+| Folder | What | Owner |
 |---|---|---|
-| `backend/` | Builder 1 — Node + Express + TypeScript, MongoDB Atlas, AWS Bedrock, Hey Koala Web Call API | to build |
-| `frontend/` | Builder 2 — React + Vite + TypeScript, LiveKit client SDK | built (design may still change) |
-| `shared/types/` | both | TypeScript types for every API response and realtime event |
-| `docs/` | both | API contract and demo seed data |
+| `frontend/` | React app: student portal + Raahi school admin portal | Frontend |
+| `backend/` | Node + Express API (unchanged; admin endpoints still to build) | Backend |
+| `shared/types/` | TypeScript types for every API response | both |
+| `docs/` | API contract and demo seed data | both |
 
-## For the backend
+The contract between them is **[docs/API_CONTRACT.md](docs/API_CONTRACT.md)** (section 7 is the admin portal) and
+**[shared/types/](shared/types)**. Seed data: **[docs/seed-data.json](docs/seed-data.json)**. Running both on a Mac: [SETUP.md](SETUP.md).
 
-1. Read **[docs/API_CONTRACT.md](docs/API_CONTRACT.md)**. It lists the endpoints, response envelope, field names, permission rules, error codes, the LiveKit/Hey Koala call flow and the realtime events.
-2. Use **[shared/types/](shared/types)** for the exact shapes (`api.ts`, `student.ts`, `session.ts`, `voice.ts`).
-3. Seed MongoDB from **[docs/seed-data.json](docs/seed-data.json)**. It is fictional data: Nexus International School (code `123`), main demo student Aisha Sharma (`1230024`), staff `admin@nexus.example`.
-4. Run the API on port `5000`. The frontend dev server proxies `/api`, `/ws` and `/socket.io` there.
+## Run the frontend with demo data
 
-Envelope for every response:
-
-```json
-{ "success": true, "message": "…", "data": {}, "error": null }
+```bash
+cd frontend
+npm ci
+VITE_USE_MOCK=true npm run dev
 ```
+
+Everything runs in the browser against fictional data (Nexus International School, code `123`). Sign in as
+**Institution staff** with one of these emails and any 6-digit code (admins are asked for a second code too):
+
+| Email | Role |
+|---|---|
+| `admin@nexus.example` | School admin (Meera Nair) |
+| `teacher@nexus.example` | Teacher, Maths 10-A to 10-D (Kavita Rao) |
+| `counsellor@nexus.example` | Counsellor (Farah Khan) |
+| `team@raahi.example` | Raahi team / super admin (Dev Kapoor) |
+
+Students sign in with their ID, e.g. `1230024` (Aisha Sharma) or `1230085` (Ryan D'Souza), and any password.
+Open `/invite/demo-invite` to see the accept-invite screen.
 
 ## Rules
 
-- The backend owns the API, database, session state and permissions. The frontend only consumes the contract.
-- Never commit credentials. Only `.env.example` files with placeholders go in the repo.
+- Data comes in by **sync first, then import, then manual entry**, and every record shows where it came from
+  (Synced / Imported / Entered manually).
+- Student ID = institution code + student code, as strings (`"1230024"`).
+- Guardian and student mobile numbers are always masked.
+- The backend owns the API, database, sessions and permissions. The UI hides what a role can't do; the backend must enforce it.
+- Never commit credentials. Only `.env.example` files with placeholders.
+
+## Known follow-ups
+
+- SheetJS is installed from npm as `xlsx@0.18.5`, which has known security advisories (prototype pollution, ReDoS) and
+  only parses files the user picks in their own browser. Switch to the SheetJS CDN build (`https://cdn.sheetjs.com`) before production.
+- Staff one-time codes, report card reading (OCR) and sync providers are mocked; the backend needs to implement them.

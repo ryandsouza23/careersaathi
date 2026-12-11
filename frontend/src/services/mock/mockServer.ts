@@ -8,6 +8,7 @@ import { db, INSTITUTION, mockUsers, teacherClasses } from './mockData';
 import type { AuthUser } from '@/types/api';
 import type { InstitutionDashboard, RecordShare, SessionMeta } from '@/types/session';
 import type { Student } from '@/types/student';
+import { createAdminRoutes, visibleStudents } from './adminRoutes';
 
 const USER_KEY = 'cs.mockUser';
 let memoryUser: AuthUser | null = null;
@@ -134,7 +135,7 @@ const routes: [string, string, Handler][] = [
       sessionsByMonth: [...months.entries()].sort().map(([month, count]) => ({ month, count })),
     };
   }],
-  ['GET', '/api/institution/students', () => (requireStaff(), db.students)],
+  ['GET', '/api/institution/students', () => visibleStudents(requireStaff())],
   ['GET', '/api/institution/sessions', () => (requireStaff(), db.sessions)],
   ['GET', '/api/institution/students/:studentId', (p) => {
     requireStaff();
@@ -350,6 +351,19 @@ const routes: [string, string, Handler][] = [
   }],
 ];
 
+routes.push(
+  ...createAdminRoutes({
+    requireUser,
+    requireStaff,
+    fail,
+    setSession: (u) => {
+      memoryUser = u;
+      if (u) safeSession.set(USER_KEY, JSON.stringify(u));
+      else safeSession.remove(USER_KEY);
+    },
+  }),
+);
+
 function match(pattern: string, path: string): Record<string, string> | null {
   const a = pattern.split('/');
   const b = path.split('?')[0].split('/');
@@ -367,7 +381,11 @@ export async function mockRequest<T>(method: string, path: string, body?: unknow
   for (const [m, pattern, handler] of routes) {
     if (m !== method) continue;
     const params = match(pattern, path);
-    if (params) return structuredClone(handler(params, body)) as T;
+    if (params) {
+      // Query-string values are merged into params (path params win).
+      new URLSearchParams(path.split('?')[1] ?? '').forEach((v, k) => (params[k] ??= v));
+      return structuredClone(handler(params, body)) as T;
+    }
   }
   fail(404, 'Not found.', 'NOT_FOUND');
 }
