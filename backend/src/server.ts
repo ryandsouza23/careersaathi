@@ -5,6 +5,7 @@ import { connectDatabase, disconnectDatabase } from './config/database';
 import { allowedOrigins, env } from './config/environment';
 import { describeLiveVoiceModel, heyKoalaConfig } from './config/heykoala';
 import { startFollowUpScheduler, stopFollowUpScheduler } from './services/followUpScheduler';
+import { startSyncScheduler, stopSyncScheduler } from './services/admin/integrations/integrationService';
 import { attachSessionSocket } from './sockets/sessionSocket';
 import { logger } from './utils/logger';
 
@@ -30,11 +31,13 @@ async function main() {
     }
     if (!env.PUBLIC_BACKEND_URL) logger.warn('PUBLIC_BACKEND_URL not set: Hey Koala cannot reach the webhooks.');
     startFollowUpScheduler();
+    startSyncScheduler();
   });
 
   const shutdown = async (signal: string) => {
     logger.info({ signal }, 'Shutting down');
     stopFollowUpScheduler();
+    stopSyncScheduler();
     server.close();
     await disconnectDatabase().catch(() => undefined);
     process.exit(0);

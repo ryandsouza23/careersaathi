@@ -34,3 +34,32 @@ export const webhookLimiter = rateLimit({
   skip: skipInTests,
   handler: (_req, res) => sendError(res, 429, 'RATE_LIMITED', 'Too many requests.'),
 });
+
+/** Per-IP limits on staff sign-in codes (accounts also lock after 10 wrong codes). */
+export const otpRequestLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skip: skipInTests,
+  handler: (_req, res) => sendError(res, 429, 'RATE_LIMITED', 'Too many code requests. Please wait a few minutes.'),
+});
+
+export const otpVerifyLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skip: skipInTests,
+  handler: (_req, res) => sendError(res, 429, 'TOO_MANY_ATTEMPTS', 'Too many attempts. Please wait a few minutes.'),
+});
+
+/** Invite links: slows down token guessing. */
+export const inviteLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skip: skipInTests,
+  handler: (_req, res) => sendError(res, 429, 'RATE_LIMITED', 'Too many requests. Please wait a few minutes.'),
+});

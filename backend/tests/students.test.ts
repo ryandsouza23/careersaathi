@@ -34,7 +34,8 @@ describe('student records', () => {
     const admin = await as(ADMIN);
     const all = await admin.get('/api/students');
     expect(all.status).toBe(200);
-    expect(all.body.data).toHaveLength(7);
+    expect(all.body.data).toHaveLength(await StudentModel.countDocuments());
+    expect(all.body.data.length).toBeGreaterThan(100); // the Raahi demo school
     const followUp = await admin.get('/api/institution/students?needsFollowUp=true');
     expect(followUp.body.data.map((s: { studentId: string }) => s.studentId).sort()).toEqual(['1230031', '1230078']);
     const search = await admin.get('/api/institution/students?search=aisha');
@@ -144,7 +145,9 @@ describe('academic records', () => {
   it("returns Aisha's records in the frontend shape", async () => {
     const res = await (await as(AISHA)).get(`/api/students/${AISHA}/academic-records`);
     expect(res.status).toBe(200);
-    const bySubject = Object.fromEntries(res.body.data.map((r: any) => [r.subject, r]));
+    // The school's own report-card records (locked Raahi marks are listed too, under their exam names).
+    const midTerm = res.body.data.filter((r: any) => r.assessmentName === 'Mid-term 2026');
+    const bySubject = Object.fromEntries(midTerm.map((r: any) => [r.subject, r]));
     expect(bySubject.Biology).toMatchObject({ marks: 88, maxMarks: 100, date: '2026-09-20', source: 'Mid-term report card' });
     expect(bySubject.Mathematics.marks).toBe(79);
     expect(bySubject.English.marks).toBe(91);

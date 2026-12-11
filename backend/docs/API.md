@@ -469,3 +469,91 @@ auto-call the reminder is the dashboard card.
   `PATCH /api/institution/safety-events/:id/review` marks one reviewed.
 - `npm run eval:guardrails` runs 30 attack and legitimate-career cases against the agent's instructions on the
   reasoning engine and prints a pass rate.
+
+## Raahi School Admin Portal (`/api/admin/*`)
+
+The full route list, request bodies and response shapes are in `docs/API_CONTRACT.md` §7 and
+`shared/types/admin.ts`; this section covers how the backend implements them.
+
+### Roles and permissions
+- Stored roles: `super_admin`, `institution_admin`, `instructor`, `counsellor`, `student`
+  (`src/config/permissions.ts`, a copy of `frontend/src/lib/permissions.ts`). The aliases `institution`,
+  `admin` (→ institution_admin) and `staff` (→ instructor) are accepted when inviting and reading roles.
+- Every `/api/admin` route needs a signed-in staff member plus the capability shown in
+  `src/routes/adminRoutes.ts`; anything else is `403 FORBIDDEN`. Queries are scoped to the caller's
+  school (never to an ID in the body). Only `super_admin` sees other schools (`/api/admin/schools`).
+- Teachers are scoped by their `assignments` (`{ classId, subjectId }`): student lists, documents,
+  results, marks sheets, analytics and reports are filtered to the classes they teach (a filtered list,
+  not a 403). CareerSaathi-era instructors without assignments keep their grade-level `assignedClasses`.
+
+### Staff sign-in
+- `POST /api/auth/otp/request { email }` → always `200 { challengeId, maskedEmail, expiresInSeconds }`.
+- `POST /api/auth/otp/verify { challengeId, code }` → `{ user, token }` (sets the `cs_session` cookie), or
+  for admins and the Raahi team `{ twoFactorRequired: true, challengeId }`: a **second code is emailed**
+  and checked by `POST /api/auth/2fa/verify` (agreed until an authenticator-app enrolment screen exists).
+- Codes: 6 digits, HMAC-stored, 5 minutes, 5 tries per challenge (`429 TOO_MANY_ATTEMPTS`); 10 wrong codes
+  lock the account for 15 minutes. `400 INVALID_CODE`, `400 CHALLENGE_EXPIRED`, `403 SCHOOL_SUSPENDED`.
+- Development/tests: `RAAHI_DEMO_OTP` (e.g. `123456`) is also accepted. Refused in production.
+- Password login (`/api/auth/login`) still works for students and as a staff fallback.
+
+### Invites
+- `POST /api/admin/staff/invite` creates the staff member as `invited` and emails a 7-day link
+  `{FRONTEND_URL}/invite/{token}` (`409 DUPLICATE_EMAIL`). Only the token's SHA-256 is stored.
+- `GET /api/invites/:token` (`404 INVITE_NOT_FOUND`, `410 INVITE_EXPIRED`).
+- `POST /api/invites/:token/accept { name, password?, agree }` activates the account and **signs the
+  person in** (cookie + `{ user }`). `password` (10+ characters) is optional; without it they sign in with
+  email codes. The dev seed has a fixed invite `demo-invite` (Pooja Bhat).
+
+### Files (signed upload and download, local disk for now)
+1. `POST /api/admin/uploads { purpose, files: [{ name, sizeKb, mime }] }` → `[{ uploadId, uploadUrl, method: "PUT", expiresAt }]`.
+   PDF, JPG, PNG only (CSV for `sync_drop`), max `UPLOAD_MAX_MB`.
+2. The browser sends the raw bytes: `PUT {uploadUrl}` (15-minute link; content is sniffed: a renamed file
+   is refused with `400 FILE_TYPE_NOT_ALLOWED`).
+3. Attach by passing `uploadId` per file to `POST /api/admin/documents/upload` or
+   `POST /api/admin/report-card-imports`. Without `uploadId` only the details are recorded (as the mock does).
+- `GET /api/admin/documents/:id/download` → `{ url, expiresAt }`, a 5-minute `GET /api/files/:id?exp=&sig=` link.
+  Files are never public; `404 FILE_NOT_STORED` when only the details were recorded.
+
+### Marks
+- Sheets are created for every exam × class × subject that teaches it (`ensureSheets`), id
+  `examId~classId~subjectId`. `entered` counts students with every component filled or a code.
+- Save: partial rows are merged; `400 MARKS_OUT_OF_RANGE` (first row's message, all rows in
+  `error.details.rows`); teachers get `409 SHEET_SUBMITTED` after submitting and `409 SHEET_LOCKED`
+  on locked sheets; admins editing locked marks must send `reason` (`400 REASON_REQUIRED`), and each
+  change is logged with before/after and the reason.
+- Workflow: teacher `submit` (`409 SHEET_INCOMPLETE`) → admin `approve` → `lock`, or `return` (reason
+  required). **Locking copies the marks into `AcademicRecord`** (source "Raahi marks (locked)"), so the
+  CareerSaathi AI counsellor sees the latest results.
+- Report-card reading uses a pluggable reader (`services/admin/reportCardExtractor.ts`, MOCK today).
+  Nothing becomes a mark until an admin approves; approval never overwrites a locked sheet.
+- Publishing to parents is blocked for any student without accepted consent (checked against the
+  consent records too) and returned as `blocked`.
+
+### Consent (DPDP Act 2023)
+- `POST /api/admin/consent/send` (and bulk `send_consent`) records the request and sends the guardian a
+  30-day link `{FRONTEND_URL}/consent/{token}`. Students who already consented are skipped.
+- **New:** `POST /api/consent/:token { decision: accepted | declined, guardianName? }` (no sign-in) records
+  who answered, when, how (`link (sms)`) and the consent-text version (`Institution.consentTextVersion`).
+- Assessments are only assigned to students with consent (`skippedNoConsent` in the response).
+
+### Integrations (read-only sync)
+- Adapters (`services/admin/integrations/adapters.ts`) only read: **demo** (`apiUrl` starting `mock://`),
+  **REST** (`GET {apiUrl}/students|classes|teachers|subjects|exams|marks`, `Authorization: Bearer {apiKey}`,
+  fields renamed with `fieldMap`), **file drop** (`STORAGE_DIR/drops/{schoolCode}/students.csv`, `marks.csv`).
+  OAuth suite, OneRoster and email-inbox providers answer "coming soon".
+- `/test` keeps working credentials encrypted (AES-256-GCM, `DATA_ENCRYPTION_KEY`) for 30 minutes;
+  `/connect` uses them (`400 TEST_FIRST` otherwise) and runs the first sync. Keys are never returned.
+- **Conflict rule:** the last value seen from the school is kept per field. If only the school changed a
+  field it applies; if Raahi changed it too, a `SyncConflict` is raised and Raahi's value stays until an
+  admin resolves it (`raahi`, `school` or `custom`, with a note). Locked marks are never overwritten.
+- Scheduled syncs: every 5 minutes the scheduler queues due connections (`realtime` = 5 min, `hourly`,
+  `daily` = 02:00 IST). Jobs run in an in-process queue (`services/jobs.ts`, swap for BullMQ later);
+  one school's syncs never overlap.
+
+### Activity log
+Every write adds an `ActivityEntry` (actor, role, category, action, target, reason, before/after, and
+`source` user or sync). Counselling note text is never written to the log.
+
+### Environment (new)
+`RAAHI_DEMO_OTP`, `STORAGE_DIR`, `UPLOAD_MAX_MB`, `DATA_ENCRYPTION_KEY` (required in production),
+`SYNC_SCHEDULER_ENABLED`. See `.env.example`.
