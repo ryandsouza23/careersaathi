@@ -69,11 +69,19 @@ institution code `123`:
 
 | Sign in with | Role |
 |---|---|
-| `admin@nexus.example` | institution admin (Meera Nair) |
-| `instructor@nexus.example` | instructor limited to classes 11–12 (Ravi Iyer) |
-| `teacher@nexus.example` | class teacher for class 10 (Kavita Rao), can request Aisha's records |
-| `1230024` | student Aisha Sharma (class 10; Biology 88, Mathematics 79, English 91) |
+| `admin@nexus.example` | school admin (Meera Nair); email code + second code |
+| `teacher@nexus.example` | teacher, Maths 10-A to 10-D (Kavita Rao) |
+| `counsellor@nexus.example` | counsellor (Farah Khan) |
+| `team@raahi.example` | Raahi team / super admin (Dev Kapoor); email code + second code |
+| `instructor@nexus.example` | CareerSaathi-era instructor limited to classes 11–12 (Ravi Iyer) |
+| `1230024` | student Aisha Sharma (class 10-A) |
 | `1230031` | student Rahul Menon |
+| `1230085` | student Ryan D'Souza (class 10-B) |
+
+The seed also builds the Raahi demo school: about 150 students in grades 8–12, 14 subjects, 5 exams with
+marks, consent, assessments, documents, a connected demo school system with 13 sync conflicts, and two more
+schools for the Raahi team. Staff can sign in with a password or with email codes; in development
+`RAAHI_DEMO_OTP` (e.g. `123456`) works as the code. The invite link `/invite/demo-invite` is pre-made.
 
 All use `SEED_DEMO_PASSWORD`. Four past sessions exist (`CS-0001`…`CS-0004`); `CS-0002` is not shared with the school.
 New sessions continue from `CS-0005`.

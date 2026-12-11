@@ -292,3 +292,23 @@ for anything a role can't do, and teachers must get filtered lists (not a 403) f
 | GET | `/api/admin/activity` | Every write above adds an entry, with `reason` where one was given. |
 | GET | `/api/admin/promotion/preview` · POST `/api/admin/promotion/confirm` `{ holdIds, confirmText: 'PROMOTE' }` | `400` unless `confirmText` is exactly `PROMOTE`. |
 | GET | `/api/admin/schools` · POST `/api/admin/schools/:id/{approve,suspend}` | `super_admin` only. |
+
+### Backend implementation notes and contract changes (raahi-backend)
+
+Implemented in `backend/` (see `backend/docs/API.md` → "Raahi School Admin Portal"). Changes the frontend
+needs (all backwards compatible: the current frontend keeps working without them):
+
+| # | Change | What the frontend should do |
+|---|---|---|
+| 1 | **Signed uploads.** `POST /api/admin/uploads { purpose, files:[{name,sizeKb,mime}] }` → `UploadTarget[]`; `PUT` the bytes to `uploadUrl`; then send `uploadId` per file to `/documents/upload` and `/report-card-imports`. | Upload the files before calling those endpoints. Without `uploadId` only file details are recorded. Download with `GET /api/admin/documents/:id/download` → `{ url }` (`hasFile` on documents). |
+| 2 | **2-step check = a second email code** (not an authenticator app) for admins and the Raahi team. | Change the 2FA screen copy to "Enter the second code we emailed you". |
+| 3 | **Invite accept takes an optional password** `{ name, password?, agree }` and signs the person in (cookie + `{ user }`). | Add a password field (10+ characters) to the accept-invite page. |
+| 4 | **Guardian consent link** `POST /api/consent/:token { decision, guardianName? }` (no sign-in). Consent emails/SMS link to `{FRONTEND_URL}/consent/{token}`. | Add a public `/consent/:token` page with the consent text and Accept / Decline. |
+| 5 | `/otp/request` always answers 200 (the mock answers 404 for unknown emails). | Nothing; unknown emails just never get a working code. |
+| 6 | Error codes follow this contract: `CLASS_HAS_STUDENTS` (mock: `CLASS_NOT_EMPTY`), `DUPLICATE_EMAIL` (mock: `DUPLICATE_STAFF`). New: `REASON_REQUIRED`, `SHEET_SUBMITTED`, `SHEET_INCOMPLETE`, `INVALID_STATUS`, `INVALID_SCALE`, `TEST_FIRST`, `ALREADY_CONNECTED`, `FILE_TYPE_NOT_ALLOWED`, `FILE_TOO_LARGE`, `SCHOOL_SUSPENDED`. | Show `message` as today. |
+| 7 | `POST /assessments/:id/assign` skips students without parental consent and returns `skippedNoConsent`. | Optionally show "N skipped: no parental consent". |
+| 8 | `POST /students/import` re-validates every row and returns `errors: [{ row, message }]` with the summary. | Optionally list them. |
+| 9 | Integrations: credentials go only to `/test`; the backend keeps them (encrypted) 30 min for `/connect` (`400 TEST_FIRST` otherwise). An API address starting `mock://` selects the demo school system. OAuth suite, OneRoster and email inbox answer "coming soon". | Mark those three providers "Coming soon". |
+| 10 | The Students page reads `GET /api/institution/students`, which now carries the admin fields (admission number, masked guardian details, consent/assessment status, data source, archived/alumni) and is filtered for teachers. It returns every student at once. | Plan paging for large schools. |
+| 11 | No API switches the Raahi team between schools yet; `super_admin` works in their own school plus `/api/admin/schools`. | Keep the switcher read-only, or ask for `POST /api/admin/schools/:id/switch`. |
+
