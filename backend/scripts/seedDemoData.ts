@@ -25,6 +25,7 @@ import {
   StudentModel,
   UserModel,
 } from '../src/models';
+import { ROLES } from '../src/models/User';
 import { hashPassword } from '../src/services/authService';
 import { ensureCounterAtLeast } from '../src/utils/idGenerator';
 
@@ -85,7 +86,11 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
 
   // ---- Staff ----
   const logins: SeedResult['logins'] = [];
-  for (const u of seed.users.filter((x: any) => x.role !== 'student')) {
+  // The seed file also serves the frontend mock, which has roles the backend does not support yet
+  // (counsellor, super_admin), and lists the class-10 teacher created separately below: skip those.
+  const supported = new Set<string>(ROLES.filter((r) => r !== 'student'));
+  const createdBelow = new Set(['teacher@nexus.example', 'instructor@nexus.example']);
+  for (const u of seed.users.filter((x: any) => supported.has(x.role) && !createdBelow.has(x.email))) {
     await UserModel.create({
       institutionId,
       name: u.name,
