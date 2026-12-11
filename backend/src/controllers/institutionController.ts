@@ -24,7 +24,7 @@ function monthKey(d: Date) {
 export async function dashboard(req: Request, res: Response) {
   const auth = requireAuth(req);
   const sFilter = staffStudentFilter(auth);
-  const sessFilter = staffSessionFilter(auth);
+  const sessFilter = await staffSessionFilter(auth);
   const studentIds = (await StudentModel.find(sFilter).select('studentId').lean()).map((s) => s.studentId);
 
   const sixMonthsAgo = new Date();
@@ -134,7 +134,7 @@ export async function students(req: Request, res: Response) {
 export async function sessions(req: Request, res: Response) {
   const auth = requireAuth(req);
   const query = q(req);
-  const filter: Record<string, unknown> = { ...staffSessionFilter(auth) };
+  const filter: Record<string, unknown> = { ...(await staffSessionFilter(auth)) };
   if (query.status) filter.status = query.status;
   if (query.studentId) filter.studentId = query.studentId;
   if (query.from || query.to) {

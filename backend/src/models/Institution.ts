@@ -11,6 +11,40 @@ const institutionSchema = new Schema(
       /** Whether instructors may read student questionnaires. */
       instructorsCanViewInterests: { type: Boolean, default: true },
     },
+
+    // ---- Raahi school profile (shared/types/admin.ts → SchoolProfile) ----
+    board: { type: String, enum: ['CBSE', 'ICSE', 'State'], default: 'CBSE' },
+    city: { type: String, trim: true },
+    state: { type: String, trim: true },
+    principalName: { type: String, trim: true },
+    /** Full number, only ever returned masked. */
+    phone: { type: String, trim: true },
+    academicYear: { type: String, default: '2026-27' },
+    grades: { type: [String], default: [] },
+    brandColor: { type: String },
+    logoFileId: { type: String },
+    reportCard: {
+      showRank: { type: Boolean, default: false },
+      showAttendance: { type: Boolean, default: true },
+      showRemarks: { type: Boolean, default: true },
+      signatureName: { type: String, default: '' },
+    },
+    plan: {
+      name: { type: String, default: 'Trial' },
+      seats: { type: Number, default: 100 },
+      renewsOn: { type: String },
+    },
+    onboardingComplete: { type: Boolean, default: false },
+    onboarding: { type: Schema.Types.Mixed },
+    /** Raahi team approval. */
+    status: { type: String, enum: ['active', 'pending_approval', 'suspended'], default: 'active' },
+    gradingScale: { type: Schema.Types.Mixed },
+    /** The exam the dashboard and marks screens open on. */
+    currentExamId: { type: String },
+    /** Version of the parental consent text guardians are shown. */
+    consentTextVersion: { type: String, default: 'v1-2026-11' },
+    hasDemoData: { type: Boolean, default: false },
+    lastActiveAt: { type: Date },
   },
   { timestamps: true },
 );

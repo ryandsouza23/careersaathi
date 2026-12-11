@@ -97,7 +97,27 @@ export function serializeStudent(
     sessionCount: opts.stats?.sessionCount ?? 0,
     lastSessionAt: opts.stats?.lastSessionAt?.toISOString(),
     createdAt: s.createdAt ? new Date(s.createdAt).toISOString() : undefined,
+    // Raahi school admin fields. Phone numbers are always masked.
+    admissionNo: s.admissionNo ?? s.studentCode,
+    dob: s.dob ?? undefined,
+    gender: s.gender ?? undefined,
+    stream: s.stream ?? undefined,
+    guardianName: s.guardianName ?? undefined,
+    guardianMobile: s.guardianMobile ? maskMobile(s.guardianMobile) : undefined,
+    guardianEmail: s.guardianEmail ?? undefined,
+    consentStatus: s.consentStatus ?? 'not_sent',
+    assessmentStatus: s.assessmentStatus ?? 'not_assigned',
+    dataSource: s.dataSource ?? 'manual',
+    archived: s.status === 'archived' || undefined,
+    alumni: s.status === 'alumni' || undefined,
   };
+}
+
+/** Interests as staff see them: questionnaire answers only (changes from calls are private). */
+export function staffInterestList(doc: InterestLike): string[] {
+  const interests = withoutCallChanges(doc);
+  const current = currentLists(interests);
+  return interests ? (current.interests.length ? current.interests : unique([...(interests.hobbies ?? []), ...current.favoriteSubjects])) : [];
 }
 
 export type SerializedStudent = ReturnType<typeof serializeStudent>;
@@ -260,7 +280,11 @@ const INSTRUCTOR_EDITABLE: (keyof UpdateStudentInput)[] = ['needsFollowUp'];
 export async function updateStudent(auth: AuthContext, student: StudentDoc, input: UpdateStudentInput) {
   const keys = Object.keys(input) as (keyof UpdateStudentInput)[];
   const allowed =
-    auth.role === 'institution_admin' ? keys : auth.role === 'instructor' ? INSTRUCTOR_EDITABLE : STUDENT_EDITABLE;
+    auth.role === 'institution_admin' || auth.role === 'super_admin'
+      ? keys
+      : auth.role === 'instructor' || auth.role === 'counsellor'
+        ? INSTRUCTOR_EDITABLE
+        : STUDENT_EDITABLE;
   const blocked = keys.filter((k) => !allowed.includes(k));
   if (blocked.length) throw Errors.forbidden(`You cannot change: ${blocked.join(', ')}.`);
 

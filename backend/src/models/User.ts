@@ -1,7 +1,8 @@
 import { Schema, model, type InferSchemaType, type HydratedDocument } from 'mongoose';
 
-export const ROLES = ['institution_admin', 'instructor', 'student'] as const;
-export type UserRole = (typeof ROLES)[number];
+import { ROLES } from '../config/permissions';
+
+export { ROLES, type UserRole } from '../config/permissions';
 
 const userSchema = new Schema(
   {
@@ -14,9 +15,23 @@ const userSchema = new Schema(
     email: { type: String, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ROLES, required: true },
-    status: { type: String, enum: ['active', 'disabled'], default: 'active' },
-    /** Instructors only: classes they may see. Empty = every class in the institution. */
+    /** invited: created by an invite that has not been accepted yet (cannot sign in). */
+    status: { type: String, enum: ['active', 'invited', 'disabled'], default: 'active' },
+    /**
+     * Instructors (legacy CareerSaathi): grades they may see, e.g. ["11", "12"]. Empty = every class.
+     * Raahi teachers use `assignments` instead, which take precedence when present.
+     */
     assignedClasses: { type: [String], default: [] },
+    /** Teachers: the classes and subjects they teach, e.g. { classId: "10-A", subjectId: "mat" }. */
+    assignments: {
+      type: [{ _id: false, classId: { type: String, required: true }, subjectId: { type: String, required: true } }],
+      default: [],
+    },
+    invitedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    lastActiveAt: { type: Date },
+    /** Staff one-time-code failures (separate from password failures). */
+    otpFailures: { type: Number, default: 0, select: false },
+    otpLockUntil: { type: Date, select: false },
     failedLoginAttempts: { type: Number, default: 0, select: false },
     lockUntil: { type: Date, select: false },
     /** Incremented on logout so earlier tokens stop working. */

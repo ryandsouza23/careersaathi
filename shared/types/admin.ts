@@ -350,7 +350,22 @@ export interface ImportSummary {
   updated: number;
   skipped: number;
   failed: number;
+  /** Backend: rows the server's own validation refused (1-based row numbers of the rows sent). */
+  errors?: { row: number; message: string }[];
 }
+
+// ---------------------------------------------------------------- Signed uploads (backend addition)
+
+/** POST /api/admin/uploads { purpose, files } → one of these per file. PUT the raw bytes to uploadUrl. */
+export interface UploadTarget {
+  uploadId: string;
+  name: string;
+  uploadUrl: string;
+  method: 'PUT';
+  expiresAt: string;
+}
+
+export type UploadPurpose = 'document' | 'report_card' | 'board_result' | 'logo' | 'sync_drop';
 
 /** Saved column mapping, remembered per import type. */
 export type ColumnMapping = Record<string, string>;
@@ -372,6 +387,8 @@ export interface StudentDocument {
   uploadedBy: string;
   source: DataSource;
   matched: boolean;
+  /** Backend: true when the file itself was uploaded (download via /api/admin/documents/:id/download). */
+  hasFile?: boolean;
 }
 
 export interface ConsentRecord {

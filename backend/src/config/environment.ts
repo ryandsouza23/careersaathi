@@ -125,6 +125,27 @@ const schema = z.object({
   BEDROCK_MODEL_ID: optionalString,
   AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(60000),
 
+  // ---- Raahi School Admin Portal ----
+  /**
+   * Development and tests only: this 6-digit code is accepted for staff sign-in codes, so the demo
+   * flow works without an email provider. Refused in production.
+   */
+  RAAHI_DEMO_OTP: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim() ? v.trim() : undefined))
+    .refine((v) => v === undefined || /^\d{6}$/.test(v), 'RAAHI_DEMO_OTP must be 6 digits'),
+  /** Where uploaded files are kept (local disk for now). Relative paths are from the backend folder. */
+  STORAGE_DIR: z.string().default('./storage'),
+  UPLOAD_MAX_MB: z.coerce.number().positive().max(50).default(10),
+  /**
+   * 32-byte key (base64 or 64 hex characters) that encrypts integration credentials at rest.
+   * Required in production; development derives one from JWT_SECRET.
+   */
+  DATA_ENCRYPTION_KEY: optionalString,
+  /** Runs scheduled school-system syncs in this process. */
+  SYNC_SCHEDULER_ENABLED: bool(true),
+
   // ---- Seed ----
   DEMO_STUDENT_MOBILE: optionalString,
   SEED_DEMO_PASSWORD: optionalString,
@@ -153,6 +174,8 @@ function load(): Env {
     if (env.AI_PROVIDER === 'mock') problems.push('AI_PROVIDER=mock is not allowed in production');
     if (!env.HEYKOALA_WEBHOOK_SECRET) problems.push('HEYKOALA_WEBHOOK_SECRET is required in production');
     if (!env.PUBLIC_BACKEND_URL?.startsWith('https://')) problems.push('PUBLIC_BACKEND_URL must be an https:// URL in production');
+    if (env.RAAHI_DEMO_OTP) problems.push('RAAHI_DEMO_OTP must not be set in production');
+    if (!env.DATA_ENCRYPTION_KEY) problems.push('DATA_ENCRYPTION_KEY is required in production');
     if (problems.length) throw new Error(`Invalid production configuration:\n  - ${problems.join('\n  - ')}`);
   }
   return env;
