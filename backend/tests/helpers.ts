@@ -5,6 +5,7 @@ import { createApp } from '../src/app';
 import { connectDatabase } from '../src/config/database';
 import { setFinalizeDelay } from '../src/services/counsellingService';
 import { seedDemoData } from '../scripts/seedDemoData';
+import { currentStep, totpAt } from '../src/utils/totp';
 
 export const PASSWORD = 'Demo-pass-123';
 export const AISHA = '1230024';
@@ -129,4 +130,26 @@ export function heyKoalaFetchMock(response: { status?: number; body?: unknown } 
     );
   };
   return { fn, calls };
+}
+
+// ---------------------------------------------------------------- Raahi Ops (company admin panel)
+
+/**
+ * Signs a seeded company user in (password → authenticator enrolment with a real TOTP code) and
+ * returns a supertest agent holding the rh_ops cookie.
+ */
+export async function opsAgent(email: string) {
+  const agent = request.agent(app);
+  const login = await agent.post('/api/platform/auth/login').send({ email, password: PASSWORD });
+  if (login.status !== 200) throw new Error(`ops login failed for ${email}: ${JSON.stringify(login.body)}`);
+  let code: string;
+  if (login.body.data.step === 'enrol') {
+    const setup = await agent.post('/api/platform/auth/mfa/setup').send({ challengeId: login.body.data.challengeId });
+    code = totpAt(setup.body.data.secret.replace(/\s/g, ''), currentStep());
+  } else {
+    throw new Error('opsAgent expects a user who has not enrolled yet');
+  }
+  const verify = await agent.post('/api/platform/auth/mfa/verify').send({ challengeId: login.body.data.challengeId, code });
+  if (verify.status !== 200) throw new Error(`ops mfa failed for ${email}: ${JSON.stringify(verify.body)}`);
+  return agent;
 }

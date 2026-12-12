@@ -18,7 +18,6 @@ import {
   ExamModel,
   InstitutionModel,
   IntegrationConnectionModel,
-  InvoiceModel,
   MarkEntryModel,
   MarksSheetModel,
   MessageTemplateModel,
@@ -577,10 +576,6 @@ export async function seedRaahiDemo(o: RaahiSeedOptions) {
     { institutionId, title: '4 documents could not be matched', body: 'Match them to students so they appear in their vaults.', at: daysAgo(0, 8), link: '/institution/documents?view=unmatched', audience: 'admins' },
     { institutionId, title: 'Consent declined', body: 'A guardian in Grade 11 declined consent.', at: daysAgo(3), link: '/institution/consent?status=declined', audience: 'admins', readBy: [String(meera._id)] },
     { institutionId, title: 'Half-Yearly marks due Friday', body: 'Please finish 10-A and 10-D Mathematics.', at: daysAgo(1, 9), link: '/institution/marks', audience: 'user', userId: String(kavita._id) },
-  ]);
-  await InvoiceModel.insertMany([
-    { institutionId, number: 'RH-2026-0142', date: '2026-06-01', amount: 125000, status: 'paid' },
-    { institutionId, number: 'RH-2025-0098', date: '2025-06-01', amount: 98000, status: 'paid' },
   ]);
 
   return { logins, students: all.length };

@@ -11,6 +11,7 @@ import {
 import { Errors } from '../utils/apiResponse';
 import { buildStudentId, maskMobile, normaliseMobile } from '../utils/ids';
 import { hashPassword, type AuthContext } from './authService';
+import { assertSeats } from './planService';
 import { buildEvolution, currentLists, serializeFocusAreas } from './profileEvolutionService';
 
 type InterestLike = Partial<StudentInterest> | null | undefined;
@@ -211,6 +212,7 @@ function generatePassword() {
 export async function createStudent(auth: AuthContext, input: CreateStudentInput) {
   const institution = await InstitutionModel.findById(auth.institutionId);
   if (!institution) throw Errors.forbidden('Your account is not linked to an institution.');
+  await assertSeats(auth.institutionId);
   const studentId = buildStudentId(institution.institutionCode, input.studentCode);
 
   const clash = await StudentModel.exists({

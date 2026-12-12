@@ -23,6 +23,7 @@
     "set:mobile": "tsx scripts/setMobile.ts",
     "check:call": "tsx scripts/checkCall.ts",
     "check:followups": "tsx scripts/checkFollowUps.ts",
+    "platform:create-owner": "tsx scripts/createPlatformOwner.ts",
     "eval:guardrails": "tsx scripts/evalGuardrails.ts"
   },
   "dependencies": {

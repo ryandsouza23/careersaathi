@@ -81,6 +81,11 @@ The seed also builds the Raahi demo school: about 150 students in grades 8–12,
 marks, consent, assessments, documents and a connected demo school system with 13 sync conflicts. Staff can sign in with a password or with email codes; in development
 `RAAHI_DEMO_OTP` (e.g. `123456`) works as the code. The invite link `/invite/demo-invite` is pre-made.
 
+Raahi Ops (the company admin panel, `../company-admin`): `ops@raahi.example` (owner), `ops-admin@raahi.example`,
+`ops-finance@raahi.example`, `ops-support@raahi.example`, `ops-viewer@raahi.example`. Each sets up an
+authenticator app on first sign-in; in development `RAAHI_DEMO_OTP` also works as the code. The first real owner
+is created with `npm run platform:create-owner -- --email … --name …`.
+
 All use `SEED_DEMO_PASSWORD`. Four past sessions exist (`CS-0001`…`CS-0004`); `CS-0002` is not shared with the school.
 New sessions continue from `CS-0005`.
 

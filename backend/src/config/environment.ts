@@ -146,6 +146,20 @@ const schema = z.object({
   /** Runs scheduled school-system syncs in this process. */
   SYNC_SCHEDULER_ENABLED: bool(true),
 
+  // ---- Raahi company admin panel (Raahi Ops) ----
+  /** Mounts /api/platform. Off by default: the routes then do not exist at all (404). */
+  PLATFORM_ENABLED: bool(false),
+  /** The panel's own unlisted origin (CORS for /api/platform allows only this). */
+  PLATFORM_FRONTEND_URL: z.string().default('http://localhost:5174'),
+  /** Comma-separated client IPs allowed to reach /api/platform. Empty = no IP restriction. */
+  PLATFORM_ALLOWED_IPS: optionalString,
+  PLATFORM_SESSION_HOURS: z.coerce.number().positive().max(24).default(8),
+  PLATFORM_IDLE_MINUTES: z.coerce.number().positive().max(240).default(30),
+  /** Raahi's own state for GST (CGST+SGST inside it, IGST outside). Default for company settings. */
+  COMPANY_STATE: z.string().default('Karnataka'),
+  /** Total storage shown on the health page, in GB. */
+  PLATFORM_STORAGE_GB: z.coerce.number().positive().default(100),
+
   // ---- Seed ----
   DEMO_STUDENT_MOBILE: optionalString,
   SEED_DEMO_PASSWORD: optionalString,

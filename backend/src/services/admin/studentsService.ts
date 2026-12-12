@@ -15,6 +15,7 @@ import {
 import { AppError, Errors } from '../../utils/apiResponse';
 import { randomToken, sha256 } from '../../utils/crypto';
 import { maskMobile, normaliseMobile } from '../../utils/ids';
+import { assertChannel, seatsLeft } from '../planService';
 import { logActivity, serializeActivity } from '../activityService';
 import type { AuthContext } from '../authService';
 import { sendMessage, type MessageChannel } from '../messagingService';
@@ -198,6 +199,7 @@ export async function importStudents(auth: AuthContext, body: { rows: Record<str
   let skipped = body.skipped ?? 0;
   let failed = body.failed ?? 0;
   const errors: { row: number; message: string }[] = [];
+  let seats = await seatsLeft(auth.institutionId);
   for (const [i, r] of body.rows.entries()) {
     const fail = (message: string) => {
       failed++;
@@ -239,6 +241,11 @@ export async function importStudents(auth: AuthContext, body: { rows: Record<str
       await existing.save();
       updated++;
     } else {
+      if (seats <= 0) {
+        fail('Your plan has no student seats left. Ask Raahi to add seats.');
+        continue;
+      }
+      seats--;
       const studentId = `${school.institutionCode}${code}`;
       await StudentModel.create({
         institutionId: auth.institutionId,
@@ -496,6 +503,7 @@ function consentLink(token: string) {
 
 /** Sends (or re-sends) consent requests. Students whose guardian already consented are skipped. */
 export async function sendConsent(auth: AuthContext, studentIds: string[], channel: MessageChannel) {
+  await assertChannel(auth.institutionId, channel);
   const school = await loadSchool(auth.institutionId);
   const students = await StudentModel.find({ institutionId: auth.institutionId, studentId: { $in: studentIds }, status: 'active' });
   let sent = 0;
@@ -525,6 +533,7 @@ export async function sendConsent(auth: AuthContext, studentIds: string[], chann
     s.consentStatus = 'sent';
     await s.save();
     await sendMessage({
+      institutionId: auth.institutionId,
       channel,
       to,
       template: 'consent_request',

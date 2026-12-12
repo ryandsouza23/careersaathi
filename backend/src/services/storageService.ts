@@ -11,7 +11,7 @@ import { AppError } from '../utils/apiResponse';
 import { hmac, safeEqual } from '../utils/crypto';
 import type { AuthContext } from './authService';
 
-export type FilePurpose = 'document' | 'report_card' | 'board_result' | 'logo' | 'sync_drop';
+export type FilePurpose = 'document' | 'report_card' | 'board_result' | 'logo' | 'sync_drop' | 'export';
 
 const DOC_MIMES = ['application/pdf', 'image/jpeg', 'image/png'];
 const ALLOWED: Record<FilePurpose, string[]> = {
@@ -20,6 +20,7 @@ const ALLOWED: Record<FilePurpose, string[]> = {
   board_result: DOC_MIMES,
   logo: ['image/png', 'image/jpeg'],
   sync_drop: ['text/csv'],
+  export: ['application/zip'],
 };
 const UPLOAD_TTL_SECONDS = 15 * 60;
 const DOWNLOAD_TTL_SECONDS = 5 * 60;
@@ -136,6 +137,12 @@ export async function downloadLink(institutionId: string, fileId: string | undef
   const doc = await StoredFileModel.findOne({ _id: fileId, institutionId, status: 'stored' }).catch(() => null);
   if (!doc) throw new AppError(404, 'FILE_NOT_STORED', 'The file is no longer available.');
   return signedPath(doc.id, 'get', DOWNLOAD_TTL_SECONDS);
+}
+
+/** A longer-lived signed link (data exports emailed to a school), as a full URL on the school site. */
+export function longDownloadLink(fileId: string, days: number) {
+  const base = env.FRONTEND_URL.split(',')[0]!.trim().replace(/\/$/, '');
+  return `${base}${signedPath(fileId, 'get', days * 86_400).url}`;
 }
 
 /** GET /api/files/:id?exp=&sig= */

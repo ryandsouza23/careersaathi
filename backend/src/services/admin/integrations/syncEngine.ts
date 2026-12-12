@@ -33,6 +33,7 @@ import { logActivity } from '../../activityService';
 import { notify } from '../../notificationService';
 import { unusablePasswordHash } from '../../staffAuthService';
 import { classIdOfStudent } from '../common';
+import { seatsLeft } from '../../planService';
 import { entryTotal } from '../marksService';
 import { FileDropAdapter, MockAdapter, RestAdapter, type Credentials, type RemoteData, type RemoteStudent, type SyncAdapter } from './adapters';
 
@@ -125,6 +126,7 @@ export async function applyRemote(
   if (!school) throw new Error('school missing');
 
   if (opts.entities.includes('students')) {
+    let seats = await seatsLeft(institutionId);
     // Classes the mapping points at must exist in Raahi.
     const mappedTargets = [...new Set(Object.values(opts.classMap).filter(Boolean))];
     c.classes = mappedTargets.length;
@@ -154,6 +156,12 @@ export async function applyRemote(
       const code = r.admissionNo.padStart(4, '0');
       const existing = await StudentModel.findOne({ institutionId, $or: [{ externalId: r.externalId }, { admissionNo: code }, { studentCode: code }] });
       if (!existing) {
+        if (seats <= 0) {
+          c.failed++;
+          c.errors.push({ record, message: `No student seats left on the school's Raahi plan, so ${r.admissionNo} was not added.` });
+          continue;
+        }
+        seats--;
         c.added++;
         if (c.preview.length < 5) c.preview.push({ name: incoming.name ?? code, remoteClass: r.remoteClass ?? '', mappedClass: mapped, action: 'add' });
         if (opts.dryRun) continue;

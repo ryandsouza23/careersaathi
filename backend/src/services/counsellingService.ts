@@ -24,6 +24,7 @@ import { env } from '../config/environment';
 import { sameMobile } from '../utils/ids';
 import { dialInfo, isUnverifiedPhoneRoom, issuePhoneCode, startUnidentifiedCall } from './phoneVerificationService';
 import { applyMemoryUpdate } from './memoryService';
+import { assertCallAllowed } from './planService';
 import { applyProfileUpdate, describeCurrentProfile } from './profileEvolutionService';
 import { markFollowUpCompleted } from './followUpService';
 import { misuseCooldownUntil, recordPostCallReview } from './safetyService';
@@ -132,6 +133,8 @@ export async function requestCall(auth: AuthContext, student: StudentDoc, channe
   if (auth.role !== 'student' || auth.studentId !== student.studentId) {
     throw Errors.forbidden('Only the student can request their own call.');
   }
+  // The school's plan: calls switched on and voice minutes left this month.
+  await assertCallAllowed(student.institutionId, channel);
   // Guardrails: a short break after a call was ended for repeated misuse.
   const cooldown = await misuseCooldownUntil(student.studentId);
   if (cooldown) {
@@ -266,6 +269,7 @@ export async function refreshPhoneCode(session: CounsellingSessionDoc) {
 export async function startOutboundPhoneSession(student: StudentDoc, opts: { followUpId?: string } = {}) {
   const toNumber = toE164India(student.registeredMobile ?? '');
   if (!toNumber) throw new AppError(422, 'NO_VALID_MOBILE', 'The student has no valid registered Indian mobile number.');
+  await assertCallAllowed(student.institutionId, 'phone');
   if (await misuseCooldownUntil(student.studentId)) {
     throw new AppError(429, 'CALL_COOLDOWN', 'The student is in a short break after a call was ended for misuse.');
   }

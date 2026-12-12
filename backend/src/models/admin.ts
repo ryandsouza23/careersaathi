@@ -185,7 +185,7 @@ export const PublishRecordModel = model('PublishRecord', publishRecordSchema);
 const storedFileSchema = new Schema(
   {
     institutionId: inst,
-    purpose: { type: String, enum: ['document', 'report_card', 'board_result', 'logo', 'sync_drop'], required: true },
+    purpose: { type: String, enum: ['document', 'report_card', 'board_result', 'logo', 'sync_drop', 'export'], required: true },
     originalName: { type: String, required: true },
     mime: { type: String, required: true },
     declaredSizeBytes: { type: Number },
@@ -408,9 +408,16 @@ const dataRequestSchema = new Schema(
   {
     institutionId: inst,
     type: { type: String, enum: ['export', 'deletion'], required: true },
-    status: { type: String, enum: ['received', 'in_progress', 'done'], default: 'received' },
+    status: { type: String, enum: ['open', 'in_progress', 'completed', 'rejected', 'scheduled'], default: 'open' },
     requestedById: { type: String },
     requestedByName: { type: String },
+    // Handled by the Raahi company (company admin panel)
+    assigneeName: { type: String },
+    deleteAfter: { type: Date },
+    deletedAt: { type: Date },
+    exportFileId: { type: String },
+    downloadExpiresAt: { type: Date },
+    rejectReason: { type: String },
   },
   opts,
 );

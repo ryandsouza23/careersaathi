@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { AppError, sendError } from '../utils/apiResponse';
+import { recordServerError } from '../utils/errorStats';
 import { logger } from '../utils/logger';
 
 export function notFoundHandler(req: Request, res: Response) {
@@ -10,7 +11,10 @@ export function notFoundHandler(req: Request, res: Response) {
 // Express recognises error handlers by their four parameters.
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction) {
   if (err instanceof AppError) {
-    if (err.status >= 500) logger.error({ err, path: req.path }, err.message);
+    if (err.status >= 500) {
+      recordServerError();
+      logger.error({ err, path: req.path }, err.message);
+    }
     return sendError(res, err.status, err.code, err.message, err.details);
   }
   if (err && typeof err === 'object' && 'type' in err && (err as { type: string }).type === 'entity.parse.failed') {
@@ -31,6 +35,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
       Object.values(err.errors).map((e) => ({ path: e.path, message: e.message })),
     );
   }
+  recordServerError();
   logger.error({ err, path: req.path, method: req.method }, 'Unhandled error');
   return sendError(res, 500, 'INTERNAL_ERROR', 'Something went wrong on our side. Please try again.');
 }

@@ -558,3 +558,24 @@ Every write adds an `ActivityEntry` (actor, role, category, action, target, reas
 ### Environment (new)
 `RAAHI_DEMO_OTP`, `STORAGE_DIR`, `UPLOAD_MAX_MB`, `DATA_ENCRYPTION_KEY` (required in production),
 `SYNC_SCHEDULER_ENABLED`. See `.env.example`.
+
+## Raahi Ops: the company admin panel (`/api/platform/*`)
+
+The full contract the panel uses is `docs/COMPANY_ADMIN_API.md` (section 11 lists how the backend behaves).
+Company staff are `PlatformUser`s, completely separate from school users: own sign-in (password + authenticator
+app), own cookie (`rh_ops`, path `/api/platform`), own roles (`owner`, `admin`, `finance`, `support`, `viewer`,
+`src/config/platformPermissions.ts`) and their own append-only audit log.
+
+What it adds to the school portal:
+- **Plan limits** (`src/services/planService.ts`): student seats (`409 SEAT_LIMIT` on create, import and sync),
+  staff accounts (`409 SEAT_LIMIT` on invite), features (`403 FEATURE_NOT_IN_PLAN` for integrations, scanned
+  report cards, assessments, analytics, WhatsApp/SMS channels, voice and phone calls) and monthly voice minutes
+  (`429 VOICE_LIMIT_REACHED`, with warnings to school admins at 80% and 100%). A school without a subscription
+  has no limits.
+- `GET /api/admin/structure → profile` gains `features`, `limits`, `subscriptionStatus`, `trialEndsAt`.
+- `GET /api/admin/banners`: live banner announcements for the school.
+- `GET /api/admin/invoices` now lists Raahi's issued invoices for the school.
+- Suspended and offboarded schools: every request answers `403 SCHOOL_SUSPENDED`.
+- Support sessions: `GET /api/support/:token` (one-time link from Raahi Ops) signs the browser in read-only;
+  writes answer `403 SUPPORT_READ_ONLY`; `GET /api/auth/me` includes `supportSession`.
+

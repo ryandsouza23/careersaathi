@@ -22,6 +22,8 @@ export default defineConfig({
       HEYKOALA_ARTIFACTS_PATH: '/test-artifacts',
       HEYKOALA_PHONE_NUMBER: '+91 80000 12345',
       HEYKOALA_OUTBOUND_SIP_TRUNK_ID: 'test-outbound-trunk',
+      PLATFORM_ENABLED: 'true',
+      PLATFORM_FRONTEND_URL: 'http://ops.test',
     },
   },
 });

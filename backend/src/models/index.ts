@@ -14,3 +14,4 @@ export * from './FollowUp';
 export * from './SafetyEvent';
 export * from './RecordShare';
 export * from './admin';
+export * from './platform';

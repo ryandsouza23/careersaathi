@@ -55,6 +55,7 @@ import {
   SyncRunModel,
 } from '../src/models';
 import { hashPassword } from '../src/services/authService';
+import { seedPlatform } from './seedPlatform';
 import { seedRaahiDemo } from './seedRaahiDemo';
 
 const RAAHI_MODELS = [
@@ -317,6 +318,10 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
   // ---- Raahi School Admin Portal (staff, ≈150 students, marks, consent, integration, …) ----
   const raahi = await seedRaahiDemo({ institutionId, institutionCode: code, passwordHash });
   logins.unshift(...raahi.logins);
+
+  // ---- Raahi Ops (company admin panel): plans, company team, subscriptions, invoices ----
+  const ops = await seedPlatform({ nexusId: institutionId, passwordHash });
+  logins.push(...ops.logins);
 
   return { password, passwordGenerated, institutionCode: code, logins };
 }

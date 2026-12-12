@@ -11,6 +11,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { academicRoutes } from './routes/academicRoutes';
 import { adminRoutes } from './routes/adminRoutes';
 import { fileRoutes } from './routes/fileRoutes';
+import { platformRouter } from './routes/platformRoutes';
 import { authRoutes, inviteRoutes } from './routes/authRoutes';
 import { careerRoutes } from './routes/careerRoutes';
 import { institutionRoutes } from './routes/institutionRoutes';
@@ -45,15 +46,15 @@ export function createApp(): Express {
     }),
   );
   app.use(helmet());
-  app.use(
-    cors({
-      origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin.replace(/\/$/, ''))),
-      credentials: true,
-      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
-      maxAge: 600,
-    }),
-  );
+  const schoolCors = cors({
+    origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin.replace(/\/$/, ''))),
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    maxAge: 600,
+  });
+  // /api/platform (Raahi Ops) has its own CORS: only the panel's origin, never the school site's.
+  app.use((req, res, next) => (req.path.startsWith('/api/platform') ? next() : schoolCors(req, res, next)));
   app.use(express.json({ limit: '256kb' }));
   app.use(cookieParser());
 
@@ -71,6 +72,7 @@ export function createApp(): Express {
     }),
   );
 
+  if (env.PLATFORM_ENABLED) app.use('/api/platform', platformRouter());
   app.use('/api/auth', authRoutes);
   app.use('/api/invites', inviteRoutes);
   app.use('/api/admin', adminRoutes);

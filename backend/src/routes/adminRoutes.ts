@@ -8,7 +8,12 @@ import * as c from '../controllers/adminController';
 import { authenticate } from '../middleware/authenticate';
 import { isTeacher, requireCap, requireRole, STAFF_ROLES } from '../middleware/authorize';
 import { validateRequest } from '../middleware/validateRequest';
-import { Errors } from '../utils/apiResponse';
+import { AppError, Errors } from '../utils/apiResponse';
+import { requireFeature } from '../services/planService';
+
+/** Raahi support sessions never see counselling-note text. */
+const noSupport = (req: Request, _res: Response, next: NextFunction) =>
+  req.auth?.support ? next(new AppError(403, 'SUPPORT_READ_ONLY', 'Counselling notes are private to the school.')) : next();
 
 const notTeacher = (req: Request, _res: Response, next: NextFunction) =>
   req.auth && isTeacher(req.auth) ? next(Errors.forbidden("Teachers can't view this.")) : next();
@@ -32,6 +37,7 @@ adminRoutes.get('/dashboard', c.getDashboard);
 adminRoutes.get('/badges', c.getBadges);
 adminRoutes.get('/notifications', c.getNotifications);
 adminRoutes.post('/notifications/read', c.readNotifications);
+adminRoutes.get('/banners', c.getBanners);
 
 // ---- Onboarding and settings
 adminRoutes.get('/onboarding', requireCap('settings.manage'), c.getOnboarding);
@@ -119,7 +125,7 @@ adminRoutes.post(
 adminRoutes.get('/students/:id/results', requireCap('marks.view'), validateRequest({ params: studentId }), c.studentResults);
 adminRoutes.get('/students/:id/documents', requireCap('documents.view'), validateRequest({ params: studentId }), c.studentDocuments);
 adminRoutes.get('/students/:id/board-results', requireCap('marks.view'), validateRequest({ params: studentId }), c.studentBoardResults);
-adminRoutes.get('/students/:id/notes', requireCap('counselling.notes'), validateRequest({ params: studentId }), c.studentNotes);
+adminRoutes.get('/students/:id/notes', requireCap('counselling.notes'), noSupport, validateRequest({ params: studentId }), c.studentNotes);
 adminRoutes.post('/students/:id/notes', requireCap('counselling.notes'), validateRequest({ params: studentId, body: z.object({ text: str(4000), followUpDue: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }) }), c.addNote);
 adminRoutes.put('/notes/:id', requireCap('counselling.notes'), validateRequest({ params: id, body: z.object({ done: z.boolean().optional(), text: str(4000).optional() }) }), c.updateNote);
 adminRoutes.get('/students/:id/matches', requireCap('students.view'), validateRequest({ params: studentId }), c.studentMatches);
@@ -190,11 +196,12 @@ adminRoutes.post(
   validateRequest({ body: z.object({ examId: str(80), fileName: str(200).optional(), failed: z.number().int().min(0).optional(), rows: z.array(z.object({ studentId: str(20), subjectId: str(40), components, code: z.string().max(4).nullable().optional() })).max(20000) }) }),
   c.importMarks,
 );
-adminRoutes.get('/report-card-imports', requireCap('marks.review'), c.listReportCardImports);
-adminRoutes.post('/report-card-imports', requireCap('marks.review'), validateRequest({ body: z.object({ examId: str(80), files: z.array(z.object({ name: str(200).min(1), uploadId: str(40).optional(), sizeKb: z.number().optional(), mime: str(80).optional() })).min(1).max(200) }) }), c.uploadReportCards);
+adminRoutes.get('/report-card-imports', requireCap('marks.review'), requireFeature('report_card_reading'), c.listReportCardImports);
+adminRoutes.post('/report-card-imports', requireCap('marks.review'), requireFeature('report_card_reading'), validateRequest({ body: z.object({ examId: str(80), files: z.array(z.object({ name: str(200).min(1), uploadId: str(40).optional(), sizeKb: z.number().optional(), mime: str(80).optional() })).min(1).max(200) }) }), c.uploadReportCards);
 adminRoutes.put(
   '/report-card-imports/:id',
   requireCap('marks.review'),
+  requireFeature('report_card_reading'),
   validateRequest({ params: id, body: z.object({ studentId: str(20).optional(), fields: z.array(z.object({ subject: str(80), marks: z.number().nullable(), max: z.number().positive(), confidence: z.number().optional() })).max(30).optional(), approve: z.boolean().optional() }) }),
   c.updateReportCardImport,
 );
@@ -208,10 +215,10 @@ adminRoutes.post(
 adminRoutes.get('/report-card/:studentId', requireCap('marks.view'), notTeacher, validateRequest({ params: z.object({ studentId: z.string().regex(/^\d{1,20}$/) }), query: z.object({ examId: str(80).optional() }) }), c.reportCard);
 adminRoutes.get('/publish', requireCap('marks.review'), validateRequest({ query: z.object({ classId: str(20).optional() }) }), c.publishStatus);
 adminRoutes.post('/publish', requireCap('marks.review'), validateRequest({ body: z.object({ studentIds: z.array(str(20)).min(1).max(5000), channel: z.enum(['link', 'sms', 'whatsapp', 'email']), examName: str(80).optional() }) }), c.publish);
-adminRoutes.get('/analytics', requireCap('marks.view'), validateRequest({ query: z.object({ classId: str(20).optional(), examId: str(80).optional() }) }), c.analytics);
+adminRoutes.get('/analytics', requireCap('marks.view'), requireFeature('analytics'), validateRequest({ query: z.object({ classId: str(20).optional(), examId: str(80).optional() }) }), c.analytics);
 
 // ---- Integrations (school admins only)
-const integ = requireCap('integrations.manage');
+const integ = [requireCap('integrations.manage'), requireFeature('integrations')];
 const entity = z.enum(['students', 'classes', 'teachers', 'subjects', 'exams', 'marks', 'attendance', 'report_cards']);
 adminRoutes.get('/integrations', integ, c.getIntegrations);
 adminRoutes.post('/integrations/test', integ, validateRequest({ body: z.object({ providerId: str(40), apiUrl: str(500).optional(), apiKey: str(500).optional() }).passthrough() }), c.testIntegration);
@@ -240,19 +247,20 @@ adminRoutes.post(
 );
 
 // ---- Assessments, counselling, reports, communication, activity, promotion
-adminRoutes.get('/assessments', requireCap('assessments.view'), c.listAssessments);
+adminRoutes.get('/assessments', requireCap('assessments.view'), requireFeature('assessments'), c.listAssessments);
 adminRoutes.post(
   '/assessments/:id/assign',
   requireCap('assessments.manage'),
+  requireFeature('assessments'),
   validateRequest({ params: id, body: z.object({ grades: grades.optional(), sections: z.array(str(2)).max(26).optional(), studentIds: z.array(str(20)).max(5000).optional(), dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }) }),
   c.assignAssessment,
 );
-adminRoutes.post('/assessments/:id/remind', requireCap('assessments.manage'), validateRequest({ params: id }), c.remindAssessment);
-adminRoutes.get('/assessments/:id/results', requireCap('assessments.view'), validateRequest({ params: id }), c.assessmentResults);
+adminRoutes.post('/assessments/:id/remind', requireCap('assessments.manage'), requireFeature('assessments'), validateRequest({ params: id }), c.remindAssessment);
+adminRoutes.get('/assessments/:id/results', requireCap('assessments.view'), requireFeature('assessments'), validateRequest({ params: id }), c.assessmentResults);
 adminRoutes.get('/bookings', requireCap('counselling.notes'), c.listBookings);
 adminRoutes.post('/bookings', requireCap('counselling.notes'), validateRequest({ body: z.object({ studentId: str(20), at: str(40), mode: z.enum(['in_person', 'phone', 'voice_ai']), purpose: str(300).optional() }) }), c.book);
 adminRoutes.put('/bookings/:id', requireCap('counselling.notes'), validateRequest({ params: id, body: z.object({ at: str(40).optional(), status: z.enum(['scheduled', 'done', 'cancelled']).optional(), purpose: str(300).optional(), mode: z.enum(['in_person', 'phone', 'voice_ai']).optional() }).passthrough() }), c.updateBooking);
-adminRoutes.get('/followups', requireCap('counselling.notes'), c.followUps);
+adminRoutes.get('/followups', requireCap('counselling.notes'), noSupport, c.followUps);
 adminRoutes.post(
   '/reports/preview',
   requireCap('reports.view'),

@@ -18,6 +18,7 @@ import { AppError, Errors } from '../../utils/apiResponse';
 import { logActivity } from '../activityService';
 import type { AuthContext } from '../authService';
 import { sendMessage } from '../messagingService';
+import { assertChannel } from '../planService';
 import { notify } from '../notificationService';
 import { serializeStudent } from '../studentService';
 import {
@@ -655,6 +656,7 @@ export async function publishStatus(auth: AuthContext, q: { classId?: string }) 
 }
 
 export async function publish(auth: AuthContext, body: { studentIds: string[]; channel: 'link' | 'sms' | 'whatsapp' | 'email'; examName?: string }) {
+  await assertChannel(auth.institutionId, body.channel);
   const school = await loadSchool(auth.institutionId);
   const { exams } = await loadStructure(auth.institutionId);
   const exam = exams.find((e) => e.name === body.examName) ?? exams.find((e) => e.key === currentExamId(school, exams));
@@ -676,7 +678,7 @@ export async function publish(auth: AuthContext, body: { studentIds: string[]; c
     );
     const to = body.channel === 'email' ? s.guardianEmail : s.guardianMobile;
     if (to && body.channel !== 'link') {
-      await sendMessage({ channel: body.channel, to, template: 'report_card_published', text: `Dear ${s.guardianName ?? 'parent'}, the ${exam.name} report card for ${s.name} is ready on Raahi.` });
+      await sendMessage({ institutionId: auth.institutionId, channel: body.channel, to, template: 'report_card_published', text: `Dear ${s.guardianName ?? 'parent'}, the ${exam.name} report card for ${s.name} is ready on Raahi.` });
     }
     done++;
   }

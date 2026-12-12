@@ -15,6 +15,8 @@ import * as students from '../services/admin/studentsService';
 import { createUploads } from '../services/storageService';
 import { listNotifications, markAllRead } from '../services/notificationService';
 import { Errors, sendSuccess } from '../utils/apiResponse';
+import { assertFeature } from '../services/planService';
+import { schoolBanners } from '../services/platform/announcements';
 
 type Fn = (req: Request, auth: AuthContext) => Promise<unknown>;
 const h =
@@ -31,6 +33,7 @@ export const getDashboard = h((_r, a) => structure.dashboard(a), 'Dashboard');
 export const getBadges = h((_r, a) => structure.badges(a), 'Badges');
 export const getNotifications = h((_r, a) => listNotifications(a), 'Notifications');
 export const readNotifications = h(async (_r, a) => (await markAllRead(a), null), 'Marked as read');
+export const getBanners = h((_r, a) => schoolBanners(a.institutionId), 'Banners');
 
 // Onboarding and settings
 export const getOnboarding = h((_r, a) => structure.getOnboarding(a), 'Onboarding');
@@ -53,8 +56,9 @@ export const createUpload = h((r, a) => createUploads(a, r.body.purpose, r.body.
 // Students
 export const createStudent = h((r, a) => students.createStudent(a, r.body), 'Student added', 201);
 export const updateStudent = h((r, a) => students.updateStudent(a, p(r, 'id'), r.body), 'Student updated');
-export const bulkStudents = h((r, a) => {
+export const bulkStudents = h(async (r, a) => {
   if (r.body.action === 'send_consent' && !can(a.role, 'consent.manage')) throw Errors.forbidden();
+  if (r.body.action === 'assign_assessment') await assertFeature(a.institutionId, 'assessments');
   return students.bulk(a, r.body);
 }, 'Done');
 export const importStudents = h((r, a) => students.importStudents(a, r.body), 'Import finished');

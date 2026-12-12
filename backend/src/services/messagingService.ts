@@ -7,10 +7,13 @@ import { env, isProduction, isTest } from '../config/environment';
 import { maskEmail } from '../utils/crypto';
 import { maskMobile } from '../utils/ids';
 import { logger } from '../utils/logger';
+import { UsageCounterModel } from '../models';
 
 export type MessageChannel = 'email' | 'sms' | 'whatsapp';
 
 export interface OutgoingMessage {
+  /** The school the message is for (usage counting). */
+  institutionId?: string;
   channel: MessageChannel;
   to: string;
   subject?: string;
@@ -42,8 +45,14 @@ export function setMessageSender(s: MessageSender) {
   sender = s;
 }
 
-export function sendMessage(msg: OutgoingMessage) {
-  return sender.send(msg);
+export async function sendMessage(msg: OutgoingMessage) {
+  const result = await sender.send(msg);
+  if (msg.institutionId) {
+    const ist = new Date(Date.now() + 5.5 * 3_600_000);
+    const month = `${ist.getUTCFullYear()}-${String(ist.getUTCMonth() + 1).padStart(2, '0')}`;
+    await UsageCounterModel.updateOne({ institutionId: msg.institutionId, month }, { $inc: { messages: 1 } }, { upsert: true }).catch(() => undefined);
+  }
+  return result;
 }
 
 /** Test helper: messages the log sender received, newest last. */

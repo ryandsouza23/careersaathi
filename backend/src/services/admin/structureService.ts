@@ -6,7 +6,8 @@ import {
   CounsellingBookingModel,
   DataRequestModel,
   IntegrationConnectionModel,
-  InvoiceModel,
+  PlatformInvoiceModel,
+  SubscriptionModel,
   MarksSheetModel,
   SchoolClassModel,
   StudentDocumentModel,
@@ -19,6 +20,7 @@ import { AppError } from '../../utils/apiResponse';
 import { normaliseMobile } from '../../utils/ids';
 import { logActivity } from '../activityService';
 import type { AuthContext } from '../authService';
+import { assertStaffSlot, effectiveFeatures, limitsFor } from '../planService';
 import { createInvite, unusablePasswordHash } from '../staffAuthService';
 import {
   activeStudentFilter,
@@ -50,8 +52,20 @@ export async function structure(auth: AuthContext) {
     UserModel.find({ institutionId: auth.institutionId, role: { $ne: 'student' } }).sort({ name: 1 }).lean(),
   ]);
   const used = [...counts.values()].reduce((a, b) => a + b, 0);
+  const [features, limits, sub] = await Promise.all([
+    effectiveFeatures(auth.institutionId),
+    limitsFor(auth.institutionId),
+    SubscriptionModel.findOne({ institutionId: auth.institutionId }).lean(),
+  ]);
   return {
-    profile: serializeProfile(school, used),
+    profile: {
+      ...serializeProfile(school, used),
+      // Plan (set by Raahi): the portal hides features that are off.
+      features,
+      limits: limits ? { seats: limits.seats, staffAccounts: limits.staffAccounts, voiceMinutes: limits.voiceMinutes } : undefined,
+      subscriptionStatus: sub?.status,
+      trialEndsAt: sub?.status === 'trial' ? sub.trialEndsAt?.toISOString() : undefined,
+    },
     classes: classes.map((c) => serializeClass(c, counts.get(c.key) ?? 0)),
     subjects: subjects.map(serializeSubject),
     staff: staffDocs.map(serializeStaff),
@@ -334,6 +348,7 @@ export async function inviteStaff(
   const role = canonicalRole(input.role);
   if (!role || !INVITABLE.includes(role)) throw new AppError(400, 'VALIDATION_ERROR', 'Choose a role: school admin, teacher or counsellor.');
   const email = input.email.trim().toLowerCase();
+  await assertStaffSlot(auth.institutionId);
   if (await UserModel.exists({ $or: [{ loginId: email }, { email }] })) {
     throw new AppError(409, 'DUPLICATE_EMAIL', `${email} is already on a staff list.`);
   }
@@ -385,9 +400,16 @@ export async function updateStaff(
 
 // ---------------------------------------------------------------- Billing, data requests, mappings
 
+/** The school's invoices from Raahi (issued ones only; amounts in rupees as the portal shows them). */
 export async function invoices(auth: AuthContext) {
-  const docs = await InvoiceModel.find({ institutionId: auth.institutionId }).sort({ date: -1 }).lean();
-  return docs.map((d) => ({ id: String(d._id), number: d.number, date: d.date, amount: d.amount, status: d.status }));
+  const docs = await PlatformInvoiceModel.find({ institutionId: auth.institutionId, status: { $in: ['issued', 'paid', 'overdue'] } }).sort({ issueDate: -1 }).lean();
+  return docs.map((d) => ({
+    id: String(d._id),
+    number: d.number ?? '',
+    date: (d.issueDate ?? d.createdAt)!.toISOString().slice(0, 10),
+    amount: Math.round((d.total ?? 0) / 100),
+    status: d.status === 'paid' ? 'paid' : 'due',
+  }));
 }
 
 export async function dataRequest(auth: AuthContext, type: 'export' | 'deletion') {

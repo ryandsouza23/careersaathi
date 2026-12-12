@@ -22,6 +22,7 @@ import { maskMobile } from '../../utils/ids';
 import { logActivity, serializeActivity } from '../activityService';
 import type { AuthContext } from '../authService';
 import { sendMessage, type MessageChannel } from '../messagingService';
+import { assertChannel } from '../planService';
 import { classIdOfStudent, clusterFor, findStudentInSchool, interestsFor, iso, loadSchool, loadStructure, notFound, subjectsForClass } from './common';
 import { currentExamId, entryTotal } from './marksService';
 import { promoteOne } from './studentsService';
@@ -252,11 +253,12 @@ export async function listAnnouncements(auth: AuthContext) {
 
 export async function sendAnnouncement(auth: AuthContext, body: { title: string; body: string; audience: { grades: string[]; sections: string[] }; channels: string[] }) {
   if (!body.title?.trim() || !body.body?.trim()) throw new AppError(400, 'VALIDATION_ERROR', 'Add a title and a message.');
+  for (const ch of body.channels) await assertChannel(auth.institutionId, ch);
   const students = await StudentModel.find({ institutionId: auth.institutionId, status: 'active', class: { $in: body.audience.grades }, section: { $in: body.audience.sections } }).lean();
   for (const ch of body.channels.filter((c) => c !== 'portal') as MessageChannel[]) {
     for (const s of students) {
       const to = ch === 'email' ? s.guardianEmail : s.guardianMobile;
-      if (to) await sendMessage({ channel: ch, to, template: 'announcement', text: `${body.title}: ${body.body}` });
+      if (to) await sendMessage({ institutionId: auth.institutionId, channel: ch, to, template: 'announcement', text: `${body.title}: ${body.body}` });
     }
   }
   const a = await AnnouncementModel.create({ institutionId: auth.institutionId, ...body, sentAt: new Date(), sentByName: auth.name, recipients: students.length });
