@@ -9,7 +9,6 @@ afterAll(teardownDatabase);
 
 const TEACHER = 'teacher@nexus.example';
 const COUNSELLOR = 'counsellor@nexus.example';
-const SUPER = 'team@raahi.example';
 
 /** The 6-digit code in the latest email sent to this address. */
 function lastCode(email: string) {
@@ -142,7 +141,7 @@ describe('role permissions', () => {
 
   it('teachers cannot see consent, notes, integrations, activity or other classes', async () => {
     const teacher = await as(TEACHER);
-    for (const url of ['/api/admin/consent', `/api/admin/students/${AISHA}/notes`, '/api/admin/integrations', '/api/admin/activity', '/api/admin/board-results', '/api/admin/schools']) {
+    for (const url of ['/api/admin/consent', `/api/admin/students/${AISHA}/notes`, '/api/admin/integrations', '/api/admin/activity', '/api/admin/board-results']) {
       expect((await teacher.get(url)).status, url).toBe(403);
     }
     const otherSheet = await teacher.get('/api/admin/marks/sheets/ex-hy-2627~9-A~eng');
@@ -161,17 +160,9 @@ describe('role permissions', () => {
     expect((await c.get('/api/admin/integrations')).status).toBe(403);
   });
 
-  it('only the Raahi team sees every school', async () => {
+  it('the school portal has no cross-school endpoints (the company uses its own admin panel)', async () => {
     const admin = await as(ADMIN);
-    expect((await admin.get('/api/admin/schools')).status).toBe(403);
-    const team = await as(SUPER);
-    const res = await team.get('/api/admin/schools');
-    expect(res.status).toBe(200);
-    expect(res.body.data.schools.map((s: any) => s.code).sort()).toEqual(['123', '204', '311']);
-    expect(res.body.data.stats.pending).toBe(1);
-    const sunrise = res.body.data.schools.find((s: any) => s.code === '311');
-    const approved = await team.post(`/api/admin/schools/${sunrise.id}/approve`);
-    expect(approved.body.data.status).toBe('active');
+    expect((await admin.get('/api/admin/schools')).status).toBe(404);
   });
 
   it('students cannot use the admin API', async () => {

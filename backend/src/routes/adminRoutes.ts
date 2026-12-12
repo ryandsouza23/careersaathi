@@ -272,7 +272,3 @@ adminRoutes.put('/templates/:id', requireCap('communication.send'), validateRequ
 adminRoutes.get('/activity', requireCap('activity.view'), c.activity);
 adminRoutes.get('/promotion/preview', requireCap('promotion.run'), c.promotionPreview);
 adminRoutes.post('/promotion/confirm', requireCap('promotion.run'), validateRequest({ body: z.object({ holdIds: z.array(str(20)).max(5000).optional(), confirmText: z.string().max(20) }) }), c.promote);
-
-// ---- Raahi team
-adminRoutes.get('/schools', requireCap('schools.manage'), c.schools);
-adminRoutes.post('/schools/:id/:action', requireCap('schools.manage'), validateRequest({ params: id.extend({ action: z.enum(['approve', 'suspend']) }) }), c.schoolAction);

@@ -115,8 +115,6 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
     ]);
     await InstitutionModel.deleteOne({ _id: existing._id });
   }
-  // The extra schools shown to the Raahi team.
-  await InstitutionModel.deleteMany({ institutionCode: { $in: ['204', '311'] } });
 
   const institution = await InstitutionModel.create({
     name: seed.institution.name,
@@ -127,7 +125,7 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
   const institutionId = institution._id;
 
   // ---- Staff ----
-  // The Raahi staff (admin, teachers with class/subject assignments, counsellor, Raahi team) are
+  // The Raahi school staff (admin, teachers with class/subject assignments, counsellor) are
   // created by seedRaahiDemo below. Ravi Iyer is the CareerSaathi-era instructor with grade-level
   // access (classes 11 and 12, no subject assignments).
   const logins: SeedResult['logins'] = [];

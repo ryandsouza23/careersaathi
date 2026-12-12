@@ -2,8 +2,7 @@
  * Raahi School Admin Portal demo data for Nexus International School (code 123), generated the same
  * way as the frontend mock (frontend/src/services/mock/adminData.ts): ≈150 students across grades
  * 8–12, 14 subjects, 5 exams with marks, staff with class/subject assignments, consent, assessments,
- * counselling notes, documents, a connected (demo) school system with sync conflicts, and two more
- * schools for the Raahi team view. Deterministic: the same data on every run. Fictional people only.
+ * counselling notes, documents and a connected (demo) school system with sync conflicts. Deterministic: the same data on every run. Fictional people only.
  */
 import type { Types } from 'mongoose';
 import { isProduction } from '../src/config/environment';
@@ -189,7 +188,6 @@ export async function seedRaahiDemo(o: RaahiSeedOptions) {
     { name: 'Meera Nair', email: 'admin@nexus.example', role: 'institution_admin', assignments: [] as { classId: string; subjectId: string }[] },
     ...TEACHERS.map(([name, email, rule]) => ({ name, email, role: 'instructor', assignments: assignmentsFor(rule) })),
     { name: 'Farah Khan', email: 'counsellor@nexus.example', role: 'counsellor', assignments: [] },
-    { name: 'Dev Kapoor', email: 'team@raahi.example', role: 'super_admin', assignments: [] },
   ];
   const users = await UserModel.insertMany(
     staffDocs.map((s, i) => ({
@@ -207,7 +205,7 @@ export async function seedRaahiDemo(o: RaahiSeedOptions) {
   );
   const userBy = new Map(users.map((u) => [u.email!, u]));
   for (const s of staffDocs) {
-    if (['admin@nexus.example', 'teacher@nexus.example', 'counsellor@nexus.example', 'team@raahi.example'].includes(s.email)) {
+    if (['admin@nexus.example', 'teacher@nexus.example', 'counsellor@nexus.example'].includes(s.email)) {
       logins.push({ identifier: s.email, role: s.role === 'instructor' ? 'instructor (Maths 10-A to 10-D)' : s.role, name: s.name });
     }
   }
@@ -584,14 +582,6 @@ export async function seedRaahiDemo(o: RaahiSeedOptions) {
     { institutionId, number: 'RH-2026-0142', date: '2026-06-01', amount: 125000, status: 'paid' },
     { institutionId, number: 'RH-2025-0098', date: '2025-06-01', amount: 98000, status: 'paid' },
   ]);
-
-  // ---- Two more schools for the Raahi team view (no students of their own in the demo)
-  for (const s of [
-    { name: 'Green Valley High School', institutionCode: '204', city: 'Mysuru', board: 'State', status: 'active', plan: { name: 'School', seats: 400 }, lastActiveAt: daysAgo(2) },
-    { name: 'Sunrise Public School', institutionCode: '311', city: 'Pune', board: 'ICSE', status: 'pending_approval', plan: { name: 'Trial', seats: 100 } },
-  ]) {
-    await InstitutionModel.updateOne({ institutionCode: s.institutionCode }, { $set: s }, { upsert: true });
-  }
 
   return { logins, students: all.length };
 }

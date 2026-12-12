@@ -1,12 +1,13 @@
 /**
- * What each role may do. Mirrors frontend/src/lib/permissions.ts exactly: the UI hides what a role
- * can't use, and the backend enforces the same rules (403 FORBIDDEN).
+ * What each role may do in a school's portal. Mirrors frontend/src/lib/permissions.ts: the UI hides
+ * what a role can't use, and the backend enforces the same rules (403 FORBIDDEN). The Raahi company's
+ * own staff are not school users: they will use the separate company admin panel.
  */
-export const ROLES = ['super_admin', 'institution_admin', 'instructor', 'counsellor', 'student'] as const;
+export const ROLES = ['institution_admin', 'instructor', 'counsellor', 'student'] as const;
 export type UserRole = (typeof ROLES)[number];
 
-export const STAFF_ROLES: UserRole[] = ['super_admin', 'institution_admin', 'instructor', 'counsellor'];
-export const ADMIN_ROLES: UserRole[] = ['super_admin', 'institution_admin'];
+export const STAFF_ROLES: UserRole[] = ['institution_admin', 'instructor', 'counsellor'];
+export const ADMIN_ROLES: UserRole[] = ['institution_admin'];
 
 /** Role names the frontend also uses, mapped to the stored role. */
 const ALIASES: Record<string, UserRole> = {
@@ -43,8 +44,7 @@ export type Capability =
   | 'integrations.manage'
   | 'activity.view'
   | 'settings.manage'
-  | 'promotion.run'
-  | 'schools.manage';
+  | 'promotion.run';
 
 const ADMIN: Capability[] = [
   'students.view', 'students.manage', 'upload.students', 'documents.view', 'documents.manage', 'consent.view', 'consent.manage',
@@ -53,7 +53,6 @@ const ADMIN: Capability[] = [
 ];
 
 const BY_ROLE: Record<UserRole, Capability[]> = {
-  super_admin: [...ADMIN, 'schools.manage'],
   institution_admin: ADMIN,
   // Teachers: their own classes and subjects; no counselling notes, no consent or integrations.
   instructor: ['students.view', 'documents.view', 'marks.view', 'marks.enter', 'sessions.view', 'assessments.view', 'reports.view'],
@@ -76,8 +75,6 @@ export const isStaffRole = (role?: string) => STAFF_ROLES.includes(canonicalRole
 
 export function roleLabel(role?: string) {
   switch (canonicalRole(role)) {
-    case 'super_admin':
-      return 'Raahi team';
     case 'institution_admin':
       return 'School admin';
     case 'instructor':

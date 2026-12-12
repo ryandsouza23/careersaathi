@@ -118,7 +118,7 @@ export const syncRuns = h((_r, a) => integrations.runs(a), 'Sync runs');
 export const listConflicts = h((_r, a) => integrations.conflicts(a), 'Conflicts');
 export const resolveConflicts = h((r, a) => integrations.resolveConflicts(a, r.body), 'Conflicts resolved');
 
-// Assessments, counselling, reports, communication, activity, promotion, schools
+// Assessments, counselling, reports, communication, activity, promotion
 export const listAssessments = h((_r, a) => engagement.listAssessments(a), 'Assessments');
 export const assignAssessment = h((r, a) => engagement.assignAssessment(a, p(r, 'id'), r.body), 'Assigned');
 export const remindAssessment = h((r, a) => engagement.remindAssessment(a, p(r, 'id')), 'Reminders sent');
@@ -136,5 +136,3 @@ export const updateTemplate = h((r, a) => engagement.updateTemplate(a, p(r, 'id'
 export const activity = h((_r, a) => engagement.activity(a), 'Activity');
 export const promotionPreview = h((_r, a) => engagement.promotionPreview(a), 'Promotion preview');
 export const promote = h((r, a) => engagement.promote(a, r.body), 'Promotion done');
-export const schools = h((_r, a) => engagement.schools(a), 'Schools');
-export const schoolAction = h((r, a) => engagement.schoolAction(a, p(r, 'id'), p(r, 'action') as 'approve' | 'suspend'), 'School updated');

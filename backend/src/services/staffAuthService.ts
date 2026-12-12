@@ -3,7 +3,7 @@
  * - /otp/request always answers 200 with a challenge, whether or not the email exists.
  * - Codes are 6 digits, stored only as an HMAC, valid for 5 minutes, 5 tries per challenge.
  * - 10 wrong codes for one account lock it for 15 minutes.
- * - Admins and the Raahi team get a second code by email (the agreed 2-step check until an
+ * - School admins get a second code by email (the agreed 2-step check until an
  *   authenticator-app enrolment screen exists).
  * - Development and tests accept RAAHI_DEMO_OTP as well as the real code.
  */
@@ -105,7 +105,6 @@ async function checkCode(challengeId: string, code: string, purpose: 'sign_in' |
 }
 
 async function assertSchoolOpen(user: UserDoc) {
-  if (user.role === 'super_admin') return;
   const school = await InstitutionModel.findById(user.institutionId).select('status').lean();
   if (school?.status === 'suspended') {
     throw new AppError(403, 'SCHOOL_SUSPENDED', 'Your school’s Raahi account is suspended. Please contact the Raahi team.');

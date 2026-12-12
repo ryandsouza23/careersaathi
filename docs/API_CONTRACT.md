@@ -196,7 +196,6 @@ Every response uses the same envelope. Every list record that can come from more
 
 | Role | Who | Sees |
 |---|---|---|
-| `super_admin` | Raahi team | Everything in every school, plus `/api/admin/schools`. School switcher. |
 | `institution_admin` (also `institution`, `admin`) | School admin | Everything in their school. |
 | `instructor` (also `staff`) | Teacher | **Only their classes and subjects** (from staff assignments). Can enter marks on their own sheets until submitted. No consent, no counselling notes, no integrations. |
 | `counsellor` | Counsellor | Students, consent (read), assessments, counselling notes and bookings, **marks read-only**. |
@@ -291,7 +290,6 @@ for anything a role can't do, and teachers must get filtered lists (not a 403) f
 | GET / POST / PUT | `/api/admin/templates`, `/api/admin/templates/:id` | |
 | GET | `/api/admin/activity` | Every write above adds an entry, with `reason` where one was given. |
 | GET | `/api/admin/promotion/preview` · POST `/api/admin/promotion/confirm` `{ holdIds, confirmText: 'PROMOTE' }` | `400` unless `confirmText` is exactly `PROMOTE`. |
-| GET | `/api/admin/schools` · POST `/api/admin/schools/:id/{approve,suspend}` | `super_admin` only. |
 
 ### Backend implementation notes and contract changes (raahi-backend)
 
@@ -301,7 +299,7 @@ needs (all backwards compatible: the current frontend keeps working without them
 | # | Change | What the frontend should do |
 |---|---|---|
 | 1 | **Signed uploads.** `POST /api/admin/uploads { purpose, files:[{name,sizeKb,mime}] }` → `UploadTarget[]`; `PUT` the bytes to `uploadUrl`; then send `uploadId` per file to `/documents/upload` and `/report-card-imports`. | Upload the files before calling those endpoints. Without `uploadId` only file details are recorded. Download with `GET /api/admin/documents/:id/download` → `{ url }` (`hasFile` on documents). |
-| 2 | **2-step check = a second email code** (not an authenticator app) for admins and the Raahi team. | Change the 2FA screen copy to "Enter the second code we emailed you". |
+| 2 | **2-step check = a second email code** (not an authenticator app) for school admins. | Change the 2FA screen copy to "Enter the second code we emailed you". |
 | 3 | **Invite accept takes an optional password** `{ name, password?, agree }` and signs the person in (cookie + `{ user }`). | Add a password field (10+ characters) to the accept-invite page. |
 | 4 | **Guardian consent link** `POST /api/consent/:token { decision, guardianName? }` (no sign-in). Consent emails/SMS link to `{FRONTEND_URL}/consent/{token}`. | Add a public `/consent/:token` page with the consent text and Accept / Decline. |
 | 5 | `/otp/request` always answers 200 (the mock answers 404 for unknown emails). | Nothing; unknown emails just never get a working code. |
@@ -310,5 +308,5 @@ needs (all backwards compatible: the current frontend keeps working without them
 | 8 | `POST /students/import` re-validates every row and returns `errors: [{ row, message }]` with the summary. | Optionally list them. |
 | 9 | Integrations: credentials go only to `/test`; the backend keeps them (encrypted) 30 min for `/connect` (`400 TEST_FIRST` otherwise). An API address starting `mock://` selects the demo school system. OAuth suite, OneRoster and email inbox answer "coming soon". | Mark those three providers "Coming soon". |
 | 10 | The Students page reads `GET /api/institution/students`, which now carries the admin fields (admission number, masked guardian details, consent/assessment status, data source, archived/alumni) and is filtered for teachers. It returns every student at once. | Plan paging for large schools. |
-| 11 | No API switches the Raahi team between schools yet; `super_admin` works in their own school plus `/api/admin/schools`. | Keep the switcher read-only, or ask for `POST /api/admin/schools/:id/switch`. |
+| 11 | **Raahi-team features removed from the school portal** (`super_admin` role, `/api/admin/schools`, school switcher). The company works from its own admin panel: `docs/prompts/company-admin-frontend.md` and `company-admin-backend.md`. | Remove the Schools page, the school switcher and `super_admin` from `permissions.ts` and the nav (step 1 of the frontend prompt). |
 

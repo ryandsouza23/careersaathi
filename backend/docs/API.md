@@ -476,12 +476,13 @@ The full route list, request bodies and response shapes are in `docs/API_CONTRAC
 `shared/types/admin.ts`; this section covers how the backend implements them.
 
 ### Roles and permissions
-- Stored roles: `super_admin`, `institution_admin`, `instructor`, `counsellor`, `student`
+- Stored roles: `institution_admin`, `instructor`, `counsellor`, `student`
   (`src/config/permissions.ts`, a copy of `frontend/src/lib/permissions.ts`). The aliases `institution`,
   `admin` (→ institution_admin) and `staff` (→ instructor) are accepted when inviting and reading roles.
 - Every `/api/admin` route needs a signed-in staff member plus the capability shown in
   `src/routes/adminRoutes.ts`; anything else is `403 FORBIDDEN`. Queries are scoped to the caller's
-  school (never to an ID in the body). Only `super_admin` sees other schools (`/api/admin/schools`).
+  school (never to an ID in the body). Nothing in the school portal crosses schools: the Raahi company
+  works from its own admin panel (`docs/prompts/company-admin-backend.md`).
 - Teachers are scoped by their `assignments` (`{ classId, subjectId }`): student lists, documents,
   results, marks sheets, analytics and reports are filtered to the classes they teach (a filtered list,
   not a 403). CareerSaathi-era instructors without assignments keep their grade-level `assignedClasses`.
@@ -489,7 +490,7 @@ The full route list, request bodies and response shapes are in `docs/API_CONTRAC
 ### Staff sign-in
 - `POST /api/auth/otp/request { email }` → always `200 { challengeId, maskedEmail, expiresInSeconds }`.
 - `POST /api/auth/otp/verify { challengeId, code }` → `{ user, token }` (sets the `cs_session` cookie), or
-  for admins and the Raahi team `{ twoFactorRequired: true, challengeId }`: a **second code is emailed**
+  for school admins `{ twoFactorRequired: true, challengeId }`: a **second code is emailed**
   and checked by `POST /api/auth/2fa/verify` (agreed until an authenticator-app enrolment screen exists).
 - Codes: 6 digits, HMAC-stored, 5 minutes, 5 tries per challenge (`429 TOO_MANY_ATTEMPTS`); 10 wrong codes
   lock the account for 15 minutes. `400 INVALID_CODE`, `400 CHALLENGE_EXPIRED`, `403 SCHOOL_SUSPENDED`.

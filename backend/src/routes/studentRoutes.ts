@@ -20,7 +20,7 @@ export const studentRoutes = Router();
 studentRoutes.use(authenticate);
 
 studentRoutes.get('/', requireRole(...STAFF_ROLES), validateRequest({ query: studentListQuery }), students.listStudents);
-studentRoutes.post('/', requireRole('institution_admin', 'super_admin'), validateRequest({ body: createStudentBody }), students.createStudent);
+studentRoutes.post('/', requireRole('institution_admin'), validateRequest({ body: createStudentBody }), students.createStudent);
 
 const byId = validateRequest({ params: studentIdParam });
 studentRoutes.get('/:studentId', byId, students.getStudent);

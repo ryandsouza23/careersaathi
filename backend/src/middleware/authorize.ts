@@ -4,7 +4,7 @@ import { CounsellingSessionModel, StudentModel, type CounsellingSessionDoc, type
 import type { AuthContext } from '../services/authService';
 import { Errors } from '../utils/apiResponse';
 
-/** Every staff role: super_admin, institution_admin, instructor, counsellor. */
+/** Every school staff role: institution_admin, instructor, counsellor. */
 export const STAFF_ROLES: UserRole[] = STAFF;
 
 export function isStaff(auth: AuthContext) {

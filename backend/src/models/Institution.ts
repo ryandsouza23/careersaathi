@@ -36,7 +36,7 @@ const institutionSchema = new Schema(
     },
     onboardingComplete: { type: Boolean, default: false },
     onboarding: { type: Schema.Types.Mixed },
-    /** Raahi team approval. */
+    /** Set by the Raahi company admin panel: suspended schools' staff cannot sign in. */
     status: { type: String, enum: ['active', 'pending_approval', 'suspended'], default: 'active' },
     gradingScale: { type: Schema.Types.Mixed },
     /** The exam the dashboard and marks screens open on. */

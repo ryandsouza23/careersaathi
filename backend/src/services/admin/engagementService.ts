@@ -1,6 +1,6 @@
 /**
- * Assessments, counselling bookings, reports, communication, activity log, year-end promotion and
- * the Raahi team's school list (contract §7).
+ * Assessments, counselling bookings, reports, communication, activity log and year-end promotion
+ * (contract §7).
  */
 import { Types } from 'mongoose';
 import { isTeacher, splitClassId, staffStudentFilter } from '../../middleware/authorize';
@@ -11,14 +11,11 @@ import {
   AssessmentModel,
   ConsentRecordModel,
   CounsellingBookingModel,
-  CounsellingSessionModel,
   ExamModel,
-  InstitutionModel,
   IntegrationConnectionModel,
   MarkEntryModel,
   MessageTemplateModel,
   StudentModel,
-  UserModel,
 } from '../../models';
 import { AppError, Errors } from '../../utils/apiResponse';
 import { maskMobile } from '../../utils/ids';
@@ -353,55 +350,3 @@ export async function promote(auth: AuthContext, body: { holdIds?: string[]; con
   await logActivity(auth, { category: 'students', action: `Year-end promotion ${from} → ${school.academicYear}: ${promoted} promoted, ${alumni} moved to alumni, ${hold.size} held back` });
   return { promoted, alumni, held: hold.size };
 }
-
-// ---------------------------------------------------------------- Raahi team: every school
-
-function serializeSchool(s: Record<string, any>, students: number) {
-  return {
-    id: String(s._id),
-    name: s.name,
-    code: s.institutionCode,
-    city: s.city ?? '',
-    board: s.board ?? 'CBSE',
-    students,
-    status: s.status ?? 'active',
-    plan: s.plan?.name ?? 'Trial',
-    lastActiveAt: iso(s.lastActiveAt),
-    hasDemoData: !!s.hasDemoData,
-  };
-}
-
-export async function schools(_auth: AuthContext) {
-  const list = await InstitutionModel.find().sort({ name: 1 }).lean();
-  const counts = new Map(
-    (await StudentModel.aggregate<{ _id: unknown; n: number }>([{ $match: { status: 'active' } }, { $group: { _id: '$institutionId', n: { $sum: 1 } } }])).map((r) => [String(r._id), r.n]),
-  );
-  // Last activity: the latest staff sign-in at each school.
-  const active = await UserModel.aggregate<{ _id: unknown; at: Date }>([{ $match: { role: { $ne: 'student' } } }, { $group: { _id: '$institutionId', at: { $max: '$lastActiveAt' } } }]);
-  const lastActive = new Map(active.map((a) => [String(a._id), a.at]));
-  const monthStart = new Date();
-  monthStart.setUTCDate(1);
-  monthStart.setUTCHours(0, 0, 0, 0);
-  const rows = list.map((s) => serializeSchool({ ...s, lastActiveAt: lastActive.get(String(s._id)) ?? s.lastActiveAt }, counts.get(String(s._id)) ?? 0));
-  return {
-    schools: rows,
-    stats: {
-      schools: rows.filter((s) => s.status === 'active').length,
-      pending: rows.filter((s) => s.status === 'pending_approval').length,
-      students: rows.reduce((a, s) => a + s.students, 0),
-      sessionsThisMonth: await CounsellingSessionModel.countDocuments({ requestedAt: { $gte: monthStart }, status: { $nin: ['cancelled', 'failed'] } }),
-    },
-  };
-}
-
-export async function schoolAction(auth: AuthContext, id: string, action: 'approve' | 'suspend') {
-  const s = await InstitutionModel.findById(id).catch(() => null);
-  if (!s) throw new AppError(404, 'NOT_FOUND', 'School not found.');
-  if (action === 'suspend' && String(s._id) === auth.institutionId) throw new AppError(409, 'SELF_SUSPEND', "You can't suspend your own school.");
-  s.status = action === 'approve' ? 'active' : 'suspended';
-  await s.save();
-  await logActivity({ ...auth, institutionId: String(s._id) }, { category: 'settings', action: action === 'approve' ? 'Raahi team approved this school' : 'Raahi team suspended this school' });
-  const students = await StudentModel.countDocuments({ institutionId: s._id, status: 'active' });
-  return serializeSchool(s.toObject(), students);
-}
-

@@ -280,7 +280,7 @@ const INSTRUCTOR_EDITABLE: (keyof UpdateStudentInput)[] = ['needsFollowUp'];
 export async function updateStudent(auth: AuthContext, student: StudentDoc, input: UpdateStudentInput) {
   const keys = Object.keys(input) as (keyof UpdateStudentInput)[];
   const allowed =
-    auth.role === 'institution_admin' || auth.role === 'super_admin'
+    auth.role === 'institution_admin'
       ? keys
       : auth.role === 'instructor' || auth.role === 'counsellor'
         ? INSTRUCTOR_EDITABLE
