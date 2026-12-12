@@ -1,3 +1,4 @@
+import type { PlanFeature } from '@/types/admin';
 import { useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { adminService } from '@/services/adminService';
 import { studentKeys } from './useStudents';
@@ -46,6 +47,24 @@ const q = <T,>(queryKey: QueryKey, queryFn: () => Promise<T>, enabled = true) =>
 
 export const useStructure = () => useQuery({ ...q(adminKeys.structure, adminService.structure), staleTime: 60_000 });
 export const useAdminDashboard = () => useQuery(q(adminKeys.dashboard, adminService.dashboard));
+export const useBanners = (enabled = true) => useQuery({ ...q(['admin', 'banners'], adminService.banners, enabled), staleTime: 5 * 60_000, refetchInterval: 5 * 60_000 });
+
+/**
+ * Whether the school's Raahi plan includes a feature (plan + overrides, from the structure profile).
+ * Until the profile loads, or if the backend doesn't send `features`, everything counts as on.
+ */
+export function usePlanFeature() {
+  const { data } = useStructure();
+  const f = data?.profile.features;
+  return (key: PlanFeature) => !f || f.includes(key);
+}
+
+/** WhatsApp and SMS are plan features; email, portal and links are always available. */
+export function useChannelAllowed() {
+  const has = usePlanFeature();
+  return (channel: string) => (channel === 'whatsapp' ? has('whatsapp') : channel === 'sms' ? has('sms') : true);
+}
+
 export const useBadges = (enabled = true) => useQuery({ ...q(adminKeys.badges, adminService.badges, enabled), refetchInterval: 60_000 });
 export const useNotifications = () => useQuery(q(adminKeys.notifications, adminService.notifications));
 export const useOnboarding = () => useQuery(q(adminKeys.onboarding, adminService.onboarding));

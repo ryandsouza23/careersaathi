@@ -2,6 +2,7 @@ import { api, enc } from './api';
 import type { AuthUser, OtpRequestResponse, OtpVerifyResponse } from '@/types/api';
 import type { Student } from '@/types/student';
 import type {
+  PortalBanner,
   ActivityEntry,
   AdminDashboard,
   Announcement,
@@ -94,6 +95,7 @@ export const adminService = {
   structure: () => api.get<SchoolStructure>('/api/admin/structure'),
   dashboard: () => api.get<AdminDashboard>('/api/admin/dashboard'),
   badges: () => api.get<NavBadges>('/api/admin/badges'),
+  banners: () => api.get<PortalBanner[]>('/api/admin/banners'),
   notifications: () => api.get<AppNotification[]>('/api/admin/notifications'),
   markNotificationsRead: () => api.post<null>('/api/admin/notifications/read'),
 

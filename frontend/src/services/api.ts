@@ -126,7 +126,42 @@ async function realRequest<T>(method: Method, path: string, opts: RequestOptions
   return envelope as T;
 }
 
+/**
+ * Read-only support sessions (Raahi support viewing a school): block writes before they leave the browser.
+ * The backend enforces the same rule with 403 SUPPORT_READ_ONLY. Sign-out and previews still work.
+ */
+let readOnly = false;
+export function setReadOnly(v: boolean) {
+  readOnly = v;
+}
+const READ_STYLE_POST = /^\/api\/auth\/|\/preview$/;
+
+/** Plain-language messages for plan limits and account states set from the Raahi company panel. */
+const PLAN_MESSAGES: Record<string, string> = {
+  SEAT_LIMIT: "Your plan's student limit is reached. Ask Raahi to add seats.",
+  FEATURE_NOT_IN_PLAN: "This isn't part of your school's Raahi plan. Ask Raahi if you'd like it.",
+  VOICE_LIMIT_REACHED: "Your school has used this month's call minutes. Calls start again next month, or ask your school to contact Raahi.",
+  SCHOOL_SUSPENDED: "Your school's Raahi account is suspended. Please contact Raahi.",
+  SUPPORT_READ_ONLY: 'Raahi support is viewing this school read-only, so changes are turned off.',
+};
+
 async function request<T>(method: Method, path: string, opts: RequestOptions = {}): Promise<T> {
+  if (readOnly && method !== 'GET' && !READ_STYLE_POST.test(path.split('?')[0])) {
+    throw new ApiError(PLAN_MESSAGES.SUPPORT_READ_ONLY, 403, 'SUPPORT_READ_ONLY');
+  }
+  try {
+    return await dispatch<T>(method, path, opts);
+  } catch (err) {
+    if (err instanceof ApiError && PLAN_MESSAGES[err.code]) {
+      if (err.code === 'SCHOOL_SUSPENDED') window.dispatchEvent(new CustomEvent('raahi:school-suspended'));
+      // Keep the backend's message when it is specific (e.g. "Your plan allows 250 students…").
+      if (!err.message || err.message === FRIENDLY[err.status]) err.message = PLAN_MESSAGES[err.code];
+    }
+    throw err;
+  }
+}
+
+async function dispatch<T>(method: Method, path: string, opts: RequestOptions): Promise<T> {
   if (env.useMock) {
     const { mockRequest } = await import('./mock/mockServer');
     return mockRequest<T>(method, path, opts.body);

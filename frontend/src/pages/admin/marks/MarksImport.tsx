@@ -12,7 +12,7 @@ import { useToast } from '@/components/ui/toast';
 import { EmptyState, LoadingBlock } from '@/components/shared/States';
 import { DocumentPage } from '@/components/admin/DocumentPreview';
 import { ClassSelect, ExamSelect, useMarksMeta } from '@/components/admin/MarksCommon';
-import { useAdminMutation, useReportCardImports } from '@/hooks/useAdmin';
+import { usePlanFeature, useAdminMutation, useReportCardImports } from '@/hooks/useAdmin';
 import { useInstitutionStudents } from '@/hooks/useStudents';
 import { useAuth } from '@/hooks/useAuth';
 import { adminService } from '@/services/adminService';
@@ -29,7 +29,8 @@ const errMsg = (e: unknown) => (e instanceof ApiError || e instanceof Error ? e.
 
 export default function MarksImport() {
   const { user } = useAuth();
-  const admin = isAdminRole(user?.role);
+  const hasFeature = usePlanFeature();
+  const admin = isAdminRole(user?.role) && hasFeature('report_card_reading');
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'cards' && admin ? 'cards' : 'excel';
   return (

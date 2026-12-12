@@ -9,6 +9,7 @@ and teachers use them.
 | Folder | What | Owner |
 |---|---|---|
 | `frontend/` | React app: student portal + Raahi school admin portal | Frontend |
+| `company-admin/` | Raahi Ops: the hidden company admin panel (schools, plans, billing, support). Separate app and domain. See [company-admin/README.md](company-admin/README.md) | Frontend |
 | `backend/` | Node + Express API (unchanged; admin endpoints still to build) | Backend |
 | `shared/types/` | TypeScript types for every API response | both |
 | `docs/` | API contract and demo seed data | both |
@@ -32,9 +33,16 @@ Everything runs in the browser against fictional data (Nexus International Schoo
 | `admin@nexus.example` | School admin (Meera Nair) |
 | `teacher@nexus.example` | Teacher, Maths 10-A to 10-D (Kavita Rao) |
 | `counsellor@nexus.example` | Counsellor (Farah Khan) |
+| `support-view@nexus.example` | What a school admin sees while Raahi support is viewing the school (read-only banner, write buttons off) |
 
 Students sign in with their ID, e.g. `1230024` (Aisha Sharma) or `1230085` (Ryan D'Souza), and any password.
 Open `/invite/demo-invite` to see the accept-invite screen.
+
+## Company admin panel (Raahi Ops)
+
+Raahi staff manage schools, plans, subscriptions, invoices and support sessions in a separate app, `company-admin/`,
+served on its own domain. The school portal never links to it. Its API is `/api/platform`; the contract the panel expects
+is **[docs/COMPANY_ADMIN_API.md](docs/COMPANY_ADMIN_API.md)**.
 
 ## Rules
 

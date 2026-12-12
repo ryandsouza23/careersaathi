@@ -26,6 +26,8 @@ export interface AuthUser {
   institutionCode?: string;
   /** Combined institution-scoped student ID (e.g. "1230024"); present for student accounts. */
   studentId?: string;
+  /** Set when Raahi support is viewing this school read-only (company admin panel → Open as support). */
+  supportSession?: { staffName: string; endsAt: string; reason?: string };
 }
 
 export interface LoginRequest {

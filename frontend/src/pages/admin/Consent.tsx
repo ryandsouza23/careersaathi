@@ -9,7 +9,7 @@ import { BulkBar, Checkbox, ConfirmDialog, FilterSelect, InlineError, Pagination
 import { useToast } from '@/components/ui/toast';
 import { EmptyState, ErrorState, LoadingBlock } from '@/components/shared/States';
 import { ConsentBadge } from '@/components/admin/StatusBadges';
-import { useAdminMutation, useConsent } from '@/hooks/useAdmin';
+import { useChannelAllowed, useAdminMutation, useConsent } from '@/hooks/useAdmin';
 import { useAuth } from '@/hooks/useAuth';
 import { adminService } from '@/services/adminService';
 import { ApiError } from '@/services/api';
@@ -31,6 +31,7 @@ export default function Consent() {
   const search = params.get('q') ?? '';
   const cls = params.get('class') ?? '';
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const allowed = useChannelAllowed();
   const [channel, setChannel] = useState<Channel>('whatsapp');
   const [confirm, setConfirm] = useState<string[] | null>(null);
   const send = useAdminMutation((v: { ids: string[]; channel: Channel }) => adminService.sendConsent(v.ids, v.channel));
@@ -138,7 +139,7 @@ export default function Consent() {
           <label className="block font-medium">
             Send by
             <Select className="mt-1.5" value={channel} onChange={(e) => setChannel(e.target.value as Channel)}>
-              {(Object.keys(t.consent.channel) as Channel[]).map((c) => <option key={c} value={c}>{t.consent.channel[c]}</option>)}
+              {(Object.keys(t.consent.channel) as Channel[]).filter(allowed).map((c) => <option key={c} value={c}>{t.consent.channel[c]}</option>)}
             </Select>
           </label>
           <InlineError>{send.error ? (send.error instanceof ApiError ? send.error.message : t.errors.generic) : null}</InlineError>

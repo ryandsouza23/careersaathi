@@ -5,13 +5,17 @@ import { PortalBackdrop } from './Backdrops';
 import { navForRole, studentNav } from './nav';
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/hooks/useAuth';
-import { useBadges } from '@/hooks/useAdmin';
+import { useBadges, usePlanFeature } from '@/hooks/useAdmin';
 import { isAdminRole } from '@/lib/permissions';
+import { PlatformBanners } from '@/components/shared/PlatformBanners';
+import { ReadOnlyContext } from '@/lib/readOnly';
 
 export function AppShell({ portal }: { portal: 'institution' | 'student' }) {
   const { user } = useAuth();
   const staff = portal === 'institution';
-  const items = staff ? navForRole(user?.role) : studentNav;
+  const hasFeature = usePlanFeature();
+  const items = staff ? navForRole(user?.role).filter((i) => !i.feature || hasFeature(i.feature)) : studentNav;
+  const readOnly = staff && !!user?.supportSession && new Date(user.supportSession.endsAt).getTime() > Date.now();
   const badges = useBadges(staff && isAdminRole(user?.role)).data;
   const brand = staff ? 'raahi' : 'careersaathi';
   const bottom = items.filter((i) => i.bottom);
@@ -29,7 +33,10 @@ export function AppShell({ portal }: { portal: 'institution' | 'student' }) {
           tools={staff}
         />
         <main className={cn('mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-2 lg:py-6', bottom.length && 'pb-24 lg:pb-6')}>
-          <Outlet />
+          {staff && <PlatformBanners />}
+          <ReadOnlyContext.Provider value={readOnly}>
+            <Outlet />
+          </ReadOnlyContext.Provider>
         </main>
       </div>
 

@@ -15,7 +15,7 @@ import { SourceBadge } from '@/components/shared/SourceBadge';
 import { Logo } from '@/components/layout/Logo';
 import { ConsentBadge } from '@/components/admin/StatusBadges';
 import { ClassSelect, ExamSelect, useMarksMeta } from '@/components/admin/MarksCommon';
-import { adminKeys, useAdminMutation, usePublishStatus, useReportCard } from '@/hooks/useAdmin';
+import { useChannelAllowed, adminKeys, useAdminMutation, usePublishStatus, useReportCard } from '@/hooks/useAdmin';
 import { useInstitutionStudents } from '@/hooks/useStudents';
 import { adminService, type ReportCardData } from '@/services/adminService';
 import { ApiError } from '@/services/api';
@@ -199,6 +199,7 @@ function Publish({ examId, classId }: { examId: string; classId: string }) {
   const toast = useToast();
   const exam = meta.exams.find((e) => e.id === examId);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const allowed = useChannelAllowed();
   const [channel, setChannel] = useState('whatsapp');
   const [confirm, setConfirm] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
@@ -251,8 +252,8 @@ function Publish({ examId, classId }: { examId: string; classId: string }) {
       {selected.size > 0 && (
         <BulkBar count={selected.size} onClear={() => setSelected(new Set())}>
           <Select aria-label="Send by" className="h-9 w-40" value={channel} onChange={(e) => setChannel(e.target.value)}>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="sms">SMS</option>
+            {allowed('whatsapp') && <option value="whatsapp">WhatsApp</option>}
+            {allowed('sms') && <option value="sms">SMS</option>}
             <option value="email">Email</option>
             <option value="link">Portal link only</option>
           </Select>

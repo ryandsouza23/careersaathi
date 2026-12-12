@@ -301,6 +301,10 @@ export function createAdminRoutes(h: MockHelpers): [string, string, Handler][] {
             ],
       };
     }],
+    ['GET', '/api/admin/banners', () => {
+      requireStaff();
+      return A.banners;
+    }],
     ['GET', '/api/admin/badges', () => {
       const u = requireStaff();
       const admin = isAdmin(u);

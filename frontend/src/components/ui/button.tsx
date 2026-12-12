@@ -1,6 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useReadOnly } from '@/lib/readOnly';
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'navy';
 type Size = 'sm' | 'md' | 'lg' | 'icon';
@@ -24,25 +25,32 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;
   loading?: boolean;
+  /** Keep enabled during read-only support sessions (for primary buttons that don't change data, like Print). */
+  allowReadOnly?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', loading, disabled, children, ...props }, ref) => (
-    <button
-      ref={ref}
-      disabled={disabled || loading}
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-4',
-        variants[variant],
-        sizes[size],
-        className,
-      )}
-      {...props}
-    >
-      {loading && <Loader2 className="animate-spin" aria-hidden />}
-      {children}
-    </button>
-  ),
+  ({ className, variant = 'primary', size = 'md', loading, disabled, allowReadOnly, children, ...props }, ref) => {
+    // During a read-only support session, the buttons that change things (primary and danger) turn off.
+    const lockedForSupport = useReadOnly() && !allowReadOnly && (variant === 'primary' || variant === 'danger');
+    return (
+      <button
+        ref={ref}
+        {...props}
+        disabled={disabled || loading || lockedForSupport}
+        title={lockedForSupport ? 'Read-only while Raahi support is viewing this school' : props.title}
+        className={cn(
+          'inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-4',
+          variants[variant],
+          sizes[size],
+          className,
+        )}
+      >
+        {loading && <Loader2 className="animate-spin" aria-hidden />}
+        {children}
+      </button>
+    );
+  },
 );
 Button.displayName = 'Button';
 

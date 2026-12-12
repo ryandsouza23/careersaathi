@@ -23,7 +23,7 @@ import {
 import { can, type Capability } from '@/lib/permissions';
 import { t } from '@/strings';
 import type { Role } from '@/types/api';
-import type { NavBadges } from '@/types/admin';
+import type { NavBadges, PlanFeature } from '@/types/admin';
 
 export interface NavItem {
   to: string;
@@ -39,6 +39,8 @@ export interface NavItem {
   cap?: Capability;
   /** Count shown on the icon (e.g. sync conflicts waiting). */
   badge?: keyof NavBadges;
+  /** Hidden when the school's Raahi plan doesn't include this feature. */
+  feature?: PlanFeature;
 }
 
 const n = t.nav;
@@ -49,12 +51,12 @@ export const institutionNav: NavItem[] = [
   { to: '/institution/documents', label: n.documents, icon: FolderOpen, group: 'students', cap: 'documents.view', badge: 'unmatchedDocuments' },
   { to: '/institution/consent', label: n.consent, icon: ShieldCheck, group: 'students', cap: 'consent.view', badge: 'consentMissing' },
   { to: '/institution/marks', label: n.marks, icon: BookOpenCheck, group: 'academics', cap: 'marks.view', badge: 'marksToReview' },
-  { to: '/institution/assessments', label: n.assessments, icon: ClipboardList, group: 'academics', cap: 'assessments.view' },
+  { to: '/institution/assessments', label: n.assessments, icon: ClipboardList, group: 'academics', cap: 'assessments.view', feature: 'assessments' },
   { to: '/institution/sessions', label: n.sessions, icon: MessagesSquare, group: 'guidance', cap: 'sessions.view' },
   { to: '/institution/calendar', label: n.calendar, icon: CalendarDays, group: 'guidance', cap: 'sessions.view' },
   { to: '/institution/reports', label: n.reports, icon: BarChart3, group: 'school', cap: 'reports.view' },
   { to: '/institution/communication', label: n.communication, icon: Megaphone, group: 'school', cap: 'communication.send' },
-  { to: '/institution/integrations', label: n.integrations, icon: PlugZap, group: 'school', cap: 'integrations.manage', badge: 'conflicts' },
+  { to: '/institution/integrations', label: n.integrations, icon: PlugZap, group: 'school', cap: 'integrations.manage', badge: 'conflicts', feature: 'integrations' },
   { to: '/institution/activity', label: n.activity, icon: ScrollText, group: 'school', cap: 'activity.view' },
   { to: '/institution/settings', label: n.settings, icon: Settings },
 ];

@@ -6,6 +6,7 @@
 import { db, INSTITUTION, mockUsers } from './mockData';
 import type { Student } from '@/types/student';
 import type {
+  PortalBanner,
   ActivityEntry,
   Announcement,
   AppNotification,
@@ -141,7 +142,30 @@ mockUsers.push(
     institutionName: INSTITUTION.name,
     institutionCode: INSTITUTION.code,
   },
+  {
+    // Demo of a read-only support session started from the Raahi company panel.
+    id: 'u-support-view',
+    identifier: 'support-view@nexus.example',
+    name: 'Kabir Singh (Raahi support)',
+    email: 'support-view@nexus.example',
+    role: 'institution_admin',
+    institutionId: INSTITUTION.id,
+    institutionName: INSTITUTION.name,
+    institutionCode: INSTITUTION.code,
+    supportSession: { staffName: 'Kabir Singh', reason: 'Ticket 1182: marks not showing for 10-B', endsAt: new Date(Date.now() + 45 * 60000).toISOString() },
+  },
 );
+
+/** Announcements from Raahi (GET /api/admin/banners). */
+export const banners: PortalBanner[] = [
+  {
+    id: 'an-1',
+    level: 'maintenance',
+    title: 'Planned maintenance on Sunday.',
+    message: 'Raahi will be unavailable from 02:00 to 04:00 IST. Voice calls will not work during this time.',
+    endsAt: new Date(Date.now() + 3 * 86400000).toISOString(),
+  },
+];
 
 // ------------------------------------------------------------------ students
 
@@ -594,6 +618,10 @@ export const profile: SchoolProfile = {
   reportCard: { showRank: false, showAttendance: true, showRemarks: true, signatureName: 'Dr. Sunil Menon' },
   plan: { name: 'School Plus', seats: 250, used: 0, renewsOn: '2027-05-31' },
   onboardingComplete: true,
+  // Set by the Raahi company panel (plan + overrides).
+  features: ['voice_calls', 'phone_calls', 'integrations', 'report_card_reading', 'whatsapp', 'sms', 'assessments', 'analytics'],
+  limits: { seats: 250, voiceMinutes: 15000, staffAccounts: 150, storageGb: 250 },
+  subscriptionStatus: 'active',
 };
 
 export const invoices: Invoice[] = [

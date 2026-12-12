@@ -15,7 +15,7 @@ import { SourceBadge } from '@/components/shared/SourceBadge';
 import { AssessmentBadge, ConsentBadge } from '@/components/admin/StatusBadges';
 import { EmptyState, LoadingBlock, QueryState } from '@/components/shared/States';
 import { useInstitutionStudents } from '@/hooks/useStudents';
-import { useAdminMutation } from '@/hooks/useAdmin';
+import { useChannelAllowed, useAdminMutation } from '@/hooks/useAdmin';
 import { useAuth } from '@/hooks/useAuth';
 import { adminService, type BulkAction } from '@/services/adminService';
 import { ApiError } from '@/services/api';
@@ -39,6 +39,7 @@ export default function Students() {
   const [params, setParams] = useSearchParams();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulk, setBulk] = useState<BulkAction | null>(null);
+  const allowed = useChannelAllowed();
   const [channel, setChannel] = useState('whatsapp');
   const bulkMut = useAdminMutation(adminService.bulkStudents);
   const f = Object.fromEntries(FILTERS.map((k) => [k, params.get(k) ?? ''])) as Record<(typeof FILTERS)[number], string>;
@@ -299,8 +300,8 @@ export default function Students() {
               <label className="block">
                 <span className="mb-1.5 block font-medium">Send by</span>
                 <Select value={channel} onChange={(e) => setChannel(e.target.value)}>
-                  <option value="whatsapp">WhatsApp</option>
-                  <option value="sms">SMS</option>
+                  {allowed('whatsapp') && <option value="whatsapp">WhatsApp</option>}
+                  {allowed('sms') && <option value="sms">SMS</option>}
                   <option value="email">Email</option>
                 </Select>
               </label>

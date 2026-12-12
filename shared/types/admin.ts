@@ -68,6 +68,22 @@ export interface SchoolProfile {
   };
   plan: { name: string; seats: number; used: number; renewsOn: string };
   onboardingComplete: boolean;
+  /** From the school's Raahi plan plus overrides (company admin panel). Missing = everything on. */
+  features?: PlanFeature[];
+  limits?: { seats: number; voiceMinutes: number; staffAccounts: number; storageGb: number };
+  subscriptionStatus?: 'trial' | 'active' | 'past_due' | 'suspended' | 'cancelled' | 'expired';
+  trialEndsAt?: string;
+}
+
+export type PlanFeature = 'voice_calls' | 'phone_calls' | 'integrations' | 'report_card_reading' | 'whatsapp' | 'sms' | 'assessments' | 'analytics';
+
+/** GET /api/admin/banners: announcements from Raahi shown at the top of the school portal. */
+export interface PortalBanner {
+  id: string;
+  level: 'info' | 'warning' | 'maintenance';
+  title: string;
+  message: string;
+  endsAt: string;
 }
 
 export interface Invoice {

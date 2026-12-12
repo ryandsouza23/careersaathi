@@ -10,7 +10,7 @@ import { Tabs } from '@/components/ui/tabs';
 import { ConfirmDialog, InlineError, useUnsavedWarning } from '@/components/ui/admin';
 import { useToast } from '@/components/ui/toast';
 import { EmptyState, ErrorState, LoadingBlock } from '@/components/shared/States';
-import { useAdminMutation, useAnnouncements, useStructure, useTemplates } from '@/hooks/useAdmin';
+import { useChannelAllowed, useAdminMutation, useAnnouncements, useStructure, useTemplates } from '@/hooks/useAdmin';
 import { adminService } from '@/services/adminService';
 import { ApiError } from '@/services/api';
 import { formatRelative } from '@/utils/formatDate';
@@ -33,6 +33,7 @@ export default function Communication() {
 }
 
 function Announcements() {
+  const allowed = useChannelAllowed();
   const structure = useStructure();
   const q = useAnnouncements();
   const toast = useToast();
@@ -68,7 +69,7 @@ function Announcements() {
           <Field label="Message" htmlFor="an-b" hint={`${body.length}/500. SMS sends the first 160 characters with a link.`}><Textarea id="an-b" value={body} maxLength={500} rows={5} onChange={(e) => setBody(e.target.value)} /></Field>
           <fieldset><legend className="mb-2 text-sm font-medium">Grades</legend><div className="flex flex-wrap gap-2">{grades.map((x) => <ToggleChip key={x} selected={g.includes(x)} onToggle={() => setG(tog(g, x))}>Grade {x}</ToggleChip>)}</div></fieldset>
           <fieldset><legend className="mb-2 text-sm font-medium">Sections <span className="font-normal text-ink-muted">(none chosen = all)</span></legend><div className="flex flex-wrap gap-2">{sections.map((x) => <ToggleChip key={x} selected={s.includes(x)} onToggle={() => setS(tog(s, x))}>{x}</ToggleChip>)}</div></fieldset>
-          <fieldset><legend className="mb-2 text-sm font-medium">Send by</legend><div className="flex flex-wrap gap-2">{CHANNELS.map((c) => <ToggleChip key={c} selected={channels.includes(c)} onToggle={() => setChannels(tog(channels, c))}>{t.communication.channels[c]}</ToggleChip>)}</div></fieldset>
+          <fieldset><legend className="mb-2 text-sm font-medium">Send by</legend><div className="flex flex-wrap gap-2">{CHANNELS.filter(allowed).map((c) => <ToggleChip key={c} selected={channels.includes(c)} onToggle={() => setChannels(tog(channels, c))}>{t.communication.channels[c]}</ToggleChip>)}</div></fieldset>
           <InlineError>{error}</InlineError>
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm text-ink-muted">{g.length ? `Reaches about ${reach} families` : ''}</p>
