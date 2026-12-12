@@ -25,7 +25,6 @@ import type {
   ReportCardImport,
   SchoolClass,
   SchoolProfile,
-  SchoolSummary,
   StaffMember,
   StudentDocument,
   Subject,
@@ -138,16 +137,6 @@ mockUsers.push(
     name: 'Farah Khan',
     email: 'counsellor@nexus.example',
     role: 'counsellor',
-    institutionId: INSTITUTION.id,
-    institutionName: INSTITUTION.name,
-    institutionCode: INSTITUTION.code,
-  },
-  {
-    id: 'u-raahi-1',
-    identifier: 'team@raahi.example',
-    name: 'Dev Kapoor',
-    email: 'team@raahi.example',
-    role: 'super_admin',
     institutionId: INSTITUTION.id,
     institutionName: INSTITUTION.name,
     institutionCode: INSTITUTION.code,
@@ -587,12 +576,6 @@ export const notifications: AppNotification[] = [
   { id: 'nt-2', title: '10-B Mathematics submitted', body: 'Kavita Rao submitted Half-Yearly marks for review.', at: daysAgo(1, 14), read: false, link: '/institution/marks' },
   { id: 'nt-3', title: '4 documents could not be matched', body: 'Match them to students so they appear in their vaults.', at: daysAgo(0, 8), read: false, link: '/institution/documents?view=unmatched' },
   { id: 'nt-4', title: 'Consent declined', body: 'A guardian in Grade 11 declined consent.', at: daysAgo(3), read: true, link: '/institution/consent?status=declined' },
-];
-
-export const schools: SchoolSummary[] = [
-  { id: 'inst-123', name: 'Nexus International School', code: '123', city: 'Bengaluru', board: 'CBSE', students: 0, status: 'active', plan: 'School Plus', lastActiveAt: daysAgo(0), hasDemoData: true },
-  { id: 'inst-204', name: 'Green Valley High School', code: '204', city: 'Mysuru', board: 'State', students: 312, status: 'active', plan: 'School', lastActiveAt: daysAgo(2), hasDemoData: false },
-  { id: 'inst-311', name: 'Sunrise Public School', code: '311', city: 'Pune', board: 'ICSE', students: 0, status: 'pending_approval', plan: 'Trial', hasDemoData: false },
 ];
 
 export const profile: SchoolProfile = {

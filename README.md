@@ -32,7 +32,6 @@ Everything runs in the browser against fictional data (Nexus International Schoo
 | `admin@nexus.example` | School admin (Meera Nair) |
 | `teacher@nexus.example` | Teacher, Maths 10-A to 10-D (Kavita Rao) |
 | `counsellor@nexus.example` | Counsellor (Farah Khan) |
-| `team@raahi.example` | Raahi team / super admin (Dev Kapoor) |
 
 Students sign in with their ID, e.g. `1230024` (Aisha Sharma) or `1230085` (Ryan D'Souza), and any password.
 Open `/invite/demo-invite` to see the accept-invite screen.

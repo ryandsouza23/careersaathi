@@ -8,7 +8,7 @@ import { Logo } from './Logo';
 import { SidebarNav } from './AppSidebar';
 import { StudentProfilePanel } from './ProfileMenu';
 import type { NavItem } from './nav';
-import { GlobalSearch, NotificationsMenu, SchoolSwitcher } from './TopbarTools';
+import { GlobalSearch, NotificationsMenu } from './TopbarTools';
 import { roleLabel } from '@/lib/permissions';
 import type { NavBadges } from '@/types/admin';
 
@@ -77,11 +77,7 @@ export function Topbar({
           <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-teal-800 uppercase ring-1 ring-line">
             {portalLabel}
           </span>
-          {user?.role === 'super_admin' ? (
-            <SchoolSwitcher />
-          ) : (
-            user?.institutionName && <span className="text-sm text-ink-muted">{user.institutionName}</span>
-          )}
+          {user?.institutionName && <span className="text-sm text-ink-muted">{user.institutionName}</span>}
         </div>
         {tools && (
           <div className="ml-auto flex items-center gap-2">

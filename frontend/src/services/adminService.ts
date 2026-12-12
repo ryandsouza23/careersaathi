@@ -27,7 +27,6 @@ import type {
   MessageTemplate,
   NavBadges,
   OnboardingState,
-  PlatformStats,
   PromotionPreview,
   PublishStatus,
   ReportCardImport,
@@ -37,7 +36,6 @@ import type {
   SaveMarksInput,
   SchoolClass,
   SchoolProfile,
-  SchoolSummary,
   StaffMember,
   StudentDocument,
   StudentExamResult,
@@ -187,7 +185,7 @@ export const adminService = {
   updateBooking: (id: string, patch: Partial<CounsellingBooking>) => api.put<CounsellingBooking>(`/api/admin/bookings/${enc(id)}`, patch),
   followUps: () => api.get<(CounsellingNote & { studentName?: string })[]>('/api/admin/followups'),
 
-  // Reports, comms, activity, promotion, schools
+  // Reports, comms, activity, promotion
   reportPreview: (type: ReportType, filters: Record<string, string>) => api.post<ReportPreview>('/api/admin/reports/preview', { type, filters }),
   announcements: () => api.get<Announcement[]>('/api/admin/announcements'),
   sendAnnouncement: (body: Omit<Announcement, 'id' | 'sentAt' | 'sentBy' | 'recipients'>) => api.post<Announcement>('/api/admin/announcements', body),
@@ -196,6 +194,4 @@ export const adminService = {
   activity: () => api.get<ActivityEntry[]>('/api/admin/activity'),
   promotionPreview: () => api.get<PromotionPreview>('/api/admin/promotion/preview'),
   promote: (body: { holdIds: string[]; confirmText: string }) => api.post<{ promoted: number; alumni: number; held: number }>('/api/admin/promotion/confirm', body),
-  schools: () => api.get<{ schools: SchoolSummary[]; stats: PlatformStats }>('/api/admin/schools'),
-  schoolAction: (id: string, action: 'approve' | 'suspend') => api.post<SchoolSummary>(`/api/admin/schools/${enc(id)}/${action}`),
 };

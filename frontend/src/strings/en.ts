@@ -20,7 +20,6 @@ export const en = {
     integrations: 'Integrations',
     activity: 'Activity Log',
     settings: 'Settings',
-    schools: 'All schools',
     groups: { students: 'Students', academics: 'Academics', guidance: 'Guidance', school: 'School' },
   },
 
@@ -212,7 +211,6 @@ export const en = {
   activity: { title: 'Activity Log', description: 'Who did what and when, including sync runs and marks edits.' },
   promotion: { title: 'Year-end promotion', description: 'Move every class up one grade. Grade 12 students become alumni.' },
   counselling: { followUps: 'Follow-ups', book: 'Book follow-up' },
-  schools: { title: 'All schools', description: 'Raahi team view: schools on the platform, approvals and usage.' },
 
   errors: {
     generic: 'Something went wrong. Please try again.',

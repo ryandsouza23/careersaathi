@@ -13,8 +13,6 @@ export type Role =
   | 'institution'
   | 'admin'
   | 'staff'
-  /** Raahi team: sees every school. */
-  | 'super_admin'
   /** Reviews profiles, assessments and counselling follow-ups. Marks are read-only. */
   | 'counsellor';
 

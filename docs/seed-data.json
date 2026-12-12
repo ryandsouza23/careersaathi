@@ -49,17 +49,6 @@
       "institutionId": "inst-123",
       "institutionName": "Nexus International School",
       "institutionCode": "123"
-    },
-    {
-      "loginIdentifier": "team@raahi.example",
-      "demoPassword": "any 6-digit code (mock only)",
-      "id": "u-raahi-1",
-      "name": "Dev Kapoor",
-      "email": "team@raahi.example",
-      "role": "super_admin",
-      "institutionId": "inst-123",
-      "institutionName": "Nexus International School",
-      "institutionCode": "123"
     }
   ],
   "students": [

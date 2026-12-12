@@ -45,7 +45,6 @@ const Reports = lazy(() => import('@/pages/admin/Reports'));
 const Communication = lazy(() => import('@/pages/admin/Communication'));
 const ActivityLog = lazy(() => import('@/pages/admin/ActivityLog'));
 const Promotion = lazy(() => import('@/pages/admin/Promotion'));
-const Schools = lazy(() => import('@/pages/admin/Schools'));
 
 function Page({ children }: { children: ReactNode }) {
   return (
@@ -83,7 +82,6 @@ const routes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <Page><InstitutionDashboard /></Page> },
-      { path: 'schools', element: <RequireCap cap="schools.manage"><Page><Schools /></Page></RequireCap> },
       { path: 'students', element: <RequireCap cap="students.view"><Page><Students /></Page></RequireCap> },
       { path: 'students/new', element: <RequireCap cap="students.manage"><Page><StudentForm /></Page></RequireCap> },
       { path: 'students/:studentId', element: <RequireCap cap="students.view"><Page><StudentDetails /></Page></RequireCap> },

@@ -215,7 +215,7 @@ export default function Login() {
               {audience === 'institution' ? (
                 <>
                   Mock mode: <strong>admin@nexus.example</strong> (school admin), <strong>teacher@nexus.example</strong> (teacher),{' '}
-                  <strong>counsellor@nexus.example</strong> or <strong>team@raahi.example</strong> (Raahi team). Any 6-digit code.
+                  <strong>counsellor@nexus.example</strong>. Any 6-digit code.
                 </>
               ) : (
                 <>

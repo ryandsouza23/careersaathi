@@ -27,7 +27,7 @@ export interface MockHelpers {
   setSession: (u: AuthUser | null) => void;
 }
 
-const ADMIN_ROLES: Role[] = ['institution_admin', 'institution', 'admin', 'super_admin'];
+const ADMIN_ROLES: Role[] = ['institution_admin', 'institution', 'admin'];
 export const isAdmin = (u?: AuthUser | null) => !!u && ADMIN_ROLES.includes(u.role);
 const isTeacher = (u: AuthUser) => u.role === 'instructor' || u.role === 'staff';
 const now = () => new Date().toISOString();
@@ -170,7 +170,7 @@ function matchFile(name: string) {
 }
 
 export function createAdminRoutes(h: MockHelpers): [string, string, Handler][] {
-  const { requireUser, requireStaff, fail, setSession } = h;
+  const { requireStaff, fail, setSession } = h;
   const challenges = new Map<string, { user: AuthUser & { identifier: string }; step: 'otp' | '2fa' }>();
 
   const requireAdmin = () => {
@@ -1122,23 +1122,6 @@ export function createAdminRoutes(h: MockHelpers): [string, string, Handler][] {
       return { promoted, alumni, held: skip.size };
     }],
 
-    // ---------------------------------------------------------------- Super admin
-    ['GET', '/api/admin/schools', () => {
-      const u = requireUser();
-      if (u.role !== 'super_admin') fail(403, 'Only the Raahi team can see all schools.', 'FORBIDDEN');
-      A.schools[0].students = db.students.filter((s) => !s.archived).length;
-      return {
-        schools: A.schools,
-        stats: { schools: A.schools.filter((s) => s.status === 'active').length, pending: A.schools.filter((s) => s.status === 'pending_approval').length, students: A.schools.reduce((a, s) => a + s.students, 0), sessionsThisMonth: db.sessions.length + 41 },
-      };
-    }],
-    ['POST', '/api/admin/schools/:id/:action', (p) => {
-      const u = requireUser();
-      if (u.role !== 'super_admin') fail(403, 'Only the Raahi team can do this.', 'FORBIDDEN');
-      const s = A.schools.find((x) => x.id === p.id) ?? fail(404, 'School not found.', 'NOT_FOUND');
-      s.status = p.action === 'approve' ? 'active' : p.action === 'suspend' ? 'suspended' : s.status;
-      return s;
-    }],
   ];
 }
 

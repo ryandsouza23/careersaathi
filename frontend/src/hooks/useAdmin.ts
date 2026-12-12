@@ -40,7 +40,6 @@ export const adminKeys = {
   templates: ['admin', 'templates'] as const,
   activity: ['admin', 'activity'] as const,
   promotion: ['admin', 'promotion'] as const,
-  schools: ['admin', 'schools'] as const,
 };
 
 const q = <T,>(queryKey: QueryKey, queryFn: () => Promise<T>, enabled = true) => ({ queryKey, queryFn, enabled });
@@ -80,7 +79,6 @@ export const useAnnouncements = () => useQuery(q(adminKeys.announcements, adminS
 export const useTemplates = () => useQuery(q(adminKeys.templates, adminService.templates));
 export const useActivity = () => useQuery(q(adminKeys.activity, adminService.activity));
 export const usePromotionPreview = () => useQuery(q(adminKeys.promotion, adminService.promotionPreview));
-export const useSchools = (enabled = true) => useQuery(q(adminKeys.schools, adminService.schools, enabled));
 
 /**
  * Mutation that refreshes all admin data (and the student directory) when it succeeds.

@@ -531,26 +531,6 @@ export interface PromotionPreview {
   handledBySync: boolean;
 }
 
-export interface SchoolSummary {
-  id: string;
-  name: string;
-  code: string;
-  city: string;
-  board: SchoolProfile['board'];
-  students: number;
-  status: 'active' | 'pending_approval' | 'suspended';
-  plan: string;
-  lastActiveAt?: string;
-  hasDemoData: boolean;
-}
-
-export interface PlatformStats {
-  schools: number;
-  pending: number;
-  students: number;
-  sessionsThisMonth: number;
-}
-
 /** A follow-up meeting booked by a counsellor or admin (the counselling itself stays the voice AI). */
 export interface CounsellingBooking {
   id: string;

@@ -1,7 +1,6 @@
 import {
   BarChart3,
   BookOpenCheck,
-  Building2,
   ClipboardList,
   FolderOpen,
   Megaphone,
@@ -45,7 +44,6 @@ export interface NavItem {
 const n = t.nav;
 export const institutionNav: NavItem[] = [
   { to: '/institution', label: n.overview, icon: LayoutDashboard, end: true, group: 'home' },
-  { to: '/institution/schools', label: n.schools, icon: Building2, group: 'home', cap: 'schools.manage' },
   { to: '/institution/students', label: n.students, icon: Users, group: 'students', cap: 'students.view' },
   { to: '/institution/upload', label: n.upload, icon: Upload, group: 'students', cap: 'upload.students' },
   { to: '/institution/documents', label: n.documents, icon: FolderOpen, group: 'students', cap: 'documents.view', badge: 'unmatchedDocuments' },

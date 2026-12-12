@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, Building2, Check, ChevronDown, Search } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import { useInstitutionStudents } from '@/hooks/useStudents';
-import { useAdminMutation, useNotifications, useSchools } from '@/hooks/useAdmin';
+import { useAdminMutation, useNotifications } from '@/hooks/useAdmin';
 import { adminService } from '@/services/adminService';
-import { useAuth } from '@/hooks/useAuth';
 import { formatRelative } from '@/utils/formatDate';
 import { formatStudentId } from '@/utils/text';
 import { cn } from '@/lib/cn';
@@ -181,55 +180,6 @@ export function NotificationsMenu() {
             ))}
             {q.data?.length === 0 && <li className="px-3 py-6 text-center text-sm text-ink-muted">You're all caught up.</li>}
           </ul>
-        </Popover>
-      )}
-    </div>
-  );
-}
-
-/** Raahi team only: switch between schools. Schools without demo data can't be opened in mock mode. */
-export function SchoolSwitcher() {
-  const { user } = useAuth();
-  const q = useSchools(user?.role === 'super_admin');
-  const { open, setOpen, ref } = usePopover();
-  return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm ring-1 ring-line hover:bg-mint-50"
-      >
-        <Building2 className="size-4 text-teal-700" aria-hidden />
-        <span className="max-w-48 truncate">{user?.institutionName}</span>
-        <ChevronDown className="size-4 text-ink-muted" aria-hidden />
-      </button>
-      {open && (
-        <Popover className="left-0 w-80">
-          <p className="px-3 py-2 text-xs font-semibold tracking-wide text-ink-muted uppercase">Switch school</p>
-          <ul role="listbox" aria-label="Schools">
-            {(q.data?.schools ?? []).map((s) => {
-              const current = s.id === user?.institutionId;
-              const disabled = !current && !s.hasDemoData;
-              return (
-                <li key={s.id} role="option" aria-selected={current} aria-disabled={disabled}>
-                  <div className={cn('flex items-center gap-3 rounded-lg px-3 py-2', current ? 'bg-mint-50' : disabled ? 'opacity-60' : 'hover:bg-canvas')}>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{s.name}</span>
-                      <span className="block text-xs text-ink-muted">
-                        Code {s.code} · {s.city} · {s.status === 'pending_approval' ? 'Waiting for approval' : disabled ? 'No demo data' : `${s.students} students`}
-                      </span>
-                    </span>
-                    {current && <Check className="size-4 text-teal-700" aria-label="Current school" />}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <Link to="/institution/schools" onClick={() => setOpen(false)} className="mt-1 block rounded-lg px-3 py-2 text-sm font-medium text-teal-700 hover:bg-canvas">
-            See all schools and approvals
-          </Link>
         </Popover>
       )}
     </div>

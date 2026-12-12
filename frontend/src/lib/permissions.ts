@@ -25,8 +25,7 @@ export type Capability =
   | 'integrations.manage'
   | 'activity.view'
   | 'settings.manage'
-  | 'promotion.run'
-  | 'schools.manage';
+  | 'promotion.run';
 
 const ADMIN: Capability[] = [
   'students.view', 'students.manage', 'upload.students', 'documents.view', 'documents.manage', 'consent.view', 'consent.manage',
@@ -35,7 +34,6 @@ const ADMIN: Capability[] = [
 ];
 
 const BY_ROLE: Partial<Record<Role, Capability[]>> = {
-  super_admin: [...ADMIN, 'schools.manage'],
   institution_admin: ADMIN,
   institution: ADMIN,
   admin: ADMIN,
@@ -55,13 +53,11 @@ export function isTeacherRole(role?: Role) {
 }
 
 export function isAdminRole(role?: Role) {
-  return role === 'institution_admin' || role === 'institution' || role === 'admin' || role === 'super_admin';
+  return role === 'institution_admin' || role === 'institution' || role === 'admin';
 }
 
 export function roleLabel(role?: Role | 'system') {
   switch (role) {
-    case 'super_admin':
-      return 'Raahi team';
     case 'institution_admin':
     case 'institution':
     case 'admin':
