@@ -53,6 +53,9 @@ describe('sign-in', () => {
     const setup = await agent.post('/api/platform/auth/mfa/setup').send({ challengeId: login.body.data.challengeId });
     expect(setup.body.data.otpauthUrl).toMatch(/^otpauth:\/\/totp\/Raahi%20Ops:ops-viewer%40raahi\.example\?secret=[A-Z2-7]+/);
     const secret = setup.body.data.secret.replace(/\s/g, '');
+    // A repeat call (the page loading twice) shows the same secret, not a new one.
+    const repeat = await agent.post('/api/platform/auth/mfa/setup').send({ challengeId: login.body.data.challengeId });
+    expect(repeat.body.data.secret.replace(/\s/g, '')).toBe(secret);
     const wrong = await agent.post('/api/platform/auth/mfa/verify').send({ challengeId: login.body.data.challengeId, code: '000000' });
     expect(wrong.body.error.code).toBe('INVALID_CODE');
     const ok = await agent.post('/api/platform/auth/mfa/verify').send({ challengeId: login.body.data.challengeId, code: totpAt(secret, currentStep()) });

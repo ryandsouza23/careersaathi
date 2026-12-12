@@ -10,6 +10,7 @@ import {
 } from '../src/models';
 import { sentMessages } from '../src/services/messagingService';
 import { financialYear } from '../src/services/platform/common';
+import { withoutStudentIds } from '../src/services/platform/ops';
 import { runPlatformJobs } from '../src/services/platform/platformJobs';
 import { ADMIN, AISHA, as as school, api, opsAgent, PASSWORD, setupDatabase, teardownDatabase } from './helpers';
 
@@ -303,5 +304,9 @@ describe('announcements', () => {
     expect(h.services.map((s: any) => s.key)).toEqual(['heykoala', 'bedrock', 'database', 'email', 'queue']);
     expect(h.errors.byHour).toHaveLength(24);
     expect(JSON.stringify(h)).not.toMatch(/@|\+91/);
+    for (const s of h.syncFailures) expect(s.lastError).not.toMatch(/Student \S*\d/);
+    expect(withoutStudentIds('Student NX-0999 exists in the school system but its class "XI-E" is not mapped to a Raahi class.')).toBe('A student exists in the school system but its class "XI-E" is not mapped to a Raahi class.');
+    expect(withoutStudentIds('No student with admission number 1234.')).toBe('No student with that admission number.');
+    expect(withoutStudentIds("No student seats left on the school's Raahi plan, so 77 was not added.")).toBe("No student seats left on the school's Raahi plan, so a student was not added.");
   });
 });

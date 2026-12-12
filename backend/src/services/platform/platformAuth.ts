@@ -105,9 +105,13 @@ export async function mfaSetup(challengeId: string) {
   if (ch.step !== 'enrol') throw challengeExpired();
   const user = await PlatformUserModel.findById(ch.userId);
   if (!user) throw challengeExpired();
-  const secret = newTotpSecret();
-  ch.pendingSecret = encryptJson(secret);
-  await ch.save();
+  // Same secret for repeat calls on one challenge, so the QR on screen always matches what verify checks.
+  let secret = ch.pendingSecret ? decryptJson<string>(ch.pendingSecret) : null;
+  if (!secret) {
+    secret = newTotpSecret();
+    ch.pendingSecret = encryptJson(secret);
+    await ch.save();
+  }
   return { otpauthUrl: otpauthUrl(secret, user.email), secret: secret.match(/.{1,4}/g)!.join(' ') };
 }
 

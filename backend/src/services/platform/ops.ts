@@ -40,6 +40,14 @@ import { platformAudit, serializeAudit } from './platformAudit';
 
 // ---------------------------------------------------------------- Dashboard
 
+/** Sync messages are written for the school and name admission numbers; Raahi staff see them without. */
+export function withoutStudentIds(message: string) {
+  return message
+    .replace(/Student \S+ exists/g, 'A student exists')
+    .replace(/admission number \S+?(?=[.,]|$)/g, 'that admission number')
+    .replace(/so \S+ was not added/g, 'so a student was not added');
+}
+
 export async function dashboard() {
   const monthStart = new Date();
   monthStart.setUTCDate(1);
@@ -364,7 +372,7 @@ export async function health() {
   const bySchool = new Map<string, { count: number; lastError: string }>();
   for (const r of runs) {
     const k = String(r.institutionId);
-    const cur = bySchool.get(k) ?? { count: 0, lastError: r.errors?.[0]?.message ?? 'Sync failed' };
+    const cur = bySchool.get(k) ?? { count: 0, lastError: withoutStudentIds(r.errors?.[0]?.message ?? 'Sync failed') };
     cur.count += r.failed;
     bySchool.set(k, cur);
   }
