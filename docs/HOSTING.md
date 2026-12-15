@@ -76,25 +76,28 @@ The only places keys go: the Render dashboard, and `backend/.env` on your own Ma
 Without a free domain of your own, some emails may land in spam. That's fine for testing. Later, buy a
 domain and verify it in Brevo.
 
-## Step 3. Check the Bedrock key from your Mac
+## Step 3. Check the AI key from your Mac
 
-The organisers' **Bedrock API key** goes in `AWS_BEARER_TOKEN_BEDROCK`. In `backend/.env`:
+The organisers give an **OpenRouter key** that is limited to Amazon Bedrock (as at the hackathon). In
+`backend/.env` (change existing lines rather than adding second copies):
 ```
-AI_PROVIDER=bedrock
-AWS_REGION=ap-south-1
-BEDROCK_MODEL_ID=the-model-or-inference-profile-id
-AWS_BEARER_TOKEN_BEDROCK=the-bedrock-api-key
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=the-openrouter-key
+OPENROUTER_MODEL=anthropic/claude-haiku-5.5
+OPENROUTER_PROVIDER=amazon-bedrock
 ```
-`BEDROCK_MODEL_ID`: copy it from the Bedrock console (Model catalog → the model → its ID, or Cross-region
-inference → the **India** profile ID, which keeps data in India). Claude Sonnet is the recommended model.
-If the organisers gave you an access key ID and secret instead of an API key, use
-`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in place of `AWS_BEARER_TOKEN_BEDROCK`.
+`OPENROUTER_MODEL`: the model the organisers enabled for the key (the one that worked at the hackathon).
+`OPENROUTER_PROVIDER=amazon-bedrock` makes every request go to Bedrock, with no fallback to other providers.
 
 Then:
 ```bash
 npm run check:bedrock
 ```
 It should print `Reply: "OK"` and `Served by: Amazon Bedrock`.
+
+If the organisers instead give a direct **Bedrock API key**: `AI_PROVIDER=bedrock`, `AWS_REGION`
+(e.g. `ap-south-1`), `BEDROCK_MODEL_ID` (from the Bedrock console; an **India** inference profile keeps
+data in India) and `AWS_BEARER_TOKEN_BEDROCK`. Same check command.
 
 ## Step 4. Load the demo data into the test database
 
@@ -125,7 +128,7 @@ The repo has a `render.yaml` at the top level that tells Render how to build and
    | `MONGODB_URI` | From step 1 |
    | `FRONTEND_URL` | For now `https://example.com`; you'll change it in step 7 |
    | `PUBLIC_BACKEND_URL` | `https://mimitra-backend.onrender.com` (check the real address in step 4 below and fix it if it differs) |
-   | `AWS_REGION`, `BEDROCK_MODEL_ID`, `AWS_BEARER_TOKEN_BEDROCK` | From step 3 |
+   | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | From step 3 (same as your `backend/.env`) |
    | `HEYKOALA_API_KEY`, `HEYKOALA_WEBHOOK_SECRET` | From the organisers / your current `backend/.env` |
    | `HEYKOALA_PHONE_NUMBER`, `HEYKOALA_LIVEKIT_URL` | From your current `backend/.env`, or leave empty |
    | `BREVO_API_KEY`, `EMAIL_FROM` | From step 2, or leave empty while `EMAIL_PROVIDER` is `log` |
@@ -216,9 +219,9 @@ If something fails, Render → **Logs** shows the backend's side.
 
 Set by `render.yaml` (no action needed): `NODE_ENV=production`, `TRUST_PROXY=2` (Vercel + Render sit in
 front, so rate limits see each visitor), `COOKIE_SECURE=true`, `COOKIE_SAMESITE=lax`,
-`VOICE_PROVIDER=heykoala`, `HEYKOALA_BASE_URL`, `EMAIL_PROVIDER=brevo`, `AI_PROVIDER=bedrock`,
+`VOICE_PROVIDER=heykoala`, `HEYKOALA_BASE_URL`, `EMAIL_PROVIDER=log` (switch to `brevo` once a sender is verified), `AI_PROVIDER=openrouter` with `OPENROUTER_PROVIDER=amazon-bedrock`,
 `PLATFORM_ENABLED=false`, `JWT_SECRET` and `DATA_ENCRYPTION_KEY` (generated).
 
 The backend refuses to start in production if `RAAHI_DEMO_OTP` is set, if a mock voice or AI provider is
-chosen, or if `PUBLIC_BACKEND_URL`, `HEYKOALA_WEBHOOK_SECRET`, `DATA_ENCRYPTION_KEY`, the Bedrock region
-and model, or the Brevo key and sender are missing. The log says which.
+chosen, or if `PUBLIC_BACKEND_URL`, `HEYKOALA_WEBHOOK_SECRET`, `DATA_ENCRYPTION_KEY`, the AI key (or Bedrock region
+and model), or the Brevo key and sender are missing. The log says which.

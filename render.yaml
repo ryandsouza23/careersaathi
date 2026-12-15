@@ -43,8 +43,13 @@ services:
         value: log
       - key: EMAIL_FROM_NAME
         value: Mimitra
+      # The AI goes through OpenRouter, pinned to Amazon Bedrock with no fallbacks (the organisers' route).
+      # For a direct Bedrock key instead: AI_PROVIDER=bedrock plus AWS_REGION, BEDROCK_MODEL_ID and
+      # AWS_BEARER_TOKEN_BEDROCK (add them in the dashboard).
       - key: AI_PROVIDER
-        value: bedrock
+        value: openrouter
+      - key: OPENROUTER_PROVIDER
+        value: amazon-bedrock
       - key: FOLLOWUP_TIMEZONE
         value: Asia/Kolkata
       # The company admin panel stays off until it is hosted too.
@@ -66,11 +71,10 @@ services:
         sync: false
       - key: PUBLIC_BACKEND_URL
         sync: false
-      - key: AWS_REGION
+      - key: OPENROUTER_API_KEY
         sync: false
-      - key: BEDROCK_MODEL_ID
-        sync: false
-      - key: AWS_BEARER_TOKEN_BEDROCK
+      # The same model as in your working backend/.env, for example anthropic/claude-haiku-5.5.
+      - key: OPENROUTER_MODEL
         sync: false
       - key: HEYKOALA_API_KEY
         sync: false
