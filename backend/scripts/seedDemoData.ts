@@ -349,12 +349,12 @@ async function main() {
   if (env.NODE_ENV === 'production' && !process.argv.includes('--force')) {
     throw new Error('Refusing to seed demo data with NODE_ENV=production (pass --force to override).');
   }
-  // An online database must be named as a test one (e.g. raahi-test), so a real one is never overwritten by mistake.
+  // An online database must be named as a test one (e.g. mimitra-test), so a real one is never overwritten by mistake.
   const uri = env.MONGODB_URI;
   const remote = !/^mongodb:\/\/(localhost|127\.0\.0\.1)[:/]/.test(uri);
   const dbName = uri.replace(/^mongodb(\+srv)?:\/\/[^/]+\/?/, '').split('?')[0];
   if (remote && !/test|demo|dev|staging/i.test(dbName) && !process.argv.includes('--force')) {
-    throw new Error(`Refusing to seed demo data into the online database "${dbName || '(none named)'}". Use a database whose name contains test, demo, dev or staging (e.g. .../raahi-test?...), or pass --force.`);
+    throw new Error(`Refusing to seed demo data into the online database "${dbName || '(none named)'}". Use a database whose name contains test, demo, dev or staging (e.g. .../mimitra-test?...), or pass --force.`);
   }
   await connectDatabase();
   if (!env.DEMO_STUDENT_MOBILE) {

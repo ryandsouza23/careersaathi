@@ -1,7 +1,10 @@
-# Hosting Raahi for testing: Render (backend) + Vercel (frontend)
+# Hosting Mimitra (formerly Raahi) for testing: Render (backend) + Vercel (frontend)
 
 This guide puts the backend on **Render** and the school / student website on **Vercel**, both on free
 plans, for **testing with demo data**. Allow about an hour the first time.
+
+> The product is being renamed from Raahi to **Mimitra**. The hosting names below already use Mimitra;
+> the text inside the app is renamed later in one pass.
 
 > **Demo data only.** Render's free servers are in Singapore, Bedrock may route outside India, and
 > the free plan wipes uploaded files on every restart. Do not load real students (they are minors,
@@ -33,21 +36,21 @@ The only places keys go: the Render dashboard, and `backend/.env` on your own Ma
    Render's free plan has no fixed address, so this is needed. The strong password protects the database.
 3. Atlas → **Database** → **Connect** → **Drivers**. Copy the connection string. It looks like
    `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`.
-4. Put the database name **`raahi-test`** after `.net/`:
-   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/raahi-test?retryWrites=true&w=majority`.
+4. Put the database name **`mimitra-test`** after `.net/`:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/mimitra-test?retryWrites=true&w=majority`.
    This is your **MONGODB_URI**. (The demo loader refuses online databases whose name doesn't contain
    test, demo, dev or staging, so a real database is never overwritten by mistake.)
 
 ## Step 2. Email with Brevo
 
 1. Sign up at brevo.com (free plan).
-2. **Senders, domains & dedicated IPs → Senders → Add a sender.** Use a Gmail address you own (for
-   example a new `raahi.team@gmail.com`) and click the link Brevo emails you. This is your **EMAIL_FROM**.
+2. **Senders, domains & dedicated IPs → Senders → Add a sender.** Name it `Mimitra` and use a Gmail address you own (for
+   example a new `mimitra.team@gmail.com`) and click the link Brevo emails you. This is your **EMAIL_FROM**.
 3. **SMTP & API → API keys → Generate a new API key.** This is your **BREVO_API_KEY**.
 4. Test it from your Mac. In VS Code, open `backend/.env` and add:
    ```
    BREVO_API_KEY=the-key
-   EMAIL_FROM=raahi.team@gmail.com
+   EMAIL_FROM=mimitra.team@gmail.com
    ```
    Then in the VS Code terminal:
    ```bash
@@ -85,7 +88,7 @@ It should print `Reply: "OK"` and `Served by: Amazon Bedrock`.
 
 From the `backend` folder on your Mac (one command; replace the three values in quotes):
 ```bash
-MONGODB_URI="mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/raahi-test?retryWrites=true&w=majority" SEED_DEMO_PASSWORD="choose-a-demo-password" SEED_EMAIL_INBOX="your-own@gmail.com" npm run seed
+MONGODB_URI="mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/mimitra-test?retryWrites=true&w=majority" SEED_DEMO_PASSWORD="choose-a-demo-password" SEED_EMAIL_INBOX="your-own@gmail.com" npm run seed
 ```
 - `SEED_DEMO_PASSWORD`: the password every demo account gets. Pick a new one (not one you use anywhere).
 - `SEED_EMAIL_INBOX`: the demo staff have made-up addresses (`admin@nexus.example`). With this set,
@@ -102,14 +105,14 @@ The repo has a `render.yaml` at the top level that tells Render how to build and
 1. Sign up at render.com with GitHub. Allow it to see `ryandsouza23/careersaathi`. If the repo belongs to
    your friend, they may need to approve Render's access.
 2. **New → Blueprint** → pick the repo. Render reads `render.yaml` and shows a service called
-   `raahi-backend` (branch `claude/quirky-hopper-g4dhtm`, region Singapore, plan Free).
+   `mimitra-backend` (branch `claude/quirky-hopper-g4dhtm`, region Singapore, plan Free).
 3. Render asks for the values marked "sync: false". Fill them in:
 
    | Setting | Value |
    |---|---|
    | `MONGODB_URI` | From step 1 |
    | `FRONTEND_URL` | For now `https://example.com`; you'll change it in step 7 |
-   | `PUBLIC_BACKEND_URL` | `https://raahi-backend.onrender.com` (check the real address in step 4 below and fix it if it differs) |
+   | `PUBLIC_BACKEND_URL` | `https://mimitra-backend.onrender.com` (check the real address in step 4 below and fix it if it differs) |
    | `AWS_REGION`, `BEDROCK_MODEL_ID`, `AWS_BEARER_TOKEN_BEDROCK` | From step 3 |
    | `HEYKOALA_API_KEY`, `HEYKOALA_WEBHOOK_SECRET` | From the organisers / your current `backend/.env` |
    | `HEYKOALA_PHONE_NUMBER`, `HEYKOALA_LIVEKIT_URL` | From your current `backend/.env`, or leave empty |
@@ -119,7 +122,7 @@ The repo has a `render.yaml` at the top level that tells Render how to build and
    later**: changing `JWT_SECRET` signs everyone out, and changing `DATA_ENCRYPTION_KEY` makes saved
    school-system passwords unreadable.
 4. Click **Apply**. The first build takes 3–5 minutes. When it's live, the service page shows its address
-   (for example `https://raahi-backend.onrender.com`). If it differs from what you typed for
+   (for example `https://mimitra-backend.onrender.com`). If it differs from what you typed for
    `PUBLIC_BACKEND_URL`, fix it under **Environment** and save (Render redeploys).
 5. Open `https://YOUR-BACKEND/api/health` in the browser. You should see `"status":"ok"` and
    `"database":"connected"`.
@@ -134,7 +137,7 @@ Replace the whole file with this (use your real Render address):
 ```json
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://raahi-backend.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://mimitra-backend.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
@@ -151,16 +154,16 @@ Then:
    | `VITE_USE_MOCK` | `false` |
    | `VITE_API_BASE_URL` | leave **empty** (the `/api` forwarding above handles it) |
    | `VITE_REALTIME_TRANSPORT` | `websocket` |
-   | `VITE_REALTIME_URL` | `wss://raahi-backend.onrender.com` (live call updates connect straight to Render; Vercel can't forward them) |
+   | `VITE_REALTIME_URL` | `wss://mimitra-backend.onrender.com` (live call updates connect straight to Render; Vercel can't forward them) |
    | `VITE_LIVEKIT_URL` | Same LiveKit address as the backend, or empty |
 
 4. Under **Settings → Git**, set the **Production Branch** to `claude/quirky-hopper-g4dhtm` (until the work is merged into `main`).
-5. **Deploy.** Vercel gives an address such as `https://careersaathi.vercel.app`.
+5. **Deploy.** Vercel gives an address such as `https://mimitra.vercel.app`.
 
 ## Step 7. Connect the two
 
-1. Render → `raahi-backend` → **Environment** → set `FRONTEND_URL` to the exact Vercel address
-   (for example `https://careersaathi.vercel.app`, no `/` at the end) → **Save**. Render redeploys.
+1. Render → `mimitra-backend` → **Environment** → set `FRONTEND_URL` to the exact Vercel address
+   (for example `https://mimitra.vercel.app`, no `/` at the end) → **Save**. Render redeploys.
 2. Voice by phone (dial-in), only if you use it: from your Mac, with `PUBLIC_BACKEND_URL` in
    `backend/.env` set to the Render address, run `npm run phone:inbound` once. It points the event phone
    number at the hosted backend. (Web calls need nothing: the backend gives Hey Koala its address on every call.)
@@ -191,7 +194,7 @@ If something fails, Render → **Logs** shows the backend's side.
 - Move the backend to an India region (for example AWS Mumbai) on a paid plan, and uploaded files to S3 in Mumbai.
 - Use the Bedrock **India** inference profile for `BEDROCK_MODEL_ID`.
 - Buy a domain: `app.your-domain` on Vercel, `api.your-domain` on the backend, and verify it in Brevo.
-- A separate, real database (not `raahi-test`). Never run the demo loader against it.
+- A separate, real database (not `mimitra-test`). Never run the demo loader against it.
 - Host the company admin panel (`company-admin/`) as a second Vercel project with its own unlisted
   address, then set `PLATFORM_ENABLED=true` and `PLATFORM_FRONTEND_URL` on the backend. Its folder needs
   the same `vercel.json` (with `/api/:path*` forwarding). Create the first owner with

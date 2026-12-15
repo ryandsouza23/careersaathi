@@ -167,7 +167,7 @@ const schema = z.object({
   BREVO_API_KEY: optionalString,
   /** Sender address, verified in the Brevo account. */
   EMAIL_FROM: z.string().email('EMAIL_FROM must be an email address').optional(),
-  EMAIL_FROM_NAME: z.string().default('Raahi'),
+  EMAIL_FROM_NAME: z.string().default('Mimitra'),
   /** Runs scheduled school-system syncs in this process. */
   SYNC_SCHEDULER_ENABLED: bool(true),
 

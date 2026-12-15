@@ -1,10 +1,10 @@
-# Render Blueprint for the Raahi / CareerSaathi backend (testing setup).
+# Render Blueprint for the Mimitra (formerly Raahi / CareerSaathi) backend (testing setup).
 # Render reads this file when you choose New -> Blueprint. See docs/HOSTING.md for every step.
 # Values marked "sync: false" are secrets or per-deploy addresses: Render asks for them once, in its
 # dashboard. Never write a secret into this file.
 services:
   - type: web
-    name: raahi-backend
+    name: mimitra-backend
     runtime: node
     # Free plan: sleeps after about 15 minutes without traffic and has no lasting disk.
     plan: free
@@ -40,7 +40,7 @@ services:
       - key: EMAIL_PROVIDER
         value: brevo
       - key: EMAIL_FROM_NAME
-        value: Raahi
+        value: Mimitra
       - key: AI_PROVIDER
         value: bedrock
       - key: FOLLOWUP_TIMEZONE
