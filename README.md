@@ -10,7 +10,7 @@ and teachers use them.
 |---|---|---|
 | `frontend/` | React app: student portal + Raahi school admin portal | Frontend |
 | `company-admin/` | Raahi Ops: the hidden company admin panel (schools, plans, billing, support). Separate app and domain. See [company-admin/README.md](company-admin/README.md) | Frontend |
-| `backend/` | Node + Express API (unchanged; admin endpoints still to build) | Backend |
+| `backend/` | Node + Express API: student portal, school admin portal and Raahi Ops endpoints | Backend |
 | `shared/types/` | TypeScript types for every API response | both |
 | `docs/` | API contract and demo seed data | both |
 
@@ -37,6 +37,10 @@ Everything runs in the browser against fictional data (Nexus International Schoo
 
 Students sign in with their ID, e.g. `1230024` (Aisha Sharma) or `1230085` (Ryan D'Souza), and any password.
 Open `/invite/demo-invite` to see the accept-invite screen.
+
+## Hosting for testing
+
+Backend on Render (`render.yaml`), website on Vercel. Step by step: [docs/HOSTING.md](docs/HOSTING.md).
 
 ## Company admin panel (Raahi Ops)
 

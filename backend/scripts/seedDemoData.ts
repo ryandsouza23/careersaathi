@@ -326,16 +326,44 @@ export async function seedDemoData(opts: { password?: string; demoMobile?: strin
   return { password, passwordGenerated, institutionCode: code, logins };
 }
 
+/**
+ * Hosted testing: demo staff have made-up addresses, so emailed sign-in codes would go nowhere.
+ * With an inbox such as you@gmail.com, each demo staff account keeps its sign-in name but its
+ * codes go to you+admin.nexus@gmail.com and so on (Gmail and most providers deliver "+tag" mail to you).
+ */
+export async function sendDemoStaffEmailTo(inbox: string | undefined) {
+  if (!inbox) return 0;
+  const m = /^([^@+\s]+)@([^@\s]+\.[^@\s]+)$/.exec(inbox.trim().toLowerCase());
+  if (!m) throw new Error('SEED_EMAIL_INBOX must be a plain email address, such as you@gmail.com');
+  const [, local, domain] = m;
+  const users = await UserModel.find({ email: /@(nexus|greenvalley|sunrise)\.example$/ }).select('email');
+  for (const u of users) {
+    const [name, host] = u.email!.split('@');
+    const tag = `${name}.${host.replace(/\.example$/, '')}`.replace(/[^a-z0-9.-]/g, '');
+    await UserModel.updateOne({ _id: u._id }, { $set: { email: `${local}+${tag}@${domain}` } });
+  }
+  return users.length;
+}
+
 async function main() {
   if (env.NODE_ENV === 'production' && !process.argv.includes('--force')) {
     throw new Error('Refusing to seed demo data with NODE_ENV=production (pass --force to override).');
+  }
+  // An online database must be named as a test one (e.g. raahi-test), so a real one is never overwritten by mistake.
+  const uri = env.MONGODB_URI;
+  const remote = !/^mongodb:\/\/(localhost|127\.0\.0\.1)[:/]/.test(uri);
+  const dbName = uri.replace(/^mongodb(\+srv)?:\/\/[^/]+\/?/, '').split('?')[0];
+  if (remote && !/test|demo|dev|staging/i.test(dbName) && !process.argv.includes('--force')) {
+    throw new Error(`Refusing to seed demo data into the online database "${dbName || '(none named)'}". Use a database whose name contains test, demo, dev or staging (e.g. .../raahi-test?...), or pass --force.`);
   }
   await connectDatabase();
   if (!env.DEMO_STUDENT_MOBILE) {
     console.warn('DEMO_STUDENT_MOBILE not set: Aisha gets a fictional placeholder number.');
   }
   const result = await seedDemoData({ password: env.SEED_DEMO_PASSWORD, demoMobile: env.DEMO_STUDENT_MOBILE });
+  const redirected = await sendDemoStaffEmailTo(process.env.SEED_EMAIL_INBOX);
   console.log(`\nSeeded "${'Nexus International School'}" (institution code ${result.institutionCode}).`);
+  if (redirected) console.log(`Sign-in codes for the ${redirected} demo staff accounts go to ${process.env.SEED_EMAIL_INBOX} (as name+tag addresses).`);
   console.log('Demo logins:');
   for (const l of result.logins) console.log(`  ${l.identifier.padEnd(28)} ${l.role.padEnd(28)} ${l.name}`);
   console.log(

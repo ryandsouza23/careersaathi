@@ -1,13 +1,16 @@
 import rateLimit from 'express-rate-limit';
-import { isTest } from '../config/environment';
+import { env, isTest } from '../config/environment';
 import { sendError } from '../utils/apiResponse';
 
 const skipInTests = () => isTest && !process.env.TEST_RATE_LIMITS;
 
-/** Per-IP limit on sign-in attempts (accounts are also locked after 5 failures). */
+/**
+ * Per-address limit on sign-in attempts. Generous, because a whole class signs in from one school
+ * address; each account is also locked after 5 wrong passwords.
+ */
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit: env.LOGIN_RATE_LIMIT,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   skip: skipInTests,

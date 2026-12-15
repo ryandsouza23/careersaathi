@@ -33,7 +33,7 @@ export function createApp(): Express {
   app.disable('x-powered-by');
   // Behind a load balancer: trust one hop. Otherwise trust only proxies on this machine (e.g. the
   // ngrok agent or a dev proxy), so client IPs for rate limits come from X-Forwarded-For correctly.
-  app.set('trust proxy', env.TRUST_PROXY ? 1 : 'loopback');
+  app.set('trust proxy', env.TRUST_PROXY || 'loopback');
 
   app.use(
     pinoHttp({

@@ -30,7 +30,23 @@ const schema = z.object({
   FRONTEND_URL: z.string().default('http://localhost:5173'),
   /** Public HTTPS origin of this API, used to build the webhook URLs given to Hey Koala. */
   PUBLIC_BACKEND_URL: optionalString,
-  TRUST_PROXY: bool(false),
+  /**
+   * How many proxies sit in front of the server, so req.ip is the visitor's own address.
+   * false = none; true or 1 = one (Render alone); 2 = Vercel's /api forwarding plus Render.
+   */
+  TRUST_PROXY: z
+    .string()
+    .optional()
+    .transform((v, ctx) => {
+      const t = (v ?? '').trim().toLowerCase();
+      if (!t || ['false', 'no', 'off', '0'].includes(t)) return 0;
+      if (['true', 'yes', 'on'].includes(t)) return 1;
+      if (/^[1-5]$/.test(t)) return Number(t);
+      ctx.addIssue({ code: 'custom', message: 'TRUST_PROXY must be false, true or a number of proxies (1-5)' });
+      return 0;
+    }),
+  /** Sign-in attempts per address per 15 minutes. A whole class can share one school address. */
+  LOGIN_RATE_LIMIT: z.coerce.number().int().positive().default(100),
 
   // ---- Voice (Hey Koala web call) ----
   VOICE_PROVIDER: z.enum(['heykoala', 'mock']).default('heykoala'),
@@ -143,6 +159,15 @@ const schema = z.object({
    * Required in production; development derives one from JWT_SECRET.
    */
   DATA_ENCRYPTION_KEY: optionalString,
+  /**
+   * Email: "log" writes messages to the server log instead of sending them (development);
+   * "brevo" sends them through Brevo. SMS and WhatsApp are still logged only.
+   */
+  EMAIL_PROVIDER: z.enum(['log', 'brevo']).default('log'),
+  BREVO_API_KEY: optionalString,
+  /** Sender address, verified in the Brevo account. */
+  EMAIL_FROM: z.string().email('EMAIL_FROM must be an email address').optional(),
+  EMAIL_FROM_NAME: z.string().default('Raahi'),
   /** Runs scheduled school-system syncs in this process. */
   SYNC_SCHEDULER_ENABLED: bool(true),
 
@@ -182,10 +207,16 @@ function load(): Env {
   }
   const env = parsed.data;
 
+  if (env.EMAIL_PROVIDER === 'brevo' && (!env.BREVO_API_KEY || !env.EMAIL_FROM)) {
+    throw new Error('Invalid environment configuration:\n  - EMAIL_PROVIDER=brevo needs BREVO_API_KEY and EMAIL_FROM');
+  }
+
   if (env.NODE_ENV === 'production') {
     const problems: string[] = [];
     if (env.VOICE_PROVIDER === 'mock') problems.push('VOICE_PROVIDER=mock is not allowed in production');
     if (env.AI_PROVIDER === 'mock') problems.push('AI_PROVIDER=mock is not allowed in production');
+    if (env.AI_PROVIDER === 'bedrock' && (!env.AWS_REGION || !env.BEDROCK_MODEL_ID)) problems.push('AI_PROVIDER=bedrock needs AWS_REGION and BEDROCK_MODEL_ID');
+    if (env.AI_PROVIDER === 'openrouter' && !env.OPENROUTER_API_KEY) problems.push('AI_PROVIDER=openrouter needs OPENROUTER_API_KEY');
     if (!env.HEYKOALA_WEBHOOK_SECRET) problems.push('HEYKOALA_WEBHOOK_SECRET is required in production');
     if (!env.PUBLIC_BACKEND_URL?.startsWith('https://')) problems.push('PUBLIC_BACKEND_URL must be an https:// URL in production');
     if (env.RAAHI_DEMO_OTP) problems.push('RAAHI_DEMO_OTP must not be set in production');

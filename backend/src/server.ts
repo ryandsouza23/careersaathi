@@ -2,7 +2,7 @@ import http from 'node:http';
 import { createApp } from './app';
 import { describeReasoningModel } from './config/bedrock';
 import { connectDatabase, disconnectDatabase } from './config/database';
-import { allowedOrigins, env } from './config/environment';
+import { allowedOrigins, env, isProduction } from './config/environment';
 import { describeLiveVoiceModel, heyKoalaConfig } from './config/heykoala';
 import { startFollowUpScheduler, stopFollowUpScheduler } from './services/followUpScheduler';
 import { startSyncScheduler, stopSyncScheduler } from './services/admin/integrations/integrationService';
@@ -31,6 +31,9 @@ async function main() {
       logger.warn('HEYKOALA_BEDROCK_TOOL=false: AWS Bedrock is used only after calls, not during them.');
     }
     if (!env.PUBLIC_BACKEND_URL) logger.warn('PUBLIC_BACKEND_URL not set: Hey Koala cannot reach the webhooks.');
+    if (env.EMAIL_PROVIDER === 'log' && isProduction) {
+      logger.warn('EMAIL_PROVIDER is not set: sign-in codes and invites are not emailed, so staff cannot sign in. Set EMAIL_PROVIDER=brevo.');
+    }
     startFollowUpScheduler();
     startSyncScheduler();
     startPlatformJobs();

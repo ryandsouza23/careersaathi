@@ -28,7 +28,7 @@ import { AppError } from '../../utils/apiResponse';
 import { errorStats } from '../../utils/errorStats';
 import { buildZip } from '../../utils/zip';
 import { jobs } from '../jobs';
-import { sendMessage } from '../messagingService';
+import { emailStats, sendMessage } from '../messagingService';
 import { notify } from '../notificationService';
 import { forgetSchoolStatus } from '../planService';
 import { deleteFile, longDownloadLink, readStoredFile, storeServerFile } from '../storageService';
@@ -39,6 +39,16 @@ import { createPlatformInvite, platformInviteLink, revokeAllSessions, type Platf
 import { platformAudit, serializeAudit } from './platformAudit';
 
 // ---------------------------------------------------------------- Dashboard
+
+function emailHealth() {
+  const e = emailStats();
+  const base = { key: 'email', name: 'Email / SMS / WhatsApp' };
+  if (e.provider !== 'brevo') return { ...base, status: 'degraded' as const, detail: 'No email provider configured: messages are logged, not sent.' };
+  const total = e.sent + e.failed;
+  const errorRate = total ? Math.round((e.failed / total) * 1000) / 10 : 0;
+  const status = (errorRate >= 20 ? 'down' : errorRate >= 5 || e.failed > 0 ? 'degraded' : 'ok') as 'ok' | 'degraded' | 'down';
+  return { ...base, status, errorRate, detail: `Email by Brevo: ${e.sent} sent, ${e.failed} failed in 24 h. SMS and WhatsApp are logged, not sent.` };
+}
 
 /** Sync messages are written for the school and name admission numbers; Raahi staff see them without. */
 export function withoutStudentIds(message: string) {
@@ -383,7 +393,7 @@ export async function health() {
       { key: 'heykoala', name: 'Hey Koala (voice calls)', status: heyKoalaConfig.provider === 'mock' ? 'degraded' : status(rate(callFailed, callTotal)), errorRate: rate(callFailed, callTotal), detail: heyKoalaConfig.provider === 'mock' ? 'Mock mode: no real calls.' : `${callTotal} calls in 24 h` },
       { key: 'bedrock', name: 'AWS Bedrock (summaries)', status: status(rate(pipeFailed, pipeTotal)), errorRate: rate(pipeFailed, pipeTotal), detail: `${pipeTotal} summaries in 24 h` },
       { key: 'database', name: 'Database', status: dbOk ? 'ok' : 'down', latencyMs: dbMs },
-      { key: 'email', name: 'Email / SMS / WhatsApp', status: 'degraded', detail: 'No provider configured yet: messages are logged, not sent.' },
+      emailHealth(),
       { key: 'queue', name: 'Job queue', status: q.failed24h > 5 ? 'degraded' : 'ok', detail: `${q.failed24h} failed jobs in 24 h` },
     ],
     queue: q,
