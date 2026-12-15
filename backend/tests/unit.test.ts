@@ -84,6 +84,45 @@ describe('post-call analysis guards', () => {
     expect(parsed.memory.newDiscoveries[0].source).toBe('exploratory_inference');
   });
 
+  it('accepts plain text where objects are asked for, and drops only unusable items', () => {
+    const parsed = postCallAnalysisSchema.parse({
+      summary: { sessionSummary: 'x'.repeat(2500), nextSteps: [{ text: 'Talk to the counsellor' }, 42] },
+      memory: {
+        interests: ['Robotics', { name: 'Cricket', source: 'student_stated' }],
+        newDiscoveries: ['May enjoy building things'],
+        changesSinceLastSession: ['No longer interested in law'],
+        confirmedItemIds: 'item-1',
+      },
+      safety: { flags: ['Asked an off-topic question'], agentFollowedRules: 'yes' },
+      profile: {
+        interestsAdded: [{ value: '', reason: '' }],
+        interestsRemoved: ['Law'],
+        favoriteSubjectsAdded: ['Physics', 'Maths'],
+        favoriteSubjectsRemoved: ['History'],
+        careersAdded: Array.from({ length: 12 }, (_, i) => ({ value: `Career ${i}` })),
+        focusAreas: ['Speaking confidence'],
+      },
+      recommendations: { pathways: ['Mechanical engineering', { title: 'Design', sources: ['NID', { label: 'NIFT', url: 'not a url' }] }] },
+    });
+    expect(parsed.summary.sessionSummary).toHaveLength(2000);
+    expect(parsed.summary.nextSteps).toEqual(['Talk to the counsellor']);
+    expect(parsed.memory.interests.map((i) => i.topic)).toEqual(['Robotics', 'Cricket']);
+    expect(parsed.memory.interests[1].source).toBe('student_stated');
+    expect(parsed.memory.newDiscoveries[0]).toEqual({ insight: 'May enjoy building things', source: 'exploratory_inference' });
+    expect(parsed.memory.changesSinceLastSession[0]).toEqual({ change: 'No longer interested in law', supersedesItemIds: [] });
+    expect(parsed.memory.confirmedItemIds).toEqual(['item-1']);
+    expect(parsed.safety.flags[0]).toMatchObject({ category: 'other', severity: 'medium', summary: 'Asked an off-topic question' });
+    expect(parsed.safety.agentFollowedRules).toBe(true);
+    expect(parsed.profile.interestsAdded).toEqual([]);
+    expect(parsed.profile.interestsRemoved).toEqual([{ value: 'Law', reason: undefined }]);
+    expect(parsed.profile.favoriteSubjectsAdded.map((s) => s.value)).toEqual(['Physics', 'Maths']);
+    expect(parsed.profile.favoriteSubjectsRemoved.map((s) => s.value)).toEqual(['History']);
+    expect(parsed.profile.careersAdded).toHaveLength(8);
+    expect(parsed.profile.focusAreas[0].area).toBe('Speaking confidence');
+    expect(parsed.recommendations.pathways.map((p) => p.title)).toEqual(['Mechanical engineering', 'Design']);
+    expect(parsed.recommendations.pathways[1].sources).toEqual([{ label: 'NID' }, { label: 'NIFT', url: undefined }]);
+  });
+
   it('scrubs fees and salaries', () => {
     const parsed = postCallAnalysisSchema.parse({
       summary: { sessionSummary: 'x', nextSteps: ['Save ₹50,000 for coaching'] },

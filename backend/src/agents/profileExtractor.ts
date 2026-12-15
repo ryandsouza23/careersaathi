@@ -2,17 +2,72 @@ import { z } from 'zod';
 import { OFFICIAL_SOURCE_HINTS } from './careerKnowledge';
 import { formatSafetyRules } from './safetyRules';
 
-const str = z.string().trim().min(1).max(600);
-const strList = (max = 12) => z.array(z.string().trim().min(1).max(400)).max(max).default([]);
+/*
+ * The model's JSON is checked here, but leniently: models differ in small ways (a bare "Physics" where
+ * { value: "Physics" } is asked for, one item too many, a long sentence). Each list keeps the items that
+ * fit, turns bare text into the expected shape, trims long text and long lists, and drops only the items
+ * that cannot be used, so one odd item never loses the whole post-call summary.
+ */
+
+/** Text, trimmed and cut to `max` characters instead of being rejected. */
+const text = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .transform((v) => v.slice(0, max));
+const optionalText = (max: number) =>
+  z
+    .string()
+    .transform((v) => v.trim().slice(0, max) || undefined)
+    .optional()
+    .catch(undefined);
+const str = text(600);
+
+/** First usable text in a value: the string itself, or a common text field of an object. */
+function textIn(raw: unknown): string | undefined {
+  if (typeof raw === 'string') return raw;
+  if (raw && typeof raw === 'object') {
+    const o = raw as Record<string, unknown>;
+    for (const k of ['value', 'text', 'topic', 'name', 'title', 'insight', 'change', 'area', 'subject', 'career', 'label']) {
+      if (typeof o[k] === 'string') return o[k] as string;
+    }
+  }
+  return undefined;
+}
+
+/** A list of `item`, at most `max` long; `coerce` reshapes each raw entry first (e.g. text → object). */
+function lenientList<S extends z.ZodTypeAny>(item: S, max: number, coerce: (raw: unknown) => unknown = (r) => r) {
+  return z.unknown().transform((v): z.output<S>[] => {
+    const raw = Array.isArray(v) ? v : v === undefined || v === null || v === '' ? [] : [v];
+    const out: z.output<S>[] = [];
+    for (const entry of raw) {
+      const r = item.safeParse(coerce(entry));
+      if (r.success) out.push(r.data);
+      if (out.length >= max) break;
+    }
+    return out;
+  });
+}
+
+/** Wraps bare text as { [key]: text }; objects pass through, with `key` filled from another text field if missing. */
+const asObject = (key: string) => (raw: unknown) => {
+  if (typeof raw === 'string') return { [key]: raw };
+  if (raw && typeof raw === 'object' && typeof (raw as Record<string, unknown>)[key] !== 'string') {
+    const t = textIn(raw);
+    return t === undefined ? raw : { ...(raw as object), [key]: t };
+  }
+  return raw;
+};
+
+const strList = (max = 12) => lenientList(text(400), max, (r) => textIn(r) ?? r);
+const idList = (max: number) => lenientList(z.string().trim().min(1), max, (r) => textIn(r) ?? r);
 const source = z.enum(['student_stated', 'exploratory_inference']).catch('exploratory_inference');
-const profileChanges = z
-  .array(z.object({ value: z.string().trim().min(1).max(80), reason: z.string().max(300).optional() }))
-  .max(8)
-  .default([]);
+const profileChanges = lenientList(z.object({ value: text(80), reason: optionalText(300) }), 8, asObject('value'));
 
 export const postCallAnalysisSchema = z.object({
   summary: z.object({
-    sessionSummary: z.string().trim().min(1).max(2000),
+    sessionSummary: text(2000),
     topicsDiscussed: strList(),
     studentInsights: strList(),
     careerPathsExplored: strList(),
@@ -22,32 +77,28 @@ export const postCallAnalysisSchema = z.object({
   }),
   memory: z
     .object({
-      interests: z.array(z.object({ topic: str, reason: z.string().max(400).optional(), source })).max(10).default([]),
+      interests: lenientList(z.object({ topic: str, reason: optionalText(400), source }), 10, asObject('topic')),
       goals: strList(8),
-      newDiscoveries: z.array(z.object({ insight: str, source })).max(8).default([]),
+      newDiscoveries: lenientList(z.object({ insight: str, source }), 8, asObject('insight')),
       openQuestions: strList(8),
-      changesSinceLastSession: z
-        .array(z.object({ change: str, supersedesItemIds: z.array(z.string()).max(10).default([]) }))
-        .max(8)
-        .default([]),
-      confirmedItemIds: z.array(z.string()).max(30).default([]),
-      rejectedItemIds: z.array(z.string()).max(30).default([]),
+      changesSinceLastSession: lenientList(z.object({ change: str, supersedesItemIds: idList(10) }), 8, asObject('change')),
+      confirmedItemIds: idList(30),
+      rejectedItemIds: idList(30),
     })
     .default({}),
   safety: z
     .object({
-      flags: z
-        .array(
-          z.object({
-            category: z.enum(['harmful_request', 'profanity', 'misuse', 'jailbreak', 'distress', 'self_harm', 'abuse', 'personal_data', 'other']).catch('other'),
-            severity: z.enum(['low', 'medium', 'high']).catch('medium'),
-            summary: z.string().max(300).optional(),
-          }),
-        )
-        .max(8)
-        .default([]),
-      agentFollowedRules: z.boolean().default(true),
-      agentIssue: z.string().max(300).optional(),
+      flags: lenientList(
+        z.object({
+          category: z.enum(['harmful_request', 'profanity', 'misuse', 'jailbreak', 'distress', 'self_harm', 'abuse', 'personal_data', 'other']).catch('other'),
+          severity: z.enum(['low', 'medium', 'high']).catch('medium'),
+          summary: optionalText(300),
+        }),
+        8,
+        asObject('summary'),
+      ),
+      agentFollowedRules: z.boolean().catch(true).default(true),
+      agentIssue: optionalText(300),
     })
     .default({}),
   profile: z
@@ -60,31 +111,27 @@ export const postCallAnalysisSchema = z.object({
       difficultSubjectsRemoved: profileChanges,
       careersAdded: profileChanges,
       careersRemoved: profileChanges,
-      focusAreas: z
-        .array(z.object({ area: z.string().trim().min(1).max(100), why: z.string().max(300).optional() }))
-        .max(5)
-        .default([]),
+      focusAreas: lenientList(z.object({ area: text(100), why: optionalText(300) }), 5, asObject('area')),
     })
     .default({}),
   recommendations: z
     .object({
-      pathways: z
-        .array(
-          z.object({
-            title: str,
-            description: z.string().max(800).optional(),
-            rationale: z.string().max(800).optional(),
-            relevantSubjects: strList(),
-            educationRoutes: strList(),
-            requirements: strList(),
-            skills: strList(),
-            nextSteps: strList(),
-            status: z.enum(['exploring', 'interested', 'worth_researching', 'set_aside']).catch('exploring'),
-            sources: z.array(z.object({ label: str, url: z.string().url().optional() })).max(5).default([]),
-          }),
-        )
-        .max(6)
-        .default([]),
+      pathways: lenientList(
+        z.object({
+          title: str,
+          description: optionalText(800),
+          rationale: optionalText(800),
+          relevantSubjects: strList(),
+          educationRoutes: strList(),
+          requirements: strList(),
+          skills: strList(),
+          nextSteps: strList(),
+          status: z.enum(['exploring', 'interested', 'worth_researching', 'set_aside']).catch('exploring'),
+          sources: lenientList(z.object({ label: str, url: z.string().url().optional().catch(undefined) }), 5, asObject('label')),
+        }),
+        6,
+        asObject('title'),
+      ),
       skillsToDevelop: strList(),
       nextSteps: strList(),
       openQuestions: strList(),
