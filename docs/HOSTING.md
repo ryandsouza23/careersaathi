@@ -145,36 +145,35 @@ The repo has a `render.yaml` at the top level that tells Render how to build and
 
 If the deploy fails, open **Logs**: the backend says exactly which setting is missing.
 
-## Step 6. The website on Vercel (your friend's part)
+## Step 6. The website on Vercel
 
-**First, one change in `frontend/vercel.json`.** This makes the website and the backend look like one site
-to the browser, so sign-in works everywhere (iPhones block cookies between two different sites).
-Replace the whole file with this (use your real Render address):
-```json
-{
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://mimitra-backend.onrender.com/api/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
-Commit and push it to `claude/quirky-hopper-g4dhtm`.
+The code is ready: `frontend/vercel.json` forwards `/api` to `https://mimitra-backend.onrender.com`, so
+the browser sees one site and sign-in works everywhere (iPhones block cookies between two sites). It also
+keeps deep links working on refresh. **If your Render address is different**, change it in
+`frontend/vercel.json` (and `company-admin/vercel.json`) and push.
 
-Then:
-1. Sign up at vercel.com with GitHub → **Add New → Project** → import `ryandsouza23/careersaathi`.
-2. **Root Directory:** `frontend`. Framework: **Vite** (detected). Leave build settings as they are.
+1. Sign up at vercel.com with GitHub → **Add New → Project** → import `ryandsouza23/careersaathi`
+   (if it isn't listed: **Adjust GitHub App Permissions**; the repo owner may need to approve).
+2. **Project Name:** `mimitra`. **Framework Preset:** Vite. **Root Directory:** `frontend`.
+   Leave the build settings as they are.
 3. **Environment Variables:**
 
    | Name | Value |
    |---|---|
    | `VITE_USE_MOCK` | `false` |
-   | `VITE_API_BASE_URL` | leave **empty** (the `/api` forwarding above handles it) |
    | `VITE_REALTIME_TRANSPORT` | `websocket` |
    | `VITE_REALTIME_URL` | `wss://mimitra-backend.onrender.com` (live call updates connect straight to Render; Vercel can't forward them) |
-   | `VITE_LIVEKIT_URL` | Same LiveKit address as the backend, or empty |
+   | `VITE_LIVEKIT_URL` | Same LiveKit address as the backend, or leave it out |
 
-4. Under **Settings → Git**, set the **Production Branch** to `claude/quirky-hopper-g4dhtm` (until the work is merged into `main`).
-5. **Deploy.** Vercel gives an address such as `https://mimitra.vercel.app`.
+   Leave `VITE_API_BASE_URL` out.
+4. **Deploy.** The first build uses `main`.
+5. **Settings → Git** (or **Settings → Environments → Production**): set the **Production Branch** to
+   `claude/quirky-hopper-g4dhtm` and save. Then **Deployments → ⋯ → Redeploy**, or push any change.
+   Check the deployment says branch `claude/quirky-hopper-g4dhtm`.
+6. Vercel shows the address, for example `https://mimitra.vercel.app`.
+
+Uploads (report cards, documents) also go through Vercel's forwarding. If a large upload fails online but
+works locally, Vercel's size limit for forwarded requests is the likely cause; tell the backend owner.
 
 ## Step 7. Connect the two
 
@@ -212,8 +211,7 @@ If something fails, Render → **Logs** shows the backend's side.
 - Buy a domain: `app.your-domain` on Vercel, `api.your-domain` on the backend, and verify it in Brevo.
 - A separate, real database (not `mimitra-test`). Never run the demo loader against it.
 - Host the company admin panel (`company-admin/`) as a second Vercel project with its own unlisted
-  address, then set `PLATFORM_ENABLED=true` and `PLATFORM_FRONTEND_URL` on the backend. Its folder needs
-  the same `vercel.json` (with `/api/:path*` forwarding). Create the first owner with
+  address, then set `PLATFORM_ENABLED=true` and `PLATFORM_FRONTEND_URL` on the backend. Its `company-admin/vercel.json` is ready (forwarding `/api`, hidden from search engines). Create the first owner with
   `npm run platform:create-owner`; no demo company accounts on a real database.
 
 ## Settings reference (backend on Render)
