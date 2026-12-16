@@ -183,6 +183,37 @@ works locally, Vercel's size limit for forwarded requests is the likely cause; t
    `backend/.env` set to the Render address, run `npm run phone:inbound` once. It points the event phone
    number at the hosted backend. (Web calls need nothing: the backend gives Hey Koala its address on every call.)
 
+## Phone calls (dial-in and follow-up calls)
+
+Web calls need nothing extra. Phone calls need these on **Render → Environment** (copy the values from
+your working `backend/.env`; never paste them in chat):
+
+| Setting | For | What it is |
+|---|---|---|
+| `HEYKOALA_PHONE_NUMBER` | Dial-in | The event number students call, e.g. `+91…` |
+| `HEYKOALA_WEBHOOK_SECRET` | Both | Must be **the same** on Render and in the `.env` used for `phone:inbound` |
+| `PHONE_INBOUND_ENABLED` | Dial-in | `true` (the default) |
+| `HEYKOALA_SIP_TRUNK_ID`, `HEYKOALA_DISPATCH_RULE_ID` | Records | Printed by `npm run phone:inbound` |
+| `HEYKOALA_OUTBOUND_SIP_TRUNK_ID` | Follow-up calls | The SIP trunk for calling students (from the organisers); falls back to `HEYKOALA_SIP_TRUNK_ID` |
+| `HEYKOALA_FROM_NUMBER` | Follow-up calls | Number shown to the student; falls back to `HEYKOALA_PHONE_NUMBER` |
+| `FOLLOWUP_AUTO_CALL` | Follow-up calls | `true` to ring students at their booked time |
+
+A SIP trunk ID is **not** the LiveKit URL: `HEYKOALA_LIVEKIT_URL` is a `wss://…` address, or empty.
+
+**Point the number at Render (once).** Hey Koala keeps the web address it was given when the number was
+connected (during the hackathon: your Mac through ngrok). From your Mac, with
+`PUBLIC_BACKEND_URL=https://mimitra-backend.onrender.com` and the same `HEYKOALA_WEBHOOK_SECRET`,
+`HEYKOALA_API_KEY` and `HEYKOALA_PHONE_NUMBER` as Render in `backend/.env`:
+```bash
+npm run phone:inbound
+```
+Put the printed `sip_trunk_id` and `dispatch_rule_id` on Render. If Hey Koala says the number is already
+configured, ask the organisers to remove the old set-up or for the update endpoint.
+
+**Check while calling:** Render → Logs should show `Incoming phone call: waiting for the one-time code`.
+Nothing at all → the number still points elsewhere. `Rejected webhook with an invalid key` → the secret
+on Render differs from the one used for `phone:inbound`.
+
 ## Step 8. Keep the free backend awake (recommended)
 
 Render's free plan sleeps after about 15 minutes without visitors. Then the first visit takes about a
