@@ -13,7 +13,7 @@ import { ReadOnlyContext } from '@/lib/readOnly';
 export function AppShell({ portal }: { portal: 'institution' | 'student' }) {
   const { user } = useAuth();
   const staff = portal === 'institution';
-  const hasFeature = usePlanFeature();
+  const hasFeature = usePlanFeature(staff);
   const items = staff ? navForRole(user?.role).filter((i) => !i.feature || hasFeature(i.feature)) : studentNav;
   const readOnly = staff && !!user?.supportSession && new Date(user.supportSession.endsAt).getTime() > Date.now();
   const badges = useBadges(staff && isAdminRole(user?.role)).data;

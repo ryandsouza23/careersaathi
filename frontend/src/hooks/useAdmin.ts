@@ -45,16 +45,17 @@ export const adminKeys = {
 
 const q = <T,>(queryKey: QueryKey, queryFn: () => Promise<T>, enabled = true) => ({ queryKey, queryFn, enabled });
 
-export const useStructure = () => useQuery({ ...q(adminKeys.structure, adminService.structure), staleTime: 60_000 });
+export const useStructure = (enabled = true) => useQuery({ ...q(adminKeys.structure, adminService.structure, enabled), staleTime: 60_000 });
 export const useAdminDashboard = () => useQuery(q(adminKeys.dashboard, adminService.dashboard));
 export const useBanners = (enabled = true) => useQuery({ ...q(['admin', 'banners'], adminService.banners, enabled), staleTime: 5 * 60_000, refetchInterval: 5 * 60_000 });
 
 /**
  * Whether the school's Raahi plan includes a feature (plan + overrides, from the structure profile).
  * Until the profile loads, or if the backend doesn't send `features`, everything counts as on.
+ * Pass `enabled = false` where no staff member is signed in (students may not read the school structure).
  */
-export function usePlanFeature() {
-  const { data } = useStructure();
+export function usePlanFeature(enabled = true) {
+  const { data } = useStructure(enabled);
   const f = data?.profile.features;
   return (key: PlanFeature) => !f || f.includes(key);
 }
