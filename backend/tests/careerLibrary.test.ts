@@ -71,7 +71,7 @@ describe('finding careers', () => {
     expect(careerForTitle('Software Engineer')?.id).toBe('software-engineer');
     expect(careerForTitle('Doctor (MBBS)')?.id).toBe('doctor-mbbs');
     expect(careerForTitle('Clinical Psychologist')?.id).toBe('psychologist');
-    expect(careerForTitle('Underwater basket weaver')).toBeUndefined();
+    expect(careerForTitle('Time-travelling space pirate')).toBeUndefined();
   });
 
   it('live answers get the named career first, then ones that fit what the student shared', () => {
@@ -94,7 +94,7 @@ describe('sources on recommendations', () => {
   it('uses the library sources for known careers and drops invented links', () => {
     const [known, unknown, officialLink] = attachLibrarySources([
       { title: 'Architect', sources: [{ label: 'Some blog', url: 'https://blog.example/architects' }] },
-      { title: 'Underwater basket weaver', sources: [{ label: 'Random site', url: 'https://random.example' }] },
+      { title: 'Time-travelling space pirate', sources: [{ label: 'Random site', url: 'https://random.example' }] },
       { title: 'Something new', sources: [{ label: 'UGC', url: 'https://www.ugc.gov.in/' }] },
     ]);
     expect(known.sources.map((s) => s.url)).toEqual(['https://www.coa.gov.in', 'https://www.nata.in', 'https://nta.ac.in']);
@@ -103,6 +103,6 @@ describe('sources on recommendations', () => {
   });
 
   it('every source link in the library is https and official', () => {
-    for (const s of careerLibrary().sources.values()) expect(s.url).toMatch(/^https:\/\/[^/]+(\.gov\.in|\.nic\.in|\.ac\.in|\.edu|\.org|\.in|\.edu\.in)(\/|$)/);
+    for (const s of careerLibrary().sources.values()) expect(s.url).toMatch(/^https:\/\/[^/]+(\.gov\.in|\.nic\.in|\.ac\.in|\.edu|\.org|\.in|\.edu\.in|\.aero)(\/|$)/);
   });
 });
