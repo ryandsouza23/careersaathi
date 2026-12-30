@@ -726,7 +726,6 @@
       "aliases": [
         "IAS",
         "IPS",
-        "IFS",
         "UPSC",
         "civil servant",
         "collector",
@@ -2881,6 +2880,170 @@
       "sources": [
         "sebi",
         "nism"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ecommerce-professional",
+      "title": "E-commerce Seller or Manager",
+      "aliases": [
+        "e-commerce",
+        "online seller",
+        "online business",
+        "ecommerce manager",
+        "marketplace seller"
+      ],
+      "cluster": "business_finance",
+      "summary": "E-commerce professionals sell products online, through marketplaces or their own website, managing listings, stock, delivery and customers.",
+      "dayToDay": [
+        "Listing products with photos and descriptions",
+        "Managing orders, stock and returns",
+        "Running online promotions"
+      ],
+      "goodFitIf": [
+        "like business and the internet",
+        "are organised",
+        "enjoy learning what customers want"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "Computer Science",
+          "English",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Online selling",
+        "Customer service",
+        "Basic accounts",
+        "Digital marketing"
+      ],
+      "routes": [
+        {
+          "name": "BBA, B.Com or any degree",
+          "after": "Class 12"
+        },
+        {
+          "name": "Skill courses in e-commerce and digital marketing",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Selling family or local products online",
+        "Jobs in e-commerce companies"
+      ],
+      "goodToKnow": [
+        "Check GST and marketplace rules before you start selling online"
+      ],
+      "tryThisMonth": [
+        "Write a great product listing with photos for something you own",
+        "Compare how three online stores describe the same product"
+      ],
+      "keywords": [
+        "online selling",
+        "ecommerce",
+        "online business",
+        "selling online",
+        "shop",
+        "online",
+        "sell online",
+        "sell products online"
+      ],
+      "related": [
+        "entrepreneur",
+        "digital-marketing-specialist",
+        "supply-chain-professional"
+      ],
+      "sources": [
+        "startup-india",
+        "skill-india",
+        "gst"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "diplomat",
+      "title": "Diplomat (Indian Foreign Service)",
+      "aliases": [
+        "diplomat",
+        "Indian Foreign Service",
+        "ambassador",
+        "foreign service officer",
+        "IFS officer",
+        "IFS"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Diplomats represent India abroad, build relations with other countries and help Indians overseas.",
+      "dayToDay": [
+        "Working in embassies and the Ministry of External Affairs",
+        "Negotiating and reporting on other countries",
+        "Helping Indian citizens abroad"
+      ],
+      "goodFitIf": [
+        "are curious about the world",
+        "enjoy languages and current affairs",
+        "communicate well"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Political Science",
+          "History",
+          "Geography",
+          "English",
+          "Foreign languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Negotiation",
+        "Languages",
+        "Analysis"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in any subject, then the UPSC Civil Services Examination",
+          "after": "Graduation",
+          "note": "The Indian Foreign Service is chosen through the civil services exam"
+        }
+      ],
+      "exams": [
+        "UPSC Civil Services Examination"
+      ],
+      "goodToKnow": [
+        "The exam is very competitive; a strong backup career matters"
+      ],
+      "tryThisMonth": [
+        "Follow news about one other country for a month",
+        "Join a Model United Nations or debate"
+      ],
+      "keywords": [
+        "foreign affairs",
+        "embassy",
+        "international relations",
+        "diplomacy",
+        "countries"
+      ],
+      "related": [
+        "civil-services",
+        "public-policy-professional",
+        "translator-language-specialist"
+      ],
+      "sources": [
+        "upsc",
+        "mea"
       ],
       "review": {
         "status": "draft"

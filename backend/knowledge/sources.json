@@ -660,6 +660,42 @@
       "name": "Department of Animal Husbandry and Dairying",
       "url": "https://dahd.gov.in",
       "covers": "Livestock, poultry and dairy programmes"
+    },
+    {
+      "id": "dot",
+      "name": "Department of Telecommunications",
+      "url": "https://dot.gov.in",
+      "covers": "Telecom policy and networks"
+    },
+    {
+      "id": "mea",
+      "name": "Ministry of External Affairs",
+      "url": "https://www.mea.gov.in",
+      "covers": "India's foreign service and diplomacy"
+    },
+    {
+      "id": "kvic",
+      "name": "Khadi and Village Industries Commission (KVIC)",
+      "url": "https://www.kvic.gov.in",
+      "covers": "Village industries, including beekeeping training"
+    },
+    {
+      "id": "sangeet-natak",
+      "name": "Sangeet Natak Akademi",
+      "url": "https://sangeetnatak.gov.in",
+      "covers": "National academy for music, dance and drama"
+    },
+    {
+      "id": "wcd",
+      "name": "Ministry of Women and Child Development",
+      "url": "https://wcd.gov.in",
+      "covers": "Anganwadi services and child development programmes"
+    },
+    {
+      "id": "bsip",
+      "name": "Birbal Sahni Institute of Palaeosciences",
+      "url": "https://www.bsip.res.in",
+      "covers": "Research on fossils and the history of life"
     }
   ]
 }

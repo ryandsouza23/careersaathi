@@ -637,7 +637,6 @@
       "aliases": [
         "film director",
         "film making",
-        "cinematographer",
         "screenwriter"
       ],
       "cluster": "media_performing",
@@ -950,10 +949,7 @@
         "actor",
         "actress",
         "acting",
-        "dancer",
-        "theatre artist",
-        "dance",
-        "classical dance"
+        "theatre artist"
       ],
       "cluster": "media_performing",
       "summary": "Performing artists act, dance or perform on stage, screen and online, and many also teach, choreograph or direct.",
@@ -1013,7 +1009,6 @@
         "acting",
         "drama",
         "theatre",
-        "dance",
         "stage",
         "performing",
         "movies"
@@ -1948,6 +1943,231 @@
       "sources": [
         "iimc",
         "sai"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "cinematographer",
+      "title": "Cinematographer",
+      "aliases": [
+        "cinematographer",
+        "director of photography",
+        "DOP",
+        "camera operator"
+      ],
+      "cluster": "media_performing",
+      "summary": "Cinematographers decide how a film looks: camera, lighting and framing for films, series, ads and music videos.",
+      "dayToDay": [
+        "Planning shots with the director",
+        "Setting up cameras and lights",
+        "Shooting and checking footage"
+      ],
+      "goodFitIf": [
+        "notice light and frames everywhere",
+        "love films",
+        "enjoy technical and creative work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics (light)",
+          "Art",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Camera and lighting",
+        "Visual storytelling",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "Degree or diploma in film or mass communication",
+          "after": "Class 12"
+        },
+        {
+          "name": "Specialised cinematography programmes, for example at FTII",
+          "after": "Mostly after graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Assisting camera teams and building a showreel"
+      ],
+      "tryThisMonth": [
+        "Shoot the same scene at three times of day and compare the light",
+        "Make a one-minute film using only phone camera tricks"
+      ],
+      "keywords": [
+        "camera",
+        "films",
+        "lighting",
+        "shooting",
+        "movies"
+      ],
+      "related": [
+        "filmmaker",
+        "photographer",
+        "video-editor"
+      ],
+      "sources": [
+        "ftii"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "production-designer",
+      "title": "Production Designer (Film and TV)",
+      "aliases": [
+        "art director",
+        "set designer",
+        "production designer"
+      ],
+      "cluster": "design_arts",
+      "summary": "Production designers create the look of films, shows and plays: sets, locations, props and colours.",
+      "dayToDay": [
+        "Reading scripts and sketching ideas",
+        "Designing and building sets",
+        "Finding props and locations"
+      ],
+      "goodFitIf": [
+        "love films and drawing",
+        "enjoy building things",
+        "like teamwork under deadlines"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "History",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing and model making",
+        "Visual research",
+        "Project management"
+      ],
+      "routes": [
+        {
+          "name": "Degree in architecture, interior design, fine arts or design",
+          "after": "Class 12"
+        },
+        {
+          "name": "Art direction and production design programmes, for example at FTII",
+          "after": "Graduation"
+        }
+      ],
+      "otherRoutes": [
+        "School and college theatre set work"
+      ],
+      "tryThisMonth": [
+        "Design the set for a scene from your favourite book as a shoebox model",
+        "Volunteer to make sets for a school play"
+      ],
+      "keywords": [
+        "sets",
+        "films",
+        "art direction",
+        "theatre",
+        "props",
+        "design"
+      ],
+      "related": [
+        "filmmaker",
+        "interior-designer",
+        "architect"
+      ],
+      "sources": [
+        "ftii",
+        "nid"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "dancer-choreographer",
+      "title": "Dancer or Choreographer",
+      "aliases": [
+        "dancer",
+        "choreographer",
+        "dance teacher",
+        "classical dancer",
+        "dance"
+      ],
+      "cluster": "media_performing",
+      "summary": "Dancers perform classical, folk or contemporary dance; choreographers create dances for stage, films and events, and many teach.",
+      "dayToDay": [
+        "Daily practice and rehearsals",
+        "Performing on stage or screen",
+        "Creating routines and teaching classes"
+      ],
+      "goodFitIf": [
+        "love dance and practise every day",
+        "can handle hard physical training",
+        "enjoy performing or teaching"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Dance",
+          "Music",
+          "Physical Education"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Dance technique",
+        "Fitness",
+        "Expression",
+        "Discipline"
+      ],
+      "routes": [
+        {
+          "name": "Training with a guru or dance school",
+          "after": "Any time"
+        },
+        {
+          "name": "BPA or MPA in Dance",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Graded dance exams",
+        "Teaching in schools and studios"
+      ],
+      "tryThisMonth": [
+        "Learn a short routine and record yourself to improve",
+        "Watch a performance of a classical dance form you haven't seen"
+      ],
+      "keywords": [
+        "dance",
+        "dancing",
+        "choreography",
+        "kathak",
+        "bharatanatyam",
+        "performing"
+      ],
+      "related": [
+        "performing-artist",
+        "fitness-trainer",
+        "teacher"
+      ],
+      "sources": [
+        "sangeet-natak",
+        "ugc"
       ],
       "review": {
         "status": "draft"

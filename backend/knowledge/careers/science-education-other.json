@@ -520,7 +520,6 @@
         "sportsperson",
         "coach",
         "sports coach",
-        "physical education teacher",
         "cricketer",
         "footballer"
       ],
@@ -699,7 +698,6 @@
       "title": "Merchant Navy Officer",
       "aliases": [
         "merchant navy",
-        "marine engineer",
         "ship officer",
         "sailor",
         "deck officer"
@@ -776,7 +774,6 @@
       "aliases": [
         "chef",
         "cook",
-        "hotel management",
         "hospitality",
         "culinary arts"
       ],
@@ -2969,7 +2966,6 @@
       "id": "forest-officer",
       "title": "Forest Officer (Indian Forest Service)",
       "aliases": [
-        "IFS officer",
         "Indian Forest Service",
         "forest ranger",
         "IFoS"
@@ -4653,6 +4649,685 @@
       "sources": [
         "dahd",
         "icar"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "biochemist",
+      "title": "Biochemist",
+      "aliases": [
+        "biochemistry",
+        "molecular biologist"
+      ],
+      "cluster": "science_research",
+      "summary": "Biochemists study the chemistry of life, such as proteins, DNA and enzymes, to develop medicines, diagnostics and better food.",
+      "dayToDay": [
+        "Lab experiments on cells and molecules",
+        "Analysing results",
+        "Working in research, pharma or diagnostics"
+      ],
+      "goodFitIf": [
+        "enjoy both biology and chemistry",
+        "like precise lab work",
+        "are curious how the body works"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology and Chemistry in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab technique",
+        "Analysis",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Biochemistry",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc and PhD in Biochemistry",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "IISER Aptitude Test"
+      ],
+      "tryThisMonth": [
+        "Test which foods contain starch with iodine, with an adult",
+        "Read how enzymes in saliva start digesting food"
+      ],
+      "keywords": [
+        "biochemistry",
+        "enzymes",
+        "proteins",
+        "dna",
+        "lab",
+        "chemistry and biology",
+        "chemistry of life",
+        "biology and chemistry"
+      ],
+      "related": [
+        "biotechnologist",
+        "microbiologist",
+        "pharmacist"
+      ],
+      "sources": [
+        "nta",
+        "ugc",
+        "iiser"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "paleontologist",
+      "title": "Paleontologist",
+      "aliases": [
+        "palaeontologist",
+        "fossil scientist",
+        "dinosaur scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "Paleontologists study fossils to learn about ancient life, from dinosaurs to early plants, and how the earth has changed.",
+      "dayToDay": [
+        "Searching for and digging up fossils",
+        "Studying them in labs",
+        "Writing research and working with museums"
+      ],
+      "goodFitIf": [
+        "love dinosaurs and fossils",
+        "enjoy outdoor field work",
+        "are patient and detail-minded"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Geography",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Field work",
+        "Observation",
+        "Research"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Geology or Zoology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc and PhD with a focus on palaeontology",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Read about dinosaur fossils found in India",
+        "Make a 'fossil' imprint of a leaf in clay"
+      ],
+      "keywords": [
+        "fossils",
+        "dinosaurs",
+        "ancient life",
+        "geology"
+      ],
+      "related": [
+        "geologist",
+        "museum-curator",
+        "research-scientist"
+      ],
+      "sources": [
+        "bsip",
+        "gsi"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "hotel-manager",
+      "title": "Hotel Manager",
+      "aliases": [
+        "hotel manager",
+        "front office manager",
+        "hotel management",
+        "resort manager"
+      ],
+      "cluster": "vocational",
+      "summary": "Hotel managers run hotels and resorts: rooms, guests, staff, food and the business side.",
+      "dayToDay": [
+        "Looking after guests and solving problems",
+        "Managing staff and departments",
+        "Budgets, bookings and quality"
+      ],
+      "goodFitIf": [
+        "enjoy making people feel welcome",
+        "are organised and calm",
+        "like leading teams"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Business Studies",
+          "Foreign languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Leadership",
+        "Customer service",
+        "Organisation",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Hospitality and Hotel Administration at an Institute of Hotel Management",
+          "after": "Class 12",
+          "admission": "NCHM JEE"
+        },
+        {
+          "name": "BBA or BHM in hotel management",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NCHM JEE"
+      ],
+      "tryThisMonth": [
+        "Plan how a hotel could welcome a family with young children",
+        "Interview someone who works in a hotel about their job"
+      ],
+      "keywords": [
+        "hotels",
+        "hospitality",
+        "guests",
+        "resorts",
+        "tourism",
+        "hotel",
+        "manage a hotel"
+      ],
+      "related": [
+        "chef-hospitality",
+        "travel-tourism-professional",
+        "event-manager"
+      ],
+      "sources": [
+        "nchmct",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "pe-teacher",
+      "title": "Physical Education Teacher",
+      "aliases": [
+        "PE teacher",
+        "PT teacher",
+        "sports teacher",
+        "physical education teacher",
+        "B.P.Ed"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Physical education teachers teach sport, fitness and healthy habits in schools and colleges, and coach school teams.",
+      "dayToDay": [
+        "Teaching PE classes",
+        "Coaching school teams",
+        "Organising sports days and fitness tests"
+      ],
+      "goodFitIf": [
+        "love sport",
+        "enjoy teaching children",
+        "are energetic and encouraging"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physical Education",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Sports skills",
+        "Teaching",
+        "Fitness knowledge",
+        "First aid"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Physical Education (B.P.Ed)",
+          "after": "Graduation, or an integrated programme after Class 12"
+        },
+        {
+          "name": "M.P.Ed",
+          "after": "B.P.Ed"
+        }
+      ],
+      "exams": [
+        "CTET and state teacher eligibility tests"
+      ],
+      "tryThisMonth": [
+        "Lead a warm-up for your class",
+        "Help organise a mini sports event"
+      ],
+      "keywords": [
+        "pe",
+        "sports",
+        "physical education",
+        "teaching",
+        "fitness"
+      ],
+      "related": [
+        "sports-professional",
+        "teacher",
+        "fitness-trainer"
+      ],
+      "sources": [
+        "lnipe",
+        "ncte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "anganwadi-worker",
+      "title": "Anganwadi or Childcare Worker",
+      "aliases": [
+        "anganwadi worker",
+        "anganwadi",
+        "childcare worker",
+        "creche worker",
+        "ICDS"
+      ],
+      "cluster": "education_communication",
+      "summary": "Anganwadi and childcare workers look after young children's nutrition, health and early learning, and support mothers in their community.",
+      "dayToDay": [
+        "Running pre-school activities",
+        "Giving nutrition support",
+        "Tracking children's growth and visiting families"
+      ],
+      "goodFitIf": [
+        "love small children",
+        "want to serve your community",
+        "are patient and caring"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Home Science",
+          "Biology",
+          "Hindi and regional languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Childcare",
+        "Nutrition basics",
+        "Record-keeping",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Selection by the state women and child development department, usually from the local area",
+          "after": "Class 10 or 12, depending on the state"
+        },
+        {
+          "name": "Courses in early childhood care",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "A step towards early childhood teaching or social work"
+      ],
+      "tryThisMonth": [
+        "Visit your local anganwadi with an adult and see what it does",
+        "Read about healthy food for young children"
+      ],
+      "keywords": [
+        "children",
+        "anganwadi",
+        "nutrition",
+        "childcare",
+        "community"
+      ],
+      "related": [
+        "early-childhood-educator",
+        "anm-midwife",
+        "social-worker"
+      ],
+      "sources": [
+        "wcd"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sports-psychologist",
+      "title": "Sports Psychologist",
+      "aliases": [
+        "sports psychology",
+        "performance coach (mental)"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Sports psychologists help athletes and teams handle pressure, build focus and confidence, and recover from setbacks.",
+      "dayToDay": [
+        "One-to-one sessions with athletes",
+        "Mental skills training with teams",
+        "Working with coaches"
+      ],
+      "goodFitIf": [
+        "love sport and psychology",
+        "are good listeners",
+        "like helping people perform at their best"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Psychology",
+          "Physical Education",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Listening",
+        "Psychology knowledge",
+        "Motivation",
+        "Confidentiality"
+      ],
+      "routes": [
+        {
+          "name": "BA or B.Sc in Psychology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Master's in Psychology with sports psychology",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Try a breathing routine before a match or exam and notice the effect",
+        "Read how top athletes handle nerves"
+      ],
+      "keywords": [
+        "sports",
+        "psychology",
+        "athletes",
+        "pressure",
+        "focus"
+      ],
+      "related": [
+        "psychologist",
+        "sports-professional",
+        "fitness-trainer"
+      ],
+      "sources": [
+        "sai",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "para-vet",
+      "title": "Para-veterinary Worker",
+      "aliases": [
+        "para-vet",
+        "livestock assistant",
+        "veterinary assistant",
+        "animal health worker"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Para-veterinary workers help vets keep farm animals and pets healthy, especially in villages: first aid, vaccinations and advice to farmers.",
+      "dayToDay": [
+        "Vaccinating and treating animals under vet guidance",
+        "Visiting farms",
+        "Advising on feeding and hygiene"
+      ],
+      "goodFitIf": [
+        "love animals",
+        "want to work in your rural area",
+        "are practical and caring"
+      ],
+      "streams": [
+        "any",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Animal handling",
+        "Basic veterinary care",
+        "Communication with farmers"
+      ],
+      "routes": [
+        {
+          "name": "Diploma or certificate courses for livestock or veterinary assistants",
+          "after": "Class 10 or 12"
+        },
+        {
+          "name": "State animal husbandry training programmes",
+          "after": "Any time"
+        }
+      ],
+      "otherRoutes": [
+        "A step towards veterinary science (BVSc) later"
+      ],
+      "tryThisMonth": [
+        "Learn the vaccination needs of a common farm animal",
+        "Help care for animals at a local shelter with an adult"
+      ],
+      "keywords": [
+        "animals",
+        "livestock",
+        "veterinary",
+        "farm animals",
+        "village"
+      ],
+      "related": [
+        "veterinarian",
+        "livestock-poultry-farmer",
+        "dairy-technologist"
+      ],
+      "sources": [
+        "dahd"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "beekeeper",
+      "title": "Beekeeper",
+      "aliases": [
+        "beekeeping",
+        "apiculture",
+        "honey farming"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Beekeepers raise honeybees for honey and wax, and their bees help farmers by pollinating crops.",
+      "dayToDay": [
+        "Checking hives and bee health",
+        "Harvesting honey",
+        "Selling honey and products"
+      ],
+      "goodFitIf": [
+        "are calm and careful",
+        "like nature and farming",
+        "want a small rural business"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Bee handling",
+        "Patience",
+        "Business basics"
+      ],
+      "routes": [
+        {
+          "name": "Beekeeping training, for example under KVIC programmes",
+          "after": "Any time"
+        },
+        {
+          "name": "Courses at agricultural universities and Krishi Vigyan Kendras",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how bees make honey and why they matter for crops",
+        "Count the bees visiting flowers near your home"
+      ],
+      "keywords": [
+        "bees",
+        "honey",
+        "beekeeping",
+        "farming",
+        "pollination"
+      ],
+      "related": [
+        "agri-entrepreneur",
+        "horticulturist",
+        "agricultural-scientist"
+      ],
+      "sources": [
+        "kvic",
+        "icar"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "agri-extension-officer",
+      "title": "Agricultural Extension Officer",
+      "aliases": [
+        "agriculture officer",
+        "agricultural officer",
+        "krishi officer",
+        "extension worker"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Agricultural extension officers bring new farming knowledge to farmers, helping them adopt better seeds, methods and government schemes.",
+      "dayToDay": [
+        "Visiting farms and villages",
+        "Running demonstrations and farmer meetings",
+        "Explaining schemes and solving crop problems"
+      ],
+      "goodFitIf": [
+        "want to help farmers",
+        "like field work",
+        "explain things well"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Agriculture knowledge",
+        "Communication",
+        "Field work"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Agriculture",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats and state agricultural tests"
+        },
+        {
+          "name": "Recruitment by state agriculture departments",
+          "after": "B.Sc Agriculture"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Ask a farmer which new method they would like to learn",
+        "Read about one government scheme for farmers"
+      ],
+      "keywords": [
+        "farmers",
+        "agriculture",
+        "village",
+        "extension",
+        "crops"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "agri-entrepreneur",
+        "rural-development-professional"
+      ],
+      "sources": [
+        "icar",
+        "nta"
       ],
       "review": {
         "status": "draft"

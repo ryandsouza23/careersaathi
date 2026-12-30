@@ -2384,6 +2384,456 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "blockchain-developer",
+      "title": "Blockchain Developer",
+      "aliases": [
+        "blockchain",
+        "web3 developer",
+        "smart contract developer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Blockchain developers build secure shared record systems used for payments, supply chains, certificates and digital identity.",
+      "dayToDay": [
+        "Writing and testing smart contracts",
+        "Designing secure systems",
+        "Working with product and security teams"
+      ],
+      "goodFitIf": [
+        "enjoy coding and security",
+        "like maths and logic",
+        "are careful with details"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Programming",
+        "Cryptography basics",
+        "Security mindset"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "Courses in blockchain development",
+          "after": "Graduation or alongside study"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "goodToKnow": [
+        "Building blockchain systems is different from trading cryptocurrency, which is risky"
+      ],
+      "tryThisMonth": [
+        "Read how a blockchain keeps a record that can't be secretly changed",
+        "Try a free beginner course on cryptography"
+      ],
+      "keywords": [
+        "blockchain",
+        "web3",
+        "cryptography",
+        "smart contracts"
+      ],
+      "related": [
+        "software-engineer",
+        "cybersecurity-analyst"
+      ],
+      "sources": [
+        "meity",
+        "nptel"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "database-administrator",
+      "title": "Database Administrator",
+      "aliases": [
+        "DBA",
+        "database engineer",
+        "data engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Database administrators keep an organisation's data safe, organised and fast to use, from bank records to app data.",
+      "dayToDay": [
+        "Setting up and tuning databases",
+        "Backing up and protecting data",
+        "Fixing performance problems"
+      ],
+      "goodFitIf": [
+        "like organising information",
+        "are careful and reliable",
+        "enjoy computers"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "SQL and databases",
+        "Problem-solving",
+        "Security awareness"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science or IT",
+          "after": "Class 12"
+        },
+        {
+          "name": "Database certifications",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Make a spreadsheet database of your books with sorting and filters",
+        "Try a free beginner SQL course"
+      ],
+      "keywords": [
+        "databases",
+        "data",
+        "sql",
+        "it"
+      ],
+      "related": [
+        "data-scientist",
+        "cloud-devops-engineer",
+        "software-engineer"
+      ],
+      "sources": [
+        "nptel",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "iot-engineer",
+      "title": "IoT Engineer",
+      "aliases": [
+        "internet of things",
+        "IoT developer",
+        "smart devices engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "IoT engineers connect devices such as sensors, meters and appliances to the internet, for smart homes, farms, factories and cities.",
+      "dayToDay": [
+        "Building sensor devices",
+        "Programming small computers",
+        "Connecting devices to apps and cloud"
+      ],
+      "goodFitIf": [
+        "like gadgets and coding together",
+        "enjoy building projects",
+        "are curious about smart devices"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Electronics",
+        "Programming",
+        "Networking"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Electronics, Computer Science or IoT",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Build a sensor project, such as a plant-watering alarm, with a kit",
+        "List the smart devices in your home and how they connect"
+      ],
+      "keywords": [
+        "iot",
+        "smart devices",
+        "sensors",
+        "arduino",
+        "smart home"
+      ],
+      "related": [
+        "electronics-engineer",
+        "robotics-engineer",
+        "software-engineer"
+      ],
+      "sources": [
+        "nta",
+        "aicte",
+        "meity"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "environmental-engineer",
+      "title": "Environmental Engineer",
+      "aliases": [
+        "environmental engineering",
+        "water treatment engineer",
+        "pollution control engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Environmental engineers design systems that clean water and air, treat waste and reduce pollution.",
+      "dayToDay": [
+        "Designing water and waste treatment plants",
+        "Testing pollution levels",
+        "Advising industries and cities"
+      ],
+      "goodFitIf": [
+        "care about clean air and water",
+        "like engineering and chemistry",
+        "want practical environmental work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Physics",
+          "Mathematics",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering design",
+        "Chemistry",
+        "Data analysis"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Environmental or Civil Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced"
+      ],
+      "tryThisMonth": [
+        "Make a simple sand-and-charcoal water filter and test it",
+        "Find out how your town treats its sewage"
+      ],
+      "keywords": [
+        "pollution",
+        "water treatment",
+        "clean air",
+        "environment",
+        "engineering"
+      ],
+      "related": [
+        "environmental-scientist",
+        "civil-engineer",
+        "waste-management-professional"
+      ],
+      "sources": [
+        "nta",
+        "aicte",
+        "moef"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "marine-engineer",
+      "title": "Marine Engineer",
+      "aliases": [
+        "marine engineering",
+        "ship engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Marine engineers run and maintain the engines and machinery of ships, at sea or in shipyards and ports.",
+      "dayToDay": [
+        "Operating and repairing ship engines",
+        "Safety checks and drills",
+        "Long stretches at sea"
+      ],
+      "goodFitIf": [
+        "love machines and the sea",
+        "are practical and disciplined",
+        "are comfortable away from home"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Mechanical skills",
+        "Troubleshooting",
+        "Teamwork",
+        "Safety"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Marine Engineering",
+          "after": "Class 12",
+          "admission": "IMU common entrance test or DG Shipping-approved institutes"
+        }
+      ],
+      "exams": [
+        "IMU CET"
+      ],
+      "licensing": "Certificates of competency from the Directorate General of Shipping are needed to serve as a marine engineer officer.",
+      "tryThisMonth": [
+        "Read how a ship's engine turns its propeller",
+        "Check the medical and eyesight standards on the official site"
+      ],
+      "keywords": [
+        "ships",
+        "engines",
+        "marine",
+        "sea",
+        "merchant navy",
+        "ship",
+        "ship engines"
+      ],
+      "related": [
+        "merchant-navy-officer",
+        "naval-architect",
+        "mechanical-engineer"
+      ],
+      "sources": [
+        "imu",
+        "dg-shipping"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "telecom-engineer",
+      "title": "Telecom Engineer",
+      "aliases": [
+        "telecommunications engineer",
+        "network engineer (telecom)",
+        "5G engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Telecom engineers build and run the mobile, internet and broadband networks that connect the country.",
+      "dayToDay": [
+        "Planning and testing network sites",
+        "Fixing network problems",
+        "Working with telecom companies and government"
+      ],
+      "goodFitIf": [
+        "are curious how phones and internet work",
+        "like electronics and physics",
+        "enjoy field and lab work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Electronics",
+        "Networking",
+        "Troubleshooting"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Electronics and Communication or Telecommunication Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "Diploma in electronics and communication",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced"
+      ],
+      "tryThisMonth": [
+        "Read how a phone call travels through a mobile network",
+        "Map where mobile signal is weak around your home"
+      ],
+      "keywords": [
+        "telecom",
+        "mobile networks",
+        "internet",
+        "5g",
+        "communication"
+      ],
+      "related": [
+        "electronics-engineer",
+        "cloud-devops-engineer",
+        "iot-engineer"
+      ],
+      "sources": [
+        "nta",
+        "aicte",
+        "dot"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
