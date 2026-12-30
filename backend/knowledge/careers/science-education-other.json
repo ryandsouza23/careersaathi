@@ -1,0 +1,966 @@
+{
+  "careers": [
+    {
+      "id": "research-scientist",
+      "title": "Research Scientist",
+      "aliases": [
+        "scientist",
+        "physicist",
+        "chemist",
+        "researcher",
+        "astronomer",
+        "mathematician",
+        "astrophysicist",
+        "space scientist",
+        "ISRO scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "Research scientists ask questions about how the world works and answer them with experiments, data and theory, in labs, universities and research institutes.",
+      "dayToDay": [
+        "Designing and running experiments",
+        "Analysing data",
+        "Reading and writing research papers",
+        "Teaching or presenting work"
+      ],
+      "goodFitIf": [
+        "keep asking why",
+        "enjoy experiments and puzzles",
+        "are patient when things fail"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Biology",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Curiosity",
+        "Experimental skills",
+        "Mathematics",
+        "Writing"
+      ],
+      "routes": [
+        {
+          "name": "BS-MS at an IISER",
+          "after": "Class 12",
+          "admission": "IISER Aptitude Test or other accepted channels"
+        },
+        {
+          "name": "Integrated M.Sc at NISER or UM-DAE CEBS",
+          "after": "Class 12",
+          "admission": "NEST"
+        },
+        {
+          "name": "B.Sc in a science subject, then M.Sc and PhD",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        }
+      ],
+      "exams": [
+        "IISER Aptitude Test",
+        "NEST",
+        "CUET-UG",
+        "JEE Advanced"
+      ],
+      "otherRoutes": [
+        "INSPIRE scholarships support students who choose the basic sciences"
+      ],
+      "tryThisMonth": [
+        "Do a small experiment at home, such as testing which paper towel absorbs most, and record results",
+        "Take part in a science fair or olympiad"
+      ],
+      "keywords": [
+        "science",
+        "research",
+        "experiments",
+        "physics",
+        "chemistry",
+        "space",
+        "astronomy",
+        "maths",
+        "math"
+      ],
+      "related": [
+        "biotechnologist",
+        "environmental-scientist",
+        "data-scientist"
+      ],
+      "sources": [
+        "iiser",
+        "nest",
+        "inspire",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "biotechnologist",
+      "title": "Biotechnologist",
+      "aliases": [
+        "biotechnology",
+        "microbiologist",
+        "genetic engineer",
+        "biomedical scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "Biotechnologists use living cells and biology to make medicines, vaccines, better crops and cleaner industrial processes.",
+      "dayToDay": [
+        "Lab work with cells, DNA or microbes",
+        "Testing and improving products",
+        "Recording results carefully"
+      ],
+      "goodFitIf": [
+        "love biology and lab work",
+        "are precise",
+        "are curious about medicine or food"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology or Mathematics with Physics and Chemistry"
+        ]
+      },
+      "skills": [
+        "Lab technique",
+        "Data analysis",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Biotechnology",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "B.Sc in Biotechnology, Microbiology or Life Sciences",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Grow a mould or yeast experiment safely and observe it daily",
+        "Read how a vaccine is made"
+      ],
+      "keywords": [
+        "biotech",
+        "dna",
+        "genetics",
+        "cells",
+        "microbes",
+        "vaccines",
+        "biology"
+      ],
+      "related": [
+        "research-scientist",
+        "pharmacist",
+        "medical-lab-technologist"
+      ],
+      "sources": [
+        "nta",
+        "ugc",
+        "inspire"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "environmental-scientist",
+      "title": "Environmental Scientist",
+      "aliases": [
+        "environmental science",
+        "climate scientist",
+        "sustainability",
+        "ecologist",
+        "conservationist",
+        "renewable energy"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Environmental scientists study air, water, soil, climate and wildlife, and work on solutions such as clean energy, conservation and pollution control.",
+      "dayToDay": [
+        "Field work and sampling",
+        "Analysing data",
+        "Advising companies or governments",
+        "Running awareness projects"
+      ],
+      "goodFitIf": [
+        "care about nature and climate",
+        "enjoy outdoor work",
+        "like science that solves real problems"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Scientific method",
+        "Field work",
+        "Data analysis",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Environmental Science, Botany, Zoology or Geography",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "B.Tech in Environmental Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "JEE Main"
+      ],
+      "otherRoutes": [
+        "Indian Forest Service through UPSC after graduation"
+      ],
+      "tryThisMonth": [
+        "Measure how much waste your home makes in a week and plan to cut it",
+        "Start a small tree-planting or birdwatching log"
+      ],
+      "keywords": [
+        "environment",
+        "climate",
+        "nature",
+        "pollution",
+        "wildlife",
+        "forests",
+        "sustainability",
+        "green"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "research-scientist",
+        "civil-engineer"
+      ],
+      "sources": [
+        "nta",
+        "upsc",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "agricultural-scientist",
+      "title": "Agricultural Scientist",
+      "aliases": [
+        "agriculture",
+        "agri",
+        "agronomist",
+        "B.Sc Agriculture",
+        "farming",
+        "food technologist"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Agricultural scientists help farmers grow more food sustainably, by improving seeds, soil, water use and protection from pests.",
+      "dayToDay": [
+        "Field trials on farms",
+        "Lab testing of soil and plants",
+        "Advising farmers"
+      ],
+      "goodFitIf": [
+        "are interested in farming and food",
+        "like outdoor and lab work",
+        "want rural communities to do well"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Agriculture"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Plant and soil science",
+        "Field work",
+        "Communication with farmers"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Agriculture, Horticulture or Food Technology",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats at agricultural universities and state tests for others"
+        },
+        {
+          "name": "M.Sc and PhD in agricultural sciences",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Grow two pots of the same plant with different soil or water and compare",
+        "Talk to a farmer about their biggest challenge"
+      ],
+      "keywords": [
+        "farming",
+        "agriculture",
+        "crops",
+        "plants",
+        "soil",
+        "food"
+      ],
+      "related": [
+        "environmental-scientist",
+        "veterinarian",
+        "biotechnologist"
+      ],
+      "sources": [
+        "icar",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "teacher",
+      "title": "Teacher",
+      "aliases": [
+        "teaching",
+        "educator",
+        "professor",
+        "lecturer",
+        "B.Ed"
+      ],
+      "cluster": "education_communication",
+      "summary": "Teachers help students learn and grow, from early childhood to college, and shape how young people see their own abilities.",
+      "dayToDay": [
+        "Planning and teaching lessons",
+        "Checking work and giving feedback",
+        "Supporting students who struggle",
+        "Working with parents"
+      ],
+      "goodFitIf": [
+        "enjoy explaining things",
+        "are patient",
+        "like working with young people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "The subject you want to teach",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Explaining clearly",
+        "Patience",
+        "Planning",
+        "Listening"
+      ],
+      "routes": [
+        {
+          "name": "Integrated Teacher Education Programme (ITEP)",
+          "after": "Class 12",
+          "admission": "NCET"
+        },
+        {
+          "name": "Graduation in a subject, then B.Ed",
+          "after": "Graduation"
+        },
+        {
+          "name": "Master's and further qualifications for college teaching",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "NCET",
+        "CTET and state teacher eligibility tests"
+      ],
+      "tryThisMonth": [
+        "Teach a younger sibling or classmate one topic and ask what helped",
+        "Make a short explainer video or chart for a topic you know well"
+      ],
+      "keywords": [
+        "teaching",
+        "school",
+        "explaining",
+        "education",
+        "tutoring"
+      ],
+      "related": [
+        "psychologist",
+        "social-worker",
+        "translator-language-specialist"
+      ],
+      "sources": [
+        "ncte",
+        "nta",
+        "cbse"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "translator-language-specialist",
+      "title": "Translator or Language Specialist",
+      "aliases": [
+        "translator",
+        "interpreter",
+        "linguist",
+        "foreign languages",
+        "writer"
+      ],
+      "cluster": "education_communication",
+      "summary": "Language specialists translate, interpret, write and teach languages, working with businesses, publishers, governments, tourism and technology companies.",
+      "dayToDay": [
+        "Translating documents or subtitles",
+        "Interpreting conversations",
+        "Writing and editing",
+        "Teaching languages"
+      ],
+      "goodFitIf": [
+        "love languages and words",
+        "enjoy reading and writing",
+        "are curious about other cultures"
+      ],
+      "streams": [
+        "humanities",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and regional languages",
+          "Foreign languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Language fluency",
+        "Writing",
+        "Cultural understanding",
+        "Accuracy"
+      ],
+      "routes": [
+        {
+          "name": "BA in a language, English, linguistics or literature",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Certificate and diploma courses in foreign languages",
+          "after": "Class 12 or alongside college"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Translate a short story or song between two languages you know",
+        "Start learning a new language with a free app for ten minutes a day"
+      ],
+      "keywords": [
+        "languages",
+        "translation",
+        "writing",
+        "english",
+        "french",
+        "german",
+        "japanese",
+        "literature",
+        "reading"
+      ],
+      "related": [
+        "journalist",
+        "teacher",
+        "content-creator"
+      ],
+      "sources": [
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sports-professional",
+      "title": "Sports and Fitness Professional",
+      "aliases": [
+        "athlete",
+        "sportsperson",
+        "coach",
+        "sports coach",
+        "physical education teacher",
+        "fitness trainer",
+        "cricketer",
+        "footballer"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Sports professionals compete, coach, teach physical education, train fitness or work in sports science and management.",
+      "dayToDay": [
+        "Training and practice",
+        "Coaching others",
+        "Planning fitness programmes",
+        "Competing or organising events"
+      ],
+      "goodFitIf": [
+        "love sport and staying active",
+        "are disciplined",
+        "enjoy teamwork or motivating others"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physical Education",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Fitness and technique",
+        "Discipline",
+        "Teamwork",
+        "Coaching and communication"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Physical Education (B.P.Ed) or B.Sc in Sports Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "Coaching diplomas, for example through the Sports Authority of India",
+          "after": "Class 12 or graduation"
+        },
+        {
+          "name": "Competitive sport through school, state and national selection",
+          "after": "Any time"
+        }
+      ],
+      "otherRoutes": [
+        "Sports quotas in some jobs and admissions"
+      ],
+      "tryThisMonth": [
+        "Keep a training diary for your sport",
+        "Volunteer to help coach younger children",
+        "Take part in school or district competitions"
+      ],
+      "goodToKnow": [
+        "Few athletes play professionally for long; coaching, physiotherapy and sports management keep you in sport too"
+      ],
+      "keywords": [
+        "sports",
+        "cricket",
+        "football",
+        "fitness",
+        "athletics",
+        "gym",
+        "coaching",
+        "badminton",
+        "sport"
+      ],
+      "related": [
+        "physiotherapist",
+        "nutritionist",
+        "teacher"
+      ],
+      "sources": [
+        "sai",
+        "khelo-india",
+        "lnipe"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "pilot",
+      "title": "Pilot",
+      "aliases": [
+        "commercial pilot",
+        "airline pilot",
+        "aviation",
+        "CPL"
+      ],
+      "cluster": "vocational",
+      "summary": "Pilots fly aircraft safely, carrying passengers or cargo, or serve in the Air Force or other services.",
+      "dayToDay": [
+        "Pre-flight checks and planning",
+        "Flying and communicating with air traffic control",
+        "Handling weather and emergencies calmly"
+      ],
+      "goodFitIf": [
+        "love flying and aircraft",
+        "stay calm under pressure",
+        "follow procedures carefully"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "English",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 12"
+        ]
+      },
+      "skills": [
+        "Focus",
+        "Decision-making",
+        "Communication",
+        "Physical and medical fitness"
+      ],
+      "routes": [
+        {
+          "name": "Commercial Pilot Licence (CPL) through a DGCA-approved flying school",
+          "after": "Class 12",
+          "note": "Needs DGCA medical fitness"
+        },
+        {
+          "name": "Air Force flying branch",
+          "after": "Class 12 or graduation",
+          "admission": "NDA or AFCAT"
+        }
+      ],
+      "exams": [
+        "DGCA pilot exams",
+        "UPSC NDA",
+        "AFCAT"
+      ],
+      "licensing": "A licence from the DGCA is needed to fly commercially.",
+      "otherRoutes": [
+        "Aircraft maintenance engineering, air traffic control and cabin crew are other aviation careers"
+      ],
+      "tryThisMonth": [
+        "Read about how aeroplanes stay in the air and explain lift to a friend",
+        "Find out about the DGCA medical requirements early"
+      ],
+      "keywords": [
+        "flying",
+        "aeroplanes",
+        "airplanes",
+        "aviation",
+        "aircraft",
+        "planes",
+        "fly",
+        "airline",
+        "airport"
+      ],
+      "related": [
+        "defence-officer",
+        "merchant-navy-officer"
+      ],
+      "sources": [
+        "dgca",
+        "upsc",
+        "iaf"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "merchant-navy-officer",
+      "title": "Merchant Navy Officer",
+      "aliases": [
+        "merchant navy",
+        "marine engineer",
+        "ship officer",
+        "sailor",
+        "deck officer"
+      ],
+      "cluster": "vocational",
+      "summary": "Merchant navy officers run commercial ships that carry goods around the world, as navigating (deck) officers or marine engineers.",
+      "dayToDay": [
+        "Navigating or running ship engines",
+        "Safety drills and maintenance",
+        "Living at sea for long stretches"
+      ],
+      "goodFitIf": [
+        "love the sea and travel",
+        "are disciplined and practical",
+        "are comfortable being away from home"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 12"
+        ]
+      },
+      "skills": [
+        "Technical skills",
+        "Teamwork",
+        "Physical fitness",
+        "Responsibility"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc Nautical Science or B.Tech Marine Engineering",
+          "after": "Class 12",
+          "admission": "IMU common entrance test or DG Shipping-approved institutes"
+        }
+      ],
+      "exams": [
+        "IMU CET"
+      ],
+      "licensing": "Certificates of competency from the Directorate General of Shipping are needed to serve as an officer.",
+      "tryThisMonth": [
+        "Read about how a container ship crosses an ocean",
+        "Check the medical and eyesight standards on the official site"
+      ],
+      "keywords": [
+        "ships",
+        "sea",
+        "ocean",
+        "navy",
+        "marine",
+        "travel"
+      ],
+      "related": [
+        "defence-officer",
+        "pilot",
+        "mechanical-engineer"
+      ],
+      "sources": [
+        "imu",
+        "dg-shipping"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "chef-hospitality",
+      "title": "Chef or Hospitality Professional",
+      "aliases": [
+        "chef",
+        "cook",
+        "hotel management",
+        "hospitality",
+        "culinary arts",
+        "tourism",
+        "bakery"
+      ],
+      "cluster": "vocational",
+      "summary": "Hospitality professionals run hotels, restaurants, events and travel experiences; chefs create and cook food professionally.",
+      "dayToDay": [
+        "Cooking and planning menus",
+        "Looking after guests",
+        "Managing teams and operations",
+        "Working weekends and festivals"
+      ],
+      "goodFitIf": [
+        "love food or making people feel welcome",
+        "enjoy busy, hands-on work",
+        "like teamwork"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Home Science",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Cooking or service skills",
+        "Teamwork",
+        "Staying calm when busy",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Hospitality and Hotel Administration at an Institute of Hotel Management",
+          "after": "Class 12",
+          "admission": "NCHM JEE"
+        },
+        {
+          "name": "Diplomas in culinary arts, bakery or food production",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "exams": [
+        "NCHM JEE"
+      ],
+      "otherRoutes": [
+        "Skill India courses and apprenticeships in hotels"
+      ],
+      "tryThisMonth": [
+        "Cook one full meal for your family and ask for honest feedback",
+        "Plan a small event such as a birthday, from menu to budget"
+      ],
+      "keywords": [
+        "cooking",
+        "food",
+        "hotels",
+        "restaurants",
+        "baking",
+        "travel",
+        "tourism",
+        "events"
+      ],
+      "related": [
+        "nutritionist",
+        "entrepreneur"
+      ],
+      "sources": [
+        "nchmct",
+        "nta",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "skilled-technician",
+      "title": "Skilled Technician (ITI trades)",
+      "aliases": [
+        "ITI",
+        "electrician",
+        "fitter",
+        "mechanic",
+        "welder",
+        "plumber",
+        "technician",
+        "apprentice"
+      ],
+      "cluster": "vocational",
+      "summary": "Skilled technicians install, repair and run equipment, as electricians, fitters, mechanics, welders and in many other trades that every industry needs.",
+      "dayToDay": [
+        "Hands-on work with tools and machines",
+        "Finding and fixing faults",
+        "Following safety rules",
+        "Working in factories, sites or on your own"
+      ],
+      "goodFitIf": [
+        "like working with your hands",
+        "enjoy fixing things",
+        "want to start earning and learning early"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Practical technical skill",
+        "Safety awareness",
+        "Problem-solving",
+        "Reliability"
+      ],
+      "routes": [
+        {
+          "name": "ITI trade course",
+          "after": "Class 8 or 10, depending on the trade",
+          "note": "Certified under the national or state trade system"
+        },
+        {
+          "name": "Apprenticeship with an employer",
+          "after": "ITI or Class 10/12"
+        },
+        {
+          "name": "Polytechnic diploma, with a path to B.Tech by lateral entry",
+          "after": "Class 10"
+        }
+      ],
+      "otherRoutes": [
+        "Skill India Digital courses",
+        "Starting your own repair or service business"
+      ],
+      "tryThisMonth": [
+        "Help an adult fix something at home and learn the safety steps",
+        "Find the nearest ITI and the trades it offers"
+      ],
+      "goodToKnow": [
+        "Skilled trades are in demand and can lead to supervisor, entrepreneur or engineering paths"
+      ],
+      "keywords": [
+        "iti",
+        "repair",
+        "fixing",
+        "tools",
+        "machines",
+        "electrician",
+        "hands-on",
+        "apprenticeship"
+      ],
+      "related": [
+        "electronics-engineer",
+        "mechanical-engineer",
+        "entrepreneur"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}

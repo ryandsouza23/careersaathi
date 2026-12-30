@@ -1,0 +1,811 @@
+{
+  "careers": [
+    {
+      "id": "doctor-mbbs",
+      "title": "Doctor (MBBS)",
+      "aliases": [
+        "doctor",
+        "physician",
+        "MBBS",
+        "medical doctor",
+        "surgeon"
+      ],
+      "cluster": "health",
+      "summary": "Doctors diagnose and treat illness and injury, and help people stay healthy. After MBBS many specialise, for example in surgery, paediatrics or psychiatry.",
+      "dayToDay": [
+        "Examining patients and asking about symptoms",
+        "Ordering and reading tests",
+        "Deciding treatment and explaining it to patients and families",
+        "Working in hospital teams, sometimes at night"
+      ],
+      "goodFitIf": [
+        "enjoy biology and how the body works",
+        "want to help people directly",
+        "stay calm under pressure",
+        "are ready for many years of study"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Physics",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics",
+          "Chemistry",
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Careful observation",
+        "Communication and empathy",
+        "Memory and steady study habits",
+        "Decision-making"
+      ],
+      "routes": [
+        {
+          "name": "MBBS",
+          "after": "Class 12",
+          "admission": "NEET-UG",
+          "note": "Includes a compulsory internship"
+        },
+        {
+          "name": "Postgraduate specialisation (MD, MS or DNB)",
+          "after": "MBBS",
+          "admission": "National postgraduate medical entrance"
+        }
+      ],
+      "exams": [
+        "NEET-UG"
+      ],
+      "otherRoutes": [
+        "Allied health careers such as nursing, physiotherapy or medical lab technology also work closely with patients"
+      ],
+      "licensing": "Registration with the National Medical Commission or a State Medical Council is needed to practise.",
+      "tryThisMonth": [
+        "Read about how one organ system works and explain it to a friend",
+        "Ask a family doctor or nurse what a normal day is like",
+        "Learn basic first aid from a recognised course"
+      ],
+      "goodToKnow": [
+        "Medicine is a long path; many happy doctors also had backup plans",
+        "There are many health careers besides MBBS"
+      ],
+      "keywords": [
+        "medicine",
+        "hospital",
+        "patients",
+        "neet",
+        "biology",
+        "healthcare",
+        "anatomy"
+      ],
+      "related": [
+        "dentist",
+        "nurse",
+        "ayush-doctor",
+        "physiotherapist",
+        "pharmacist"
+      ],
+      "sources": [
+        "nta",
+        "nmc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "dentist",
+      "title": "Dentist (BDS)",
+      "aliases": [
+        "dentist",
+        "dental surgeon",
+        "BDS"
+      ],
+      "cluster": "health",
+      "summary": "Dentists prevent and treat problems of the teeth, gums and mouth, often using fine hand skills and small instruments.",
+      "dayToDay": [
+        "Check-ups and cleaning",
+        "Fillings, extractions and other procedures",
+        "Explaining oral care to patients"
+      ],
+      "goodFitIf": [
+        "like biology and careful hand work",
+        "are patient and precise",
+        "like meeting people"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics",
+          "Chemistry",
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Fine motor skills",
+        "Attention to detail",
+        "Communication",
+        "Hygiene and safety habits"
+      ],
+      "routes": [
+        {
+          "name": "BDS",
+          "after": "Class 12",
+          "admission": "NEET-UG",
+          "note": "Includes an internship"
+        },
+        {
+          "name": "MDS specialisation",
+          "after": "BDS"
+        }
+      ],
+      "exams": [
+        "NEET-UG"
+      ],
+      "licensing": "Registration with a State Dental Council is needed to practise.",
+      "tryThisMonth": [
+        "Try a detailed model-making or drawing task to test your patience for fine work",
+        "Ask a dentist what they enjoy and find hard about the job"
+      ],
+      "goodToKnow": [
+        "Dentistry has its own specialisations, such as orthodontics and oral surgery"
+      ],
+      "keywords": [
+        "teeth",
+        "dental",
+        "oral health",
+        "neet"
+      ],
+      "related": [
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "nta",
+        "dci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ayush-doctor",
+      "title": "AYUSH Doctor (Ayurveda, Homoeopathy, Unani, Siddha)",
+      "aliases": [
+        "BAMS",
+        "BHMS",
+        "BUMS",
+        "BSMS",
+        "ayurvedic doctor",
+        "homeopathy doctor",
+        "AYUSH"
+      ],
+      "cluster": "health",
+      "summary": "AYUSH doctors practise Indian and traditional systems of medicine such as Ayurveda, Unani, Siddha and Homoeopathy.",
+      "dayToDay": [
+        "Consulting and examining patients",
+        "Advising on treatment, diet and lifestyle",
+        "Working in clinics, hospitals or wellness centres"
+      ],
+      "goodFitIf": [
+        "are interested in biology and traditional medicine",
+        "like long-term care and lifestyle advice"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Sanskrit or Urdu can help for some systems"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics",
+          "Chemistry",
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Listening and observation",
+        "Patience",
+        "Steady study habits"
+      ],
+      "routes": [
+        {
+          "name": "BAMS, BHMS, BUMS or BSMS",
+          "after": "Class 12",
+          "admission": "NEET-UG",
+          "note": "Includes an internship"
+        }
+      ],
+      "exams": [
+        "NEET-UG"
+      ],
+      "licensing": "Registration with the relevant state or central AYUSH board is needed to practise.",
+      "tryThisMonth": [
+        "Read the official overview of one AYUSH system",
+        "Talk to an AYUSH practitioner about their training"
+      ],
+      "keywords": [
+        "ayurveda",
+        "homeopathy",
+        "homoeopathy",
+        "unani",
+        "siddha",
+        "traditional medicine",
+        "neet"
+      ],
+      "related": [
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "nta",
+        "ncism",
+        "nch"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "nurse",
+      "title": "Nurse",
+      "aliases": [
+        "nursing",
+        "staff nurse",
+        "B.Sc Nursing",
+        "GNM"
+      ],
+      "cluster": "health",
+      "summary": "Nurses care for patients, give treatment, watch for changes in their condition and support families. Nursing is needed in hospitals, communities, schools and abroad.",
+      "dayToDay": [
+        "Checking vital signs and giving medicines",
+        "Caring for patients before and after procedures",
+        "Teaching patients and families about care",
+        "Working in shifts with doctors and other staff"
+      ],
+      "goodFitIf": [
+        "are caring and patient",
+        "like practical, hands-on work",
+        "stay calm when things are busy"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology with Physics and Chemistry for B.Sc Nursing"
+        ]
+      },
+      "skills": [
+        "Compassion",
+        "Observation",
+        "Teamwork",
+        "Clear communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc Nursing",
+          "after": "Class 12",
+          "admission": "Varies by state and institute; some use NEET-UG or their own tests"
+        },
+        {
+          "name": "Diploma in General Nursing and Midwifery (GNM)",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Sc Nursing or nurse practitioner programmes",
+          "after": "B.Sc Nursing"
+        }
+      ],
+      "licensing": "Registration with a State Nursing Council is needed to work as a registered nurse.",
+      "tryThisMonth": [
+        "Learn basic first aid",
+        "Volunteer at a health camp or with elderly people with an adult's help",
+        "Ask a nurse about shift work and what they love about it"
+      ],
+      "goodToKnow": [
+        "Nursing is a skilled profession with many specialisations, open to everyone"
+      ],
+      "keywords": [
+        "nursing",
+        "hospital",
+        "patient care",
+        "healthcare"
+      ],
+      "related": [
+        "doctor-mbbs",
+        "physiotherapist",
+        "medical-lab-technologist"
+      ],
+      "sources": [
+        "inc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "pharmacist",
+      "title": "Pharmacist",
+      "aliases": [
+        "pharmacy",
+        "B.Pharm",
+        "D.Pharm",
+        "chemist"
+      ],
+      "cluster": "health",
+      "summary": "Pharmacists know how medicines work, dispense them safely and advise people how to use them. Some work in medicine research or manufacturing.",
+      "dayToDay": [
+        "Checking and dispensing prescriptions",
+        "Advising on doses and side effects",
+        "Quality testing or research in pharmaceutical companies"
+      ],
+      "goodFitIf": [
+        "enjoy chemistry and biology",
+        "are careful and precise",
+        "like helping people with clear advice"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Chemistry, with Biology or Mathematics, in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Accuracy",
+        "Chemistry knowledge",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Pharm",
+          "after": "Class 12",
+          "admission": "State entrance tests or university admissions"
+        },
+        {
+          "name": "D.Pharm (diploma)",
+          "after": "Class 12"
+        },
+        {
+          "name": "Pharm.D or M.Pharm",
+          "after": "Class 12 or B.Pharm"
+        }
+      ],
+      "licensing": "Registration with a State Pharmacy Council is needed to work as a pharmacist.",
+      "tryThisMonth": [
+        "Read a medicine label and find out what each part means",
+        "Ask a local pharmacist about their work"
+      ],
+      "keywords": [
+        "medicines",
+        "drugs",
+        "pharma",
+        "chemistry"
+      ],
+      "related": [
+        "doctor-mbbs",
+        "biotechnologist"
+      ],
+      "sources": [
+        "pci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "physiotherapist",
+      "title": "Physiotherapist",
+      "aliases": [
+        "physio",
+        "physiotherapy",
+        "BPT",
+        "physical therapist"
+      ],
+      "cluster": "health",
+      "summary": "Physiotherapists help people recover movement and strength after injury, surgery or illness, using exercise and hands-on therapy.",
+      "dayToDay": [
+        "Assessing how a person moves",
+        "Planning and guiding exercise programmes",
+        "Working with athletes, older people or patients in hospitals"
+      ],
+      "goodFitIf": [
+        "are interested in the body and movement",
+        "like sports or fitness",
+        "are encouraging and patient"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Physics",
+          "Physical Education"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Understanding of anatomy",
+        "Motivating people",
+        "Hands-on technique",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Physiotherapy (BPT)",
+          "after": "Class 12",
+          "admission": "University or state entrance processes",
+          "note": "Includes an internship"
+        },
+        {
+          "name": "MPT specialisation, for example sports or neuro physiotherapy",
+          "after": "BPT"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn the main muscles used in your favourite sport",
+        "Ask a physiotherapist or sports coach how injuries are prevented"
+      ],
+      "keywords": [
+        "physio",
+        "sports injury",
+        "rehabilitation",
+        "exercise",
+        "movement"
+      ],
+      "related": [
+        "sports-professional",
+        "doctor-mbbs",
+        "nurse"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "psychologist",
+      "title": "Psychologist",
+      "aliases": [
+        "psychology",
+        "counsellor",
+        "counselor",
+        "clinical psychologist",
+        "therapist",
+        "mental health professional"
+      ],
+      "cluster": "health",
+      "summary": "Psychologists study how people think, feel and behave. Some support people's mental health; others work in schools, workplaces, research or sports.",
+      "dayToDay": [
+        "Listening to and supporting clients",
+        "Using assessments and evidence-based therapies",
+        "Research, teaching or advising organisations"
+      ],
+      "goodFitIf": [
+        "are curious about why people behave as they do",
+        "are good listeners",
+        "are patient and keep things private"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Psychology",
+          "Biology",
+          "English",
+          "Sociology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Listening",
+        "Empathy",
+        "Ethics and confidentiality",
+        "Research skills"
+      ],
+      "routes": [
+        {
+          "name": "BA or B.Sc in Psychology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "MA or M.Sc in Psychology (clinical, counselling, organisational and more)",
+          "after": "Graduation"
+        },
+        {
+          "name": "RCI-recognised professional training in clinical psychology",
+          "after": "Master's in Psychology"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "licensing": "To practise as a clinical psychologist in India you need an RCI-recognised qualification and registration; check RCI for the current route.",
+      "tryThisMonth": [
+        "Read about one psychology experiment and what it showed",
+        "Notice and write down how your mood changes across a week",
+        "Take a free introductory psychology course online"
+      ],
+      "goodToKnow": [
+        "A psychologist is different from a psychiatrist, who is a medical doctor",
+        "Psychology is open to students from any stream"
+      ],
+      "keywords": [
+        "mental health",
+        "mind",
+        "behaviour",
+        "behavior",
+        "therapy",
+        "counselling",
+        "human behaviour",
+        "listening",
+        "helping people",
+        "feelings",
+        "emotions",
+        "problems of others"
+      ],
+      "related": [
+        "social-worker",
+        "teacher",
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "rci",
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "nutritionist",
+      "title": "Nutritionist or Dietitian",
+      "aliases": [
+        "dietitian",
+        "dietician",
+        "nutrition",
+        "food science"
+      ],
+      "cluster": "health",
+      "summary": "Nutritionists and dietitians help people eat well for health, sport or illness, and work in hospitals, schools, food companies and public health.",
+      "dayToDay": [
+        "Assessing what people eat",
+        "Planning diets for health conditions or sport",
+        "Running awareness sessions"
+      ],
+      "goodFitIf": [
+        "are interested in food and health",
+        "like advising people",
+        "enjoy biology and chemistry"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Science of nutrition",
+        "Communication",
+        "Planning"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Food and Nutrition, Home Science or Dietetics",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Sc in Nutrition or Dietetics",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Track what you eat for three days and compare it with official dietary guidelines",
+        "Read the nutrition label on five packaged foods"
+      ],
+      "keywords": [
+        "food",
+        "diet",
+        "nutrition",
+        "health",
+        "fitness"
+      ],
+      "related": [
+        "sports-professional",
+        "chef-hospitality"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "veterinarian",
+      "title": "Veterinarian",
+      "aliases": [
+        "vet",
+        "veterinary doctor",
+        "animal doctor",
+        "BVSc"
+      ],
+      "cluster": "health",
+      "summary": "Veterinarians keep animals healthy, from pets to farm animals and wildlife, and also protect public health from animal-borne disease.",
+      "dayToDay": [
+        "Examining and treating animals",
+        "Vaccinations and surgery",
+        "Advising farmers and pet owners"
+      ],
+      "goodFitIf": [
+        "love animals",
+        "enjoy biology",
+        "stay calm and practical"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Animal handling",
+        "Observation",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "BVSc and Animal Husbandry",
+          "after": "Class 12",
+          "admission": "NEET-UG for the all-India quota and state processes for others"
+        }
+      ],
+      "exams": [
+        "NEET-UG"
+      ],
+      "licensing": "Registration with the Veterinary Council of India or a State Veterinary Council is needed to practise.",
+      "tryThisMonth": [
+        "Volunteer with an animal shelter with an adult's permission",
+        "Read about how vaccines protect pets"
+      ],
+      "keywords": [
+        "animals",
+        "pets",
+        "wildlife",
+        "veterinary"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "vci",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "medical-lab-technologist",
+      "title": "Medical Lab Technologist",
+      "aliases": [
+        "lab technician",
+        "MLT",
+        "DMLT",
+        "pathology lab"
+      ],
+      "cluster": "health",
+      "summary": "Medical lab technologists test blood and other samples so doctors can diagnose illness accurately.",
+      "dayToDay": [
+        "Running tests with lab equipment",
+        "Checking accuracy and safety",
+        "Recording and reporting results"
+      ],
+      "goodFitIf": [
+        "like careful lab work",
+        "enjoy biology and chemistry",
+        "prefer behind-the-scenes roles"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology and Chemistry in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Precision",
+        "Following procedures",
+        "Using lab equipment"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Medical Laboratory Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in Medical Laboratory Technology (DMLT)",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Do a careful school lab experiment and keep a neat record",
+        "Ask a pathology lab what their technicians do"
+      ],
+      "keywords": [
+        "laboratory",
+        "lab",
+        "blood test",
+        "pathology",
+        "diagnostics"
+      ],
+      "related": [
+        "nurse",
+        "biotechnologist"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}

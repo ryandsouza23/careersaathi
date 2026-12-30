@@ -1,0 +1,879 @@
+{
+  "careers": [
+    {
+      "id": "architect",
+      "title": "Architect",
+      "aliases": [
+        "architecture",
+        "B.Arch",
+        "building designer"
+      ],
+      "cluster": "design_arts",
+      "summary": "Architects design buildings and spaces that are safe, useful and beautiful, from homes to schools and whole neighbourhoods.",
+      "dayToDay": [
+        "Sketching ideas and making drawings and models",
+        "Using design software",
+        "Meeting clients and visiting sites",
+        "Working with engineers and builders"
+      ],
+      "goodFitIf": [
+        "love drawing and design",
+        "notice how spaces make people feel",
+        "also enjoy maths and physics"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Physics",
+          "Art",
+          "Drawing"
+        ],
+        "requiredForCommonRoutes": [
+          "Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Drawing and visualising in 3D",
+        "Creativity",
+        "Technical drawing",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Arch",
+          "after": "Class 12",
+          "admission": "NATA or JEE Main (B.Arch paper)",
+          "note": "A five-year professional degree"
+        }
+      ],
+      "exams": [
+        "NATA",
+        "JEE Main (B.Arch paper)"
+      ],
+      "licensing": "Registration with the Council of Architecture is needed to call yourself an architect and practise.",
+      "tryThisMonth": [
+        "Draw a floor plan of your home to scale",
+        "Redesign your classroom on paper to make it better for learning",
+        "Build a model from cardboard"
+      ],
+      "keywords": [
+        "buildings",
+        "drawing",
+        "design",
+        "houses",
+        "spaces",
+        "sketching"
+      ],
+      "related": [
+        "interior-designer",
+        "civil-engineer",
+        "product-designer"
+      ],
+      "sources": [
+        "coa",
+        "nata",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "interior-designer",
+      "title": "Interior Designer",
+      "aliases": [
+        "interior design",
+        "interiors"
+      ],
+      "cluster": "design_arts",
+      "summary": "Interior designers plan the inside of homes, offices, shops and hotels so they look good and work well.",
+      "dayToDay": [
+        "Meeting clients and understanding their needs",
+        "Making layouts, mood boards and 3D views",
+        "Choosing materials, colours and lighting",
+        "Visiting sites"
+      ],
+      "goodFitIf": [
+        "notice colours, light and furniture",
+        "enjoy drawing or rearranging spaces",
+        "like working with people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Mathematics",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Visual sense",
+        "Space planning",
+        "Design software",
+        "Client communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Des or B.Sc in Interior Design",
+          "after": "Class 12",
+          "admission": "Design entrance tests or university admissions"
+        },
+        {
+          "name": "Diploma in Interior Design",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED",
+        "Institute entrance tests"
+      ],
+      "tryThisMonth": [
+        "Make a mood board for your dream study corner",
+        "Rearrange a room with your family and note what works better"
+      ],
+      "keywords": [
+        "interiors",
+        "home decor",
+        "furniture",
+        "spaces",
+        "colours"
+      ],
+      "related": [
+        "architect",
+        "product-designer"
+      ],
+      "sources": [
+        "nid",
+        "uceed",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "product-designer",
+      "title": "Product or Industrial Designer",
+      "aliases": [
+        "industrial designer",
+        "product design",
+        "B.Des"
+      ],
+      "cluster": "design_arts",
+      "summary": "Product designers create everyday objects and devices, such as bottles, chairs, phones and toys, so that they are useful, safe and appealing.",
+      "dayToDay": [
+        "Researching how people use things",
+        "Sketching and making prototypes",
+        "Testing and improving designs"
+      ],
+      "goodFitIf": [
+        "like making and fixing things",
+        "enjoy drawing",
+        "notice when objects are hard to use"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Sketching",
+        "Model making",
+        "User research",
+        "Creativity"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Product or Industrial Design",
+          "after": "Class 12",
+          "admission": "NID design aptitude test, UCEED or institute tests"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED"
+      ],
+      "tryThisMonth": [
+        "Pick an object at home that is annoying to use and redesign it on paper",
+        "Make a quick model from clay or cardboard"
+      ],
+      "keywords": [
+        "design",
+        "making things",
+        "prototypes",
+        "objects",
+        "drawing"
+      ],
+      "related": [
+        "ux-designer",
+        "architect",
+        "graphic-designer"
+      ],
+      "sources": [
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "graphic-designer",
+      "title": "Graphic or Communication Designer",
+      "aliases": [
+        "graphic design",
+        "visual designer",
+        "communication design",
+        "illustrator"
+      ],
+      "cluster": "design_arts",
+      "summary": "Graphic designers communicate ideas with images, colour and type, in logos, posters, books, apps and advertising.",
+      "dayToDay": [
+        "Creating layouts and illustrations",
+        "Using design software",
+        "Turning feedback into better versions"
+      ],
+      "goodFitIf": [
+        "love drawing, colours or lettering",
+        "like explaining ideas visually",
+        "enjoy creative feedback"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "English",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing and composition",
+        "Typography",
+        "Design software",
+        "Taking feedback"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Communication or Graphic Design",
+          "after": "Class 12",
+          "admission": "NID design aptitude test, UCEED or institute tests"
+        },
+        {
+          "name": "BFA (Bachelor of Fine Arts)",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED"
+      ],
+      "otherRoutes": [
+        "A strong portfolio and short courses"
+      ],
+      "tryThisMonth": [
+        "Design a poster for a school event",
+        "Copy three logos you like and notice what makes them work"
+      ],
+      "keywords": [
+        "art",
+        "drawing",
+        "illustration",
+        "posters",
+        "logos",
+        "design",
+        "painting",
+        "sketching"
+      ],
+      "related": [
+        "animator",
+        "ux-designer",
+        "product-designer"
+      ],
+      "sources": [
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ux-designer",
+      "title": "UX Designer",
+      "aliases": [
+        "UI designer",
+        "UX researcher",
+        "user experience",
+        "app designer",
+        "interaction designer",
+        "UX design",
+        "UI/UX",
+        "product designer for apps"
+      ],
+      "cluster": "design_arts",
+      "summary": "UX designers make apps and websites easy and pleasant to use, by studying users and designing screens and flows.",
+      "dayToDay": [
+        "Talking to users and watching them use apps",
+        "Sketching screens and building clickable prototypes",
+        "Working with engineers and product managers"
+      ],
+      "goodFitIf": [
+        "notice when apps are confusing",
+        "are curious about people",
+        "like both design and technology"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Psychology",
+          "Computer Science",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Empathy and user research",
+        "Wireframing and prototyping",
+        "Visual design",
+        "Clear communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Interaction or Communication Design",
+          "after": "Class 12",
+          "admission": "NID design aptitude test, UCEED or institute tests"
+        },
+        {
+          "name": "Degree in psychology or computer science plus a design portfolio",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED"
+      ],
+      "tryThisMonth": [
+        "Watch a grandparent use a phone app and note where they get stuck",
+        "Redesign one confusing screen on paper"
+      ],
+      "keywords": [
+        "ux",
+        "ui",
+        "apps",
+        "user experience",
+        "design",
+        "websites"
+      ],
+      "related": [
+        "graphic-designer",
+        "software-engineer",
+        "psychologist",
+        "product-designer"
+      ],
+      "sources": [
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "fashion-designer",
+      "title": "Fashion Designer",
+      "aliases": [
+        "fashion design",
+        "textile designer",
+        "clothing designer",
+        "NIFT"
+      ],
+      "cluster": "design_arts",
+      "summary": "Fashion designers create clothing, accessories and textiles, from sketches and fabric choices to finished collections.",
+      "dayToDay": [
+        "Researching trends and sketching designs",
+        "Choosing fabrics and working with tailors",
+        "Making samples and fittings"
+      ],
+      "goodFitIf": [
+        "love clothes, colours and fabrics",
+        "enjoy drawing",
+        "like turning ideas into real objects"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Home Science",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Sketching",
+        "Understanding fabrics",
+        "Creativity",
+        "Business sense"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Fashion, Textile or Accessory Design",
+          "after": "Class 12",
+          "admission": "NIFT entrance, NID design aptitude test or institute tests"
+        },
+        {
+          "name": "B.FTech or fashion management programmes",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NIFT entrance",
+        "NID design aptitude test"
+      ],
+      "tryThisMonth": [
+        "Sketch three outfits for a school event",
+        "Learn a basic stitch or redesign an old T-shirt"
+      ],
+      "keywords": [
+        "fashion",
+        "clothes",
+        "textiles",
+        "fabric",
+        "styling"
+      ],
+      "related": [
+        "graphic-designer",
+        "product-designer"
+      ],
+      "sources": [
+        "nift",
+        "nid"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "animator",
+      "title": "Animator or VFX Artist",
+      "aliases": [
+        "animation",
+        "VFX",
+        "3D artist",
+        "motion graphics",
+        "cartoonist"
+      ],
+      "cluster": "design_arts",
+      "summary": "Animators and VFX artists bring characters and scenes to life for films, games, advertising and learning content.",
+      "dayToDay": [
+        "Drawing or modelling characters",
+        "Animating movement frame by frame or with software",
+        "Working in teams on a long project"
+      ],
+      "goodFitIf": [
+        "love drawing and cartoons or films",
+        "are patient with detailed work",
+        "like storytelling"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Computer Science",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing",
+        "Animation software",
+        "Observation of movement",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Animation",
+          "after": "Class 12",
+          "admission": "NID design aptitude test or institute tests"
+        },
+        {
+          "name": "B.Sc or diploma in Animation and VFX",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED"
+      ],
+      "otherRoutes": [
+        "A showreel of your own short animations"
+      ],
+      "tryThisMonth": [
+        "Make a flip-book animation in a notebook",
+        "Try a free animation app and make a five-second clip"
+      ],
+      "keywords": [
+        "animation",
+        "cartoons",
+        "drawing",
+        "vfx",
+        "films",
+        "3d"
+      ],
+      "related": [
+        "graphic-designer",
+        "game-developer",
+        "filmmaker"
+      ],
+      "sources": [
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "journalist",
+      "title": "Journalist",
+      "aliases": [
+        "reporter",
+        "news anchor",
+        "journalism",
+        "mass communication",
+        "editor"
+      ],
+      "cluster": "media_performing",
+      "summary": "Journalists find out what is happening, check the facts and tell the story clearly in print, on TV, on radio or online.",
+      "dayToDay": [
+        "Researching and interviewing people",
+        "Checking facts carefully",
+        "Writing, recording or presenting stories",
+        "Working to deadlines"
+      ],
+      "goodFitIf": [
+        "are curious and ask lots of questions",
+        "enjoy writing or speaking",
+        "care about fairness and truth"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi or other languages",
+          "Political Science",
+          "History"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Writing",
+        "Interviewing",
+        "Fact-checking",
+        "Ethics"
+      ],
+      "routes": [
+        {
+          "name": "BA in Journalism and Mass Communication",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Postgraduate diploma in journalism, for example at IIMC",
+          "after": "Graduation in any subject"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Write a short news report about a school event after interviewing two people",
+        "Compare how two newspapers report the same story"
+      ],
+      "keywords": [
+        "news",
+        "writing",
+        "reporting",
+        "media",
+        "tv",
+        "debate"
+      ],
+      "related": [
+        "content-creator",
+        "filmmaker",
+        "translator-language-specialist"
+      ],
+      "sources": [
+        "iimc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "filmmaker",
+      "title": "Filmmaker",
+      "aliases": [
+        "film director",
+        "film making",
+        "cinematographer",
+        "film editor",
+        "screenwriter"
+      ],
+      "cluster": "media_performing",
+      "summary": "Filmmakers tell stories with moving pictures, as directors, writers, camera people, editors or sound designers.",
+      "dayToDay": [
+        "Writing scripts and planning shots",
+        "Filming and directing actors",
+        "Editing and adding sound"
+      ],
+      "goodFitIf": [
+        "love stories and films",
+        "enjoy working in creative teams",
+        "do not give up easily"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Art",
+          "Media studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Storytelling",
+        "Visual sense",
+        "Teamwork",
+        "Editing software"
+      ],
+      "routes": [
+        {
+          "name": "BA or B.Sc in Film, Media or Mass Communication",
+          "after": "Class 12"
+        },
+        {
+          "name": "Specialised programmes at institutes such as FTII",
+          "after": "Mostly after graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Assisting on sets and building a portfolio of short films"
+      ],
+      "tryThisMonth": [
+        "Make a one-minute film on a phone with a beginning, middle and end",
+        "Watch a favourite scene and list every shot"
+      ],
+      "keywords": [
+        "films",
+        "movies",
+        "video",
+        "camera",
+        "direction",
+        "editing",
+        "acting"
+      ],
+      "related": [
+        "animator",
+        "content-creator",
+        "musician-sound-engineer",
+        "journalist"
+      ],
+      "sources": [
+        "ftii",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "content-creator",
+      "title": "Content Creator or Digital Media Professional",
+      "aliases": [
+        "youtuber",
+        "influencer",
+        "content writer",
+        "social media manager",
+        "digital marketing"
+      ],
+      "cluster": "media_performing",
+      "summary": "Content creators make videos, writing, podcasts or posts for audiences online, either for themselves or for brands and organisations.",
+      "dayToDay": [
+        "Planning and creating content",
+        "Editing video or writing",
+        "Studying what the audience likes",
+        "Working with brands or teams"
+      ],
+      "goodFitIf": [
+        "love explaining or entertaining",
+        "are consistent and patient",
+        "enjoy learning tools"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Computer Science",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Storytelling",
+        "Editing",
+        "Consistency",
+        "Online safety and ethics"
+      ],
+      "routes": [
+        {
+          "name": "BA in Mass Communication, Journalism or Media",
+          "after": "Class 12"
+        },
+        {
+          "name": "BBA or courses in digital marketing",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Short online courses and a portfolio"
+      ],
+      "tryThisMonth": [
+        "Explain something you know well in a short private video or blog for family",
+        "Learn basic editing with a free app"
+      ],
+      "goodToKnow": [
+        "Only a few creators earn a living from views alone; many work in media or marketing teams",
+        "Never share personal details online"
+      ],
+      "keywords": [
+        "youtube",
+        "instagram",
+        "social media",
+        "videos",
+        "blogging",
+        "podcast",
+        "writing"
+      ],
+      "related": [
+        "journalist",
+        "marketing-professional",
+        "filmmaker"
+      ],
+      "sources": [
+        "skill-india",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "musician-sound-engineer",
+      "title": "Musician or Sound Engineer",
+      "aliases": [
+        "musician",
+        "singer",
+        "music producer",
+        "sound engineer",
+        "audio engineer",
+        "composer"
+      ],
+      "cluster": "media_performing",
+      "summary": "Musicians perform, compose or teach music; sound engineers record, mix and produce sound for music, films, games and live events.",
+      "dayToDay": [
+        "Practising and performing or recording",
+        "Mixing and editing audio",
+        "Teaching or working on projects with others"
+      ],
+      "goodFitIf": [
+        "love music and practise regularly",
+        "notice small details in sound",
+        "like performing or working behind the scenes"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Music",
+          "Physics (sound)",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Musical practice",
+        "Listening",
+        "Audio software",
+        "Discipline"
+      ],
+      "routes": [
+        {
+          "name": "BA or BPA in Music",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma or degree in sound engineering or audio production",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Graded music exams and performance experience"
+      ],
+      "tryThisMonth": [
+        "Record yourself singing or playing and listen back critically",
+        "Try a free music-making app and make a short track"
+      ],
+      "keywords": [
+        "music",
+        "singing",
+        "guitar",
+        "instruments",
+        "sound",
+        "audio",
+        "recording"
+      ],
+      "related": [
+        "filmmaker",
+        "teacher"
+      ],
+      "sources": [
+        "ugc",
+        "ftii"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}

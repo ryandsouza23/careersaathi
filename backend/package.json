@@ -17,6 +17,8 @@
     "seed": "tsx scripts/seedDemoData.ts",
     "check:bedrock": "tsx scripts/checkBedrock.ts",
     "check:email": "tsx scripts/checkEmail.ts",
+    "careers:check": "tsx scripts/checkCareers.ts",
+    "careers:export": "tsx scripts/exportCareersForReview.ts",
     "test": "vitest run",
     "phone:inbound": "tsx scripts/configureInboundNumber.ts",
     "check:recording": "tsx scripts/checkRecording.ts",

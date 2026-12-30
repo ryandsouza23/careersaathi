@@ -1,5 +1,6 @@
 import { heyKoalaConfig, toolUrl, webhookUrl } from '../config/heykoala';
 import { generateJson, type GenerationResult } from '../services/bedrockService';
+import { attachLibrarySources, entriesForTranscript, formatCareerFacts } from '../services/careerLibrary';
 import { buildFirstMessage, buildOutboundFirstMessage, buildOutboundGatePrompt, buildPhoneGatePrompt, buildSystemPrompt, type FollowUpPromptInfo } from './careerSaathiPrompt';
 import { followUpConfig } from '../config/followUp';
 import { CONCERN_CATEGORIES } from './guardrails';
@@ -332,9 +333,11 @@ export async function analyseConversation(
   existingMemory: ExistingMemoryItem[],
   currentProfile?: string,
 ): Promise<{ analysis: PostCallAnalysis; meta: GenerationResult }> {
+  const library = entriesForTranscript(transcript.map((t) => t.text).join('\n'));
+  const facts = library.length ? `\n\nCAREER LIBRARY (checked facts for careers mentioned in this call)\n${formatCareerFacts(library)}` : '';
   const { data, meta } = await generateJson({
     system: POST_CALL_SYSTEM_PROMPT,
-    prompt: buildPostCallPrompt(studentName, transcript, existingMemory, currentProfile),
+    prompt: buildPostCallPrompt(studentName, transcript, existingMemory, currentProfile) + facts,
     maxTokens: 8000,
     temperature: 0.2,
   });
@@ -347,5 +350,7 @@ export async function analyseConversation(
     ...c,
     supersedesItemIds: c.supersedesItemIds.filter((id) => known.has(id)),
   }));
-  return { analysis: scrubVolatileFacts(parsed), meta };
+  const analysis = scrubVolatileFacts(parsed);
+  analysis.recommendations.pathways = attachLibrarySources(analysis.recommendations.pathways);
+  return { analysis, meta };
 }

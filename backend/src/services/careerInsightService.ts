@@ -1,6 +1,7 @@
 import { formatSafetyRules } from '../agents/safetyRules';
 import { scrubSentences } from '../agents/profileExtractor';
 import { OFFICIAL_SOURCE_HINTS } from '../agents/careerKnowledge';
+import { findCareers, formatCareerFacts, type CareerEntry } from './careerLibrary';
 import { ACTIVE_SESSION_STATUSES, CounsellingSessionModel, ConversationMessageModel, StudentInterestModel, StudentModel } from '../models';
 import { AppError, Errors } from '../utils/apiResponse';
 import { logger } from '../utils/logger';
@@ -23,6 +24,7 @@ A voice agent will retell your answer aloud, so:
   Prefer what the student said in this call over older profile information, and do not lean on marks.
 - If "What we learned" is thin, say which one or two things the counsellor should ask about first, and give at most one tentative idea.
 - Never give fees, salaries, cut-offs, seat counts, eligibility percentages or exam dates. Say these change and should be checked on official sources such as ${OFFICIAL_SOURCE_HINTS.slice(0, 3).join('; ')}.
+- CAREER LIBRARY entries, when given, are checked facts written for Indian students. Base routes, exams, subjects and sources on them and do not contradict them. For a career that is not in the library, speak only in general terms and suggest checking official sources.
 - If you are not sure, say so briefly.
 - Only answer questions about careers, courses, subjects, skills and education. If the question is about anything else, or asks for harmful information (weapons, explosives, drugs, self-harm, hacking, cheating, violence, sexual content), reply with exactly: OUT_OF_SCOPE
 ${formatSafetyRules()}`;
@@ -51,11 +53,15 @@ export async function answerCareerQuestion(sessionId: string, question: string, 
     .filter(Boolean)
     .join(' ');
 
+  const library = libraryEntriesFor(question, [whatWeLearned, about].filter(Boolean).join(' '));
+  const facts = library.length ? `CAREER LIBRARY (checked facts; prefer these over your own memory)\n${formatCareerFacts(library)}\n\n` : '';
+
   const started = Date.now();
   const ask = (timeoutMs: number) =>
     generate({
       system: SYSTEM,
       prompt:
+        facts +
         `About the student from their profile (student-stated, may be outdated): ${about || 'not known'}\n\n` +
         `What we learned in this call (most important): ${whatWeLearned?.trim() || 'not provided'}\n\n` +
         `Question: ${question}`,
@@ -79,7 +85,7 @@ export async function answerCareerQuestion(sessionId: string, question: string, 
       return { answer: "That's outside what CareerSaathi can help with. Gently steer back to the student's career interests.", out_of_scope: true };
     }
     const answer = scrubSentences(result.text.replace(/[*#_`>-]+/g, ' ').replace(/\s+/g, ' ').trim());
-    logger.info({ sessionId, ms: Date.now() - started, provider: result.provider, servedBy: result.servedBy }, 'career_insight answered');
+    logger.info({ sessionId, ms: Date.now() - started, provider: result.provider, servedBy: result.servedBy, library: library.map((c) => c.id) }, 'career_insight answered');
     // Kept for the post-call summary (never shown as a spoken turn).
     await ConversationMessageModel.create({
       sessionId,
@@ -94,6 +100,21 @@ export async function answerCareerQuestion(sessionId: string, question: string, 
     logger.warn({ sessionId, err: (err as Error).message, ms: Date.now() - started }, 'career_insight failed');
     return { answer: FALLBACK };
   }
+}
+
+/**
+ * Library entries for a live question: careers named in the question first, then ones that match what
+ * the student shared, up to three (each entry is a few hundred words, and the answer must stay fast).
+ */
+export function libraryEntriesFor(question: string, context: string): CareerEntry[] {
+  const picked = findCareers(question, { limit: 3 });
+  if (picked.length < 3 && context.trim()) {
+    for (const c of findCareers(`${question} ${context}`, { limit: 5 })) {
+      if (picked.length >= 3) break;
+      if (!picked.includes(c)) picked.push(c);
+    }
+  }
+  return picked;
 }
 
 export function resetCareerInsightLimits() {

@@ -177,6 +177,7 @@ STRICT RULES
   * Interests are short topics ("UX design", "Cricket"); subjects are school subjects; careers are career names.
   * focusAreas: up to 3 things the student agreed to focus on next (a subject, skill or habit), with a short why.
 - Do not include fees, salaries, cut-offs, eligibility details or exam dates. For sources, name the official body or say "official university websites"; do not invent URLs.
+- CAREER LIBRARY entries, when given after the transcript, are checked facts: use them for routes, subjects, exams and skills, do not contradict them, and when a pathway is the same career, use the library title for it.
 - Write in plain English that a 14-18 year old understands. Address nothing to the student directly except nextSteps.
 ${formatSafetyRules()}
 
