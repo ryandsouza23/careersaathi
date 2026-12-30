@@ -2272,6 +2272,220 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "medical-physicist",
+      "title": "Medical Physicist",
+      "aliases": [
+        "medical physics",
+        "radiological physicist",
+        "radiation safety officer"
+      ],
+      "cluster": "health",
+      "summary": "Medical physicists make sure radiation used in cancer treatment and scans is accurate and safe for patients and staff.",
+      "dayToDay": [
+        "Planning radiation treatment doses",
+        "Checking and calibrating machines",
+        "Radiation safety in hospitals"
+      ],
+      "goodFitIf": [
+        "love physics and want to help patients",
+        "are precise and careful",
+        "like working in hospitals"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Physics",
+        "Precision",
+        "Safety",
+        "Teamwork with doctors"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc and M.Sc in Physics",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in Radiological Physics or M.Sc in Medical Physics recognised by AERB",
+          "after": "M.Sc or B.Sc, depending on the course"
+        }
+      ],
+      "licensing": "Working as a radiological safety officer needs approval from the Atomic Energy Regulatory Board.",
+      "tryThisMonth": [
+        "Read how radiotherapy targets cancer cells",
+        "Learn what X-rays are and why lead aprons are used"
+      ],
+      "keywords": [
+        "radiation",
+        "cancer treatment",
+        "physics",
+        "hospital",
+        "medical physics"
+      ],
+      "related": [
+        "radiology-technologist",
+        "nuclear-scientist",
+        "biomedical-engineer"
+      ],
+      "sources": [
+        "aerb",
+        "barc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "pharmacologist",
+      "title": "Pharmacologist",
+      "aliases": [
+        "pharmacology",
+        "drug researcher",
+        "drug discovery scientist"
+      ],
+      "cluster": "health",
+      "summary": "Pharmacologists study how medicines act in the body, helping to discover new drugs and check that they are safe.",
+      "dayToDay": [
+        "Lab research on medicines",
+        "Testing safety and effects",
+        "Working in pharma companies or universities"
+      ],
+      "goodFitIf": [
+        "are curious how medicines work",
+        "like chemistry and biology",
+        "enjoy research"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Chemistry with Biology or Mathematics"
+        ]
+      },
+      "skills": [
+        "Lab research",
+        "Analysis",
+        "Ethics"
+      ],
+      "routes": [
+        {
+          "name": "B.Pharm",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Pharm in Pharmacology, then a PhD",
+          "after": "B.Pharm"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how a common medicine, such as paracetamol, works",
+        "Find out why medicines have expiry dates"
+      ],
+      "keywords": [
+        "medicines",
+        "drugs",
+        "pharma",
+        "research",
+        "pharmacology"
+      ],
+      "related": [
+        "pharmacist",
+        "clinical-research-associate",
+        "biochemist"
+      ],
+      "sources": [
+        "pci",
+        "cdsco"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "panchakarma-therapist",
+      "title": "Panchakarma and Ayurveda Therapist",
+      "aliases": [
+        "panchakarma therapist",
+        "ayurveda therapist",
+        "panchakarma technician"
+      ],
+      "cluster": "health",
+      "summary": "Panchakarma therapists give Ayurvedic treatments such as massages and therapies under the guidance of Ayurvedic doctors.",
+      "dayToDay": [
+        "Preparing and giving therapies",
+        "Looking after patients' comfort",
+        "Keeping treatment rooms clean"
+      ],
+      "goodFitIf": [
+        "are interested in Ayurveda and wellness",
+        "are caring and calm",
+        "like hands-on work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Therapy techniques",
+        "Hygiene",
+        "Patient care"
+      ],
+      "routes": [
+        {
+          "name": "Certificate or diploma course in Panchakarma or Ayurveda therapy",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Work in Ayurveda hospitals, wellness centres and resorts"
+      ],
+      "tryThisMonth": [
+        "Read the Ministry of AYUSH's overview of Ayurveda",
+        "Visit an Ayurveda centre with an adult and ask about the therapist's role"
+      ],
+      "keywords": [
+        "ayurveda",
+        "panchakarma",
+        "wellness",
+        "therapy",
+        "massage"
+      ],
+      "related": [
+        "ayush-doctor",
+        "yoga-instructor",
+        "beauty-wellness-professional"
+      ],
+      "sources": [
+        "ayush",
+        "ncism"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

@@ -696,6 +696,72 @@
       "name": "Birbal Sahni Institute of Palaeosciences",
       "url": "https://www.bsip.res.in",
       "covers": "Research on fossils and the history of life"
+    },
+    {
+      "id": "dgfasli",
+      "name": "Directorate General Factory Advice Service and Labour Institutes (DGFASLI)",
+      "url": "https://dgfasli.gov.in",
+      "covers": "Industrial safety and health training"
+    },
+    {
+      "id": "cipet",
+      "name": "Central Institute of Petrochemicals Engineering and Technology (CIPET)",
+      "url": "https://www.cipet.gov.in",
+      "covers": "Plastics and polymer technology courses"
+    },
+    {
+      "id": "clri",
+      "name": "CSIR-Central Leather Research Institute",
+      "url": "https://www.clri.org",
+      "covers": "Leather science and technology"
+    },
+    {
+      "id": "nbt",
+      "name": "National Book Trust",
+      "url": "https://nbtindia.gov.in",
+      "covers": "Publishing, books and publishing training"
+    },
+    {
+      "id": "rbi",
+      "name": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in",
+      "covers": "India's central bank, including its officer recruitment"
+    },
+    {
+      "id": "teaboard",
+      "name": "Tea Board India",
+      "url": "https://www.teaboard.gov.in",
+      "covers": "The tea sector"
+    },
+    {
+      "id": "coffeeboard",
+      "name": "Coffee Board of India",
+      "url": "https://www.indiacoffee.org",
+      "covers": "The coffee sector"
+    },
+    {
+      "id": "cwc",
+      "name": "Central Water Commission",
+      "url": "https://cwc.gov.in",
+      "covers": "Water resources, rivers and dams"
+    },
+    {
+      "id": "aerb",
+      "name": "Atomic Energy Regulatory Board",
+      "url": "https://www.aerb.gov.in",
+      "covers": "Radiation safety, including medical physicists"
+    },
+    {
+      "id": "barc",
+      "name": "Bhabha Atomic Research Centre",
+      "url": "https://www.barc.gov.in",
+      "covers": "Nuclear research and its training school"
+    },
+    {
+      "id": "drdo",
+      "name": "Defence Research and Development Organisation (DRDO)",
+      "url": "https://www.drdo.gov.in",
+      "covers": "Defence research and scientist recruitment"
     }
   ]
 }

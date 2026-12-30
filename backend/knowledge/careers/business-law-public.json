@@ -3048,6 +3048,235 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "rbi-officer",
+      "title": "RBI Officer",
+      "aliases": [
+        "RBI Grade B",
+        "Reserve Bank officer",
+        "central bank officer",
+        "RBI assistant"
+      ],
+      "cluster": "business_finance",
+      "summary": "RBI officers work at India's central bank on money policy, banking regulation, payments and financial stability.",
+      "dayToDay": [
+        "Analysing economic and banking data",
+        "Supervising banks",
+        "Writing reports and policy notes"
+      ],
+      "goodFitIf": [
+        "are interested in economics and banking",
+        "like analysis and current affairs",
+        "want a public-sector career"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Economics",
+          "Mathematics",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Economics",
+        "Analysis",
+        "Writing",
+        "General awareness"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in any subject, often economics, commerce or finance",
+          "after": "Class 12"
+        },
+        {
+          "name": "RBI officer and assistant recruitment exams",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "RBI recruitment exams"
+      ],
+      "tryThisMonth": [
+        "Read what the RBI does in its 'RBI Kehta Hai' public awareness pages",
+        "Find out what the repo rate is and why it changes"
+      ],
+      "keywords": [
+        "rbi",
+        "central bank",
+        "banking",
+        "economy",
+        "government job"
+      ],
+      "related": [
+        "economist",
+        "financial-analyst",
+        "government-jobs"
+      ],
+      "sources": [
+        "rbi"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "loco-pilot",
+      "title": "Railway Loco Pilot",
+      "aliases": [
+        "loco pilot",
+        "train driver",
+        "assistant loco pilot",
+        "ALP"
+      ],
+      "cluster": "vocational",
+      "summary": "Loco pilots drive trains safely, carrying millions of passengers and goods across India every day.",
+      "dayToDay": [
+        "Checking the locomotive before a trip",
+        "Driving and following signals",
+        "Long and irregular shifts"
+      ],
+      "goodFitIf": [
+        "love trains",
+        "stay alert for long hours",
+        "follow rules exactly"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Concentration",
+        "Technical knowledge",
+        "Responsibility"
+      ],
+      "routes": [
+        {
+          "name": "ITI in a relevant trade or a diploma in engineering",
+          "after": "Class 10"
+        },
+        {
+          "name": "Railway Recruitment Board exam for Assistant Loco Pilot",
+          "after": "ITI or diploma"
+        }
+      ],
+      "exams": [
+        "Railway Recruitment Board ALP exam"
+      ],
+      "goodToKnow": [
+        "Medical and eyesight standards apply; check them in the official notification"
+      ],
+      "tryThisMonth": [
+        "Read how railway signals keep trains apart",
+        "Find which ITI trades the railways accept"
+      ],
+      "keywords": [
+        "trains",
+        "railways",
+        "loco pilot",
+        "driving trains"
+      ],
+      "related": [
+        "government-jobs",
+        "skilled-technician",
+        "engineering-services-officer"
+      ],
+      "sources": [
+        "railways",
+        "dgt"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "industrial-safety-officer",
+      "title": "Industrial Safety Officer",
+      "aliases": [
+        "safety officer",
+        "HSE officer",
+        "health and safety officer",
+        "EHS officer"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Safety officers protect workers in factories, construction sites and plants by finding hazards and making safety rules work.",
+      "dayToDay": [
+        "Inspecting sites for hazards",
+        "Training workers on safety",
+        "Investigating accidents and preventing repeats"
+      ],
+      "goodFitIf": [
+        "care about people's safety",
+        "are observant and firm",
+        "like practical work"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Safety knowledge",
+        "Observation",
+        "Training others",
+        "Report writing"
+      ],
+      "routes": [
+        {
+          "name": "Degree in engineering or science",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in industrial safety, including programmes linked to DGFASLI",
+          "after": "Graduation or diploma"
+        }
+      ],
+      "otherRoutes": [
+        "Fire and safety courses"
+      ],
+      "tryThisMonth": [
+        "Do a safety check of your school lab or home kitchen",
+        "Learn what common hazard signs mean"
+      ],
+      "keywords": [
+        "safety",
+        "factories",
+        "construction",
+        "accidents",
+        "hazards",
+        "factory",
+        "workers safe",
+        "workplace safety",
+        "keep workers safe",
+        "factory safety"
+      ],
+      "related": [
+        "firefighter",
+        "civil-engineer",
+        "chemical-engineer"
+      ],
+      "sources": [
+        "dgfasli"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

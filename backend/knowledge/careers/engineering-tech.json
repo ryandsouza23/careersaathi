@@ -704,7 +704,8 @@
         "mechanical-engineer",
         "pilot",
         "aircraft-maintenance-engineer",
-        "research-scientist"
+        "research-scientist",
+        "isro-scientist"
       ],
       "sources": [
         "nta",
@@ -2830,6 +2831,152 @@
         "nta",
         "aicte",
         "dot"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "plastics-technologist",
+      "title": "Plastics and Polymer Technologist",
+      "aliases": [
+        "polymer engineer",
+        "plastics engineer",
+        "polymer technologist"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Plastics and polymer technologists make and test plastic products and packaging, and work on recycling and safer materials.",
+      "dayToDay": [
+        "Running moulding and processing machines",
+        "Testing material quality",
+        "Developing recyclable products"
+      ],
+      "goodFitIf": [
+        "like chemistry and machines",
+        "care about recycling",
+        "enjoy factory or lab work"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Process skills",
+        "Quality testing",
+        "Chemistry"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in plastics technology, for example at CIPET",
+          "after": "Class 10"
+        },
+        {
+          "name": "B.Tech in Plastics or Polymer Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or institute tests"
+        }
+      ],
+      "exams": [
+        "JEE Main"
+      ],
+      "tryThisMonth": [
+        "Sort the plastics at home by their recycling numbers",
+        "Read how plastic bottles are recycled"
+      ],
+      "keywords": [
+        "plastics",
+        "polymers",
+        "recycling",
+        "packaging",
+        "plastics recycling",
+        "plastic products"
+      ],
+      "related": [
+        "chemical-engineer",
+        "materials-engineer",
+        "waste-management-professional"
+      ],
+      "sources": [
+        "cipet",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "leather-technologist",
+      "title": "Leather and Footwear Technologist",
+      "aliases": [
+        "leather technology",
+        "footwear designer",
+        "footwear technologist"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Leather and footwear technologists process leather and design and make shoes, bags and accessories for one of India's big export industries.",
+      "dayToDay": [
+        "Processing and testing leather",
+        "Designing and making footwear",
+        "Improving quality and environmental safety"
+      ],
+      "goodFitIf": [
+        "like chemistry or design",
+        "enjoy making products",
+        "care about cleaner manufacturing"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Art",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Process chemistry",
+        "Design",
+        "Quality control"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Leather Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diplomas and design courses in footwear and leather goods",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Look at how your shoes are made and list each part",
+        "Sketch a shoe design for a sport you play"
+      ],
+      "keywords": [
+        "leather",
+        "shoes",
+        "footwear",
+        "bags",
+        "accessories"
+      ],
+      "related": [
+        "fashion-designer",
+        "chemical-engineer",
+        "product-designer"
+      ],
+      "sources": [
+        "clri"
       ],
       "review": {
         "status": "draft"

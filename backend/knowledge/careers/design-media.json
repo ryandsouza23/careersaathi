@@ -558,8 +558,7 @@
       "aliases": [
         "reporter",
         "journalism",
-        "mass communication",
-        "editor"
+        "mass communication"
       ],
       "cluster": "media_performing",
       "summary": "Journalists find out what is happening, check the facts and tell the story clearly in print, on TV, on radio or online.",
@@ -2168,6 +2167,83 @@
       "sources": [
         "sangeet-natak",
         "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "editor-publishing",
+      "title": "Editor or Publishing Professional",
+      "aliases": [
+        "book editor",
+        "publisher",
+        "editor",
+        "proofreader",
+        "publishing"
+      ],
+      "cluster": "media_performing",
+      "summary": "Editors and publishing professionals choose, improve and produce books, magazines and digital content.",
+      "dayToDay": [
+        "Reading and editing manuscripts",
+        "Working with authors and designers",
+        "Planning books and marketing them"
+      ],
+      "goodFitIf": [
+        "love reading",
+        "notice grammar and spelling mistakes",
+        "enjoy improving other people's writing"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages",
+          "History"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Editing",
+        "Language skills",
+        "Attention to detail",
+        "Project management"
+      ],
+      "routes": [
+        {
+          "name": "BA in English, literature, languages or journalism",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Publishing courses, including those run by the National Book Trust",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Edit a friend's essay for clarity, with their permission",
+        "Help produce your school magazine"
+      ],
+      "keywords": [
+        "books",
+        "editing",
+        "publishing",
+        "reading",
+        "magazines"
+      ],
+      "related": [
+        "writer-author",
+        "journalist",
+        "librarian"
+      ],
+      "sources": [
+        "nbt",
+        "nta"
       ],
       "review": {
         "status": "draft"

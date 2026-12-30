@@ -6,8 +6,7 @@
       "aliases": [
         "scientist",
         "physicist",
-        "researcher",
-        "ISRO scientist"
+        "researcher"
       ],
       "cluster": "science_research",
       "summary": "Research scientists ask questions about how the world works and answer them with experiments, data and theory, in labs, universities and research institutes.",
@@ -5328,6 +5327,772 @@
       "sources": [
         "icar",
         "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "isro-scientist",
+      "title": "ISRO Scientist or Engineer",
+      "aliases": [
+        "ISRO scientist",
+        "ISRO engineer",
+        "space scientist (ISRO)",
+        "work at ISRO"
+      ],
+      "cluster": "science_research",
+      "summary": "ISRO scientists and engineers design, build and launch rockets and satellites for communication, weather, navigation and space exploration.",
+      "dayToDay": [
+        "Designing and testing spacecraft systems",
+        "Working on launch and mission teams",
+        "Analysing satellite data"
+      ],
+      "goodFitIf": [
+        "dream about space missions",
+        "enjoy physics, maths and engineering",
+        "like working in large teams"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering or physics",
+        "Precision",
+        "Teamwork",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in aerospace, electronics, mechanical, computer science or a related branch, or M.Sc in science",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or university admissions"
+        },
+        {
+          "name": "B.Tech at the Indian Institute of Space Science and Technology",
+          "after": "Class 12",
+          "admission": "JEE Advanced"
+        },
+        {
+          "name": "ISRO recruitment exams and interviews",
+          "after": "B.Tech or M.Sc"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "ISRO recruitment exam"
+      ],
+      "tryThisMonth": [
+        "Follow one ISRO mission from launch to orbit",
+        "Build and launch a water-bottle rocket safely outdoors"
+      ],
+      "keywords": [
+        "isro",
+        "rockets",
+        "satellites",
+        "space",
+        "space missions"
+      ],
+      "related": [
+        "aerospace-engineer",
+        "astronomer",
+        "electronics-engineer"
+      ],
+      "sources": [
+        "isro",
+        "iist",
+        "jee-advanced"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "drdo-scientist",
+      "title": "DRDO Scientist",
+      "aliases": [
+        "DRDO",
+        "defence scientist",
+        "defence research scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "DRDO scientists develop technology for India's defence, such as missiles, radars, aircraft, electronics and protective equipment.",
+      "dayToDay": [
+        "Research and design in defence labs",
+        "Testing prototypes",
+        "Working with the armed forces"
+      ],
+      "goodFitIf": [
+        "want to serve the country through science",
+        "enjoy engineering or physics",
+        "can keep work confidential"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Chemistry",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering or science",
+        "Research",
+        "Discipline"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or M.Sc in engineering or science",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or university admissions"
+        },
+        {
+          "name": "DRDO scientist recruitment, often using GATE scores",
+          "after": "B.Tech or M.Sc"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "GATE"
+      ],
+      "tryThisMonth": [
+        "Read about one DRDO technology, such as radar, and how it works",
+        "Take part in a science or robotics competition"
+      ],
+      "keywords": [
+        "drdo",
+        "defence",
+        "missiles",
+        "radar",
+        "research"
+      ],
+      "related": [
+        "defence-officer",
+        "electronics-engineer",
+        "aerospace-engineer"
+      ],
+      "sources": [
+        "drdo",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "nuclear-scientist",
+      "title": "Nuclear Scientist or Engineer",
+      "aliases": [
+        "nuclear scientist",
+        "nuclear engineer",
+        "BARC scientist",
+        "atomic energy"
+      ],
+      "cluster": "science_research",
+      "summary": "Nuclear scientists and engineers work on nuclear power, medicine and research, keeping it safe and useful for the country.",
+      "dayToDay": [
+        "Research in labs and reactors",
+        "Designing and running nuclear systems",
+        "Strict safety work"
+      ],
+      "goodFitIf": [
+        "love physics or chemistry",
+        "are very careful about safety",
+        "enjoy research"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Physics and maths",
+        "Safety discipline",
+        "Research"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in engineering or M.Sc in physics or chemistry",
+          "after": "Class 12"
+        },
+        {
+          "name": "BARC Training School programme",
+          "after": "B.Tech or M.Sc",
+          "admission": "BARC selection, using GATE scores or its own exam"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "GATE"
+      ],
+      "tryThisMonth": [
+        "Read how a nuclear power plant makes electricity",
+        "Find out how radiation is used safely in hospitals"
+      ],
+      "keywords": [
+        "nuclear",
+        "atomic energy",
+        "barc",
+        "radiation",
+        "physics"
+      ],
+      "related": [
+        "research-scientist",
+        "medical-physicist",
+        "chemical-engineer"
+      ],
+      "sources": [
+        "barc",
+        "aerb"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "cnc-machinist",
+      "title": "CNC Machinist",
+      "aliases": [
+        "machinist",
+        "CNC operator",
+        "turner",
+        "lathe operator"
+      ],
+      "cluster": "vocational",
+      "summary": "CNC machinists set up and run computer-controlled machines that cut precise metal and plastic parts for cars, aircraft and machines.",
+      "dayToDay": [
+        "Reading drawings and setting machines",
+        "Programming and running CNC machines",
+        "Measuring parts for accuracy"
+      ],
+      "goodFitIf": [
+        "like machines and computers",
+        "are precise",
+        "enjoy factory work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Physics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Machine operation",
+        "Measuring precisely",
+        "Basic programming",
+        "Safety"
+      ],
+      "routes": [
+        {
+          "name": "ITI Machinist or Turner trade",
+          "after": "Class 10"
+        },
+        {
+          "name": "CNC programming courses and apprenticeships",
+          "after": "ITI"
+        }
+      ],
+      "otherRoutes": [
+        "Diploma in mechanical or production engineering"
+      ],
+      "tryThisMonth": [
+        "Learn to measure small objects with a ruler and vernier caliper",
+        "Watch how a lathe works with an adult"
+      ],
+      "keywords": [
+        "machines",
+        "cnc",
+        "manufacturing",
+        "metal",
+        "factory",
+        "iti"
+      ],
+      "related": [
+        "production-engineer",
+        "mechanical-engineer",
+        "welder-fabricator"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "appliance-repair-technician",
+      "title": "Home Appliance Repair Technician",
+      "aliases": [
+        "appliance technician",
+        "TV repair",
+        "washing machine repair",
+        "electronics mechanic"
+      ],
+      "cluster": "vocational",
+      "summary": "Appliance technicians install and repair TVs, washing machines, microwaves, fans and other home electronics.",
+      "dayToDay": [
+        "Diagnosing faults",
+        "Replacing parts and testing",
+        "Visiting customers' homes"
+      ],
+      "goodFitIf": [
+        "like fixing gadgets",
+        "are patient with problems",
+        "are good with customers"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Electronics repair",
+        "Diagnosis",
+        "Safety",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI Electronics Mechanic trade",
+          "after": "Class 10"
+        },
+        {
+          "name": "Skill India appliance service courses",
+          "after": "Class 10"
+        }
+      ],
+      "otherRoutes": [
+        "Service centres of appliance brands",
+        "Starting your own repair shop"
+      ],
+      "tryThisMonth": [
+        "Learn electrical safety rules for appliances with an adult",
+        "Find out how a washing machine knows when to stop"
+      ],
+      "keywords": [
+        "repair",
+        "appliances",
+        "tv",
+        "washing machine",
+        "electronics",
+        "tvs",
+        "washing machines",
+        "repair tvs",
+        "microwave",
+        "appliance repair"
+      ],
+      "related": [
+        "computer-hardware-technician",
+        "electrician",
+        "ac-refrigeration-technician"
+      ],
+      "sources": [
+        "dgt",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "hydrologist",
+      "title": "Hydrologist or Water Resources Engineer",
+      "aliases": [
+        "hydrologist",
+        "water resources engineer",
+        "hydrology"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Hydrologists study rivers, groundwater and rainfall, and plan dams, irrigation and flood control so everyone has safe water.",
+      "dayToDay": [
+        "Measuring river flow and groundwater",
+        "Modelling floods and droughts",
+        "Planning water projects"
+      ],
+      "goodFitIf": [
+        "care about water for people and farms",
+        "like maps, maths and science",
+        "enjoy field work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Geography",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics"
+        ]
+      },
+      "skills": [
+        "Data analysis",
+        "Engineering or earth science",
+        "Field work"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Civil Engineering, then M.Tech in Water Resources or Hydrology",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "M.Sc in Geology or Environmental Science",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "UPSC Engineering Services Examination"
+      ],
+      "tryThisMonth": [
+        "Measure rainfall at home with a bottle gauge for a month",
+        "Find out where your town's drinking water comes from"
+      ],
+      "keywords": [
+        "water",
+        "rivers",
+        "floods",
+        "groundwater",
+        "dams",
+        "irrigation"
+      ],
+      "related": [
+        "civil-engineer",
+        "environmental-engineer",
+        "geologist"
+      ],
+      "sources": [
+        "cwc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sustainability-consultant",
+      "title": "Sustainability Consultant (ESG)",
+      "aliases": [
+        "ESG analyst",
+        "sustainability manager",
+        "carbon analyst",
+        "climate consultant"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Sustainability consultants help companies cut emissions, waste and water use, and report their environmental and social impact.",
+      "dayToDay": [
+        "Measuring a company's carbon and waste",
+        "Planning improvements",
+        "Writing sustainability reports"
+      ],
+      "goodFitIf": [
+        "care about climate change",
+        "like data and business",
+        "enjoy persuading people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Geography",
+          "Economics",
+          "Chemistry",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Data analysis",
+        "Environmental knowledge",
+        "Report writing",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Degree in environmental science, engineering, economics or business",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master's or courses in sustainability",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Calculate your family's electricity use for a month and plan a cut",
+        "Read one company's sustainability report summary"
+      ],
+      "keywords": [
+        "climate",
+        "sustainability",
+        "carbon",
+        "esg",
+        "green business"
+      ],
+      "related": [
+        "environmental-scientist",
+        "management-consultant",
+        "waste-management-professional"
+      ],
+      "sources": [
+        "moef",
+        "mnre"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "plantation-manager",
+      "title": "Plantation Manager (Tea, Coffee, Spices)",
+      "aliases": [
+        "tea estate manager",
+        "coffee planter",
+        "plantation manager",
+        "tea garden manager"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Plantation managers run tea, coffee, rubber or spice estates, looking after crops, workers, factories and quality.",
+      "dayToDay": [
+        "Managing field work and harvests",
+        "Running the processing factory",
+        "Looking after workers' welfare"
+      ],
+      "goodFitIf": [
+        "love nature and rural life",
+        "like leading teams",
+        "enjoy agriculture"
+      ],
+      "streams": [
+        "any",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Crop management",
+        "Leadership",
+        "Business sense"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Agriculture or Horticulture, or a degree in any subject",
+          "after": "Class 12"
+        },
+        {
+          "name": "Trainee or assistant manager roles on estates",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how tea leaves become the tea in your cup",
+        "Find which states grow tea, coffee and spices"
+      ],
+      "keywords": [
+        "tea",
+        "coffee",
+        "spices",
+        "plantation",
+        "estates"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "horticulturist",
+        "agri-entrepreneur"
+      ],
+      "sources": [
+        "teaboard",
+        "coffeeboard"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "art-teacher",
+      "title": "Art Teacher",
+      "aliases": [
+        "art teacher",
+        "drawing teacher",
+        "art and craft teacher"
+      ],
+      "cluster": "education_communication",
+      "summary": "Art teachers help children draw, paint and make things, building creativity in schools, studios and online classes.",
+      "dayToDay": [
+        "Planning and teaching art lessons",
+        "Guiding student projects",
+        "Organising exhibitions and competitions"
+      ],
+      "goodFitIf": [
+        "love art",
+        "enjoy working with children",
+        "are patient and encouraging"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Art skills",
+        "Teaching",
+        "Creativity"
+      ],
+      "routes": [
+        {
+          "name": "BFA (Bachelor of Fine Arts)",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Ed or a diploma in art education",
+          "after": "BFA"
+        }
+      ],
+      "exams": [
+        "CTET and state teacher eligibility tests"
+      ],
+      "tryThisMonth": [
+        "Teach a younger child to draw one simple thing step by step",
+        "Help decorate a school notice board"
+      ],
+      "keywords": [
+        "art",
+        "drawing",
+        "teaching",
+        "painting",
+        "craft"
+      ],
+      "related": [
+        "fine-artist",
+        "teacher",
+        "illustrator-comic-artist"
+      ],
+      "sources": [
+        "ncte",
+        "lalit-kala"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "school-principal",
+      "title": "School Principal or Administrator",
+      "aliases": [
+        "principal",
+        "school principal",
+        "headmaster",
+        "headmistress",
+        "school administrator"
+      ],
+      "cluster": "education_communication",
+      "summary": "School principals lead schools: teachers, students, parents, budgets and the quality of learning.",
+      "dayToDay": [
+        "Leading teachers and staff",
+        "Meeting parents and solving problems",
+        "Planning school improvement"
+      ],
+      "goodFitIf": [
+        "want to shape a whole school",
+        "are a natural leader",
+        "care about every child"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Any subject you will first teach",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Leadership",
+        "Communication",
+        "Planning",
+        "Fairness"
+      ],
+      "routes": [
+        {
+          "name": "Graduation and B.Ed, then years of teaching",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Ed or courses in school leadership",
+          "after": "Teaching experience"
+        }
+      ],
+      "tryThisMonth": [
+        "Lead a class project from plan to finish",
+        "Interview your principal about what they do in a week"
+      ],
+      "keywords": [
+        "school",
+        "leadership",
+        "principal",
+        "education"
+      ],
+      "related": [
+        "teacher",
+        "career-counsellor",
+        "hr-professional"
+      ],
+      "sources": [
+        "ncte"
       ],
       "review": {
         "status": "draft"

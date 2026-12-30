@@ -33,7 +33,7 @@ describe('career library content', () => {
   it('the library on disk has no problems', () => {
     const { problems, library } = validateLibrary(readLibraryFiles());
     expect(problems).toEqual([]);
-    expect(library.careers.length).toBeGreaterThanOrEqual(195);
+    expect(library.careers.length).toBeGreaterThanOrEqual(215);
   });
 
   it('refuses money, years, changing numbers, unknown sources and unsigned reviews', () => {
@@ -60,7 +60,7 @@ describe('finding careers', () => {
     expect(ids('I like helping people and listening to my friends problems')).toContain('psychologist');
     expect(ids('I want a sarkari naukri')).toContain('government-jobs');
     expect(ids('mujhe police banna hai')).toContain('police-officer');
-    expect(ids('I want to work at ISRO and build rockets')[0]).toBe('aerospace-engineer');
+    expect(ids('I want to work at ISRO and build rockets').slice(0, 2)).toEqual(['isro-scientist', 'aerospace-engineer']);
     expect(ids('I want to help kids with special needs')[0]).toBe('special-educator');
     expect(ids('I want to repair mobile phones')[0]).toBe('computer-hardware-technician');
     expect(ids('I want to look after old people')[0]).toBe('general-duty-assistant');
@@ -79,6 +79,9 @@ describe('finding careers', () => {
     expect(ids('I want to sell products online')[0]).toBe('ecommerce-professional');
     expect(careerForTitle('IFS Officer')?.id).toBe('diplomat');
     expect(careerForTitle('Indian Forest Service')?.id).toBe('forest-officer');
+    expect(ids('I want to work at ISRO')[0]).toBe('isro-scientist');
+    expect(ids('I want to drive trains')[0]).toBe('loco-pilot');
+    expect(ids('I want to keep factory workers safe')[0]).toBe('industrial-safety-officer');
     expect(ids('what is the capital of France')).toEqual([]);
     expect(ids('I want to build robots')[0]).toBe('robotics-engineer');
     expect(ids('who should I talk to about my career confusion')).toContain('career-counsellor');
