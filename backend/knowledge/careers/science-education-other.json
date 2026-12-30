@@ -285,8 +285,7 @@
         "agri",
         "agronomist",
         "B.Sc Agriculture",
-        "farming",
-        "food technologist"
+        "farming"
       ],
       "cluster": "agriculture_environment",
       "summary": "Agricultural scientists help farmers grow more food sustainably, by improving seeds, soil, water use and protection from pests.",
@@ -349,7 +348,8 @@
       "related": [
         "environmental-scientist",
         "veterinarian",
-        "biotechnologist"
+        "biotechnologist",
+        "food-technologist"
       ],
       "sources": [
         "icar",
@@ -696,7 +696,8 @@
       ],
       "related": [
         "defence-officer",
-        "merchant-navy-officer"
+        "merchant-navy-officer",
+        "aircraft-maintenance-engineer"
       ],
       "sources": [
         "dgca",
@@ -956,6 +957,758 @@
       "sources": [
         "dgt",
         "apprenticeship",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "forensic-scientist",
+      "title": "Forensic Scientist",
+      "aliases": [
+        "forensic science",
+        "forensics",
+        "crime scene investigator",
+        "forensic expert"
+      ],
+      "cluster": "science_research",
+      "summary": "Forensic scientists study evidence such as fingerprints, DNA, documents and digital data to help solve crimes in court.",
+      "dayToDay": [
+        "Analysing evidence in a lab",
+        "Writing careful reports",
+        "Explaining findings to police or courts"
+      ],
+      "goodFitIf": [
+        "love solving mysteries",
+        "enjoy chemistry or biology",
+        "are careful and honest"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab technique",
+        "Attention to detail",
+        "Objectivity",
+        "Report writing"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Forensic Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Sc in Forensic Science",
+          "after": "Graduation in science"
+        }
+      ],
+      "otherRoutes": [
+        "Forensic labs recruit through state and central government processes"
+      ],
+      "tryThisMonth": [
+        "Take your own fingerprints with a pencil and tape and compare patterns",
+        "Read how DNA is used to identify people"
+      ],
+      "goodToKnow": [
+        "Real forensic work is careful lab work, slower than in TV shows"
+      ],
+      "keywords": [
+        "crime",
+        "mystery",
+        "detective",
+        "evidence",
+        "dna",
+        "fingerprints",
+        "investigation"
+      ],
+      "related": [
+        "biotechnologist",
+        "police-officer",
+        "research-scientist"
+      ],
+      "sources": [
+        "nfsu",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "geologist",
+      "title": "Geologist",
+      "aliases": [
+        "geology",
+        "earth scientist",
+        "geoscientist",
+        "seismologist"
+      ],
+      "cluster": "science_research",
+      "summary": "Geologists study rocks, minerals, water and the forces that shape the earth, helping find resources and reduce risks from earthquakes and landslides.",
+      "dayToDay": [
+        "Field trips to study rocks and landforms",
+        "Lab analysis of samples",
+        "Making maps and reports"
+      ],
+      "goodFitIf": [
+        "love being outdoors",
+        "are curious about mountains, volcanoes and earthquakes",
+        "enjoy science"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Geography",
+          "Chemistry",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Field work",
+        "Observation",
+        "Mapping",
+        "Data analysis"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Geology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc in Geology or Applied Geology",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "UPSC Combined Geo-Scientist Examination"
+      ],
+      "tryThisMonth": [
+        "Collect five different stones and find out what they are",
+        "Read how earthquakes are measured"
+      ],
+      "keywords": [
+        "rocks",
+        "earth",
+        "earthquakes",
+        "volcanoes",
+        "minerals",
+        "mountains"
+      ],
+      "related": [
+        "environmental-scientist",
+        "research-scientist"
+      ],
+      "sources": [
+        "gsi",
+        "upsc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "archaeologist",
+      "title": "Archaeologist or Historian",
+      "aliases": [
+        "archaeology",
+        "historian",
+        "museum curator",
+        "heritage conservation"
+      ],
+      "cluster": "education_communication",
+      "summary": "Archaeologists and historians uncover and explain the past, through excavations, monuments, manuscripts and museums.",
+      "dayToDay": [
+        "Excavating and recording sites",
+        "Studying objects and old texts",
+        "Writing, teaching or curating museum displays"
+      ],
+      "goodFitIf": [
+        "love history and old places",
+        "are patient and detail-minded",
+        "enjoy reading and writing"
+      ],
+      "streams": [
+        "humanities",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "History",
+          "Geography",
+          "Languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Research",
+        "Careful observation",
+        "Writing",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "BA in History or Archaeology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "MA in Archaeology or Ancient History, or a postgraduate diploma in archaeology",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Visit a local monument or museum and write its story",
+        "Interview a grandparent about how your town has changed"
+      ],
+      "keywords": [
+        "history",
+        "monuments",
+        "museums",
+        "ancient",
+        "heritage",
+        "excavation"
+      ],
+      "related": [
+        "teacher",
+        "translator-language-specialist",
+        "civil-services"
+      ],
+      "sources": [
+        "asi",
+        "ugc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "food-technologist",
+      "title": "Food Technologist",
+      "aliases": [
+        "food technology",
+        "food scientist",
+        "food safety officer"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Food technologists make food safe, nutritious and long-lasting, working on processing, packaging, quality testing and new products.",
+      "dayToDay": [
+        "Testing food quality and safety",
+        "Developing new recipes and products at scale",
+        "Working in factories, labs or with food regulators"
+      ],
+      "goodFitIf": [
+        "are interested in food and science",
+        "are careful about hygiene",
+        "like experimenting"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab testing",
+        "Hygiene and safety",
+        "Product thinking"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Food Technology",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "B.Sc in Food Science or Food Technology",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Compare how long bread lasts in and out of the fridge and record it",
+        "Read the food safety logo and licence number on a packet and find out what it means"
+      ],
+      "keywords": [
+        "food",
+        "processing",
+        "packaging",
+        "food safety",
+        "snacks"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "nutritionist",
+        "chemical-engineer"
+      ],
+      "sources": [
+        "niftem",
+        "fssai",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "special-educator",
+      "title": "Special Educator",
+      "aliases": [
+        "special education teacher",
+        "special needs teacher",
+        "inclusive education"
+      ],
+      "cluster": "education_communication",
+      "summary": "Special educators teach and support children with disabilities and learning differences, so every child can learn in their own way.",
+      "dayToDay": [
+        "Planning individual learning plans",
+        "Teaching with adapted methods and tools",
+        "Working with parents, therapists and teachers"
+      ],
+      "goodFitIf": [
+        "are very patient and kind",
+        "believe every child can learn",
+        "enjoy creative teaching"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Psychology",
+          "English",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Patience",
+        "Adapting lessons",
+        "Observation",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in Special Education (D.Ed Special Education)",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Ed in Special Education",
+          "after": "Graduation"
+        }
+      ],
+      "licensing": "Courses should be recognised by the Rehabilitation Council of India, and special educators register with it.",
+      "tryThisMonth": [
+        "Read about different learning needs such as dyslexia",
+        "Help a classmate who finds a subject hard and notice what works"
+      ],
+      "keywords": [
+        "special needs",
+        "disability",
+        "inclusive",
+        "teaching",
+        "autism",
+        "dyslexia"
+      ],
+      "related": [
+        "teacher",
+        "psychologist",
+        "audiologist-speech-therapist"
+      ],
+      "sources": [
+        "rci",
+        "ncte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "librarian",
+      "title": "Librarian or Information Specialist",
+      "aliases": [
+        "librarian",
+        "library science",
+        "archivist",
+        "information scientist"
+      ],
+      "cluster": "education_communication",
+      "summary": "Librarians and information specialists organise books, archives and digital information, and help people find what they need.",
+      "dayToDay": [
+        "Organising and cataloguing collections",
+        "Helping readers and researchers",
+        "Running reading programmes and digital libraries"
+      ],
+      "goodFitIf": [
+        "love books and reading",
+        "are organised",
+        "like helping people find answers"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Computer Science",
+          "History"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Organisation",
+        "Research",
+        "Digital tools",
+        "Helping people"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Library and Information Science (B.Lib.I.Sc)",
+          "after": "Graduation"
+        },
+        {
+          "name": "Master of Library and Information Science (M.Lib.I.Sc)",
+          "after": "B.Lib.I.Sc"
+        }
+      ],
+      "tryThisMonth": [
+        "Help organise your school or class library",
+        "Learn how to search a library catalogue online"
+      ],
+      "keywords": [
+        "books",
+        "reading",
+        "library",
+        "archives",
+        "information"
+      ],
+      "related": [
+        "teacher",
+        "archaeologist",
+        "translator-language-specialist"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "yoga-instructor",
+      "title": "Yoga Instructor",
+      "aliases": [
+        "yoga teacher",
+        "yoga trainer",
+        "wellness coach"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Yoga instructors teach yoga for health, fitness and calm, in schools, studios, hospitals, companies and online.",
+      "dayToDay": [
+        "Planning and teaching classes",
+        "Adjusting poses safely for each person",
+        "Practising regularly yourself"
+      ],
+      "goodFitIf": [
+        "practise yoga and enjoy it",
+        "are calm and encouraging",
+        "like teaching"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physical Education",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Yoga practice",
+        "Teaching",
+        "Safety and anatomy basics"
+      ],
+      "routes": [
+        {
+          "name": "Certification under the Ministry of AYUSH's yoga certification scheme",
+          "after": "Class 12 or later"
+        },
+        {
+          "name": "B.Sc or M.Sc in Yoga",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Practise a short yoga routine daily and keep a log",
+        "Lead a five-minute breathing exercise for your class"
+      ],
+      "keywords": [
+        "yoga",
+        "meditation",
+        "wellness",
+        "fitness",
+        "health"
+      ],
+      "related": [
+        "sports-professional",
+        "physiotherapist",
+        "nutritionist"
+      ],
+      "sources": [
+        "ayush"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "beauty-wellness-professional",
+      "title": "Beauty and Wellness Professional",
+      "aliases": [
+        "beautician",
+        "makeup artist",
+        "hair stylist",
+        "salon",
+        "cosmetologist"
+      ],
+      "cluster": "vocational",
+      "summary": "Beauty and wellness professionals work in hair, skin, makeup and spa care, in salons, films, weddings or their own business.",
+      "dayToDay": [
+        "Hair, skin or makeup services",
+        "Keeping tools hygienic and safe",
+        "Building a client base"
+      ],
+      "goodFitIf": [
+        "have a creative eye",
+        "like making people feel confident",
+        "enjoy hands-on work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Home Science",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Hand skills",
+        "Hygiene",
+        "Customer service",
+        "Creativity"
+      ],
+      "routes": [
+        {
+          "name": "Skill India courses in beauty and wellness",
+          "after": "Class 8, 10 or 12, depending on the course"
+        },
+        {
+          "name": "Diplomas in cosmetology, makeup or hair styling",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Apprenticeships in salons and starting your own salon"
+      ],
+      "tryThisMonth": [
+        "Practise a simple hairstyle or makeup look and take photos for a small portfolio",
+        "Find a government-certified beauty course near you"
+      ],
+      "keywords": [
+        "makeup",
+        "beauty",
+        "hair",
+        "salon",
+        "skin care",
+        "styling"
+      ],
+      "related": [
+        "fashion-designer",
+        "entrepreneur"
+      ],
+      "sources": [
+        "skill-india",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "aircraft-maintenance-engineer",
+      "title": "Aircraft Maintenance Engineer",
+      "aliases": [
+        "AME",
+        "aircraft engineer",
+        "aviation engineer"
+      ],
+      "cluster": "vocational",
+      "summary": "Aircraft maintenance engineers inspect and repair aircraft so that every flight is safe.",
+      "dayToDay": [
+        "Inspecting engines, structures and electronics",
+        "Fixing faults and following strict checklists",
+        "Signing off aircraft as safe to fly"
+      ],
+      "goodFitIf": [
+        "love aircraft and machines",
+        "follow procedures carefully",
+        "enjoy hands-on technical work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Technical skill",
+        "Attention to detail",
+        "Responsibility"
+      ],
+      "routes": [
+        {
+          "name": "DGCA-approved aircraft maintenance engineering programme",
+          "after": "Class 12"
+        }
+      ],
+      "licensing": "An aircraft maintenance engineer licence from the DGCA is needed to certify aircraft.",
+      "tryThisMonth": [
+        "Read how a jet engine works and draw its parts",
+        "Visit an aviation museum or airshow if one is near"
+      ],
+      "keywords": [
+        "aircraft",
+        "aeroplanes",
+        "aviation",
+        "engines",
+        "airport"
+      ],
+      "related": [
+        "pilot",
+        "aerospace-engineer",
+        "mechanical-engineer"
+      ],
+      "sources": [
+        "dgca"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "cabin-crew",
+      "title": "Cabin Crew",
+      "aliases": [
+        "air hostess",
+        "flight attendant",
+        "steward",
+        "cabin crew member"
+      ],
+      "cluster": "vocational",
+      "summary": "Cabin crew keep passengers safe and comfortable on flights, and are trained to handle emergencies and first aid.",
+      "dayToDay": [
+        "Safety checks and demonstrations",
+        "Serving and helping passengers",
+        "Handling emergencies calmly",
+        "Irregular hours and travel"
+      ],
+      "goodFitIf": [
+        "enjoy meeting people",
+        "stay calm in emergencies",
+        "like travel"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Calm under pressure",
+        "First aid",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "Airline selection followed by the airline's own training",
+          "after": "Class 12"
+        },
+        {
+          "name": "Hospitality or aviation courses",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn basic first aid",
+        "Practise speaking clearly to a group, such as at a school assembly"
+      ],
+      "goodToKnow": [
+        "Airlines set their own selection and medical standards; check them on official airline sites"
+      ],
+      "keywords": [
+        "flights",
+        "air hostess",
+        "travel",
+        "aviation",
+        "airline"
+      ],
+      "related": [
+        "pilot",
+        "chef-hospitality"
+      ],
+      "sources": [
+        "dgca",
         "skill-india"
       ],
       "review": {

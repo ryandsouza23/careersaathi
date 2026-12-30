@@ -806,6 +806,303 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "optometrist",
+      "title": "Optometrist",
+      "aliases": [
+        "optometry",
+        "eye specialist",
+        "B.Optom"
+      ],
+      "cluster": "health",
+      "summary": "Optometrists test eyesight, prescribe glasses and contact lenses, and spot eye problems that need a doctor.",
+      "dayToDay": [
+        "Testing vision with instruments",
+        "Fitting glasses and lenses",
+        "Referring patients with eye disease to eye surgeons"
+      ],
+      "goodFitIf": [
+        "like biology and physics of light",
+        "are careful and patient",
+        "like helping people one to one"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Chemistry with Biology or Mathematics"
+        ]
+      },
+      "skills": [
+        "Precision",
+        "Using instruments",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Optom or B.Sc in Optometry",
+          "after": "Class 12",
+          "note": "Usually includes clinical training"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how a lens bends light and test it with a magnifying glass",
+        "Ask an optometrist how an eye test works"
+      ],
+      "goodToKnow": [
+        "An optometrist is different from an ophthalmologist, who is a medical doctor and eye surgeon"
+      ],
+      "keywords": [
+        "eyes",
+        "vision",
+        "glasses",
+        "lenses",
+        "eyesight"
+      ],
+      "related": [
+        "doctor-mbbs",
+        "radiology-technologist"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "audiologist-speech-therapist",
+      "title": "Audiologist and Speech Therapist",
+      "aliases": [
+        "speech therapist",
+        "audiologist",
+        "speech-language pathologist",
+        "BASLP"
+      ],
+      "cluster": "health",
+      "summary": "Audiologists and speech therapists help children and adults with hearing, speech, language and swallowing difficulties.",
+      "dayToDay": [
+        "Testing hearing and fitting hearing aids",
+        "Speech and language therapy sessions",
+        "Guiding families and teachers"
+      ],
+      "goodFitIf": [
+        "are patient and encouraging",
+        "are interested in language and how we hear",
+        "enjoy working with children"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Physics",
+          "English",
+          "Psychology"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Patience",
+        "Listening",
+        "Communication",
+        "Use of testing equipment"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor in Audiology and Speech-Language Pathology (BASLP)",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master's in Audiology or Speech-Language Pathology",
+          "after": "BASLP"
+        }
+      ],
+      "licensing": "Registration with the Rehabilitation Council of India is needed to practise.",
+      "tryThisMonth": [
+        "Learn a few words of Indian Sign Language",
+        "Read how the ear turns sound into signals for the brain"
+      ],
+      "keywords": [
+        "hearing",
+        "speech",
+        "language",
+        "therapy",
+        "deaf",
+        "stammering"
+      ],
+      "related": [
+        "psychologist",
+        "special-educator"
+      ],
+      "sources": [
+        "rci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "public-health-professional",
+      "title": "Public Health Professional",
+      "aliases": [
+        "public health",
+        "epidemiologist",
+        "MPH",
+        "health policy"
+      ],
+      "cluster": "health",
+      "summary": "Public health professionals protect the health of whole communities, by tracking disease, running vaccination and nutrition programmes and shaping health policy.",
+      "dayToDay": [
+        "Analysing health data",
+        "Planning and running health programmes",
+        "Working with governments, NGOs and hospitals"
+      ],
+      "goodFitIf": [
+        "care about health for everyone, not just one patient",
+        "like data and planning",
+        "enjoy working with communities"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Mathematics",
+          "Sociology",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Data analysis",
+        "Planning",
+        "Communication",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in health sciences, life sciences, social sciences or nursing",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master of Public Health (MPH)",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Run a small handwashing or clean-water awareness drive at school",
+        "Read about how India's polio programme worked"
+      ],
+      "keywords": [
+        "public health",
+        "disease",
+        "vaccination",
+        "epidemic",
+        "health policy",
+        "community health"
+      ],
+      "related": [
+        "doctor-mbbs",
+        "nurse",
+        "social-worker",
+        "data-scientist"
+      ],
+      "sources": [
+        "mohfw",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "radiology-technologist",
+      "title": "Radiology and Imaging Technologist",
+      "aliases": [
+        "radiographer",
+        "x-ray technician",
+        "medical imaging",
+        "MRI technician"
+      ],
+      "cluster": "health",
+      "summary": "Radiology technologists take X-rays, CT, MRI and ultrasound images that doctors use to diagnose illness, while keeping patients safe.",
+      "dayToDay": [
+        "Positioning patients and running imaging machines",
+        "Following radiation safety rules",
+        "Working with doctors in hospitals and diagnostic centres"
+      ],
+      "goodFitIf": [
+        "like technology and biology together",
+        "are careful about safety",
+        "are kind to anxious patients"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Biology or Mathematics"
+        ]
+      },
+      "skills": [
+        "Operating equipment",
+        "Safety awareness",
+        "Patient care"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Radiology or Medical Imaging Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in radiography",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how an X-ray image is made",
+        "Ask at a diagnostic centre what an imaging technologist does"
+      ],
+      "keywords": [
+        "x-ray",
+        "mri",
+        "scan",
+        "imaging",
+        "radiology",
+        "hospital"
+      ],
+      "related": [
+        "medical-lab-technologist",
+        "biomedical-engineer"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

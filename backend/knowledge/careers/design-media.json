@@ -874,6 +874,243 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "photographer",
+      "title": "Photographer",
+      "aliases": [
+        "photography",
+        "photojournalist",
+        "cameraman"
+      ],
+      "cluster": "design_arts",
+      "summary": "Photographers tell stories and capture moments with a camera, for news, weddings, fashion, wildlife, products and art.",
+      "dayToDay": [
+        "Planning and taking photos",
+        "Editing images",
+        "Working with clients or editors"
+      ],
+      "goodFitIf": [
+        "notice light and details",
+        "love capturing moments",
+        "are patient and creative"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Physics (light)",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Camera skills",
+        "Composition",
+        "Editing software",
+        "Client communication"
+      ],
+      "routes": [
+        {
+          "name": "BFA or diploma in Photography",
+          "after": "Class 12"
+        },
+        {
+          "name": "Design or mass communication degrees with photography",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "A strong portfolio and assisting experienced photographers"
+      ],
+      "tryThisMonth": [
+        "Take one photo a day on a theme for a month",
+        "Learn the rule of thirds and test it with a phone"
+      ],
+      "keywords": [
+        "photos",
+        "camera",
+        "photography",
+        "pictures",
+        "wildlife",
+        "editing"
+      ],
+      "related": [
+        "filmmaker",
+        "journalist",
+        "graphic-designer"
+      ],
+      "sources": [
+        "nid",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "performing-artist",
+      "title": "Actor or Performing Artist",
+      "aliases": [
+        "actor",
+        "actress",
+        "acting",
+        "dancer",
+        "theatre artist",
+        "dance",
+        "classical dance"
+      ],
+      "cluster": "media_performing",
+      "summary": "Performing artists act, dance or perform on stage, screen and online, and many also teach, choreograph or direct.",
+      "dayToDay": [
+        "Rehearsing and training",
+        "Auditioning and performing",
+        "Teaching classes or running workshops"
+      ],
+      "goodFitIf": [
+        "love performing",
+        "can handle rejection and keep going",
+        "are disciplined about practice"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Music",
+          "Dance",
+          "Physical Education"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Performance and expression",
+        "Discipline",
+        "Confidence",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Performing Arts (BPA) in theatre, dance or music",
+          "after": "Class 12"
+        },
+        {
+          "name": "Theatre training, for example at the National School of Drama",
+          "after": "Mostly after graduation"
+        },
+        {
+          "name": "Training with a guru in a classical form",
+          "after": "Any time"
+        }
+      ],
+      "otherRoutes": [
+        "School and community theatre, and graded dance or music exams"
+      ],
+      "tryThisMonth": [
+        "Join or start a drama or dance group at school",
+        "Perform a short piece for family and ask for honest feedback"
+      ],
+      "goodToKnow": [
+        "Most performers build a mix of work: performing, teaching and related media jobs"
+      ],
+      "keywords": [
+        "acting",
+        "drama",
+        "theatre",
+        "dance",
+        "stage",
+        "performing",
+        "movies"
+      ],
+      "related": [
+        "musician-sound-engineer",
+        "filmmaker",
+        "teacher"
+      ],
+      "sources": [
+        "nsd",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "event-manager",
+      "title": "Event Manager",
+      "aliases": [
+        "event management",
+        "event planner",
+        "wedding planner"
+      ],
+      "cluster": "media_performing",
+      "summary": "Event managers plan and run events such as festivals, conferences, weddings, concerts and sports events, from idea to clean-up.",
+      "dayToDay": [
+        "Planning budgets and timelines",
+        "Booking venues and vendors",
+        "Managing teams and solving problems on the day"
+      ],
+      "goodFitIf": [
+        "love organising",
+        "stay calm when things go wrong",
+        "enjoy working with lots of people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Organisation",
+        "Negotiation",
+        "Teamwork",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "BBA or diploma in Event Management",
+          "after": "Class 12"
+        },
+        {
+          "name": "Hospitality or mass communication degrees",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Volunteering at events and working with event companies"
+      ],
+      "tryThisMonth": [
+        "Organise a small school event and write down everything that went right and wrong",
+        "Make a budget and checklist for a family function"
+      ],
+      "keywords": [
+        "events",
+        "organising",
+        "weddings",
+        "festivals",
+        "planning",
+        "concerts"
+      ],
+      "related": [
+        "chef-hospitality",
+        "marketing-professional",
+        "entrepreneur"
+      ],
+      "sources": [
+        "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

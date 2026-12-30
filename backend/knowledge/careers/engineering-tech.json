@@ -3,168 +3,954 @@
     {
       "id": "software-engineer",
       "title": "Software Engineer",
-      "aliases": ["software developer", "programmer", "coder", "computer engineer", "app developer", "web developer", "computer science"],
+      "aliases": [
+        "software developer",
+        "programmer",
+        "coder",
+        "computer engineer",
+        "app developer",
+        "web developer",
+        "computer science"
+      ],
       "cluster": "engineering_tech",
       "summary": "Software engineers design, build and fix the apps, websites and systems people use every day.",
-      "dayToDay": ["Writing and testing code", "Breaking big problems into small steps", "Working in teams with designers and other engineers", "Learning new tools often"],
-      "goodFitIf": ["enjoy puzzles and logic", "like building things on a computer", "are comfortable learning on your own"],
-      "streams": ["science_pcm", "any"],
-      "subjects": { "helpful": ["Mathematics", "Computer Science", "Physics", "English"], "requiredForCommonRoutes": ["Physics and Mathematics in Class 11-12 for B.Tech"] },
-      "skills": ["Logical thinking", "Programming", "Problem-solving", "Teamwork"],
-      "routes": [
-        { "name": "B.Tech or BE in Computer Science or IT", "after": "Class 12", "admission": "JEE Main, JEE Advanced for the IITs, state entrance tests or university tests" },
-        { "name": "BCA or B.Sc in Computer Science", "after": "Class 12", "admission": "CUET-UG or university admissions" },
-        { "name": "Diploma in Computer Engineering", "after": "Class 10", "note": "Can lead to lateral entry into the second year of B.Tech" }
+      "dayToDay": [
+        "Writing and testing code",
+        "Breaking big problems into small steps",
+        "Working in teams with designers and other engineers",
+        "Learning new tools often"
       ],
-      "exams": ["JEE Main", "JEE Advanced", "State engineering entrance tests", "CUET-UG"],
-      "otherRoutes": ["Free online courses such as NPTEL and SWAYAM", "Building a portfolio of small projects"],
-      "tryThisMonth": ["Make a tiny game or webpage with a free beginner tool such as Scratch or HTML", "Try a free introductory programming course", "Join or start a coding club at school"],
-      "goodToKnow": ["You do not need to be a maths topper; steady practice matters more", "Students from BCA and B.Sc routes also become software engineers"],
-      "keywords": ["coding", "programming", "computers", "apps", "websites", "software", "it", "technology", "python", "java"],
-      "related": ["data-scientist", "cybersecurity-analyst", "game-developer", "ux-designer"],
-      "sources": ["nta", "jee-advanced", "josaa", "aicte", "nptel"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "enjoy puzzles and logic",
+        "like building things on a computer",
+        "are comfortable learning on your own"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Computer Science",
+          "Physics",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12 for B.Tech"
+        ]
+      },
+      "skills": [
+        "Logical thinking",
+        "Programming",
+        "Problem-solving",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or BE in Computer Science or IT",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced for the IITs, state entrance tests or university tests"
+        },
+        {
+          "name": "BCA or B.Sc in Computer Science",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Diploma in Computer Engineering",
+          "after": "Class 10",
+          "note": "Can lead to lateral entry into the second year of B.Tech"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Free online courses such as NPTEL and SWAYAM",
+        "Building a portfolio of small projects"
+      ],
+      "tryThisMonth": [
+        "Make a tiny game or webpage with a free beginner tool such as Scratch or HTML",
+        "Try a free introductory programming course",
+        "Join or start a coding club at school"
+      ],
+      "goodToKnow": [
+        "You do not need to be a maths topper; steady practice matters more",
+        "Students from BCA and B.Sc routes also become software engineers"
+      ],
+      "keywords": [
+        "coding",
+        "programming",
+        "computers",
+        "apps",
+        "websites",
+        "software",
+        "it",
+        "technology",
+        "python",
+        "java"
+      ],
+      "related": [
+        "data-scientist",
+        "cybersecurity-analyst",
+        "game-developer",
+        "ux-designer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "josaa",
+        "aicte",
+        "nptel"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "data-scientist",
       "title": "Data Scientist or AI Engineer",
-      "aliases": ["data analyst", "AI engineer", "machine learning engineer", "artificial intelligence", "data science", "ML"],
+      "aliases": [
+        "data analyst",
+        "AI engineer",
+        "machine learning engineer",
+        "artificial intelligence",
+        "data science",
+        "ML"
+      ],
       "cluster": "engineering_tech",
       "summary": "Data scientists find patterns in data to answer questions and build AI systems that help with predictions and decisions.",
-      "dayToDay": ["Cleaning and exploring data", "Building and testing models", "Explaining findings with charts", "Working with business or research teams"],
-      "goodFitIf": ["enjoy maths and statistics", "love asking why something happens", "like both computers and real-world problems"],
-      "streams": ["science_pcm", "commerce"],
-      "subjects": { "helpful": ["Mathematics", "Computer Science", "Economics", "Statistics"], "requiredForCommonRoutes": ["Mathematics in Class 11-12"] },
-      "skills": ["Statistics", "Programming", "Curiosity", "Clear explanation"],
-      "routes": [
-        { "name": "B.Tech in Computer Science, Data Science or AI", "after": "Class 12", "admission": "JEE Main, JEE Advanced or state entrance tests" },
-        { "name": "B.Sc in Statistics, Mathematics or Data Science", "after": "Class 12", "admission": "CUET-UG or university admissions" },
-        { "name": "Master's in Data Science, Statistics or AI", "after": "Graduation" }
+      "dayToDay": [
+        "Cleaning and exploring data",
+        "Building and testing models",
+        "Explaining findings with charts",
+        "Working with business or research teams"
       ],
-      "exams": ["JEE Main", "JEE Advanced", "CUET-UG"],
-      "otherRoutes": ["Economics or commerce graduates with strong statistics also move into data roles"],
-      "tryThisMonth": ["Collect data on something you care about, like cricket scores, and draw a chart", "Try a free beginner course on data or AI", "Ask a chatbot how it might be wrong, and check its answer"],
-      "keywords": ["data", "statistics", "ai", "machine learning", "analytics", "maths", "math"],
-      "related": ["software-engineer", "economist", "actuary"],
-      "sources": ["nta", "jee-advanced", "nptel", "swayam"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "enjoy maths and statistics",
+        "love asking why something happens",
+        "like both computers and real-world problems"
+      ],
+      "streams": [
+        "science_pcm",
+        "commerce"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Computer Science",
+          "Economics",
+          "Statistics"
+        ],
+        "requiredForCommonRoutes": [
+          "Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Statistics",
+        "Programming",
+        "Curiosity",
+        "Clear explanation"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Computer Science, Data Science or AI",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "B.Sc in Statistics, Mathematics or Data Science",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Master's in Data Science, Statistics or AI",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Economics or commerce graduates with strong statistics also move into data roles"
+      ],
+      "tryThisMonth": [
+        "Collect data on something you care about, like cricket scores, and draw a chart",
+        "Try a free beginner course on data or AI",
+        "Ask a chatbot how it might be wrong, and check its answer"
+      ],
+      "keywords": [
+        "data",
+        "statistics",
+        "ai",
+        "machine learning",
+        "analytics",
+        "maths",
+        "math"
+      ],
+      "related": [
+        "software-engineer",
+        "economist",
+        "actuary"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "nptel",
+        "swayam"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "cybersecurity-analyst",
       "title": "Cybersecurity Analyst",
-      "aliases": ["cyber security", "ethical hacker", "security analyst", "information security"],
+      "aliases": [
+        "cyber security",
+        "ethical hacker",
+        "security analyst",
+        "information security"
+      ],
       "cluster": "engineering_tech",
       "summary": "Cybersecurity analysts protect computers, networks and data from attacks, and help organisations recover when something goes wrong.",
-      "dayToDay": ["Watching systems for unusual activity", "Testing systems for weaknesses with permission", "Fixing problems and teaching people safe habits"],
-      "goodFitIf": ["like solving puzzles", "are careful and trustworthy", "are curious how systems work"],
-      "streams": ["science_pcm", "any"],
-      "subjects": { "helpful": ["Computer Science", "Mathematics"], "requiredForCommonRoutes": [] },
-      "skills": ["Networking basics", "Programming", "Attention to detail", "Ethics"],
-      "routes": [
-        { "name": "B.Tech in Computer Science or Cybersecurity", "after": "Class 12", "admission": "JEE Main or state entrance tests" },
-        { "name": "BCA or B.Sc in Computer Science", "after": "Class 12" },
-        { "name": "Industry certifications in security", "after": "Graduation or alongside work" }
+      "dayToDay": [
+        "Watching systems for unusual activity",
+        "Testing systems for weaknesses with permission",
+        "Fixing problems and teaching people safe habits"
       ],
-      "exams": ["JEE Main", "State engineering entrance tests", "CUET-UG"],
-      "tryThisMonth": ["Learn how to make strong passwords and set up two-step login for your family", "Try a free online cyber-safety course"],
-      "goodToKnow": ["Ethical hacking is done only with permission; testing other people's systems without it is illegal"],
-      "keywords": ["hacking", "security", "cyber", "networks", "privacy"],
-      "related": ["software-engineer"],
-      "sources": ["nta", "aicte", "skill-india"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "like solving puzzles",
+        "are careful and trustworthy",
+        "are curious how systems work"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Networking basics",
+        "Programming",
+        "Attention to detail",
+        "Ethics"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Computer Science or Cybersecurity",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "BCA or B.Sc in Computer Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "Industry certifications in security",
+          "after": "Graduation or alongside work"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "State engineering entrance tests",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Learn how to make strong passwords and set up two-step login for your family",
+        "Try a free online cyber-safety course"
+      ],
+      "goodToKnow": [
+        "Ethical hacking is done only with permission; testing other people's systems without it is illegal"
+      ],
+      "keywords": [
+        "hacking",
+        "security",
+        "cyber",
+        "networks",
+        "privacy"
+      ],
+      "related": [
+        "software-engineer"
+      ],
+      "sources": [
+        "nta",
+        "aicte",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "game-developer",
       "title": "Game Designer or Developer",
-      "aliases": ["game designer", "game developer", "video games", "gaming"],
+      "aliases": [
+        "game designer",
+        "game developer",
+        "video games",
+        "gaming"
+      ],
       "cluster": "engineering_tech",
       "summary": "Game designers create the rules, levels and stories of games; game developers build them with code, art and sound.",
-      "dayToDay": ["Designing levels and game rules", "Programming game features", "Testing with players and fixing problems", "Working with artists and sound designers"],
-      "goodFitIf": ["love games and wonder how they are made", "enjoy both creativity and logic", "like working in teams"],
-      "streams": ["any"],
-      "subjects": { "helpful": ["Computer Science", "Mathematics", "Physics", "Art"], "requiredForCommonRoutes": [] },
-      "skills": ["Programming or game engines", "Storytelling", "Design thinking", "Persistence"],
-      "routes": [
-        { "name": "B.Tech or B.Sc in Computer Science", "after": "Class 12" },
-        { "name": "B.Des or B.Sc in Game Design or Animation", "after": "Class 12", "admission": "Design entrance tests or university admissions" }
+      "dayToDay": [
+        "Designing levels and game rules",
+        "Programming game features",
+        "Testing with players and fixing problems",
+        "Working with artists and sound designers"
       ],
-      "exams": ["JEE Main", "UCEED", "CUET-UG"],
-      "otherRoutes": ["A portfolio of small games made with free engines"],
-      "tryThisMonth": ["Design a board game on paper and test it with friends", "Make a simple game in Scratch or a free game engine"],
-      "goodToKnow": ["Playing a lot of games is different from making them; try making one to see if you enjoy it"],
-      "keywords": ["games", "gaming", "video games", "game design", "esports"],
-      "related": ["software-engineer", "animator", "ux-designer"],
-      "sources": ["nid", "uceed", "nta"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "love games and wonder how they are made",
+        "enjoy both creativity and logic",
+        "like working in teams"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics",
+          "Physics",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Programming or game engines",
+        "Storytelling",
+        "Design thinking",
+        "Persistence"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or B.Sc in Computer Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Des or B.Sc in Game Design or Animation",
+          "after": "Class 12",
+          "admission": "Design entrance tests or university admissions"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "UCEED",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "A portfolio of small games made with free engines"
+      ],
+      "tryThisMonth": [
+        "Design a board game on paper and test it with friends",
+        "Make a simple game in Scratch or a free game engine"
+      ],
+      "goodToKnow": [
+        "Playing a lot of games is different from making them; try making one to see if you enjoy it"
+      ],
+      "keywords": [
+        "games",
+        "gaming",
+        "video games",
+        "game design",
+        "esports"
+      ],
+      "related": [
+        "software-engineer",
+        "animator",
+        "ux-designer"
+      ],
+      "sources": [
+        "nid",
+        "uceed",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "mechanical-engineer",
       "title": "Mechanical Engineer",
-      "aliases": ["mechanical engineering", "automobile engineer", "robotics engineer"],
+      "aliases": [
+        "mechanical engineering",
+        "automobile engineer",
+        "robotics engineer"
+      ],
       "cluster": "engineering_tech",
       "summary": "Mechanical engineers design and improve machines, from engines and robots to air conditioners and manufacturing lines.",
-      "dayToDay": ["Designing parts with software", "Testing prototypes", "Working on factory floors or in labs"],
-      "goodFitIf": ["like taking things apart to see how they work", "enjoy physics and maths", "like hands-on building"],
-      "streams": ["science_pcm"],
-      "subjects": { "helpful": ["Physics", "Mathematics", "Computer Science"], "requiredForCommonRoutes": ["Physics and Mathematics in Class 11-12"] },
-      "skills": ["Physics and maths", "Design software", "Practical problem-solving"],
-      "routes": [
-        { "name": "B.Tech or BE in Mechanical Engineering", "after": "Class 12", "admission": "JEE Main, JEE Advanced or state entrance tests" },
-        { "name": "Diploma in Mechanical Engineering", "after": "Class 10", "note": "Can lead to lateral entry into B.Tech" },
-        { "name": "ITI trades such as fitter or machinist", "after": "Class 10" }
+      "dayToDay": [
+        "Designing parts with software",
+        "Testing prototypes",
+        "Working on factory floors or in labs"
       ],
-      "exams": ["JEE Main", "JEE Advanced", "State engineering entrance tests"],
-      "tryThisMonth": ["Build a simple machine or robot from a kit or scrap material", "Watch how a bicycle gear system works and explain it"],
-      "keywords": ["machines", "robots", "robotics", "cars", "engines", "manufacturing"],
-      "related": ["civil-engineer", "electronics-engineer", "skilled-technician"],
-      "sources": ["nta", "jee-advanced", "josaa", "aicte"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "like taking things apart to see how they work",
+        "enjoy physics and maths",
+        "like hands-on building"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Physics and maths",
+        "Design software",
+        "Practical problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or BE in Mechanical Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "Diploma in Mechanical Engineering",
+          "after": "Class 10",
+          "note": "Can lead to lateral entry into B.Tech"
+        },
+        {
+          "name": "ITI trades such as fitter or machinist",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Build a simple machine or robot from a kit or scrap material",
+        "Watch how a bicycle gear system works and explain it"
+      ],
+      "keywords": [
+        "machines",
+        "robots",
+        "robotics",
+        "cars",
+        "engines",
+        "manufacturing"
+      ],
+      "related": [
+        "civil-engineer",
+        "electronics-engineer",
+        "skilled-technician"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "josaa",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "civil-engineer",
       "title": "Civil Engineer",
-      "aliases": ["civil engineering", "structural engineer", "construction engineer"],
+      "aliases": [
+        "civil engineering",
+        "structural engineer",
+        "construction engineer"
+      ],
       "cluster": "engineering_tech",
       "summary": "Civil engineers plan and build roads, bridges, buildings, water supply and other public infrastructure.",
-      "dayToDay": ["Designing structures and checking they are safe", "Working on construction sites", "Planning projects with budgets and timelines"],
-      "goodFitIf": ["like seeing big things get built", "enjoy maths and physics", "do not mind outdoor site work"],
-      "streams": ["science_pcm"],
-      "subjects": { "helpful": ["Physics", "Mathematics", "Geography"], "requiredForCommonRoutes": ["Physics and Mathematics in Class 11-12"] },
-      "skills": ["Maths and physics", "Planning", "Teamwork and leadership"],
-      "routes": [
-        { "name": "B.Tech or BE in Civil Engineering", "after": "Class 12", "admission": "JEE Main, JEE Advanced or state entrance tests" },
-        { "name": "Diploma in Civil Engineering", "after": "Class 10" }
+      "dayToDay": [
+        "Designing structures and checking they are safe",
+        "Working on construction sites",
+        "Planning projects with budgets and timelines"
       ],
-      "exams": ["JEE Main", "JEE Advanced", "State engineering entrance tests"],
-      "otherRoutes": ["Government engineering services through public service commission exams after graduation"],
-      "tryThisMonth": ["Build the strongest paper bridge you can and test it with coins", "Notice how water drains on your street after rain and sketch why"],
-      "keywords": ["construction", "buildings", "bridges", "roads", "infrastructure"],
-      "related": ["architect", "mechanical-engineer", "environmental-scientist"],
-      "sources": ["nta", "jee-advanced", "josaa", "aicte"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "like seeing big things get built",
+        "enjoy maths and physics",
+        "do not mind outdoor site work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Maths and physics",
+        "Planning",
+        "Teamwork and leadership"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or BE in Civil Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "Diploma in Civil Engineering",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "otherRoutes": [
+        "Government engineering services through public service commission exams after graduation"
+      ],
+      "tryThisMonth": [
+        "Build the strongest paper bridge you can and test it with coins",
+        "Notice how water drains on your street after rain and sketch why"
+      ],
+      "keywords": [
+        "construction",
+        "buildings",
+        "bridges",
+        "roads",
+        "infrastructure"
+      ],
+      "related": [
+        "architect",
+        "mechanical-engineer",
+        "environmental-scientist"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "josaa",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
     },
     {
       "id": "electronics-engineer",
       "title": "Electronics or Electrical Engineer",
-      "aliases": ["electronics engineering", "electrical engineer", "ECE", "EEE", "chip designer"],
+      "aliases": [
+        "electronics engineering",
+        "electrical engineer",
+        "ECE",
+        "EEE",
+        "chip designer"
+      ],
       "cluster": "engineering_tech",
       "summary": "Electronics and electrical engineers design circuits, chips, power systems and devices such as phones, solar systems and medical equipment.",
-      "dayToDay": ["Designing and testing circuits", "Working with power, communication or chip design teams", "Fixing faults in systems"],
-      "goodFitIf": ["enjoy physics, especially electricity", "like building gadgets", "are patient with detailed problems"],
-      "streams": ["science_pcm"],
-      "subjects": { "helpful": ["Physics", "Mathematics", "Computer Science"], "requiredForCommonRoutes": ["Physics and Mathematics in Class 11-12"] },
-      "skills": ["Circuit understanding", "Maths", "Careful testing"],
-      "routes": [
-        { "name": "B.Tech or BE in Electronics, Electrical or Communication Engineering", "after": "Class 12", "admission": "JEE Main, JEE Advanced or state entrance tests" },
-        { "name": "Diploma in Electronics or Electrical Engineering", "after": "Class 10" },
-        { "name": "ITI electrician or electronics mechanic trades", "after": "Class 10" }
+      "dayToDay": [
+        "Designing and testing circuits",
+        "Working with power, communication or chip design teams",
+        "Fixing faults in systems"
       ],
-      "exams": ["JEE Main", "JEE Advanced", "State engineering entrance tests"],
-      "tryThisMonth": ["Build a simple circuit with a battery, switch and LED", "Find out how a solar panel makes electricity"],
-      "keywords": ["electronics", "electricity", "circuits", "gadgets", "chips", "semiconductors", "solar"],
-      "related": ["mechanical-engineer", "skilled-technician", "software-engineer"],
-      "sources": ["nta", "jee-advanced", "josaa", "aicte", "dgt"],
-      "review": { "status": "draft" }
+      "goodFitIf": [
+        "enjoy physics, especially electricity",
+        "like building gadgets",
+        "are patient with detailed problems"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Circuit understanding",
+        "Maths",
+        "Careful testing"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or BE in Electronics, Electrical or Communication Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "Diploma in Electronics or Electrical Engineering",
+          "after": "Class 10"
+        },
+        {
+          "name": "ITI electrician or electronics mechanic trades",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Build a simple circuit with a battery, switch and LED",
+        "Find out how a solar panel makes electricity"
+      ],
+      "keywords": [
+        "electronics",
+        "electricity",
+        "circuits",
+        "gadgets",
+        "chips",
+        "semiconductors",
+        "solar"
+      ],
+      "related": [
+        "mechanical-engineer",
+        "skilled-technician",
+        "software-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "josaa",
+        "aicte",
+        "dgt"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "aerospace-engineer",
+      "title": "Aerospace Engineer",
+      "aliases": [
+        "aeronautical engineer",
+        "space engineer",
+        "rocket scientist",
+        "aerospace engineering"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Aerospace engineers design, build and test aircraft, satellites, rockets and drones.",
+      "dayToDay": [
+        "Designing and simulating aircraft or spacecraft parts",
+        "Testing prototypes",
+        "Working in large teams on long projects"
+      ],
+      "goodFitIf": [
+        "love planes, rockets and space",
+        "enjoy physics and maths",
+        "are patient with complex problems"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Physics and maths",
+        "Simulation software",
+        "Teamwork",
+        "Precision"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Aerospace or Aeronautical Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "B.Tech at the Indian Institute of Space Science and Technology",
+          "after": "Class 12",
+          "admission": "JEE Advanced"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced"
+      ],
+      "otherRoutes": [
+        "Mechanical or electronics engineers also join aerospace organisations"
+      ],
+      "tryThisMonth": [
+        "Build and test paper planes with different wing shapes",
+        "Follow one ISRO mission and explain how it works"
+      ],
+      "keywords": [
+        "space",
+        "rockets",
+        "satellites",
+        "aircraft",
+        "aeroplanes",
+        "drones",
+        "isro"
+      ],
+      "related": [
+        "mechanical-engineer",
+        "pilot",
+        "aircraft-maintenance-engineer",
+        "research-scientist"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "iist",
+        "isro"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "chemical-engineer",
+      "title": "Chemical Engineer",
+      "aliases": [
+        "chemical engineering",
+        "process engineer",
+        "petroleum engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Chemical engineers turn raw materials into useful products safely at large scale, such as medicines, fuels, fertilisers, food and plastics.",
+      "dayToDay": [
+        "Designing and running production processes",
+        "Improving safety and reducing waste",
+        "Working in plants, labs and research centres"
+      ],
+      "goodFitIf": [
+        "enjoy chemistry and maths",
+        "like solving practical problems",
+        "care about safety and the environment"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Chemistry and maths",
+        "Process thinking",
+        "Safety awareness"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech or BE in Chemical Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Find out how a product you use every day, like soap, is made in a factory",
+        "Do a safe crystal-growing experiment and record the results"
+      ],
+      "keywords": [
+        "chemistry",
+        "chemicals",
+        "factories",
+        "plastics",
+        "fuels",
+        "process"
+      ],
+      "related": [
+        "pharmacist",
+        "environmental-scientist",
+        "biotechnologist"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "biomedical-engineer",
+      "title": "Biomedical Engineer",
+      "aliases": [
+        "biomedical engineering",
+        "medical device engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Biomedical engineers design medical devices and technology, from artificial limbs and monitors to imaging machines.",
+      "dayToDay": [
+        "Designing and testing medical devices",
+        "Working with doctors to understand problems",
+        "Maintaining hospital equipment"
+      ],
+      "goodFitIf": [
+        "like both biology and engineering",
+        "want to help patients through technology",
+        "enjoy building gadgets"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering design",
+        "Biology basics",
+        "Testing and safety"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Biomedical Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Read how a pulse oximeter measures oxygen",
+        "Sketch a device that would make life easier for someone with a disability"
+      ],
+      "keywords": [
+        "medical devices",
+        "hospital technology",
+        "prosthetics",
+        "healthcare technology"
+      ],
+      "related": [
+        "electronics-engineer",
+        "radiology-technologist",
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "nta",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "urban-planner",
+      "title": "Urban Planner",
+      "aliases": [
+        "town planner",
+        "city planner",
+        "B.Plan",
+        "urban planning"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Urban planners decide how towns and cities grow: where homes, roads, parks, schools and transport go, so places work well for people.",
+      "dayToDay": [
+        "Studying maps and data about a city",
+        "Drawing up land use and transport plans",
+        "Consulting communities and governments"
+      ],
+      "goodFitIf": [
+        "notice what makes a neighbourhood work",
+        "like geography, maps and design",
+        "care about how people live"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Geography",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": [
+          "Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Spatial thinking",
+        "Maps and data",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Planning (B.Plan)",
+          "after": "Class 12",
+          "admission": "JEE Main (B.Planning paper) or institute tests"
+        },
+        {
+          "name": "Master of Planning (M.Plan)",
+          "after": "B.Plan, B.Arch or a related degree"
+        }
+      ],
+      "exams": [
+        "JEE Main (B.Planning paper)"
+      ],
+      "tryThisMonth": [
+        "Map your route to school and mark what is unsafe or slow",
+        "Design a better park for your area on paper"
+      ],
+      "keywords": [
+        "cities",
+        "towns",
+        "maps",
+        "transport",
+        "planning",
+        "smart city"
+      ],
+      "related": [
+        "architect",
+        "civil-engineer",
+        "environmental-scientist"
+      ],
+      "sources": [
+        "nta",
+        "itpi"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
