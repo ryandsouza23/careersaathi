@@ -396,6 +396,96 @@
       "name": "National Institute of Food Technology Entrepreneurship and Management (NIFTEM)",
       "url": "https://www.niftem.ac.in",
       "covers": "Food technology programmes"
+    },
+    {
+      "id": "isi",
+      "name": "Indian Statistical Institute (ISI)",
+      "url": "https://www.isical.ac.in",
+      "covers": "B.Stat, B.Math and other statistics and mathematics programmes"
+    },
+    {
+      "id": "cmi",
+      "name": "Chennai Mathematical Institute",
+      "url": "https://www.cmi.ac.in",
+      "covers": "Undergraduate mathematics, computer science and physics programmes"
+    },
+    {
+      "id": "wii",
+      "name": "Wildlife Institute of India",
+      "url": "https://wii.gov.in",
+      "covers": "Wildlife science research and education"
+    },
+    {
+      "id": "imd",
+      "name": "India Meteorological Department",
+      "url": "https://mausam.imd.gov.in",
+      "covers": "Weather and climate services"
+    },
+    {
+      "id": "cife",
+      "name": "ICAR-Central Institute of Fisheries Education",
+      "url": "https://www.cife.edu.in",
+      "covers": "Fisheries science education"
+    },
+    {
+      "id": "lalit-kala",
+      "name": "Lalit Kala Akademi",
+      "url": "https://lalitkala.gov.in",
+      "covers": "National academy of fine arts"
+    },
+    {
+      "id": "sahitya",
+      "name": "Sahitya Akademi",
+      "url": "https://sahitya-akademi.gov.in",
+      "covers": "National academy of letters (literature in Indian languages)"
+    },
+    {
+      "id": "tourism",
+      "name": "Ministry of Tourism",
+      "url": "https://tourism.gov.in",
+      "covers": "Tourism training, including tourist guide programmes"
+    },
+    {
+      "id": "iittm",
+      "name": "Indian Institute of Tourism and Travel Management",
+      "url": "https://www.iittm.ac.in",
+      "covers": "Tourism and travel management programmes"
+    },
+    {
+      "id": "handicrafts",
+      "name": "Development Commissioner (Handicrafts)",
+      "url": "https://handicrafts.nic.in",
+      "covers": "Support and training for craftspeople and artisans"
+    },
+    {
+      "id": "nise",
+      "name": "National Institute of Solar Energy",
+      "url": "https://nise.res.in",
+      "covers": "Solar energy research and the Suryamitra skill programme"
+    },
+    {
+      "id": "mnre",
+      "name": "Ministry of New and Renewable Energy",
+      "url": "https://mnre.gov.in",
+      "covers": "Renewable energy programmes"
+    },
+    {
+      "id": "aai",
+      "name": "Airports Authority of India",
+      "url": "https://www.aai.aero",
+      "covers": "Air traffic control and airport careers"
+    },
+    {
+      "id": "nfsc",
+      "name": "National Fire Service College",
+      "url": "https://nfscnagpur.gov.in",
+      "covers": "Fire service and fire engineering training"
+    },
+    {
+      "id": "ncert",
+      "name": "NCERT",
+      "url": "https://ncert.nic.in",
+      "covers": "School education, including the diploma course in guidance and counselling"
     }
   ]
 }

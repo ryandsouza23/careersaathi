@@ -385,8 +385,7 @@
       "title": "Mechanical Engineer",
       "aliases": [
         "mechanical engineering",
-        "automobile engineer",
-        "robotics engineer"
+        "automobile engineer"
       ],
       "cluster": "engineering_tech",
       "summary": "Mechanical engineers design and improve machines, from engines and robots to air conditioners and manufacturing lines.",
@@ -445,8 +444,6 @@
       ],
       "keywords": [
         "machines",
-        "robots",
-        "robotics",
         "cars",
         "engines",
         "manufacturing"
@@ -947,6 +944,307 @@
       "sources": [
         "nta",
         "itpi"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "robotics-engineer",
+      "title": "Robotics Engineer",
+      "aliases": [
+        "robotics",
+        "automation engineer",
+        "mechatronics engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Robotics engineers design and program robots and automated machines for factories, hospitals, farms, warehouses and homes.",
+      "dayToDay": [
+        "Designing robot parts and circuits",
+        "Programming movement and sensors",
+        "Testing and fixing robots"
+      ],
+      "goodFitIf": [
+        "love building and coding robots",
+        "enjoy physics, maths and electronics",
+        "are patient when things don't work first time"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Programming",
+        "Electronics",
+        "Mechanical design",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Robotics and Automation, Mechatronics, Mechanical, Electronics or Computer Science",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "otherRoutes": [
+        "Diplomas in mechatronics or electronics"
+      ],
+      "tryThisMonth": [
+        "Build a simple robot from a kit or a free online simulator",
+        "Join a robotics club or competition at school"
+      ],
+      "keywords": [
+        "robots",
+        "robotics",
+        "automation",
+        "arduino",
+        "sensors",
+        "machines"
+      ],
+      "related": [
+        "mechanical-engineer",
+        "electronics-engineer",
+        "software-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "cloud-devops-engineer",
+      "title": "Cloud and DevOps Engineer",
+      "aliases": [
+        "cloud engineer",
+        "DevOps engineer",
+        "system administrator",
+        "network engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Cloud and DevOps engineers keep apps and websites running smoothly for millions of users, managing servers, networks and automatic updates.",
+      "dayToDay": [
+        "Setting up and monitoring servers",
+        "Automating how software is released",
+        "Fixing outages quickly"
+      ],
+      "goodFitIf": [
+        "like computers and how the internet works",
+        "enjoy fixing problems",
+        "are organised and careful"
+      ],
+      "streams": [
+        "science_pcm",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Networking",
+        "Linux and scripting",
+        "Problem-solving",
+        "Reliability"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science or IT",
+          "after": "Class 12"
+        },
+        {
+          "name": "Industry certifications in cloud platforms",
+          "after": "Graduation or alongside work"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Diploma in computer engineering and networking courses"
+      ],
+      "tryThisMonth": [
+        "Find out what happens when you type a website address and press enter",
+        "Try a free beginner course on how the internet works"
+      ],
+      "keywords": [
+        "cloud",
+        "servers",
+        "networks",
+        "internet",
+        "it",
+        "devops"
+      ],
+      "related": [
+        "software-engineer",
+        "cybersecurity-analyst"
+      ],
+      "sources": [
+        "nta",
+        "nptel",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "drone-pilot",
+      "title": "Drone Pilot or Technician",
+      "aliases": [
+        "drone operator",
+        "remote pilot",
+        "UAV pilot",
+        "drones"
+      ],
+      "cluster": "vocational",
+      "summary": "Drone pilots fly drones for mapping, farming, filming, deliveries, inspections and disaster response; technicians build and repair them.",
+      "dayToDay": [
+        "Planning flights and checking rules",
+        "Flying drones and collecting images or data",
+        "Maintaining and repairing drones"
+      ],
+      "goodFitIf": [
+        "love gadgets and flying",
+        "are careful about rules and safety",
+        "like outdoor work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Geography",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Flying skill",
+        "Following regulations",
+        "Basic electronics",
+        "Data handling"
+      ],
+      "routes": [
+        {
+          "name": "Remote Pilot Certificate from a DGCA-authorised training organisation",
+          "after": "Class 10"
+        }
+      ],
+      "licensing": "A Remote Pilot Certificate under DGCA rules is needed to fly most drones commercially.",
+      "otherRoutes": [
+        "Engineering or diploma courses for building drones"
+      ],
+      "tryThisMonth": [
+        "Read the official drone rules on the DGCA website",
+        "Fly a drone in a safe simulator app"
+      ],
+      "keywords": [
+        "drones",
+        "uav",
+        "flying",
+        "aerial photography",
+        "mapping"
+      ],
+      "related": [
+        "pilot",
+        "aerospace-engineer",
+        "photographer"
+      ],
+      "sources": [
+        "dgca"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "air-traffic-controller",
+      "title": "Air Traffic Controller",
+      "aliases": [
+        "ATC",
+        "air traffic control"
+      ],
+      "cluster": "vocational",
+      "summary": "Air traffic controllers guide aircraft safely on the ground and in the sky, keeping them apart and on time.",
+      "dayToDay": [
+        "Watching radar and talking to pilots",
+        "Giving clear instructions under time pressure",
+        "Working in shifts in control towers"
+      ],
+      "goodFitIf": [
+        "stay calm and focused",
+        "communicate clearly",
+        "can think about many things at once"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics"
+        ]
+      },
+      "skills": [
+        "Concentration",
+        "Clear communication",
+        "Quick decisions"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc with Physics and Mathematics, or B.Tech, then selection and training by the Airports Authority of India",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "Airports Authority of India recruitment exam"
+      ],
+      "tryThisMonth": [
+        "Watch a live flight-tracking map and notice how planes are spaced",
+        "Practise giving clear step-by-step directions to a friend"
+      ],
+      "keywords": [
+        "airport",
+        "aviation",
+        "radar",
+        "flights",
+        "air traffic"
+      ],
+      "related": [
+        "pilot",
+        "aircraft-maintenance-engineer",
+        "cabin-crew"
+      ],
+      "sources": [
+        "aai"
       ],
       "review": {
         "status": "draft"

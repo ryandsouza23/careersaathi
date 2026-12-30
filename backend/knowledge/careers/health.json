@@ -502,8 +502,6 @@
       "title": "Psychologist",
       "aliases": [
         "psychology",
-        "counsellor",
-        "counselor",
         "clinical psychologist",
         "therapist",
         "mental health professional"
@@ -583,7 +581,8 @@
       "related": [
         "social-worker",
         "teacher",
-        "doctor-mbbs"
+        "doctor-mbbs",
+        "career-counsellor"
       ],
       "sources": [
         "rci",
@@ -1099,6 +1098,230 @@
       "sources": [
         "ugc",
         "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "occupational-therapist",
+      "title": "Occupational Therapist",
+      "aliases": [
+        "OT",
+        "occupational therapy",
+        "BOT"
+      ],
+      "cluster": "health",
+      "summary": "Occupational therapists help people of all ages do everyday activities, such as writing, dressing or working, after injury, illness or with a disability.",
+      "dayToDay": [
+        "Assessing what a person finds hard to do",
+        "Planning activities and exercises",
+        "Suggesting tools or changes at home and school"
+      ],
+      "goodFitIf": [
+        "are patient and practical",
+        "like creative problem-solving",
+        "want to help people become independent"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Psychology",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Observation",
+        "Creativity",
+        "Encouragement",
+        "Understanding of the body and mind"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Occupational Therapy (BOT)",
+          "after": "Class 12",
+          "note": "Includes an internship"
+        },
+        {
+          "name": "Master of Occupational Therapy (MOT)",
+          "after": "BOT"
+        }
+      ],
+      "tryThisMonth": [
+        "Try doing a simple task one-handed and notice what makes it hard",
+        "Read how occupational therapists help children with handwriting"
+      ],
+      "keywords": [
+        "therapy",
+        "rehabilitation",
+        "disability",
+        "daily activities",
+        "independence"
+      ],
+      "related": [
+        "physiotherapist",
+        "special-educator",
+        "psychologist"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "emergency-medical-technician",
+      "title": "Emergency Medical Technician (Paramedic)",
+      "aliases": [
+        "paramedic",
+        "EMT",
+        "ambulance staff",
+        "emergency medical services"
+      ],
+      "cluster": "health",
+      "summary": "Emergency medical technicians give first care to injured or very ill people in ambulances and emergency rooms, often in the first minutes that matter most.",
+      "dayToDay": [
+        "Responding to emergency calls",
+        "Giving first aid and life support",
+        "Keeping patients stable on the way to hospital"
+      ],
+      "goodFitIf": [
+        "stay calm in emergencies",
+        "want to help people urgently",
+        "are physically fit"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "First aid and life support",
+        "Quick decisions",
+        "Teamwork",
+        "Calm under pressure"
+      ],
+      "routes": [
+        {
+          "name": "Certificate or diploma course for emergency medical technicians",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Sc in Emergency Medical Technology",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Skill India courses for emergency medical technicians"
+      ],
+      "tryThisMonth": [
+        "Learn CPR and basic first aid from a recognised course",
+        "Find out what your local ambulance service number is and how it works"
+      ],
+      "keywords": [
+        "ambulance",
+        "emergency",
+        "first aid",
+        "accidents",
+        "rescue"
+      ],
+      "related": [
+        "nurse",
+        "doctor-mbbs",
+        "firefighter"
+      ],
+      "sources": [
+        "mohfw",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "hospital-administrator",
+      "title": "Hospital Administrator",
+      "aliases": [
+        "hospital management",
+        "healthcare manager",
+        "health administrator",
+        "MHA"
+      ],
+      "cluster": "health",
+      "summary": "Hospital administrators run the business side of hospitals and clinics: staff, money, quality, records and patient services.",
+      "dayToDay": [
+        "Managing departments and staff",
+        "Improving patient services and quality",
+        "Planning budgets and supplies"
+      ],
+      "goodFitIf": [
+        "want to work in healthcare without treating patients",
+        "like organising and leading",
+        "are good with people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "Biology",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Management",
+        "Communication",
+        "Problem-solving",
+        "Planning"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Hospital Administration (BHA) or BBA in Hospital Management",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master of Hospital Administration (MHA) or MBA in Healthcare",
+          "after": "Graduation",
+          "admission": "CAT or institute tests for some programmes"
+        }
+      ],
+      "exams": [
+        "CAT"
+      ],
+      "tryThisMonth": [
+        "Ask a hospital or clinic how patients move from arrival to treatment, and sketch it",
+        "Plan a better waiting system for a busy clinic on paper"
+      ],
+      "keywords": [
+        "hospital",
+        "healthcare management",
+        "administration",
+        "management"
+      ],
+      "related": [
+        "public-health-professional",
+        "hr-professional",
+        "nurse"
+      ],
+      "sources": [
+        "ugc",
+        "cat"
       ],
       "review": {
         "status": "draft"

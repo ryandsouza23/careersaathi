@@ -62,7 +62,9 @@ describe('finding careers', () => {
     expect(ids('mujhe police banna hai')).toContain('police-officer');
     expect(ids('I want to work at ISRO and build rockets')[0]).toBe('aerospace-engineer');
     expect(ids('I want to help kids with special needs')[0]).toBe('special-educator');
-    expect(ids('what is the weather today')).toEqual([]);
+    expect(ids('what is the capital of France')).toEqual([]);
+    expect(ids('I want to build robots')[0]).toBe('robotics-engineer');
+    expect(ids('who should I talk to about my career confusion')).toContain('career-counsellor');
   });
 
   it('maps pathway titles to entries', () => {

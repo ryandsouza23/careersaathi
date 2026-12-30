@@ -720,7 +720,6 @@
       "aliases": [
         "youtuber",
         "influencer",
-        "content writer",
         "social media manager",
         "digital marketing"
       ],
@@ -1107,6 +1106,171 @@
       "sources": [
         "skill-india",
         "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "fine-artist",
+      "title": "Fine Artist",
+      "aliases": [
+        "painter",
+        "artist",
+        "sculptor",
+        "BFA",
+        "printmaker"
+      ],
+      "cluster": "design_arts",
+      "summary": "Fine artists create paintings, sculptures, prints and installations, and many also teach, illustrate or work in galleries and museums.",
+      "dayToDay": [
+        "Making art in a studio",
+        "Exhibiting and selling work",
+        "Teaching art classes or taking commissions"
+      ],
+      "goodFitIf": [
+        "can't stop drawing or painting",
+        "like expressing ideas visually",
+        "are self-driven"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "History",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing and painting",
+        "Creativity",
+        "Self-discipline",
+        "Presenting your work"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Fine Arts (BFA) in painting, sculpture or applied art",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master of Fine Arts (MFA)",
+          "after": "BFA"
+        }
+      ],
+      "otherRoutes": [
+        "Art teaching after a B.Ed",
+        "Illustration, gallery and museum work"
+      ],
+      "tryThisMonth": [
+        "Make one artwork a week and keep them in a portfolio",
+        "Visit an art gallery or museum, even online"
+      ],
+      "goodToKnow": [
+        "Most artists combine making art with teaching, design or commissions"
+      ],
+      "keywords": [
+        "painting",
+        "art",
+        "drawing",
+        "sculpture",
+        "sketching",
+        "craft"
+      ],
+      "related": [
+        "graphic-designer",
+        "animator",
+        "teacher"
+      ],
+      "sources": [
+        "lalit-kala",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "writer-author",
+      "title": "Writer or Author",
+      "aliases": [
+        "writer",
+        "author",
+        "novelist",
+        "copywriter",
+        "poet",
+        "screenwriter",
+        "content writer"
+      ],
+      "cluster": "media_performing",
+      "summary": "Writers create books, stories, scripts, articles, adverts and online content, in Indian languages and English.",
+      "dayToDay": [
+        "Researching and writing",
+        "Editing and rewriting",
+        "Working with editors, publishers or clients"
+      ],
+      "goodFitIf": [
+        "love reading and writing",
+        "have stories or ideas to share",
+        "can take feedback and rewrite"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages",
+          "History"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Writing",
+        "Imagination",
+        "Research",
+        "Discipline"
+      ],
+      "routes": [
+        {
+          "name": "BA in English, Indian languages, journalism or literature",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Creative writing courses and workshops",
+          "after": "Any time"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Copywriting in advertising, content writing for companies, and journalism"
+      ],
+      "tryThisMonth": [
+        "Write one short story or poem a week",
+        "Submit a piece to your school magazine or a children's writing contest"
+      ],
+      "keywords": [
+        "writing",
+        "stories",
+        "books",
+        "poetry",
+        "novels",
+        "scripts",
+        "reading"
+      ],
+      "related": [
+        "journalist",
+        "translator-language-specialist",
+        "content-creator"
+      ],
+      "sources": [
+        "sahitya",
+        "nta"
       ],
       "review": {
         "status": "draft"

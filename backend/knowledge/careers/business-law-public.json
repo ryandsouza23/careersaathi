@@ -1401,6 +1401,160 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "management-consultant",
+      "title": "Management Consultant",
+      "aliases": [
+        "consultant",
+        "business consultant",
+        "strategy consultant"
+      ],
+      "cluster": "business_finance",
+      "summary": "Management consultants help companies, governments and NGOs solve big problems, such as growing, saving money or working better.",
+      "dayToDay": [
+        "Researching and analysing data",
+        "Interviewing people in the organisation",
+        "Presenting recommendations"
+      ],
+      "goodFitIf": [
+        "enjoy solving big puzzles",
+        "like data and presenting",
+        "learn new industries quickly"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Economics",
+          "English",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Analytical thinking",
+        "Presenting",
+        "Teamwork",
+        "Spreadsheets"
+      ],
+      "routes": [
+        {
+          "name": "A strong degree in any field, such as engineering, economics or commerce",
+          "after": "Class 12"
+        },
+        {
+          "name": "MBA",
+          "after": "Graduation",
+          "admission": "CAT or other management entrance tests"
+        }
+      ],
+      "exams": [
+        "CAT"
+      ],
+      "tryThisMonth": [
+        "Pick a problem at school and write a one-page plan to fix it, with data",
+        "Practise presenting an idea in three minutes"
+      ],
+      "keywords": [
+        "business",
+        "strategy",
+        "consulting",
+        "problem solving",
+        "management"
+      ],
+      "related": [
+        "economist",
+        "product-manager",
+        "entrepreneur"
+      ],
+      "sources": [
+        "cat",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "firefighter",
+      "title": "Firefighter or Fire Safety Officer",
+      "aliases": [
+        "firefighter",
+        "fireman",
+        "fire officer",
+        "fire and safety"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Firefighters and fire safety officers put out fires, rescue people in disasters and make buildings and factories safer.",
+      "dayToDay": [
+        "Responding to fires and rescues",
+        "Training and fitness",
+        "Inspecting buildings for fire safety"
+      ],
+      "goodFitIf": [
+        "are brave and physically fit",
+        "work well in a team",
+        "want to protect people"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Physical Education"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Fitness",
+        "Courage",
+        "Teamwork",
+        "Safety knowledge"
+      ],
+      "routes": [
+        {
+          "name": "State fire services recruitment",
+          "after": "Class 12 or graduation, depending on the post"
+        },
+        {
+          "name": "Fire engineering or fire and safety courses, including at the National Fire Service College",
+          "after": "Class 12 or graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Fire and safety officers in factories, airports and large buildings"
+      ],
+      "tryThisMonth": [
+        "Learn how to use a fire extinguisher safely",
+        "Draw an escape plan for your home"
+      ],
+      "goodToKnow": [
+        "Physical and medical standards apply; check them early"
+      ],
+      "keywords": [
+        "fire",
+        "rescue",
+        "safety",
+        "disaster",
+        "emergency"
+      ],
+      "related": [
+        "police-officer",
+        "emergency-medical-technician",
+        "defence-officer"
+      ],
+      "sources": [
+        "nfsc"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

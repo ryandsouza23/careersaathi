@@ -9,7 +9,6 @@
         "chemist",
         "researcher",
         "astronomer",
-        "mathematician",
         "astrophysicist",
         "space scientist",
         "ISRO scientist"
@@ -192,7 +191,6 @@
       "title": "Environmental Scientist",
       "aliases": [
         "environmental science",
-        "climate scientist",
         "sustainability",
         "ecologist",
         "conservationist",
@@ -449,8 +447,7 @@
         "translator",
         "interpreter",
         "linguist",
-        "foreign languages",
-        "writer"
+        "foreign languages"
       ],
       "cluster": "education_communication",
       "summary": "Language specialists translate, interpret, write and teach languages, working with businesses, publishers, governments, tourism and technology companies.",
@@ -794,7 +791,6 @@
         "hotel management",
         "hospitality",
         "culinary arts",
-        "tourism",
         "bakery"
       ],
       "cluster": "vocational",
@@ -854,8 +850,6 @@
         "hotels",
         "restaurants",
         "baking",
-        "travel",
-        "tourism",
         "events"
       ],
       "related": [
@@ -1709,6 +1703,826 @@
       ],
       "sources": [
         "dgca",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "mathematician-statistician",
+      "title": "Mathematician or Statistician",
+      "aliases": [
+        "mathematician",
+        "statistician",
+        "statistics",
+        "mathematics",
+        "B.Stat",
+        "B.Math"
+      ],
+      "cluster": "science_research",
+      "summary": "Mathematicians and statisticians solve problems with numbers, patterns and data, in research, government, technology, finance and teaching.",
+      "dayToDay": [
+        "Working on proofs or models",
+        "Analysing data",
+        "Teaching or advising teams"
+      ],
+      "goodFitIf": [
+        "love maths for its own sake",
+        "enjoy puzzles and patterns",
+        "can focus for a long time"
+      ],
+      "streams": [
+        "science_pcm",
+        "commerce"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Physics",
+          "Computer Science",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": [
+          "Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Logical reasoning",
+        "Problem-solving",
+        "Programming for data"
+      ],
+      "routes": [
+        {
+          "name": "B.Stat or B.Math at the Indian Statistical Institute",
+          "after": "Class 12",
+          "admission": "ISI admission test"
+        },
+        {
+          "name": "B.Sc in Mathematics at the Chennai Mathematical Institute",
+          "after": "Class 12",
+          "admission": "CMI entrance"
+        },
+        {
+          "name": "B.Sc in Mathematics or Statistics",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        }
+      ],
+      "exams": [
+        "ISI admission test",
+        "CMI entrance",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Indian Statistical Service through UPSC after a master's"
+      ],
+      "tryThisMonth": [
+        "Try maths olympiad practice problems",
+        "Collect data on something around you and find its average and spread"
+      ],
+      "keywords": [
+        "maths",
+        "math",
+        "mathematics",
+        "statistics",
+        "numbers",
+        "olympiad"
+      ],
+      "related": [
+        "actuary",
+        "data-scientist",
+        "research-scientist"
+      ],
+      "sources": [
+        "isi",
+        "cmi",
+        "nta",
+        "upsc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "wildlife-biologist",
+      "title": "Wildlife Biologist",
+      "aliases": [
+        "wildlife conservationist",
+        "zoologist",
+        "marine biologist",
+        "wildlife scientist"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Wildlife biologists study animals and their habitats, and help protect endangered species and forests.",
+      "dayToDay": [
+        "Field surveys in forests, wetlands or oceans",
+        "Camera traps, tracking and data analysis",
+        "Working with forest departments and communities"
+      ],
+      "goodFitIf": [
+        "love animals and nature",
+        "are happy outdoors in tough conditions",
+        "are patient observers"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Geography",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Field work",
+        "Observation",
+        "Data analysis",
+        "Communication with communities"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Zoology, Life Sciences or Environmental Science",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc in Wildlife Science, for example at the Wildlife Institute of India",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Indian Forest Service through UPSC after graduation"
+      ],
+      "tryThisMonth": [
+        "Keep a bird or insect diary for a month",
+        "Join a nature walk or citizen science bird count"
+      ],
+      "keywords": [
+        "animals",
+        "wildlife",
+        "forests",
+        "birds",
+        "tigers",
+        "conservation",
+        "nature"
+      ],
+      "related": [
+        "environmental-scientist",
+        "veterinarian",
+        "research-scientist"
+      ],
+      "sources": [
+        "wii",
+        "upsc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "meteorologist",
+      "title": "Meteorologist",
+      "aliases": [
+        "weather scientist",
+        "climate scientist",
+        "atmospheric scientist",
+        "weather forecaster"
+      ],
+      "cluster": "science_research",
+      "summary": "Meteorologists study the atmosphere to forecast weather, warn about cyclones and heatwaves, and understand climate change.",
+      "dayToDay": [
+        "Reading satellite and radar data",
+        "Running weather models",
+        "Issuing forecasts and warnings"
+      ],
+      "goodFitIf": [
+        "are curious about weather and climate",
+        "enjoy physics and maths",
+        "like using computers and data"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Geography",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics"
+        ]
+      },
+      "skills": [
+        "Physics and maths",
+        "Data analysis",
+        "Programming"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Physics or Mathematics, then M.Sc in Meteorology or Atmospheric Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Tech followed by atmospheric science studies",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "JEE Main"
+      ],
+      "otherRoutes": [
+        "The India Meteorological Department recruits scientists and technical staff"
+      ],
+      "tryThisMonth": [
+        "Record temperature, clouds and rain daily for a month and compare with forecasts",
+        "Read how cyclones get their names"
+      ],
+      "keywords": [
+        "weather",
+        "climate",
+        "rain",
+        "cyclones",
+        "monsoon",
+        "atmosphere"
+      ],
+      "related": [
+        "environmental-scientist",
+        "research-scientist",
+        "data-scientist"
+      ],
+      "sources": [
+        "imd",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "fisheries-scientist",
+      "title": "Fisheries Scientist",
+      "aliases": [
+        "fisheries",
+        "aquaculture",
+        "B.F.Sc",
+        "fish farming"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Fisheries scientists help grow and protect fish and seafood sustainably, in rivers, ponds and the sea, supporting millions of livelihoods.",
+      "dayToDay": [
+        "Studying fish health and water quality",
+        "Advising fish farmers",
+        "Research on sustainable fishing"
+      ],
+      "goodFitIf": [
+        "like biology and water life",
+        "want to support farmers and fishing communities",
+        "enjoy field work"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Biology",
+        "Field work",
+        "Lab testing",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor of Fisheries Science (B.F.Sc)",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats and state tests for others"
+        },
+        {
+          "name": "M.F.Sc, for example at ICAR-CIFE",
+          "after": "B.F.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Visit a local fish market and ask where the fish come from",
+        "Keep a small aquarium or observe a pond and note changes"
+      ],
+      "keywords": [
+        "fish",
+        "fisheries",
+        "aquaculture",
+        "ocean",
+        "rivers",
+        "seafood"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "wildlife-biologist",
+        "food-technologist"
+      ],
+      "sources": [
+        "cife",
+        "icar",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "career-counsellor",
+      "title": "School or Career Counsellor",
+      "aliases": [
+        "career counsellor",
+        "career counselor",
+        "school counsellor",
+        "school counselor",
+        "guidance counsellor",
+        "counsellor",
+        "counselor"
+      ],
+      "cluster": "education_communication",
+      "summary": "School and career counsellors help students understand themselves, cope with stress and choose subjects and careers.",
+      "dayToDay": [
+        "One-to-one sessions with students",
+        "Running workshops on study skills and careers",
+        "Working with parents and teachers"
+      ],
+      "goodFitIf": [
+        "are good listeners",
+        "like helping young people find their way",
+        "keep things private"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Psychology",
+          "English",
+          "Sociology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Listening",
+        "Empathy",
+        "Knowledge of courses and careers",
+        "Confidentiality"
+      ],
+      "routes": [
+        {
+          "name": "BA or B.Sc in Psychology, then MA or M.Sc in Psychology or Counselling",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in guidance and counselling, for example from NCERT",
+          "after": "Graduation (often for teachers)"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Help a friend list their options for a hard choice without telling them what to pick",
+        "Read about three careers you had never heard of"
+      ],
+      "keywords": [
+        "counselling",
+        "guidance",
+        "students",
+        "careers",
+        "mental health",
+        "school",
+        "confused",
+        "confusion",
+        "career guidance",
+        "which stream",
+        "choose subjects"
+      ],
+      "related": [
+        "psychologist",
+        "teacher",
+        "social-worker"
+      ],
+      "sources": [
+        "ncert",
+        "rci",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "early-childhood-educator",
+      "title": "Early Childhood Educator",
+      "aliases": [
+        "pre-school teacher",
+        "nursery teacher",
+        "kindergarten teacher",
+        "Montessori teacher",
+        "ECCE"
+      ],
+      "cluster": "education_communication",
+      "summary": "Early childhood educators teach and care for children from birth to about eight years old, when the brain grows fastest.",
+      "dayToDay": [
+        "Planning play-based learning",
+        "Storytelling, songs and activities",
+        "Watching each child's development and talking to parents"
+      ],
+      "goodFitIf": [
+        "love being with small children",
+        "are patient and playful",
+        "are creative"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Psychology",
+          "Home Science",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Patience",
+        "Creativity",
+        "Observation",
+        "Communication with parents"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in Early Childhood Care and Education, or D.El.Ed",
+          "after": "Class 12"
+        },
+        {
+          "name": "Montessori teacher training",
+          "after": "Class 12"
+        },
+        {
+          "name": "Integrated Teacher Education Programme (foundational stage)",
+          "after": "Class 12",
+          "admission": "NCET"
+        }
+      ],
+      "exams": [
+        "NCET"
+      ],
+      "tryThisMonth": [
+        "Read a story aloud to young children and notice what keeps them interested",
+        "Make a simple learning game from household items"
+      ],
+      "keywords": [
+        "children",
+        "kids",
+        "pre-school",
+        "nursery",
+        "teaching",
+        "play"
+      ],
+      "related": [
+        "teacher",
+        "special-educator",
+        "psychologist"
+      ],
+      "sources": [
+        "ncte",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "travel-tourism-professional",
+      "title": "Travel and Tourism Professional",
+      "aliases": [
+        "tourism",
+        "travel agent",
+        "tour guide",
+        "tour operator",
+        "travel"
+      ],
+      "cluster": "vocational",
+      "summary": "Travel and tourism professionals plan trips, guide visitors and run travel businesses, sharing India's places and culture with the world.",
+      "dayToDay": [
+        "Planning itineraries and bookings",
+        "Guiding groups at sites",
+        "Solving travel problems for customers"
+      ],
+      "goodFitIf": [
+        "love travel and meeting people",
+        "enjoy history and culture",
+        "speak well and know languages"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Geography",
+          "History",
+          "English",
+          "Foreign languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Planning",
+        "Languages",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor's in Tourism and Travel Management, for example at IITTM",
+          "after": "Class 12"
+        },
+        {
+          "name": "Tourist guide training by the Ministry of Tourism",
+          "after": "Graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Skill courses in travel and hospitality"
+      ],
+      "tryThisMonth": [
+        "Plan a two-day trip to a nearby place with a budget and timetable",
+        "Give a 'tour' of your town's history to your family"
+      ],
+      "keywords": [
+        "travel",
+        "tourism",
+        "tours",
+        "guide",
+        "places",
+        "trips"
+      ],
+      "related": [
+        "chef-hospitality",
+        "event-manager",
+        "archaeologist"
+      ],
+      "sources": [
+        "tourism",
+        "iittm",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "craftsperson-artisan",
+      "title": "Craftsperson or Artisan",
+      "aliases": [
+        "artisan",
+        "handicrafts",
+        "weaver",
+        "potter",
+        "carpenter",
+        "craftsman"
+      ],
+      "cluster": "vocational",
+      "summary": "Craftspeople make handmade products such as textiles, pottery, woodwork, metalwork and jewellery, often keeping India's traditional crafts alive.",
+      "dayToDay": [
+        "Designing and making products by hand",
+        "Selling at markets, exhibitions or online",
+        "Training apprentices"
+      ],
+      "goodFitIf": [
+        "love making things by hand",
+        "are proud of traditional skills",
+        "are patient and creative"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Hand skills",
+        "Design sense",
+        "Selling and pricing",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "Learning from family or a master craftsperson",
+          "after": "Any time"
+        },
+        {
+          "name": "Craft and design courses, including government craft training schemes",
+          "after": "Class 8, 10 or 12, depending on the course"
+        }
+      ],
+      "otherRoutes": [
+        "Design degrees that work with crafts",
+        "Selling online and at government craft fairs"
+      ],
+      "tryThisMonth": [
+        "Learn one craft from an elder in your family or community",
+        "Make one product and work out a fair price for it"
+      ],
+      "keywords": [
+        "crafts",
+        "handmade",
+        "pottery",
+        "weaving",
+        "woodwork",
+        "embroidery"
+      ],
+      "related": [
+        "fine-artist",
+        "fashion-designer",
+        "entrepreneur"
+      ],
+      "sources": [
+        "handicrafts",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "agri-entrepreneur",
+      "title": "Modern Farmer or Agri-entrepreneur",
+      "aliases": [
+        "farmer",
+        "agripreneur",
+        "organic farming",
+        "agriculture business",
+        "dairy farming"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Modern farmers and agri-entrepreneurs grow food with new methods and technology, and build businesses in farming, dairy, processing and farm services.",
+      "dayToDay": [
+        "Planning crops or livestock",
+        "Using new methods such as drip irrigation or organic inputs",
+        "Selling produce and managing money"
+      ],
+      "goodFitIf": [
+        "are connected to farming and want to improve it",
+        "like being outdoors",
+        "enjoy running a business"
+      ],
+      "streams": [
+        "any",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Farming knowledge",
+        "Business sense",
+        "Using technology",
+        "Resilience"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Agriculture or a diploma in agriculture",
+          "after": "Class 12 or 10"
+        },
+        {
+          "name": "Training at Krishi Vigyan Kendras and skill courses",
+          "after": "Any time"
+        }
+      ],
+      "otherRoutes": [
+        "Agri-startups with support from Startup India"
+      ],
+      "tryThisMonth": [
+        "Grow vegetables in pots and record yield",
+        "Ask a local farmer about their costs and what they would change"
+      ],
+      "keywords": [
+        "farming",
+        "farmer",
+        "agriculture",
+        "organic",
+        "dairy",
+        "village",
+        "crops"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "entrepreneur",
+        "food-technologist"
+      ],
+      "sources": [
+        "icar",
+        "startup-india",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "solar-technician",
+      "title": "Solar Energy Technician",
+      "aliases": [
+        "solar technician",
+        "solar installer",
+        "renewable energy technician",
+        "Suryamitra"
+      ],
+      "cluster": "vocational",
+      "summary": "Solar technicians install and maintain solar panels on homes, farms and buildings, a fast-growing part of India's clean energy work.",
+      "dayToDay": [
+        "Installing panels and wiring",
+        "Testing and repairing systems",
+        "Following electrical and height safety rules"
+      ],
+      "goodFitIf": [
+        "like hands-on electrical work",
+        "care about clean energy",
+        "are careful about safety"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Electrical basics",
+        "Safety",
+        "Practical problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "Suryamitra skill programme for solar technicians",
+          "after": "Class 10 or ITI"
+        },
+        {
+          "name": "ITI electrician trade",
+          "after": "Class 10"
+        }
+      ],
+      "otherRoutes": [
+        "Diploma or B.Tech in electrical engineering for design and project roles"
+      ],
+      "tryThisMonth": [
+        "Build a small solar-powered fan or light from a kit",
+        "Find out how much electricity a solar panel on your roof could make"
+      ],
+      "keywords": [
+        "solar",
+        "renewable energy",
+        "electricity",
+        "clean energy",
+        "green jobs"
+      ],
+      "related": [
+        "skilled-technician",
+        "electronics-engineer",
+        "environmental-scientist"
+      ],
+      "sources": [
+        "nise",
+        "mnre",
         "skill-india"
       ],
       "review": {
