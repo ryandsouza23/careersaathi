@@ -257,7 +257,6 @@
         "nature",
         "pollution",
         "wildlife",
-        "forests",
         "sustainability",
         "green"
       ],
@@ -340,8 +339,7 @@
         "agriculture",
         "crops",
         "plants",
-        "soil",
-        "food"
+        "soil"
       ],
       "related": [
         "environmental-scientist",
@@ -363,8 +361,6 @@
       "aliases": [
         "teaching",
         "educator",
-        "professor",
-        "lecturer",
         "B.Ed"
       ],
       "cluster": "education_communication",
@@ -531,7 +527,6 @@
         "coach",
         "sports coach",
         "physical education teacher",
-        "fitness trainer",
         "cricketer",
         "footballer"
       ],
@@ -764,7 +759,6 @@
       "keywords": [
         "ships",
         "sea",
-        "ocean",
         "navy",
         "marine",
         "travel"
@@ -790,8 +784,7 @@
         "cook",
         "hotel management",
         "hospitality",
-        "culinary arts",
-        "bakery"
+        "culinary arts"
       ],
       "cluster": "vocational",
       "summary": "Hospitality professionals run hotels, restaurants, events and travel experiences; chefs create and cook food professionally.",
@@ -849,7 +842,6 @@
         "food",
         "hotels",
         "restaurants",
-        "baking",
         "events"
       ],
       "related": [
@@ -2032,7 +2024,6 @@
         "fish",
         "fisheries",
         "aquaculture",
-        "ocean",
         "rivers",
         "seafood"
       ],
@@ -2901,6 +2892,549 @@
       "sources": [
         "sai",
         "cat"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "oceanographer",
+      "title": "Oceanographer or Marine Scientist",
+      "aliases": [
+        "oceanographer",
+        "marine scientist",
+        "ocean scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "Oceanographers study the seas: currents, marine life, the sea floor and how oceans shape weather and climate.",
+      "dayToDay": [
+        "Research cruises and field sampling",
+        "Analysing ocean data",
+        "Lab work and writing research"
+      ],
+      "goodFitIf": [
+        "love the sea",
+        "enjoy science and adventure",
+        "are patient with data"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Biology",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Scientific method",
+        "Field work",
+        "Data analysis"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in a science subject",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc in Marine Science or Oceanography",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Read how ocean currents carry heat around the world",
+        "Test how salt changes the way water floats objects"
+      ],
+      "keywords": [
+        "ocean",
+        "sea",
+        "marine",
+        "coral",
+        "currents",
+        "beaches"
+      ],
+      "related": [
+        "wildlife-biologist",
+        "meteorologist",
+        "fisheries-scientist"
+      ],
+      "sources": [
+        "nio",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "forest-officer",
+      "title": "Forest Officer (Indian Forest Service)",
+      "aliases": [
+        "IFS officer",
+        "Indian Forest Service",
+        "forest ranger",
+        "IFoS"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Forest officers protect and manage forests and wildlife, work with forest communities and tackle threats such as poaching and fires.",
+      "dayToDay": [
+        "Managing forest areas and staff",
+        "Wildlife protection and conservation projects",
+        "Working with local communities"
+      ],
+      "goodFitIf": [
+        "love nature and wildlife",
+        "want a public service career",
+        "are fit and comfortable outdoors"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Geography",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Leadership",
+        "Field knowledge",
+        "Fitness",
+        "Community work"
+      ],
+      "routes": [
+        {
+          "name": "Indian Forest Service through UPSC",
+          "after": "Graduation in specified science, engineering, agriculture or forestry subjects"
+        },
+        {
+          "name": "State forest service through the State Public Service Commission",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "UPSC Indian Forest Service Examination",
+        "State PSC exams"
+      ],
+      "goodToKnow": [
+        "Physical standards apply; check the UPSC notification early"
+      ],
+      "tryThisMonth": [
+        "Visit a forest or nature reserve and learn its main trees and animals",
+        "Read about one successful conservation story in India"
+      ],
+      "keywords": [
+        "forests",
+        "wildlife",
+        "trees",
+        "conservation",
+        "nature",
+        "ifs"
+      ],
+      "related": [
+        "wildlife-biologist",
+        "environmental-scientist",
+        "civil-services"
+      ],
+      "sources": [
+        "upsc",
+        "wii",
+        "moef"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "waste-management-professional",
+      "title": "Waste Management and Recycling Professional",
+      "aliases": [
+        "waste management",
+        "recycling",
+        "sustainability officer",
+        "circular economy"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Waste management professionals design and run systems to reduce, recycle and safely handle waste in cities, companies and villages.",
+      "dayToDay": [
+        "Planning collection and recycling",
+        "Running awareness drives",
+        "Working with municipalities and companies"
+      ],
+      "goodFitIf": [
+        "hate seeing waste and pollution",
+        "like practical problem-solving",
+        "enjoy working with communities"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Planning",
+        "Communication",
+        "Environmental science",
+        "Project management"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Environmental Science or B.Tech in Environmental Engineering",
+          "after": "Class 12"
+        },
+        {
+          "name": "Skill courses in waste management",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Green startups in recycling and composting"
+      ],
+      "tryThisMonth": [
+        "Start a waste segregation or composting project at home or school",
+        "Find out where your area's waste goes"
+      ],
+      "keywords": [
+        "waste",
+        "recycling",
+        "garbage",
+        "plastic",
+        "pollution",
+        "composting",
+        "sustainability"
+      ],
+      "related": [
+        "environmental-scientist",
+        "civil-engineer",
+        "entrepreneur"
+      ],
+      "sources": [
+        "moef",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "professor",
+      "title": "Professor or College Lecturer",
+      "aliases": [
+        "professor",
+        "lecturer",
+        "assistant professor",
+        "college teacher",
+        "academic"
+      ],
+      "cluster": "education_communication",
+      "summary": "Professors teach at colleges and universities and do research in their subject, guiding the next generation of specialists.",
+      "dayToDay": [
+        "Teaching classes and guiding projects",
+        "Doing research and writing papers",
+        "Mentoring students"
+      ],
+      "goodFitIf": [
+        "love one subject deeply",
+        "enjoy explaining and research",
+        "like learning all your life"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "The subject you love most",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Deep subject knowledge",
+        "Teaching",
+        "Research and writing"
+      ],
+      "routes": [
+        {
+          "name": "Graduation and a master's degree in your subject",
+          "after": "Class 12"
+        },
+        {
+          "name": "UGC-NET or a PhD for assistant professor posts",
+          "after": "Master's degree"
+        }
+      ],
+      "exams": [
+        "UGC-NET",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Pick a topic you love and read beyond your textbook",
+        "Explain a hard idea to classmates in a short talk"
+      ],
+      "keywords": [
+        "teaching",
+        "research",
+        "university",
+        "college",
+        "phd",
+        "academics"
+      ],
+      "related": [
+        "teacher",
+        "research-scientist"
+      ],
+      "sources": [
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "fitness-trainer",
+      "title": "Fitness Trainer",
+      "aliases": [
+        "gym trainer",
+        "personal trainer",
+        "fitness coach",
+        "fitness instructor"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Fitness trainers help people get stronger and healthier with safe exercise plans, in gyms, schools, sports teams and online.",
+      "dayToDay": [
+        "Assessing fitness and goals",
+        "Teaching exercises safely",
+        "Motivating and tracking progress"
+      ],
+      "goodFitIf": [
+        "love exercise",
+        "like motivating others",
+        "are disciplined"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physical Education",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Exercise technique",
+        "Safety and anatomy basics",
+        "Motivation",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Skill India fitness trainer courses and certifications",
+          "after": "Class 10 or 12"
+        },
+        {
+          "name": "B.P.Ed or B.Sc in Sports Science",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Specialising in yoga, sports conditioning or nutrition"
+      ],
+      "tryThisMonth": [
+        "Follow a safe beginner fitness plan for four weeks and log progress",
+        "Learn correct form for three basic exercises"
+      ],
+      "keywords": [
+        "gym",
+        "fitness",
+        "exercise",
+        "workout",
+        "health"
+      ],
+      "related": [
+        "sports-professional",
+        "yoga-instructor",
+        "nutritionist"
+      ],
+      "sources": [
+        "skill-india",
+        "sai"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "tailor-garment-maker",
+      "title": "Tailor or Garment Maker",
+      "aliases": [
+        "tailor",
+        "tailoring",
+        "sewing",
+        "garment maker",
+        "boutique"
+      ],
+      "cluster": "vocational",
+      "summary": "Tailors and garment makers cut, stitch and fit clothes, working in boutiques, factories, film costume teams or their own shop.",
+      "dayToDay": [
+        "Taking measurements",
+        "Cutting and stitching garments",
+        "Fittings and alterations"
+      ],
+      "goodFitIf": [
+        "enjoy sewing and fabrics",
+        "are patient and precise",
+        "want to start earning with a skill"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Home Science",
+          "Art",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Measuring and cutting",
+        "Machine sewing",
+        "Finishing",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI trade in sewing technology",
+          "after": "Class 8 or 10"
+        },
+        {
+          "name": "Skill India tailoring and garment courses",
+          "after": "Class 8, 10 or 12, depending on the course"
+        }
+      ],
+      "otherRoutes": [
+        "Starting a boutique",
+        "Moving into fashion design later"
+      ],
+      "tryThisMonth": [
+        "Stitch a simple bag or cushion cover",
+        "Learn to take body measurements accurately"
+      ],
+      "keywords": [
+        "sewing",
+        "stitching",
+        "tailoring",
+        "clothes",
+        "boutique"
+      ],
+      "related": [
+        "fashion-designer",
+        "craftsperson-artisan",
+        "entrepreneur"
+      ],
+      "sources": [
+        "dgt",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "baker-pastry-chef",
+      "title": "Baker or Pastry Chef",
+      "aliases": [
+        "baker",
+        "pastry chef",
+        "bakery",
+        "cake artist",
+        "confectioner"
+      ],
+      "cluster": "vocational",
+      "summary": "Bakers and pastry chefs make bread, cakes, pastries and desserts in bakeries, hotels, cafes or their own home business.",
+      "dayToDay": [
+        "Measuring and mixing ingredients",
+        "Baking and decorating",
+        "Planning orders and keeping kitchens clean"
+      ],
+      "goodFitIf": [
+        "love baking",
+        "are precise with measurements",
+        "are creative with decoration"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Home Science",
+          "Chemistry",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Baking technique",
+        "Precision",
+        "Hygiene",
+        "Creativity"
+      ],
+      "routes": [
+        {
+          "name": "Diploma or certificate in bakery and confectionery, including at Institutes of Hotel Management",
+          "after": "Class 10 or 12"
+        },
+        {
+          "name": "Skill India baking courses",
+          "after": "Class 10"
+        }
+      ],
+      "otherRoutes": [
+        "Starting a home bakery with a food safety registration"
+      ],
+      "tryThisMonth": [
+        "Bake the same recipe twice, changing one thing, and compare",
+        "Decorate a cake and photograph it for a portfolio"
+      ],
+      "keywords": [
+        "baking",
+        "cakes",
+        "bread",
+        "desserts",
+        "pastry",
+        "cooking"
+      ],
+      "related": [
+        "chef-hospitality",
+        "food-technologist",
+        "entrepreneur"
+      ],
+      "sources": [
+        "nchmct",
+        "skill-india",
+        "fssai"
       ],
       "review": {
         "status": "draft"

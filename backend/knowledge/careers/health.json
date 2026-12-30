@@ -170,7 +170,8 @@
         "neet"
       ],
       "related": [
-        "doctor-mbbs"
+        "doctor-mbbs",
+        "dental-hygienist"
       ],
       "sources": [
         "nta",
@@ -1471,6 +1472,293 @@
       "sources": [
         "skill-india",
         "mohfw"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "prosthetist-orthotist",
+      "title": "Prosthetist and Orthotist",
+      "aliases": [
+        "prosthetist",
+        "orthotist",
+        "artificial limb specialist",
+        "BPO"
+      ],
+      "cluster": "health",
+      "summary": "Prosthetists and orthotists design and fit artificial limbs and supports such as braces, helping people walk, work and play again.",
+      "dayToDay": [
+        "Measuring and assessing patients",
+        "Designing and making limbs or braces",
+        "Fitting, adjusting and training patients"
+      ],
+      "goodFitIf": [
+        "like both making things and helping people",
+        "enjoy biology and mechanics",
+        "are patient and encouraging"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Hand and design skills",
+        "Understanding of the body",
+        "Patient care"
+      ],
+      "routes": [
+        {
+          "name": "Bachelor in Prosthetics and Orthotics (BPO)",
+          "after": "Class 12",
+          "note": "Includes an internship"
+        }
+      ],
+      "licensing": "Registration with the Rehabilitation Council of India is needed to practise.",
+      "tryThisMonth": [
+        "Read how a modern prosthetic leg works",
+        "Design on paper a tool that helps someone with one hand open a bottle"
+      ],
+      "keywords": [
+        "artificial limbs",
+        "prosthetics",
+        "disability",
+        "rehabilitation",
+        "braces",
+        "artificial legs",
+        "artificial leg",
+        "artificial limb",
+        "limbs"
+      ],
+      "related": [
+        "physiotherapist",
+        "occupational-therapist",
+        "biomedical-engineer"
+      ],
+      "sources": [
+        "rci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "dialysis-technician",
+      "title": "Dialysis Technician",
+      "aliases": [
+        "dialysis technology",
+        "renal dialysis technician"
+      ],
+      "cluster": "health",
+      "summary": "Dialysis technicians run the machines that clean the blood of patients whose kidneys don't work, and support them through regular treatment.",
+      "dayToDay": [
+        "Preparing and running dialysis machines",
+        "Monitoring patients during treatment",
+        "Keeping equipment clean and safe"
+      ],
+      "goodFitIf": [
+        "are calm and caring",
+        "like working with medical equipment",
+        "are reliable with routines"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Operating equipment",
+        "Patient care",
+        "Hygiene and safety"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Dialysis Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in Dialysis Technology",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Read what the kidneys do and why dialysis is needed",
+        "Ask a hospital how its dialysis unit works"
+      ],
+      "keywords": [
+        "dialysis",
+        "kidneys",
+        "hospital",
+        "medical technology"
+      ],
+      "related": [
+        "nurse",
+        "medical-lab-technologist",
+        "operation-theatre-technician"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "dental-hygienist",
+      "title": "Dental Hygienist or Dental Technician",
+      "aliases": [
+        "dental hygienist",
+        "dental mechanic",
+        "dental technician",
+        "dental assistant"
+      ],
+      "cluster": "health",
+      "summary": "Dental hygienists clean teeth and teach good oral care; dental technicians make crowns, dentures and braces in labs.",
+      "dayToDay": [
+        "Cleaning teeth and checking gums",
+        "Teaching patients how to care for teeth",
+        "Making dental appliances in a lab"
+      ],
+      "goodFitIf": [
+        "like careful hand work",
+        "are interested in health",
+        "want a shorter route into dental care"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Fine hand skills",
+        "Hygiene",
+        "Patient communication"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in Dental Hygiene",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in Dental Mechanics",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn and teach your family the correct way to brush and floss",
+        "Ask a dental clinic who makes their dentures and crowns"
+      ],
+      "keywords": [
+        "teeth",
+        "dental",
+        "oral care",
+        "dentures"
+      ],
+      "related": [
+        "dentist",
+        "nurse"
+      ],
+      "sources": [
+        "dci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "clinical-research-associate",
+      "title": "Clinical Research Associate",
+      "aliases": [
+        "clinical research",
+        "CRA",
+        "clinical trials",
+        "pharmacovigilance"
+      ],
+      "cluster": "health",
+      "summary": "Clinical research associates help run trials that test whether new medicines and vaccines are safe and work, following strict rules.",
+      "dayToDay": [
+        "Monitoring trial sites and records",
+        "Checking patient safety and data quality",
+        "Working with doctors and pharma companies"
+      ],
+      "goodFitIf": [
+        "like science and careful record-keeping",
+        "care about safe medicines",
+        "are organised"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "English"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Attention to detail",
+        "Documentation",
+        "Ethics",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Pharm, B.Sc in life sciences or nursing",
+          "after": "Class 12"
+        },
+        {
+          "name": "Postgraduate diploma or M.Sc in Clinical Research",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how vaccines were tested before being approved",
+        "Learn why trials compare a new medicine with a placebo"
+      ],
+      "keywords": [
+        "clinical trials",
+        "medicines",
+        "vaccines",
+        "research",
+        "pharma"
+      ],
+      "related": [
+        "pharmacist",
+        "biotechnologist",
+        "public-health-professional"
+      ],
+      "sources": [
+        "cdsco",
+        "pci"
       ],
       "review": {
         "status": "draft"

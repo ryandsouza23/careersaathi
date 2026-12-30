@@ -479,7 +479,6 @@
         "marketing",
         "advertising",
         "brand manager",
-        "digital marketer",
         "sales"
       ],
       "cluster": "business_finance",
@@ -1870,6 +1869,394 @@
         "sci",
         "bci",
         "clat"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "digital-marketing-specialist",
+      "title": "Digital Marketing Specialist",
+      "aliases": [
+        "digital marketing",
+        "digital marketer",
+        "SEO specialist",
+        "social media marketer",
+        "performance marketer",
+        "instagram marketing",
+        "social media marketing",
+        "online marketing"
+      ],
+      "cluster": "business_finance",
+      "summary": "Digital marketing specialists help businesses reach customers online through search, social media, email and ads, and measure what works.",
+      "dayToDay": [
+        "Planning and running online campaigns",
+        "Analysing website and ad data",
+        "Writing posts and testing ideas"
+      ],
+      "goodFitIf": [
+        "spend time online and notice what grabs attention",
+        "like both creativity and numbers",
+        "enjoy quick experiments"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "English",
+          "Computer Science",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Analytics",
+        "Writing",
+        "Social media tools",
+        "Testing ideas"
+      ],
+      "routes": [
+        {
+          "name": "BBA, B.Com, BMS or a degree in any subject",
+          "after": "Class 12"
+        },
+        {
+          "name": "Courses and certificates in digital marketing",
+          "after": "Class 12 or graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Free government courses on SWAYAM and Skill India"
+      ],
+      "tryThisMonth": [
+        "Plan a social media campaign for a school club and track what works",
+        "Look at why some posts get more likes than others"
+      ],
+      "keywords": [
+        "online marketing",
+        "social media",
+        "seo",
+        "ads",
+        "instagram",
+        "marketing"
+      ],
+      "related": [
+        "marketing-professional",
+        "content-creator",
+        "data-scientist"
+      ],
+      "sources": [
+        "skill-india",
+        "swayam"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "customer-service-professional",
+      "title": "Customer Service Professional",
+      "aliases": [
+        "customer support",
+        "call centre",
+        "BPO",
+        "customer care executive",
+        "client support"
+      ],
+      "cluster": "business_finance",
+      "summary": "Customer service professionals help customers by phone, chat or email, solving problems for banks, telecom, e-commerce and tech companies.",
+      "dayToDay": [
+        "Answering customer questions",
+        "Solving problems and following up",
+        "Recording issues and suggesting improvements"
+      ],
+      "goodFitIf": [
+        "are patient and polite",
+        "like helping people",
+        "speak clearly in one or more languages"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and regional languages",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Patience",
+        "Problem-solving",
+        "Computer basics"
+      ],
+      "routes": [
+        {
+          "name": "Skill India courses in customer service",
+          "after": "Class 12"
+        },
+        {
+          "name": "Graduation in any subject",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Growing into team leader, trainer or operations roles"
+      ],
+      "tryThisMonth": [
+        "Help a family member solve a problem with a company and note what worked",
+        "Practise explaining something clearly in two languages"
+      ],
+      "keywords": [
+        "customer service",
+        "call centre",
+        "bpo",
+        "support",
+        "helpdesk"
+      ],
+      "related": [
+        "retail-sales-professional",
+        "hr-professional"
+      ],
+      "sources": [
+        "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "rural-development-professional",
+      "title": "Rural Development Professional",
+      "aliases": [
+        "rural management",
+        "rural development",
+        "development sector",
+        "microfinance"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Rural development professionals work with villages, cooperatives, banks and NGOs on livelihoods, credit, water and farming programmes.",
+      "dayToDay": [
+        "Field visits to villages",
+        "Running livelihood and finance programmes",
+        "Working with self-help groups and cooperatives"
+      ],
+      "goodFitIf": [
+        "care about villages and farmers",
+        "enjoy field work",
+        "like both people and planning"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Economics",
+          "Sociology",
+          "Geography",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Community work",
+        "Planning",
+        "Finance basics",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in any subject, often agriculture, economics or social sciences",
+          "after": "Class 12"
+        },
+        {
+          "name": "Postgraduate programme in rural management, for example at IRMA",
+          "after": "Graduation",
+          "admission": "CAT or institute tests"
+        }
+      ],
+      "exams": [
+        "CAT"
+      ],
+      "otherRoutes": [
+        "Recruitment by NABARD and other development banks"
+      ],
+      "tryThisMonth": [
+        "Talk to a self-help group or cooperative in your area about how it works",
+        "Read about one rural livelihood programme"
+      ],
+      "keywords": [
+        "villages",
+        "rural",
+        "farmers",
+        "cooperatives",
+        "ngo",
+        "development"
+      ],
+      "related": [
+        "social-worker",
+        "agri-entrepreneur",
+        "economist"
+      ],
+      "sources": [
+        "irma",
+        "nabard"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "coast-guard-officer",
+      "title": "Coast Guard Officer",
+      "aliases": [
+        "Indian Coast Guard",
+        "coast guard",
+        "assistant commandant",
+        "navik"
+      ],
+      "cluster": "law_public_service",
+      "summary": "The Coast Guard protects India's coasts and seas: search and rescue, stopping smuggling and protecting the marine environment.",
+      "dayToDay": [
+        "Patrolling at sea and by air",
+        "Search and rescue missions",
+        "Training and drills"
+      ],
+      "goodFitIf": [
+        "love the sea",
+        "are physically fit",
+        "want to serve the country"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Fitness",
+        "Teamwork",
+        "Courage",
+        "Discipline"
+      ],
+      "routes": [
+        {
+          "name": "Assistant Commandant (officer) entry",
+          "after": "Graduation"
+        },
+        {
+          "name": "Navik and Yantrik (enrolled) entries",
+          "after": "Class 10 or 12, depending on the entry"
+        }
+      ],
+      "goodToKnow": [
+        "Physical and medical standards apply; check the official notification"
+      ],
+      "tryThisMonth": [
+        "Learn to swim well if you haven't",
+        "Read about a Coast Guard rescue mission"
+      ],
+      "keywords": [
+        "coast guard",
+        "sea",
+        "rescue",
+        "navy",
+        "defence"
+      ],
+      "related": [
+        "defence-officer",
+        "merchant-navy-officer",
+        "police-officer"
+      ],
+      "sources": [
+        "icg"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "tax-customs-officer",
+      "title": "Tax and Customs Officer",
+      "aliases": [
+        "IRS officer",
+        "income tax officer",
+        "customs officer",
+        "GST officer",
+        "income tax inspector"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Tax and customs officers collect taxes fairly, check imports and exports, and investigate tax evasion and smuggling.",
+      "dayToDay": [
+        "Checking tax returns and accounts",
+        "Inspecting goods at ports and airports",
+        "Investigations and raids"
+      ],
+      "goodFitIf": [
+        "are good with numbers and rules",
+        "are honest and firm",
+        "want a government career"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Accountancy",
+          "Economics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Analysis",
+        "Integrity",
+        "Knowledge of law and accounts"
+      ],
+      "routes": [
+        {
+          "name": "Indian Revenue Service through the UPSC Civil Services Examination",
+          "after": "Graduation"
+        },
+        {
+          "name": "Inspector posts through SSC exams",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "UPSC Civil Services Examination",
+        "SSC exams"
+      ],
+      "tryThisMonth": [
+        "Read what taxes pay for in your state's budget",
+        "Find out what customs officers check at airports"
+      ],
+      "keywords": [
+        "tax",
+        "customs",
+        "income tax",
+        "gst",
+        "government job"
+      ],
+      "related": [
+        "civil-services",
+        "government-jobs",
+        "chartered-accountant"
+      ],
+      "sources": [
+        "upsc",
+        "ssc"
       ],
       "review": {
         "status": "draft"

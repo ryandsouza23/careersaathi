@@ -728,8 +728,7 @@
       "title": "Chemical Engineer",
       "aliases": [
         "chemical engineering",
-        "process engineer",
-        "petroleum engineer"
+        "process engineer"
       ],
       "cluster": "engineering_tech",
       "summary": "Chemical engineers turn raw materials into useful products safely at large scale, such as medicines, fuels, fertilisers, food and plastics.",
@@ -1705,6 +1704,229 @@
       "sources": [
         "icar",
         "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "textile-engineer",
+      "title": "Textile Engineer",
+      "aliases": [
+        "textile technology",
+        "textile technologist",
+        "garment technology"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Textile engineers develop and produce fibres, fabrics and garments, from cotton mills to technical textiles used in medicine and sports.",
+      "dayToDay": [
+        "Running and improving textile machines",
+        "Testing fabric quality",
+        "Developing new materials"
+      ],
+      "goodFitIf": [
+        "are curious about fabrics",
+        "like chemistry and machines",
+        "enjoy factory and lab work"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Process engineering",
+        "Quality testing",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Textile Technology or Textile Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "Diploma in textile technology",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Compare labels on clothes and find out what each fibre is",
+        "Read how cotton becomes cloth"
+      ],
+      "keywords": [
+        "textiles",
+        "fabrics",
+        "clothes",
+        "garments",
+        "fibres"
+      ],
+      "related": [
+        "fashion-designer",
+        "chemical-engineer",
+        "materials-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "texmin"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "naval-architect",
+      "title": "Naval Architect",
+      "aliases": [
+        "naval architecture",
+        "ocean engineer",
+        "ship designer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Naval architects design ships, submarines, boats and offshore structures that are safe and efficient at sea.",
+      "dayToDay": [
+        "Designing hulls and ship systems",
+        "Testing models and simulations",
+        "Working with shipyards"
+      ],
+      "goodFitIf": [
+        "love ships and the sea",
+        "enjoy physics and maths",
+        "like big engineering projects"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering design",
+        "Physics of fluids",
+        "Simulation software"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Naval Architecture and Ocean Engineering",
+          "after": "Class 12",
+          "admission": "JEE Advanced for the IITs, IMU common entrance test or state tests"
+        }
+      ],
+      "exams": [
+        "JEE Advanced",
+        "IMU CET"
+      ],
+      "tryThisMonth": [
+        "Build boats from foil and test which shape carries the most coins",
+        "Read why huge steel ships float"
+      ],
+      "keywords": [
+        "ships",
+        "boats",
+        "submarines",
+        "shipbuilding"
+      ],
+      "related": [
+        "merchant-navy-officer",
+        "mechanical-engineer",
+        "aerospace-engineer"
+      ],
+      "sources": [
+        "jee-advanced",
+        "imu"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "petroleum-engineer",
+      "title": "Petroleum Engineer",
+      "aliases": [
+        "petroleum engineering",
+        "oil and gas engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Petroleum engineers find and produce oil and natural gas safely, and increasingly work on cleaner energy such as carbon storage and geothermal.",
+      "dayToDay": [
+        "Planning drilling and production",
+        "Analysing reservoir data",
+        "Working at field sites and offshore platforms"
+      ],
+      "goodFitIf": [
+        "like physics, chemistry and geology",
+        "don't mind remote work",
+        "care about safety"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering maths",
+        "Data analysis",
+        "Safety leadership"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Petroleum Engineering",
+          "after": "Class 12",
+          "admission": "JEE Advanced, JEE Main or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Advanced",
+        "JEE Main"
+      ],
+      "tryThisMonth": [
+        "Read how natural gas reaches a home kitchen",
+        "Compare the energy sources your state uses"
+      ],
+      "keywords": [
+        "oil",
+        "gas",
+        "energy",
+        "petroleum",
+        "drilling"
+      ],
+      "related": [
+        "chemical-engineer",
+        "geologist",
+        "mining-engineer"
+      ],
+      "sources": [
+        "jee-advanced",
+        "nta",
+        "aicte"
       ],
       "review": {
         "status": "draft"

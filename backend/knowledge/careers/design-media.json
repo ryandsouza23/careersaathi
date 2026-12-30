@@ -641,7 +641,6 @@
         "film director",
         "film making",
         "cinematographer",
-        "film editor",
         "screenwriter"
       ],
       "cluster": "media_performing",
@@ -719,8 +718,7 @@
       "aliases": [
         "youtuber",
         "influencer",
-        "social media manager",
-        "digital marketing"
+        "social media manager"
       ],
       "cluster": "media_performing",
       "summary": "Content creators make videos, writing, podcasts or posts for audiences online, either for themselves or for brands and organisations.",
@@ -1498,6 +1496,160 @@
       "sources": [
         "iimc",
         "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "video-editor",
+      "title": "Video Editor",
+      "aliases": [
+        "video editing",
+        "film editor",
+        "editor (video)",
+        "post-production"
+      ],
+      "cluster": "media_performing",
+      "summary": "Video editors shape raw footage into films, ads, YouTube videos and news stories, choosing shots, timing, music and effects.",
+      "dayToDay": [
+        "Cutting and arranging footage",
+        "Adding sound, music and graphics",
+        "Working with directors and creators"
+      ],
+      "goodFitIf": [
+        "love films and videos",
+        "notice timing and rhythm",
+        "can focus for long hours on a screen"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "English",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Editing software",
+        "Storytelling",
+        "Attention to detail"
+      ],
+      "routes": [
+        {
+          "name": "BA or B.Sc in Film, Media or Mass Communication",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diplomas in video editing",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "A portfolio of edited videos and freelance work"
+      ],
+      "tryThisMonth": [
+        "Edit a one-minute video of a family event with a free app",
+        "Re-edit a trailer of your favourite film in a new mood"
+      ],
+      "keywords": [
+        "video",
+        "editing",
+        "youtube",
+        "films",
+        "reels",
+        "edit",
+        "edit videos",
+        "editing videos",
+        "videos",
+        "edit youtube videos"
+      ],
+      "related": [
+        "filmmaker",
+        "content-creator",
+        "animator"
+      ],
+      "sources": [
+        "ftii",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "fashion-stylist",
+      "title": "Fashion Stylist or Image Consultant",
+      "aliases": [
+        "stylist",
+        "fashion stylist",
+        "image consultant",
+        "wardrobe stylist"
+      ],
+      "cluster": "design_arts",
+      "summary": "Fashion stylists choose clothes and looks for photo shoots, films, celebrities and everyday clients.",
+      "dayToDay": [
+        "Planning looks and sourcing outfits",
+        "Styling at shoots and events",
+        "Advising clients on their image"
+      ],
+      "goodFitIf": [
+        "love fashion and putting looks together",
+        "are good with people",
+        "are organised under pressure"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "English",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Fashion sense",
+        "Communication",
+        "Networking",
+        "Organisation"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Fashion Communication or Fashion Design",
+          "after": "Class 12",
+          "admission": "NIFT entrance or institute tests"
+        },
+        {
+          "name": "Styling diplomas and assisting stylists",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "NIFT entrance"
+      ],
+      "tryThisMonth": [
+        "Create three outfits from clothes you already own and photograph them",
+        "Make a mood board for a school event"
+      ],
+      "keywords": [
+        "fashion",
+        "styling",
+        "clothes",
+        "outfits",
+        "image"
+      ],
+      "related": [
+        "fashion-designer",
+        "beauty-wellness-professional",
+        "photographer"
+      ],
+      "sources": [
+        "nift"
       ],
       "review": {
         "status": "draft"

@@ -190,7 +190,7 @@ export function setCareerLibrary(lib: CareerLibrary | undefined) {
 // ---- Search ----
 
 const STOP = new Set(
-  'a an and are as at be but by can do does for from get go have how i in into is it its me my of on or so that the their them they this to want what when where which who why will with would you your like become becoming job jobs career careers course courses about after study studying student people new idea things lot really very much good'.split(' '),
+  'a an and are as at be but by can do does for from get go have how i in into is it its me my of on or so that the their them they this to want what when where which who why will with would you your like become becoming job jobs career careers course courses about after study studying student people new idea things lot really very much good love enjoy interested interest'.split(' '),
 );
 
 function tokens(s: string): string[] {

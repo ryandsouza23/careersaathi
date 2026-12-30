@@ -534,6 +534,48 @@
       "name": "ICAR-National Dairy Research Institute",
       "url": "https://www.ndri.res.in",
       "covers": "Dairy science and technology programmes"
+    },
+    {
+      "id": "cdsco",
+      "name": "Central Drugs Standard Control Organisation (CDSCO)",
+      "url": "https://cdsco.gov.in",
+      "covers": "Regulation of medicines and clinical trials"
+    },
+    {
+      "id": "texmin",
+      "name": "Ministry of Textiles",
+      "url": "https://texmin.nic.in",
+      "covers": "The textile and garment sector and its institutes"
+    },
+    {
+      "id": "nio",
+      "name": "CSIR-National Institute of Oceanography",
+      "url": "https://www.nio.res.in",
+      "covers": "Ocean science research"
+    },
+    {
+      "id": "irma",
+      "name": "Institute of Rural Management Anand (IRMA)",
+      "url": "https://www.irma.ac.in",
+      "covers": "Rural management programmes"
+    },
+    {
+      "id": "nabard",
+      "name": "NABARD",
+      "url": "https://www.nabard.org",
+      "covers": "Agriculture and rural development finance"
+    },
+    {
+      "id": "icg",
+      "name": "Indian Coast Guard",
+      "url": "https://indiancoastguard.gov.in",
+      "covers": "Officer and enrolled entries to the Coast Guard"
+    },
+    {
+      "id": "moef",
+      "name": "Ministry of Environment, Forest and Climate Change",
+      "url": "https://moef.gov.in",
+      "covers": "Environment, forests, waste management and climate policy"
     }
   ]
 }
