@@ -6,11 +6,7 @@
       "aliases": [
         "scientist",
         "physicist",
-        "chemist",
         "researcher",
-        "astronomer",
-        "astrophysicist",
-        "space scientist",
         "ISRO scientist"
       ],
       "cluster": "science_research",
@@ -83,15 +79,14 @@
         "experiments",
         "physics",
         "chemistry",
-        "space",
-        "astronomy",
         "maths",
         "math"
       ],
       "related": [
         "biotechnologist",
         "environmental-scientist",
-        "data-scientist"
+        "data-scientist",
+        "astronomer"
       ],
       "sources": [
         "iiser",
@@ -862,7 +857,6 @@
       "title": "Skilled Technician (ITI trades)",
       "aliases": [
         "ITI",
-        "electrician",
         "fitter",
         "welder",
         "plumber",
@@ -3435,6 +3429,542 @@
         "nchmct",
         "skill-india",
         "fssai"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "astronomer",
+      "title": "Astronomer or Astrophysicist",
+      "aliases": [
+        "astronomer",
+        "astrophysicist",
+        "space scientist",
+        "cosmologist"
+      ],
+      "cluster": "science_research",
+      "summary": "Astronomers study stars, planets and galaxies using telescopes, satellites and physics, to understand how the universe works.",
+      "dayToDay": [
+        "Analysing telescope and satellite data",
+        "Running computer models",
+        "Writing research and observing at observatories"
+      ],
+      "goodFitIf": [
+        "love space and the night sky",
+        "enjoy physics and maths",
+        "are patient with long research"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Physics and maths",
+        "Programming",
+        "Data analysis",
+        "Curiosity"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc or BS-MS in Physics",
+          "after": "Class 12",
+          "admission": "IISER Aptitude Test, NEST, JEE or CUET-UG"
+        },
+        {
+          "name": "M.Sc in Physics, then a PhD in astronomy or astrophysics",
+          "after": "B.Sc",
+          "admission": "JEST and institute tests for PhD programmes"
+        }
+      ],
+      "exams": [
+        "IISER Aptitude Test",
+        "NEST",
+        "CUET-UG",
+        "JEST"
+      ],
+      "tryThisMonth": [
+        "Spot five constellations and track the Moon's phases for a month",
+        "Join an astronomy club or online star-gazing event"
+      ],
+      "keywords": [
+        "space",
+        "stars",
+        "planets",
+        "astronomy",
+        "universe",
+        "telescope",
+        "isro"
+      ],
+      "related": [
+        "research-scientist",
+        "aerospace-engineer",
+        "data-scientist"
+      ],
+      "sources": [
+        "iiap",
+        "iiser",
+        "nest",
+        "isro"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "neuroscientist",
+      "title": "Neuroscientist",
+      "aliases": [
+        "neuroscience",
+        "brain scientist",
+        "cognitive scientist"
+      ],
+      "cluster": "science_research",
+      "summary": "Neuroscientists study the brain and nervous system to understand learning, memory, behaviour and diseases such as Alzheimer's.",
+      "dayToDay": [
+        "Lab experiments and brain imaging",
+        "Analysing data",
+        "Reading and writing research"
+      ],
+      "goodFitIf": [
+        "are fascinated by how the brain works",
+        "like biology and psychology",
+        "enjoy research"
+      ],
+      "streams": [
+        "science_pcb",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Psychology",
+          "Chemistry",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Research methods",
+        "Data analysis",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc or BS-MS in life sciences, psychology or physics",
+          "after": "Class 12"
+        },
+        {
+          "name": "Master's and PhD in neuroscience",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "IISER Aptitude Test",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Test your memory with a simple experiment on friends",
+        "Read how the brain changes when we learn something new"
+      ],
+      "keywords": [
+        "brain",
+        "neuroscience",
+        "memory",
+        "mind",
+        "nervous system"
+      ],
+      "related": [
+        "psychologist",
+        "research-scientist",
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "nbrc",
+        "iiser",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "industrial-chemist",
+      "title": "Industrial and Analytical Chemist",
+      "aliases": [
+        "industrial chemist",
+        "analytical chemist",
+        "quality control chemist",
+        "research chemist"
+      ],
+      "cluster": "science_research",
+      "summary": "Industrial chemists test and develop chemicals, medicines, paints, foods and materials, and check their quality in labs and factories.",
+      "dayToDay": [
+        "Running chemical tests",
+        "Quality control in production",
+        "Developing new products"
+      ],
+      "goodFitIf": [
+        "love chemistry experiments",
+        "are careful and precise",
+        "like lab work"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Chemistry in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab technique",
+        "Safety",
+        "Analysis",
+        "Record-keeping"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Chemistry or Industrial Chemistry",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc in Chemistry",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Test the pH of household liquids with a natural indicator like red cabbage",
+        "Read how a medicine's quality is checked"
+      ],
+      "keywords": [
+        "chemistry",
+        "lab",
+        "chemicals",
+        "quality control",
+        "experiments"
+      ],
+      "related": [
+        "chemical-engineer",
+        "pharmacist",
+        "forensic-scientist"
+      ],
+      "sources": [
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "instructional-designer",
+      "title": "Instructional Designer (EdTech)",
+      "aliases": [
+        "instructional designer",
+        "edtech",
+        "e-learning developer",
+        "curriculum designer"
+      ],
+      "cluster": "education_communication",
+      "summary": "Instructional designers create online courses, learning apps and training material that help people learn effectively.",
+      "dayToDay": [
+        "Planning lessons and activities",
+        "Writing scripts and quizzes",
+        "Working with video, design and tech teams"
+      ],
+      "goodFitIf": [
+        "enjoy explaining things",
+        "like technology and design",
+        "are organised"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Psychology",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Writing",
+        "Understanding how people learn",
+        "E-learning tools",
+        "Visual sense"
+      ],
+      "routes": [
+        {
+          "name": "Degree in education, psychology, English or a subject you can teach",
+          "after": "Class 12"
+        },
+        {
+          "name": "Courses in instructional design and e-learning",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Turn a hard textbook topic into a five-slide mini lesson with a quiz",
+        "Take a free online course and note what keeps you engaged"
+      ],
+      "keywords": [
+        "edtech",
+        "online learning",
+        "courses",
+        "teaching",
+        "e-learning"
+      ],
+      "related": [
+        "teacher",
+        "content-creator",
+        "ux-designer"
+      ],
+      "sources": [
+        "swayam",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "electrician",
+      "title": "Electrician",
+      "aliases": [
+        "electrician",
+        "electrical technician",
+        "wireman"
+      ],
+      "cluster": "vocational",
+      "summary": "Electricians install and repair wiring, lights and electrical equipment in homes, buildings and factories, safely.",
+      "dayToDay": [
+        "Installing and repairing wiring",
+        "Finding and fixing faults",
+        "Following strict safety rules"
+      ],
+      "goodFitIf": [
+        "like hands-on work",
+        "are careful about safety",
+        "enjoy solving practical problems"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Electrical skills",
+        "Safety",
+        "Reading circuit diagrams",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI Electrician trade",
+          "after": "Class 10"
+        },
+        {
+          "name": "Apprenticeship with an employer",
+          "after": "ITI"
+        }
+      ],
+      "licensing": "A licence from the state electrical licensing authority is usually needed for wiring work.",
+      "otherRoutes": [
+        "Diploma in electrical engineering",
+        "Solar and electric vehicle specialisations"
+      ],
+      "tryThisMonth": [
+        "Learn electrical safety rules at home with an adult",
+        "Build a simple circuit with a battery, switch and bulb"
+      ],
+      "keywords": [
+        "electricity",
+        "wiring",
+        "electrical",
+        "repair",
+        "iti"
+      ],
+      "related": [
+        "skilled-technician",
+        "solar-technician",
+        "ev-technician"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "data-entry-office-assistant",
+      "title": "Data Entry and Office Assistant",
+      "aliases": [
+        "data entry operator",
+        "office assistant",
+        "computer operator",
+        "COPA"
+      ],
+      "cluster": "vocational",
+      "summary": "Data entry operators and office assistants keep records, documents and computer systems up to date in offices, banks and government departments.",
+      "dayToDay": [
+        "Entering and checking data",
+        "Preparing documents",
+        "Helping run the office"
+      ],
+      "goodFitIf": [
+        "are accurate and organised",
+        "like working with computers",
+        "prefer steady office work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "English",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Typing",
+        "Office software",
+        "Accuracy",
+        "Organisation"
+      ],
+      "routes": [
+        {
+          "name": "ITI Computer Operator and Programming Assistant (COPA) trade",
+          "after": "Class 10"
+        },
+        {
+          "name": "Skill India computer and office courses",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Central government posts through SSC exams for Class 12 pass students"
+      ],
+      "tryThisMonth": [
+        "Practise typing daily and track your speed",
+        "Make a neat spreadsheet of something at home"
+      ],
+      "keywords": [
+        "computer",
+        "typing",
+        "office",
+        "data entry",
+        "clerk"
+      ],
+      "related": [
+        "government-jobs",
+        "accountant-tax-assistant",
+        "customer-service-professional"
+      ],
+      "sources": [
+        "dgt",
+        "ssc",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sericulturist",
+      "title": "Sericulturist (Silk Farmer)",
+      "aliases": [
+        "sericulture",
+        "silk farming",
+        "silkworm farming"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Sericulturists raise silkworms and grow mulberry plants to produce silk, supporting India's famous silk industry.",
+      "dayToDay": [
+        "Growing mulberry or other host plants",
+        "Rearing silkworms carefully",
+        "Selling cocoons or running a small silk unit"
+      ],
+      "goodFitIf": [
+        "are interested in farming and nature",
+        "are patient and careful",
+        "like small business"
+      ],
+      "streams": [
+        "any",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Rearing skills",
+        "Hygiene",
+        "Business basics"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Sericulture or Agriculture",
+          "after": "Class 12"
+        },
+        {
+          "name": "Training programmes of the Central Silk Board",
+          "after": "Any time"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how silk is made from cocoons",
+        "Visit a silk weaving or rearing centre if one is near"
+      ],
+      "keywords": [
+        "silk",
+        "silkworms",
+        "sericulture",
+        "farming"
+      ],
+      "related": [
+        "agri-entrepreneur",
+        "agricultural-scientist",
+        "craftsperson-artisan"
+      ],
+      "sources": [
+        "csb",
+        "icar"
       ],
       "review": {
         "status": "draft"

@@ -1763,6 +1763,290 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "cardiac-care-technician",
+      "title": "Cardiac Care Technician",
+      "aliases": [
+        "cardiac technician",
+        "ECG technician",
+        "cardiovascular technologist",
+        "cath lab technician"
+      ],
+      "cluster": "health",
+      "summary": "Cardiac care technicians run heart tests such as ECGs and echocardiograms, and assist cardiologists during heart procedures.",
+      "dayToDay": [
+        "Running ECG and other heart tests",
+        "Assisting in cardiac labs",
+        "Monitoring heart patients"
+      ],
+      "goodFitIf": [
+        "are interested in the heart and medicine",
+        "like working with equipment",
+        "stay calm in emergencies"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Physics",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Operating equipment",
+        "Reading results carefully",
+        "Patient care"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Cardiac Care or Cardiovascular Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in cardiac care technology",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn how to take a pulse and what a normal heart rate is",
+        "Read what an ECG shows"
+      ],
+      "keywords": [
+        "heart",
+        "ecg",
+        "cardiac",
+        "hospital",
+        "cardiology"
+      ],
+      "related": [
+        "nurse",
+        "radiology-technologist",
+        "doctor-mbbs"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "medical-representative",
+      "title": "Medical Representative",
+      "aliases": [
+        "MR",
+        "medical rep",
+        "pharma sales",
+        "pharmaceutical sales representative"
+      ],
+      "cluster": "health",
+      "summary": "Medical representatives explain a pharma company's medicines to doctors and pharmacists, combining science knowledge with sales.",
+      "dayToDay": [
+        "Visiting doctors, hospitals and chemists",
+        "Explaining medicines accurately and ethically",
+        "Meeting sales targets and reporting"
+      ],
+      "goodFitIf": [
+        "like science and talking to people",
+        "are confident and organised",
+        "enjoy travelling locally"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Product knowledge",
+        "Ethics",
+        "Time management"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc, B.Pharm or another degree",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Growing into sales management or marketing in pharma companies"
+      ],
+      "tryThisMonth": [
+        "Explain how one common medicine works to a family member, simply and accurately",
+        "Practise a two-minute talk about a product"
+      ],
+      "keywords": [
+        "pharma",
+        "medicines",
+        "sales",
+        "doctors"
+      ],
+      "related": [
+        "pharmacist",
+        "retail-sales-professional",
+        "marketing-professional"
+      ],
+      "sources": [
+        "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sanitary-inspector",
+      "title": "Health or Sanitary Inspector",
+      "aliases": [
+        "sanitary inspector",
+        "health inspector",
+        "food inspector",
+        "public health inspector"
+      ],
+      "cluster": "health",
+      "summary": "Health and sanitary inspectors check that streets, markets, eateries and water supplies are clean and safe, to prevent disease.",
+      "dayToDay": [
+        "Inspecting food shops, markets and public places",
+        "Checking water and waste systems",
+        "Running health awareness drives"
+      ],
+      "goodFitIf": [
+        "care about clean, healthy communities",
+        "are firm but fair",
+        "like field work"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Observation",
+        "Knowledge of health rules",
+        "Communication",
+        "Record-keeping"
+      ],
+      "routes": [
+        {
+          "name": "Diploma or certificate course for sanitary inspectors",
+          "after": "Class 12"
+        },
+        {
+          "name": "Recruitment by municipalities and state health departments",
+          "after": "Course completion"
+        }
+      ],
+      "tryThisMonth": [
+        "Survey hygiene at your school canteen with a checklist",
+        "Read how clean water prevents disease"
+      ],
+      "keywords": [
+        "hygiene",
+        "sanitation",
+        "public health",
+        "inspection",
+        "clean water"
+      ],
+      "related": [
+        "public-health-professional",
+        "food-technologist",
+        "government-jobs"
+      ],
+      "sources": [
+        "mohfw",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "medical-coder",
+      "title": "Medical Coder",
+      "aliases": [
+        "medical coding",
+        "health information technician",
+        "medical billing"
+      ],
+      "cluster": "health",
+      "summary": "Medical coders turn doctors' notes into standard codes used for hospital records, insurance claims and health statistics.",
+      "dayToDay": [
+        "Reading medical records",
+        "Assigning standard codes",
+        "Checking accuracy for claims and audits"
+      ],
+      "goodFitIf": [
+        "like biology and detail work",
+        "prefer desk work to patient care",
+        "are accurate and focused"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "English",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Medical terminology",
+        "Accuracy",
+        "Computer skills"
+      ],
+      "routes": [
+        {
+          "name": "Degree in life sciences, pharmacy or nursing",
+          "after": "Class 12"
+        },
+        {
+          "name": "Medical coding certification courses",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn ten medical terms and what their parts mean",
+        "Read how a hospital keeps patient records"
+      ],
+      "keywords": [
+        "medical coding",
+        "health records",
+        "hospital",
+        "insurance claims"
+      ],
+      "related": [
+        "clinical-research-associate",
+        "hospital-administrator"
+      ],
+      "sources": [
+        "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

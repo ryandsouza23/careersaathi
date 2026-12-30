@@ -304,8 +304,7 @@
       "id": "economist",
       "title": "Economist",
       "aliases": [
-        "economics",
-        "policy analyst"
+        "economics"
       ],
       "cluster": "business_finance",
       "summary": "Economists study how people, businesses and governments use resources, and use data to advise on policy, business and markets.",
@@ -2257,6 +2256,390 @@
       "sources": [
         "upsc",
         "ssc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "business-analyst",
+      "title": "Business Analyst",
+      "aliases": [
+        "BA",
+        "business analytics",
+        "data analyst (business)"
+      ],
+      "cluster": "business_finance",
+      "summary": "Business analysts study how a company works and use data to suggest better ways of doing things, often between business and tech teams.",
+      "dayToDay": [
+        "Gathering requirements from teams",
+        "Analysing data with spreadsheets and dashboards",
+        "Recommending improvements"
+      ],
+      "goodFitIf": [
+        "like both numbers and people",
+        "enjoy improving processes",
+        "are clear communicators"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Economics",
+          "Computer Science",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Spreadsheets and data",
+        "Communication",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Com, BBA, B.Tech, economics or another degree",
+          "after": "Class 12"
+        },
+        {
+          "name": "MBA or analytics courses",
+          "after": "Graduation",
+          "admission": "CAT or other management entrance tests"
+        }
+      ],
+      "exams": [
+        "CAT"
+      ],
+      "tryThisMonth": [
+        "Track your class's library book borrowing and suggest one improvement",
+        "Learn basic spreadsheet formulas and charts"
+      ],
+      "keywords": [
+        "business",
+        "analytics",
+        "data",
+        "process",
+        "spreadsheets"
+      ],
+      "related": [
+        "data-scientist",
+        "management-consultant",
+        "product-manager"
+      ],
+      "sources": [
+        "cat",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "exim-professional",
+      "title": "Export-Import Professional",
+      "aliases": [
+        "export import",
+        "EXIM",
+        "international trade",
+        "exporter",
+        "foreign trade"
+      ],
+      "cluster": "business_finance",
+      "summary": "Export-import professionals help businesses sell abroad and bring in goods, handling documents, shipping, customs and foreign buyers.",
+      "dayToDay": [
+        "Finding buyers and suppliers abroad",
+        "Preparing export documents",
+        "Coordinating shipping and customs"
+      ],
+      "goodFitIf": [
+        "are interested in trade and other countries",
+        "are organised with documents",
+        "like business"
+      ],
+      "streams": [
+        "commerce",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "Economics",
+          "English",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Documentation",
+        "Negotiation",
+        "Logistics basics",
+        "Languages"
+      ],
+      "routes": [
+        {
+          "name": "B.Com, BBA or a degree in international business",
+          "after": "Class 12"
+        },
+        {
+          "name": "Courses in export-import management",
+          "after": "Class 12 or graduation"
+        }
+      ],
+      "licensing": "Businesses need an Importer Exporter Code from the DGFT to trade internationally.",
+      "tryThisMonth": [
+        "Find out what India exports most and to which countries",
+        "Pick a local product and plan how it could be sold abroad"
+      ],
+      "keywords": [
+        "export",
+        "import",
+        "trade",
+        "international business",
+        "shipping"
+      ],
+      "related": [
+        "supply-chain-professional",
+        "entrepreneur",
+        "tax-customs-officer"
+      ],
+      "sources": [
+        "dgft"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "patent-professional",
+      "title": "Patent and IP Professional",
+      "aliases": [
+        "patent agent",
+        "patent attorney",
+        "IP lawyer",
+        "intellectual property"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Patent and intellectual property professionals help inventors and companies protect inventions, brands and creative work.",
+      "dayToDay": [
+        "Studying inventions and searching existing patents",
+        "Drafting patent applications",
+        "Advising on trademarks and copyright"
+      ],
+      "goodFitIf": [
+        "like science or technology and law together",
+        "enjoy careful reading and writing",
+        "are curious about inventions"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Chemistry",
+          "Biology",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Technical understanding",
+        "Legal writing",
+        "Attention to detail"
+      ],
+      "routes": [
+        {
+          "name": "Science or engineering degree, then the Patent Agent Examination",
+          "after": "Graduation"
+        },
+        {
+          "name": "Law degree with a focus on intellectual property",
+          "after": "Class 12 or graduation"
+        }
+      ],
+      "exams": [
+        "Patent Agent Examination",
+        "CLAT"
+      ],
+      "tryThisMonth": [
+        "Search a free patent database for an invention you use daily",
+        "Learn the difference between patents, trademarks and copyright"
+      ],
+      "keywords": [
+        "patents",
+        "inventions",
+        "intellectual property",
+        "trademarks",
+        "copyright"
+      ],
+      "related": [
+        "lawyer",
+        "research-scientist",
+        "software-engineer"
+      ],
+      "sources": [
+        "ipindia",
+        "bci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "disaster-management-professional",
+      "title": "Disaster Management Professional",
+      "aliases": [
+        "disaster management",
+        "emergency management",
+        "humanitarian worker"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Disaster management professionals help communities prepare for, respond to and recover from floods, earthquakes, cyclones and other emergencies.",
+      "dayToDay": [
+        "Planning for emergencies",
+        "Training communities and schools",
+        "Coordinating relief during disasters"
+      ],
+      "goodFitIf": [
+        "stay calm in a crisis",
+        "want to protect communities",
+        "like planning and teamwork"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Geography",
+          "Political Science",
+          "Biology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Planning",
+        "Coordination",
+        "Communication",
+        "First aid"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in any subject, often geography, social work or science",
+          "after": "Class 12"
+        },
+        {
+          "name": "MA, M.Sc or postgraduate diploma in Disaster Management",
+          "after": "Graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Training programmes of the National Institute of Disaster Management",
+        "NGO and government relief work"
+      ],
+      "tryThisMonth": [
+        "Make an emergency kit and plan for your family",
+        "Learn what your area's main disaster risks are"
+      ],
+      "keywords": [
+        "disasters",
+        "floods",
+        "earthquakes",
+        "emergency",
+        "relief",
+        "rescue"
+      ],
+      "related": [
+        "firefighter",
+        "social-worker",
+        "public-health-professional"
+      ],
+      "sources": [
+        "ndma",
+        "nidm"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "public-policy-professional",
+      "title": "Public Policy Professional",
+      "aliases": [
+        "policy analyst",
+        "public policy",
+        "think tank researcher",
+        "governance professional"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Public policy professionals research problems such as education, health or jobs and help governments design and improve policies.",
+      "dayToDay": [
+        "Researching and analysing data",
+        "Writing policy briefs",
+        "Working with governments, NGOs and think tanks"
+      ],
+      "goodFitIf": [
+        "care about how society works",
+        "enjoy reading, debating and writing",
+        "like using evidence"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Political Science",
+          "Economics",
+          "Sociology",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Research",
+        "Writing",
+        "Data analysis",
+        "Critical thinking"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in social sciences, economics, law or any subject",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Master's in Public Policy",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Internships with government bodies such as NITI Aayog"
+      ],
+      "tryThisMonth": [
+        "Pick one problem in your area and write a one-page policy idea to fix it",
+        "Read a summary of a government scheme and list who it helps"
+      ],
+      "keywords": [
+        "policy",
+        "government",
+        "governance",
+        "society",
+        "debate"
+      ],
+      "related": [
+        "civil-services",
+        "economist",
+        "social-worker"
+      ],
+      "sources": [
+        "niti",
+        "nta"
       ],
       "review": {
         "status": "draft"

@@ -33,7 +33,7 @@ describe('career library content', () => {
   it('the library on disk has no problems', () => {
     const { problems, library } = validateLibrary(readLibraryFiles());
     expect(problems).toEqual([]);
-    expect(library.careers.length).toBeGreaterThanOrEqual(135);
+    expect(library.careers.length).toBeGreaterThanOrEqual(155);
   });
 
   it('refuses money, years, changing numbers, unknown sources and unsigned reviews', () => {
@@ -68,6 +68,9 @@ describe('finding careers', () => {
     expect(ids('I want to make artificial legs')[0]).toBe('prosthetist-orthotist');
     expect(ids('I want to edit youtube videos')[0]).toBe('video-editor');
     expect(ids('I want to become a professor')[0]).toBe('professor');
+    expect(ids('I love stars and planets')[0]).toBe('astronomer');
+    expect(ids('I want to become an electrician')[0]).toBe('electrician');
+    expect(ids('I want to help during floods')[0]).toBe('disaster-management-professional');
     expect(ids('what is the capital of France')).toEqual([]);
     expect(ids('I want to build robots')[0]).toBe('robotics-engineer');
     expect(ids('who should I talk to about my career confusion')).toContain('career-counsellor');

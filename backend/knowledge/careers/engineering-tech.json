@@ -384,8 +384,7 @@
       "id": "mechanical-engineer",
       "title": "Mechanical Engineer",
       "aliases": [
-        "mechanical engineering",
-        "automobile engineer"
+        "mechanical engineering"
       ],
       "cluster": "engineering_tech",
       "summary": "Mechanical engineers design and improve machines, from engines and robots to air conditioners and manufacturing lines.",
@@ -444,8 +443,6 @@
       ],
       "keywords": [
         "machines",
-        "cars",
-        "engines",
         "manufacturing"
       ],
       "related": [
@@ -553,8 +550,7 @@
         "electronics engineering",
         "electrical engineer",
         "ECE",
-        "EEE",
-        "chip designer"
+        "EEE"
       ],
       "cluster": "engineering_tech",
       "summary": "Electronics and electrical engineers design circuits, chips, power systems and devices such as phones, solar systems and medical equipment.",
@@ -615,8 +611,6 @@
         "electricity",
         "circuits",
         "gadgets",
-        "chips",
-        "semiconductors",
         "solar"
       ],
       "related": [
@@ -1925,6 +1919,240 @@
       ],
       "sources": [
         "jee-advanced",
+        "nta",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "vlsi-engineer",
+      "title": "VLSI and Chip Design Engineer",
+      "aliases": [
+        "chip design",
+        "semiconductor engineer",
+        "VLSI",
+        "embedded systems engineer",
+        "chip designer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Chip design engineers design the tiny circuits inside processors, phones and cars, a field India is growing fast.",
+      "dayToDay": [
+        "Designing and simulating circuits",
+        "Writing hardware description code",
+        "Testing and verifying chips"
+      ],
+      "goodFitIf": [
+        "enjoy electronics and logic",
+        "like very detailed work",
+        "are good at maths and physics"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Digital electronics",
+        "Programming",
+        "Precision",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Electronics, Electrical or Computer Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        },
+        {
+          "name": "M.Tech in VLSI or microelectronics",
+          "after": "B.Tech"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced"
+      ],
+      "tryThisMonth": [
+        "Learn how logic gates work and build one with an online simulator",
+        "Read how a computer chip is made"
+      ],
+      "keywords": [
+        "chips",
+        "semiconductors",
+        "vlsi",
+        "processors",
+        "embedded"
+      ],
+      "related": [
+        "electronics-engineer",
+        "software-engineer",
+        "materials-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "meity"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "instrumentation-engineer",
+      "title": "Instrumentation and Control Engineer",
+      "aliases": [
+        "instrumentation engineer",
+        "control engineer",
+        "automation and control"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Instrumentation engineers design and maintain the sensors and control systems that run factories, power plants and refineries safely.",
+      "dayToDay": [
+        "Installing and calibrating sensors",
+        "Programming control systems",
+        "Troubleshooting plant equipment"
+      ],
+      "goodFitIf": [
+        "like electronics and machines together",
+        "enjoy fixing systems",
+        "are careful about safety"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Electronics",
+        "Control systems",
+        "Troubleshooting"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Instrumentation and Control Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "Diploma in instrumentation",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Find out how a home water-tank alarm or thermostat works",
+        "Build a simple sensor project with a kit"
+      ],
+      "keywords": [
+        "sensors",
+        "control systems",
+        "automation",
+        "factories",
+        "instruments"
+      ],
+      "related": [
+        "electronics-engineer",
+        "robotics-engineer",
+        "chemical-engineer"
+      ],
+      "sources": [
+        "nta",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "automobile-engineer",
+      "title": "Automobile Engineer",
+      "aliases": [
+        "automobile engineering",
+        "automotive engineer",
+        "car designer",
+        "vehicle engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Automobile engineers design, test and improve cars, bikes, buses and trucks, including electric and hybrid vehicles.",
+      "dayToDay": [
+        "Designing vehicle parts",
+        "Testing performance and safety",
+        "Working in factories and R&D centres"
+      ],
+      "goodFitIf": [
+        "love cars and bikes",
+        "enjoy physics and maths",
+        "like hands-on testing"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Mechanical design",
+        "Testing",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Automobile or Mechanical Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "Diploma in automobile engineering",
+          "after": "Class 10"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Learn the main parts of a bike engine",
+        "Compare how petrol and electric scooters work"
+      ],
+      "keywords": [
+        "cars",
+        "bikes",
+        "vehicles",
+        "automobile",
+        "engines"
+      ],
+      "related": [
+        "mechanical-engineer",
+        "ev-technician",
+        "skilled-technician"
+      ],
+      "sources": [
         "nta",
         "aicte"
       ],

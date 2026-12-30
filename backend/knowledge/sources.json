@@ -576,6 +576,60 @@
       "name": "Ministry of Environment, Forest and Climate Change",
       "url": "https://moef.gov.in",
       "covers": "Environment, forests, waste management and climate policy"
+    },
+    {
+      "id": "meity",
+      "name": "Ministry of Electronics and Information Technology",
+      "url": "https://www.meity.gov.in",
+      "covers": "Electronics, semiconductors and IT programmes"
+    },
+    {
+      "id": "iiap",
+      "name": "Indian Institute of Astrophysics",
+      "url": "https://www.iiap.res.in",
+      "covers": "Astronomy and astrophysics research"
+    },
+    {
+      "id": "nbrc",
+      "name": "National Brain Research Centre",
+      "url": "https://www.nbrc.ac.in",
+      "covers": "Neuroscience research and training"
+    },
+    {
+      "id": "dgft",
+      "name": "Directorate General of Foreign Trade (DGFT)",
+      "url": "https://www.dgft.gov.in",
+      "covers": "Export and import rules and the Importer Exporter Code"
+    },
+    {
+      "id": "ndma",
+      "name": "National Disaster Management Authority",
+      "url": "https://ndma.gov.in",
+      "covers": "Disaster management policy and programmes"
+    },
+    {
+      "id": "nidm",
+      "name": "National Institute of Disaster Management",
+      "url": "https://nidm.gov.in",
+      "covers": "Disaster management training"
+    },
+    {
+      "id": "csb",
+      "name": "Central Silk Board",
+      "url": "https://csb.gov.in",
+      "covers": "Silk farming (sericulture) research and training"
+    },
+    {
+      "id": "ipindia",
+      "name": "Intellectual Property India",
+      "url": "https://ipindia.gov.in",
+      "covers": "Patents, trademarks and the patent agent examination"
+    },
+    {
+      "id": "niti",
+      "name": "NITI Aayog",
+      "url": "https://www.niti.gov.in",
+      "covers": "Government policy think tank, including its internship scheme"
     }
   ]
 }
