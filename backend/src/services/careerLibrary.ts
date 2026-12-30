@@ -236,11 +236,21 @@ export function findCareers(query: string, opts: { limit?: number; minScore?: nu
 
 /** The entry whose title or alias matches a pathway title ("Software Engineer", "Doctor (MBBS)"). */
 export function careerForTitle(title: string, library: CareerLibrary = careerLibrary()): CareerEntry | undefined {
-  const t = ` ${title.toLowerCase()} `;
-  return (
-    library.careers.find((c) => [c.title, ...c.aliases].some((n) => n.toLowerCase() === title.toLowerCase().trim())) ??
-    library.careers.find((c) => [c.title, ...c.aliases].some((n) => phraseHit(t, n)))
-  );
+  const wanted = title.toLowerCase().trim();
+  const t = ` ${wanted} `;
+  const exact = library.careers.find((c) => [c.title, ...c.aliases].some((n) => n.toLowerCase() === wanted));
+  if (exact) return exact;
+  // Otherwise the closest name: the longest one that appears in the title, or that contains the title
+  // ("Chartered Accountant" → "Chartered Accountant (CA)", not the shorter alias "accountant" elsewhere).
+  let best: { c: CareerEntry; len: number } | undefined;
+  for (const c of library.careers) {
+    for (const n of [c.title, ...c.aliases]) {
+      const name = n.toLowerCase();
+      const len = phraseHit(t, name) ? name.length : wanted.length > 3 && phraseHit(` ${name} `, wanted) ? wanted.length : 0;
+      if (len && (!best || len > best.len)) best = { c, len };
+    }
+  }
+  return best?.c;
 }
 
 export function sourcesFor(c: CareerEntry, library: CareerLibrary = careerLibrary()): CareerSource[] {

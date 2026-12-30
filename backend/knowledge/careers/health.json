@@ -1326,6 +1326,155 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "operation-theatre-technician",
+      "title": "Operation Theatre Technician",
+      "aliases": [
+        "OT technician",
+        "surgical technician",
+        "anaesthesia technician",
+        "operation theatre technology"
+      ],
+      "cluster": "health",
+      "summary": "Operation theatre technicians prepare operating rooms, look after surgical equipment and assist surgeons and anaesthetists during operations.",
+      "dayToDay": [
+        "Sterilising and setting up instruments",
+        "Helping during surgery",
+        "Monitoring equipment and keeping the theatre safe"
+      ],
+      "goodFitIf": [
+        "are calm and focused",
+        "like hospital teamwork",
+        "follow procedures exactly"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Precision",
+        "Hygiene and sterility",
+        "Teamwork",
+        "Staying calm"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Operation Theatre Technology",
+          "after": "Class 12"
+        },
+        {
+          "name": "Diploma in Operation Theatre Technology",
+          "after": "Class 12"
+        }
+      ],
+      "tryThisMonth": [
+        "Learn the correct handwashing steps used in hospitals",
+        "Ask a hospital worker how an operating room is prepared"
+      ],
+      "keywords": [
+        "surgery",
+        "operation theatre",
+        "hospital",
+        "surgical",
+        "anaesthesia"
+      ],
+      "related": [
+        "nurse",
+        "medical-lab-technologist",
+        "radiology-technologist"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "general-duty-assistant",
+      "title": "General Duty Assistant or Home Health Aide",
+      "aliases": [
+        "GDA",
+        "home health aide",
+        "patient care assistant",
+        "caregiver",
+        "elder care"
+      ],
+      "cluster": "health",
+      "summary": "General duty assistants and home health aides help patients and older people with daily care in hospitals, care homes and at home.",
+      "dayToDay": [
+        "Helping patients move, eat and stay clean",
+        "Checking basic health signs",
+        "Supporting nurses and families"
+      ],
+      "goodFitIf": [
+        "are kind and patient",
+        "want to start working in healthcare soon",
+        "are comfortable helping with personal care"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Compassion",
+        "Basic patient care",
+        "Hygiene",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "Skill India healthcare courses such as General Duty Assistant or Home Health Aide",
+          "after": "Class 10 or 12, depending on the course"
+        }
+      ],
+      "otherRoutes": [
+        "A step towards nursing or other allied health studies later"
+      ],
+      "tryThisMonth": [
+        "Learn basic first aid",
+        "Spend time helping an elderly relative and notice what support they need"
+      ],
+      "keywords": [
+        "patient care",
+        "elder care",
+        "caregiving",
+        "hospital",
+        "healthcare job",
+        "old people",
+        "elderly",
+        "look after",
+        "caring for",
+        "grandparents"
+      ],
+      "related": [
+        "nurse",
+        "emergency-medical-technician"
+      ],
+      "sources": [
+        "skill-india",
+        "mohfw"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

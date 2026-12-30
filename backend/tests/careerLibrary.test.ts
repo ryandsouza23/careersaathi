@@ -33,7 +33,7 @@ describe('career library content', () => {
   it('the library on disk has no problems', () => {
     const { problems, library } = validateLibrary(readLibraryFiles());
     expect(problems).toEqual([]);
-    expect(library.careers.length).toBeGreaterThanOrEqual(75);
+    expect(library.careers.length).toBeGreaterThanOrEqual(115);
   });
 
   it('refuses money, years, changing numbers, unknown sources and unsigned reviews', () => {
@@ -62,6 +62,9 @@ describe('finding careers', () => {
     expect(ids('mujhe police banna hai')).toContain('police-officer');
     expect(ids('I want to work at ISRO and build rockets')[0]).toBe('aerospace-engineer');
     expect(ids('I want to help kids with special needs')[0]).toBe('special-educator');
+    expect(ids('I want to repair mobile phones')[0]).toBe('computer-hardware-technician');
+    expect(ids('I want to look after old people')[0]).toBe('general-duty-assistant');
+    expect(ids('I like coding and games')[0]).toBe('game-developer');
     expect(ids('what is the capital of France')).toEqual([]);
     expect(ids('I want to build robots')[0]).toBe('robotics-engineer');
     expect(ids('who should I talk to about my career confusion')).toContain('career-counsellor');
@@ -71,6 +74,9 @@ describe('finding careers', () => {
     expect(careerForTitle('Software Engineer')?.id).toBe('software-engineer');
     expect(careerForTitle('Doctor (MBBS)')?.id).toBe('doctor-mbbs');
     expect(careerForTitle('Clinical Psychologist')?.id).toBe('psychologist');
+    expect(careerForTitle('Chartered Accountant')?.id).toBe('chartered-accountant');
+    expect(careerForTitle('Accountant')?.id).toBe('accountant-tax-assistant');
+    expect(careerForTitle('Robotics Engineer')?.id).toBe('robotics-engineer');
     expect(careerForTitle('Time-travelling space pirate')).toBeUndefined();
   });
 

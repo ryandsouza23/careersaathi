@@ -560,7 +560,6 @@
       "title": "Journalist",
       "aliases": [
         "reporter",
-        "news anchor",
         "journalism",
         "mass communication",
         "editor"
@@ -1271,6 +1270,234 @@
       "sources": [
         "sahitya",
         "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "jewellery-designer",
+      "title": "Jewellery Designer",
+      "aliases": [
+        "jewelry designer",
+        "jewellery design",
+        "accessory designer"
+      ],
+      "cluster": "design_arts",
+      "summary": "Jewellery designers create rings, necklaces and other accessories, from sketches and 3D models to finished pieces, often for India's large jewellery industry.",
+      "dayToDay": [
+        "Sketching and 3D modelling designs",
+        "Working with goldsmiths and craftspeople",
+        "Following trends and customer needs"
+      ],
+      "goodFitIf": [
+        "love fine details and decoration",
+        "enjoy drawing",
+        "are patient"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing",
+        "3D design software",
+        "Knowledge of metals and stones",
+        "Precision"
+      ],
+      "routes": [
+        {
+          "name": "B.Des in Accessory or Jewellery Design",
+          "after": "Class 12",
+          "admission": "NIFT entrance or institute tests"
+        },
+        {
+          "name": "Diplomas and skill courses in jewellery design and making",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "exams": [
+        "NIFT entrance"
+      ],
+      "tryThisMonth": [
+        "Sketch five jewellery designs inspired by a monument or festival",
+        "Visit a local jeweller and ask how a piece is made"
+      ],
+      "keywords": [
+        "jewellery",
+        "jewelry",
+        "gold",
+        "accessories",
+        "design"
+      ],
+      "related": [
+        "fashion-designer",
+        "craftsperson-artisan",
+        "product-designer"
+      ],
+      "sources": [
+        "nift",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "radio-jockey-anchor",
+      "title": "Radio Jockey or Anchor",
+      "aliases": [
+        "RJ",
+        "radio jockey",
+        "news anchor",
+        "TV anchor",
+        "presenter",
+        "voice artist",
+        "podcaster",
+        "anchor"
+      ],
+      "cluster": "media_performing",
+      "summary": "Radio jockeys, anchors and voice artists host shows, events and programmes on radio, TV, podcasts and stage, keeping audiences engaged.",
+      "dayToDay": [
+        "Preparing and presenting shows",
+        "Interviewing guests",
+        "Voice recording for ads, animation or audiobooks"
+      ],
+      "goodFitIf": [
+        "love talking to people",
+        "have a clear, expressive voice",
+        "think quickly"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages",
+          "Music"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Speaking and voice",
+        "Quick thinking",
+        "General awareness",
+        "Confidence"
+      ],
+      "routes": [
+        {
+          "name": "BA in Mass Communication or Journalism",
+          "after": "Class 12"
+        },
+        {
+          "name": "Postgraduate diplomas in broadcasting, for example at IIMC",
+          "after": "Graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Auditions with radio stations, including All India Radio",
+        "Voice-over work with a demo recording"
+      ],
+      "tryThisMonth": [
+        "Record a three-minute 'radio show' about your school",
+        "Host a school assembly or event"
+      ],
+      "keywords": [
+        "radio",
+        "anchoring",
+        "hosting",
+        "voice",
+        "podcast",
+        "speaking",
+        "tv"
+      ],
+      "related": [
+        "journalist",
+        "content-creator",
+        "performing-artist"
+      ],
+      "sources": [
+        "iimc",
+        "prasar-bharati"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "pr-professional",
+      "title": "Public Relations Professional",
+      "aliases": [
+        "PR",
+        "public relations",
+        "communications manager",
+        "corporate communications"
+      ],
+      "cluster": "media_performing",
+      "summary": "PR professionals manage how organisations and people communicate with the public, the media and their communities.",
+      "dayToDay": [
+        "Writing press releases and speeches",
+        "Working with journalists",
+        "Planning campaigns and handling crises"
+      ],
+      "goodFitIf": [
+        "enjoy writing and speaking",
+        "like meeting people",
+        "stay calm under pressure"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Business Studies",
+          "Psychology"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Writing",
+        "Networking",
+        "Planning",
+        "Calm under pressure"
+      ],
+      "routes": [
+        {
+          "name": "BA in Mass Communication, Journalism or English",
+          "after": "Class 12"
+        },
+        {
+          "name": "Postgraduate diploma in advertising and public relations, for example at IIMC",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Write a short press note announcing a school event",
+        "Plan how your school should respond if an event is cancelled"
+      ],
+      "keywords": [
+        "public relations",
+        "communication",
+        "media",
+        "press",
+        "branding"
+      ],
+      "related": [
+        "marketing-professional",
+        "journalist",
+        "event-manager"
+      ],
+      "sources": [
+        "iimc",
+        "ugc"
       ],
       "review": {
         "status": "draft"

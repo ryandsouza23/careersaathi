@@ -1249,6 +1249,466 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "computer-hardware-technician",
+      "title": "Computer Hardware and Networking Technician",
+      "aliases": [
+        "computer technician",
+        "hardware engineer",
+        "network technician",
+        "mobile repair technician",
+        "IT support"
+      ],
+      "cluster": "vocational",
+      "summary": "Hardware and networking technicians set up, repair and maintain computers, phones, printers and office networks.",
+      "dayToDay": [
+        "Diagnosing and fixing devices",
+        "Setting up networks and Wi-Fi",
+        "Helping users with technical problems"
+      ],
+      "goodFitIf": [
+        "like opening up gadgets",
+        "enjoy fixing things",
+        "are patient with people"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Troubleshooting",
+        "Networking basics",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI trades in computer operation or electronics",
+          "after": "Class 10"
+        },
+        {
+          "name": "Diploma in computer hardware and networking",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Skill India courses and industry certifications",
+        "Starting a repair shop"
+      ],
+      "tryThisMonth": [
+        "Learn how to safely restart and update a family computer or phone",
+        "Find out what each part inside a computer does"
+      ],
+      "keywords": [
+        "computers",
+        "repair",
+        "hardware",
+        "networking",
+        "mobile repair",
+        "it support"
+      ],
+      "related": [
+        "cloud-devops-engineer",
+        "skilled-technician",
+        "electronics-engineer"
+      ],
+      "sources": [
+        "dgt",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ev-technician",
+      "title": "Electric Vehicle Technician",
+      "aliases": [
+        "EV technician",
+        "EV mechanic",
+        "electric vehicle mechanic",
+        "automobile technician"
+      ],
+      "cluster": "vocational",
+      "summary": "Electric vehicle technicians service and repair electric scooters, cars, buses and their batteries and chargers.",
+      "dayToDay": [
+        "Diagnosing faults with testing tools",
+        "Servicing batteries, motors and chargers",
+        "Following high-voltage safety rules"
+      ],
+      "goodFitIf": [
+        "like vehicles and electricity",
+        "enjoy hands-on repair",
+        "are careful about safety"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Electrical and mechanical skills",
+        "Using diagnostic tools",
+        "Safety"
+      ],
+      "routes": [
+        {
+          "name": "ITI trades in motor vehicles or electrical work, including electric vehicle courses",
+          "after": "Class 10"
+        },
+        {
+          "name": "Skill India electric vehicle courses",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Diploma or B.Tech in automobile or electrical engineering"
+      ],
+      "tryThisMonth": [
+        "Find out how an electric scooter's battery is charged and cared for",
+        "Visit a service centre and ask what EV technicians do"
+      ],
+      "keywords": [
+        "electric vehicles",
+        "ev",
+        "scooters",
+        "cars",
+        "batteries",
+        "automobile",
+        "mechanic"
+      ],
+      "related": [
+        "skilled-technician",
+        "mechanical-engineer",
+        "solar-technician"
+      ],
+      "sources": [
+        "dgt",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ar-vr-developer",
+      "title": "AR and VR Developer",
+      "aliases": [
+        "virtual reality developer",
+        "augmented reality developer",
+        "metaverse developer",
+        "XR developer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "AR and VR developers build immersive experiences for learning, games, training, healthcare and design, using 3D engines and code.",
+      "dayToDay": [
+        "Building 3D scenes and interactions",
+        "Programming in game engines",
+        "Testing with headsets or phones"
+      ],
+      "goodFitIf": [
+        "love games and 3D worlds",
+        "like both art and code",
+        "enjoy trying new technology"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics",
+          "Art",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Programming",
+        "3D design",
+        "Creativity",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science",
+          "after": "Class 12"
+        },
+        {
+          "name": "B.Des in interaction design, animation or game design",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "UCEED",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "A portfolio of small AR or VR projects made with free tools"
+      ],
+      "tryThisMonth": [
+        "Try a free AR app and think how it could teach a school topic",
+        "Build a simple 3D scene in a free game engine"
+      ],
+      "keywords": [
+        "virtual reality",
+        "augmented reality",
+        "vr",
+        "ar",
+        "3d",
+        "metaverse"
+      ],
+      "related": [
+        "game-developer",
+        "software-engineer",
+        "animator"
+      ],
+      "sources": [
+        "nptel",
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "mining-engineer",
+      "title": "Mining Engineer",
+      "aliases": [
+        "mining engineering",
+        "mine manager"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Mining engineers plan and run mines safely, getting minerals like coal, iron and copper out of the ground while protecting workers and the environment.",
+      "dayToDay": [
+        "Planning mine layouts",
+        "Overseeing safety and equipment",
+        "Working at mine sites and in offices"
+      ],
+      "goodFitIf": [
+        "like geology and engineering",
+        "don't mind remote or tough sites",
+        "care deeply about safety"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Chemistry",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering maths",
+        "Safety leadership",
+        "Planning"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Mining Engineering",
+          "after": "Class 12",
+          "admission": "JEE Advanced, JEE Main or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Advanced",
+        "JEE Main",
+        "State engineering entrance tests"
+      ],
+      "licensing": "Senior mine roles need certificates of competency from the Directorate General of Mines Safety.",
+      "tryThisMonth": [
+        "Find out where the minerals in your phone come from",
+        "Read about how mines are made safe for workers"
+      ],
+      "keywords": [
+        "mining",
+        "minerals",
+        "coal",
+        "mines",
+        "geology"
+      ],
+      "related": [
+        "geologist",
+        "civil-engineer",
+        "materials-engineer"
+      ],
+      "sources": [
+        "jee-advanced",
+        "nta",
+        "dgms"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "materials-engineer",
+      "title": "Metallurgical and Materials Engineer",
+      "aliases": [
+        "metallurgist",
+        "metallurgical engineer",
+        "materials scientist",
+        "materials engineering"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Materials engineers develop and test metals, plastics, ceramics and new materials used in everything from cars and phones to bridges and medical implants.",
+      "dayToDay": [
+        "Testing materials in labs",
+        "Improving steel, alloys or new materials",
+        "Working with factories on quality"
+      ],
+      "goodFitIf": [
+        "enjoy chemistry and physics",
+        "like lab experiments",
+        "are curious what things are made of"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Chemistry and physics",
+        "Lab testing",
+        "Analysis"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Metallurgical and Materials Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced"
+      ],
+      "tryThisMonth": [
+        "Compare how different materials at home react to heat, safely and with an adult",
+        "Read how steel is made"
+      ],
+      "keywords": [
+        "materials",
+        "metals",
+        "steel",
+        "metallurgy",
+        "plastics"
+      ],
+      "related": [
+        "chemical-engineer",
+        "mechanical-engineer",
+        "mining-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "agricultural-engineer",
+      "title": "Agricultural Engineer",
+      "aliases": [
+        "agricultural engineering",
+        "farm machinery engineer",
+        "irrigation engineer"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Agricultural engineers design farm machines, irrigation systems and food storage so farmers can grow more with less water and effort.",
+      "dayToDay": [
+        "Designing and testing farm equipment",
+        "Planning irrigation and soil conservation",
+        "Working with farmers and agri-companies"
+      ],
+      "goodFitIf": [
+        "like both engineering and farming",
+        "enjoy practical problem-solving",
+        "want to help rural communities"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics",
+          "Agriculture"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering design",
+        "Practical thinking",
+        "Field work"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Agricultural Engineering",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats at agricultural universities, JEE Main or state tests"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "JEE Main",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Design a simple drip-irrigation system for a plant pot with a bottle",
+        "Ask a farmer which job takes the most effort and imagine a machine for it"
+      ],
+      "keywords": [
+        "farming",
+        "irrigation",
+        "tractors",
+        "farm machines",
+        "agriculture"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "mechanical-engineer",
+        "agri-entrepreneur"
+      ],
+      "sources": [
+        "icar",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

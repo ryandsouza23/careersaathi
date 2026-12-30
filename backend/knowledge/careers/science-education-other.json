@@ -872,11 +872,11 @@
         "ITI",
         "electrician",
         "fitter",
-        "mechanic",
         "welder",
         "plumber",
         "technician",
-        "apprentice"
+        "apprentice",
+        "mechanic"
       ],
       "cluster": "vocational",
       "summary": "Skilled technicians install, repair and run equipment, as electricians, fitters, mechanics, welders and in many other trades that every industry needs.",
@@ -2524,6 +2524,383 @@
         "nise",
         "mnre",
         "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "gis-specialist",
+      "title": "GIS and Remote Sensing Specialist",
+      "aliases": [
+        "GIS analyst",
+        "remote sensing",
+        "geoinformatics",
+        "cartographer",
+        "geographer"
+      ],
+      "cluster": "science_research",
+      "summary": "GIS specialists make and analyse digital maps from satellite and survey data, for city planning, farming, disasters and the environment.",
+      "dayToDay": [
+        "Processing satellite images",
+        "Building digital maps",
+        "Analysing locations and patterns"
+      ],
+      "goodFitIf": [
+        "love maps and geography",
+        "like computers and data",
+        "are detail-minded"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Geography",
+          "Mathematics",
+          "Computer Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Mapping software",
+        "Data analysis",
+        "Spatial thinking"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc or BA in Geography, then M.Sc in Geoinformatics or Remote Sensing",
+          "after": "Class 12"
+        },
+        {
+          "name": "Training courses at the Indian Institute of Remote Sensing",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Use a free online map to measure your route to school",
+        "Compare old and new satellite images of your area"
+      ],
+      "keywords": [
+        "maps",
+        "geography",
+        "satellites",
+        "gis",
+        "remote sensing",
+        "mapping"
+      ],
+      "related": [
+        "urban-planner",
+        "geologist",
+        "environmental-scientist"
+      ],
+      "sources": [
+        "iirs",
+        "nta",
+        "isro"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "dairy-technologist",
+      "title": "Dairy Technologist",
+      "aliases": [
+        "dairy technology",
+        "dairy scientist",
+        "milk processing"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Dairy technologists make sure milk and dairy products are safe, nutritious and well processed, in one of India's biggest food industries.",
+      "dayToDay": [
+        "Testing milk quality",
+        "Running processing plants",
+        "Developing products such as curd, cheese and ice cream"
+      ],
+      "goodFitIf": [
+        "are interested in food science",
+        "like lab and factory work",
+        "care about hygiene"
+      ],
+      "streams": [
+        "science_pcm",
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Chemistry",
+          "Biology",
+          "Physics"
+        ],
+        "requiredForCommonRoutes": [
+          "Science subjects in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab testing",
+        "Process control",
+        "Hygiene"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Dairy Technology",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats and state agricultural tests"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Make curd at home and record what changes the result",
+        "Read how milk is pasteurised"
+      ],
+      "keywords": [
+        "dairy",
+        "milk",
+        "food processing",
+        "cheese",
+        "food technology"
+      ],
+      "related": [
+        "food-technologist",
+        "agricultural-scientist",
+        "veterinarian"
+      ],
+      "sources": [
+        "ndri",
+        "icar",
+        "fssai"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "horticulturist",
+      "title": "Horticulturist or Landscape Designer",
+      "aliases": [
+        "horticulture",
+        "gardener",
+        "landscape designer",
+        "floriculture",
+        "nursery business"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Horticulturists grow fruits, vegetables, flowers and plants, and landscape designers create gardens, parks and green spaces.",
+      "dayToDay": [
+        "Growing and caring for plants",
+        "Designing gardens or running nurseries",
+        "Advising farmers and clients"
+      ],
+      "goodFitIf": [
+        "love plants and gardening",
+        "enjoy outdoor work",
+        "like design and nature together"
+      ],
+      "streams": [
+        "science_pcb",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Plant care",
+        "Design sense",
+        "Patience",
+        "Business basics"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Horticulture",
+          "after": "Class 12",
+          "admission": "CUET-UG for national seats and state agricultural tests"
+        },
+        {
+          "name": "Courses in landscape design or gardening",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "State agricultural entrance tests"
+      ],
+      "tryThisMonth": [
+        "Grow plants from seeds and keep a growth diary",
+        "Design a small garden for your school on paper"
+      ],
+      "keywords": [
+        "plants",
+        "gardening",
+        "flowers",
+        "fruits",
+        "landscape",
+        "nature"
+      ],
+      "related": [
+        "agricultural-scientist",
+        "agri-entrepreneur",
+        "architect"
+      ],
+      "sources": [
+        "icar",
+        "nta",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sign-language-interpreter",
+      "title": "Sign Language Interpreter",
+      "aliases": [
+        "ISL interpreter",
+        "sign language",
+        "Indian Sign Language"
+      ],
+      "cluster": "education_communication",
+      "summary": "Sign language interpreters help deaf and hearing people communicate, in schools, courts, hospitals, offices and on TV.",
+      "dayToDay": [
+        "Interpreting conversations and lectures",
+        "Translating videos and news",
+        "Supporting deaf students and workers"
+      ],
+      "goodFitIf": [
+        "enjoy languages",
+        "care about inclusion",
+        "are expressive and focused"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Indian Sign Language",
+        "Concentration",
+        "Cultural understanding",
+        "Ethics"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in Indian Sign Language Interpretation",
+          "after": "Class 12"
+        }
+      ],
+      "licensing": "Interpreter courses are recognised by the Rehabilitation Council of India.",
+      "tryThisMonth": [
+        "Learn the Indian Sign Language alphabet from official resources",
+        "Learn ten signs and teach them to a friend"
+      ],
+      "keywords": [
+        "sign language",
+        "deaf",
+        "interpreting",
+        "inclusion",
+        "communication"
+      ],
+      "related": [
+        "audiologist-speech-therapist",
+        "special-educator",
+        "translator-language-specialist"
+      ],
+      "sources": [
+        "islrtc",
+        "rci"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sports-manager",
+      "title": "Sports Management Professional",
+      "aliases": [
+        "sports manager",
+        "sports management",
+        "sports agent",
+        "sports event manager"
+      ],
+      "cluster": "sports_fitness",
+      "summary": "Sports managers run teams, leagues, events, academies and athlete careers, handling the business side of sport.",
+      "dayToDay": [
+        "Organising tournaments and events",
+        "Managing sponsors, budgets and teams",
+        "Supporting athletes"
+      ],
+      "goodFitIf": [
+        "love sport but may not play professionally",
+        "like organising and business",
+        "enjoy teamwork"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "Physical Education",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Organisation",
+        "Communication",
+        "Business basics",
+        "Networking"
+      ],
+      "routes": [
+        {
+          "name": "BBA in Sports Management or a related degree",
+          "after": "Class 12"
+        },
+        {
+          "name": "MBA or postgraduate programme in Sports Management",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CAT"
+      ],
+      "tryThisMonth": [
+        "Help organise a school sports day and track what needs planning",
+        "Follow how a sports league is run and who does which job"
+      ],
+      "keywords": [
+        "sports",
+        "management",
+        "events",
+        "leagues",
+        "cricket",
+        "football"
+      ],
+      "related": [
+        "sports-professional",
+        "event-manager",
+        "marketing-professional"
+      ],
+      "sources": [
+        "sai",
+        "cat"
       ],
       "review": {
         "status": "draft"

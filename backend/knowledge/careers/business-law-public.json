@@ -5,7 +5,6 @@
       "title": "Chartered Accountant (CA)",
       "aliases": [
         "CA",
-        "accountant",
         "chartered accountancy",
         "auditor"
       ],
@@ -643,7 +642,6 @@
         "vakil",
         "law",
         "LLB",
-        "judge",
         "legal"
       ],
       "cluster": "law_public_service",
@@ -713,7 +711,8 @@
       "related": [
         "civil-services",
         "company-secretary",
-        "journalist"
+        "journalist",
+        "judge"
       ],
       "sources": [
         "clat",
@@ -1551,6 +1550,326 @@
       ],
       "sources": [
         "nfsc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "retail-sales-professional",
+      "title": "Retail and Sales Professional",
+      "aliases": [
+        "sales executive",
+        "store manager",
+        "retail manager",
+        "salesperson",
+        "business development"
+      ],
+      "cluster": "business_finance",
+      "summary": "Retail and sales professionals help customers find what they need and grow a business's sales, in shops, malls, online stores and companies.",
+      "dayToDay": [
+        "Talking to customers",
+        "Managing stock and displays",
+        "Meeting sales targets with a team"
+      ],
+      "goodFitIf": [
+        "enjoy talking to people",
+        "are confident and positive",
+        "like goals and rewards"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "English",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Persuasion",
+        "Customer service",
+        "Basic maths"
+      ],
+      "routes": [
+        {
+          "name": "Skill India retail courses",
+          "after": "Class 10 or 12"
+        },
+        {
+          "name": "BBA, B.Com or BMS",
+          "after": "Class 12"
+        }
+      ],
+      "otherRoutes": [
+        "Starting in a store and growing into management",
+        "MBA in sales or marketing later"
+      ],
+      "tryThisMonth": [
+        "Sell something at a school fair and note what made people buy",
+        "Watch how a good shopkeeper talks to customers"
+      ],
+      "keywords": [
+        "sales",
+        "selling",
+        "shops",
+        "retail",
+        "customers",
+        "business",
+        "sell",
+        "selling things",
+        "shopkeeper"
+      ],
+      "related": [
+        "marketing-professional",
+        "entrepreneur",
+        "supply-chain-professional"
+      ],
+      "sources": [
+        "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "accountant-tax-assistant",
+      "title": "Accountant or Tax Assistant",
+      "aliases": [
+        "accountant",
+        "bookkeeper",
+        "tax assistant",
+        "GST practitioner",
+        "accounts executive",
+        "tally"
+      ],
+      "cluster": "business_finance",
+      "summary": "Accountants and tax assistants keep a business's daily accounts, payroll and GST and income tax filings in order.",
+      "dayToDay": [
+        "Recording transactions in accounting software",
+        "Preparing GST and tax filings",
+        "Making reports for owners"
+      ],
+      "goodFitIf": [
+        "are comfortable with numbers",
+        "are organised and careful",
+        "want a steady commerce career"
+      ],
+      "streams": [
+        "commerce",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Accountancy",
+          "Mathematics",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Bookkeeping",
+        "Accounting software",
+        "Tax basics",
+        "Accuracy"
+      ],
+      "routes": [
+        {
+          "name": "B.Com",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "Courses in accounting software, GST and taxation",
+          "after": "Class 12"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Professional courses such as CA, CS or CMA later"
+      ],
+      "tryThisMonth": [
+        "Keep accounts for a small family expense for a month",
+        "Read the GST portal's basic guide on what GST is"
+      ],
+      "keywords": [
+        "accounts",
+        "accounting",
+        "tax",
+        "gst",
+        "bookkeeping",
+        "commerce"
+      ],
+      "related": [
+        "chartered-accountant",
+        "cost-accountant",
+        "financial-analyst"
+      ],
+      "sources": [
+        "gst",
+        "skill-india",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "insurance-professional",
+      "title": "Insurance Professional",
+      "aliases": [
+        "insurance agent",
+        "insurance advisor",
+        "underwriter",
+        "claims manager"
+      ],
+      "cluster": "business_finance",
+      "summary": "Insurance professionals help people and businesses protect against risks, by advising on policies, assessing risks and handling claims.",
+      "dayToDay": [
+        "Explaining policies to customers",
+        "Assessing risks (underwriting)",
+        "Processing claims fairly"
+      ],
+      "goodFitIf": [
+        "like helping people plan ahead",
+        "are trustworthy and patient",
+        "are comfortable with numbers"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Business Studies",
+          "Economics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Communication",
+        "Trustworthiness",
+        "Basic finance",
+        "Analysis"
+      ],
+      "routes": [
+        {
+          "name": "Insurance agent training and the exam prescribed by IRDAI",
+          "after": "Class 10 or 12, depending on the role"
+        },
+        {
+          "name": "B.Com, BBA or a degree in any subject for company roles",
+          "after": "Class 12"
+        }
+      ],
+      "licensing": "Insurance agents must be licensed under IRDAI rules.",
+      "otherRoutes": [
+        "Actuarial science for the mathematical side of insurance"
+      ],
+      "tryThisMonth": [
+        "Ask your family what insurance they have and why",
+        "Read what health insurance covers in simple words"
+      ],
+      "keywords": [
+        "insurance",
+        "risk",
+        "policies",
+        "claims",
+        "finance"
+      ],
+      "related": [
+        "actuary",
+        "financial-analyst",
+        "retail-sales-professional"
+      ],
+      "sources": [
+        "irdai"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "judge",
+      "title": "Judge (Judicial Services)",
+      "aliases": [
+        "judge",
+        "civil judge",
+        "magistrate",
+        "judicial officer",
+        "judicial services"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Judges hear cases, weigh evidence and decide disputes fairly according to the law, from local courts to the Supreme Court.",
+      "dayToDay": [
+        "Hearing arguments in court",
+        "Reading case files and laws",
+        "Writing judgments"
+      ],
+      "goodFitIf": [
+        "care deeply about fairness",
+        "enjoy reading and reasoning",
+        "can stay neutral and calm"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Political Science",
+          "Legal Studies",
+          "History"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Legal reasoning",
+        "Reading and writing",
+        "Fairness",
+        "Patience"
+      ],
+      "routes": [
+        {
+          "name": "Law degree (five-year integrated or three-year LLB)",
+          "after": "Class 12 or graduation",
+          "admission": "CLAT and other law entrance tests"
+        },
+        {
+          "name": "State judicial services exam for civil judge",
+          "after": "Law degree",
+          "note": "Rules on prior practice as a lawyer apply; check the official notification"
+        }
+      ],
+      "exams": [
+        "CLAT",
+        "State judicial services exams"
+      ],
+      "tryThisMonth": [
+        "Read a simple summary of a famous Supreme Court judgment",
+        "Take part in a mock trial or moot court"
+      ],
+      "keywords": [
+        "court",
+        "judge",
+        "justice",
+        "law",
+        "judiciary"
+      ],
+      "related": [
+        "lawyer",
+        "civil-services"
+      ],
+      "sources": [
+        "sci",
+        "bci",
+        "clat"
       ],
       "review": {
         "status": "draft"

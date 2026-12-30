@@ -486,6 +486,54 @@
       "name": "NCERT",
       "url": "https://ncert.nic.in",
       "covers": "School education, including the diploma course in guidance and counselling"
+    },
+    {
+      "id": "dgms",
+      "name": "Directorate General of Mines Safety",
+      "url": "https://www.dgms.gov.in",
+      "covers": "Mine safety and certificates of competency for mine officials"
+    },
+    {
+      "id": "iirs",
+      "name": "Indian Institute of Remote Sensing (ISRO)",
+      "url": "https://www.iirs.gov.in",
+      "covers": "Remote sensing and geoinformatics training"
+    },
+    {
+      "id": "prasar-bharati",
+      "name": "Prasar Bharati (All India Radio and Doordarshan)",
+      "url": "https://prasarbharati.gov.in",
+      "covers": "Public broadcasting, including radio and TV presenters"
+    },
+    {
+      "id": "irdai",
+      "name": "Insurance Regulatory and Development Authority of India (IRDAI)",
+      "url": "https://irdai.gov.in",
+      "covers": "Insurance regulation, including licensing of insurance agents"
+    },
+    {
+      "id": "gst",
+      "name": "GST portal",
+      "url": "https://www.gst.gov.in",
+      "covers": "Goods and Services Tax registration and filing"
+    },
+    {
+      "id": "sci",
+      "name": "Supreme Court of India",
+      "url": "https://www.sci.gov.in",
+      "covers": "The courts and the judicial system"
+    },
+    {
+      "id": "islrtc",
+      "name": "Indian Sign Language Research and Training Centre",
+      "url": "https://islrtc.nic.in",
+      "covers": "Indian Sign Language courses, including interpreter training"
+    },
+    {
+      "id": "ndri",
+      "name": "ICAR-National Dairy Research Institute",
+      "url": "https://www.ndri.res.in",
+      "covers": "Dairy science and technology programmes"
     }
   ]
 }
