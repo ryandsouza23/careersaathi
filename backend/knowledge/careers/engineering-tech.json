@@ -8,7 +8,6 @@
         "programmer",
         "coder",
         "computer engineer",
-        "app developer",
         "web developer",
         "computer science"
       ],
@@ -2154,6 +2153,232 @@
       ],
       "sources": [
         "nta",
+        "aicte"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "mobile-app-developer",
+      "title": "Mobile App Developer",
+      "aliases": [
+        "app developer",
+        "android developer",
+        "iOS developer",
+        "mobile developer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Mobile app developers build the apps on phones, from games and banking to learning and shopping.",
+      "dayToDay": [
+        "Writing app code",
+        "Testing on different phones",
+        "Working with designers to improve the app"
+      ],
+      "goodFitIf": [
+        "love apps and wonder how they work",
+        "enjoy coding",
+        "notice small details in design"
+      ],
+      "streams": [
+        "any",
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Programming",
+        "Design sense",
+        "Testing",
+        "Problem-solving"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science",
+          "after": "Class 12",
+          "admission": "JEE Main, state tests, CUET-UG or university admissions"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "otherRoutes": [
+        "Free online courses and a portfolio of published apps"
+      ],
+      "tryThisMonth": [
+        "Build a simple app with a free beginner app builder",
+        "Pick an app you use and list how you would improve it"
+      ],
+      "keywords": [
+        "apps",
+        "mobile",
+        "android",
+        "ios",
+        "coding",
+        "phone"
+      ],
+      "related": [
+        "software-engineer",
+        "ux-designer",
+        "web-designer"
+      ],
+      "sources": [
+        "nta",
+        "nptel"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "software-tester",
+      "title": "Software Tester (QA Engineer)",
+      "aliases": [
+        "software tester",
+        "QA engineer",
+        "quality assurance",
+        "test engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Software testers find bugs before users do, checking apps and websites work correctly, safely and quickly.",
+      "dayToDay": [
+        "Writing and running test cases",
+        "Reporting and tracking bugs",
+        "Automating tests with code"
+      ],
+      "goodFitIf": [
+        "enjoy finding mistakes",
+        "are patient and thorough",
+        "like technology"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Mathematics",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Attention to detail",
+        "Logical thinking",
+        "Test automation",
+        "Clear reporting"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech, BCA or B.Sc in Computer Science or IT",
+          "after": "Class 12"
+        },
+        {
+          "name": "Software testing courses and certifications",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Test a school website or app and write down five problems clearly",
+        "Learn what a bug report should include"
+      ],
+      "keywords": [
+        "testing",
+        "bugs",
+        "quality",
+        "software",
+        "qa"
+      ],
+      "related": [
+        "software-engineer",
+        "cybersecurity-analyst"
+      ],
+      "sources": [
+        "nptel",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "production-engineer",
+      "title": "Production and Industrial Engineer",
+      "aliases": [
+        "production engineer",
+        "industrial engineer",
+        "manufacturing engineer"
+      ],
+      "cluster": "engineering_tech",
+      "summary": "Production and industrial engineers make factories and services run better: faster, safer, cheaper and with less waste.",
+      "dayToDay": [
+        "Planning production lines",
+        "Studying processes and removing waste",
+        "Improving quality and safety"
+      ],
+      "goodFitIf": [
+        "like improving how things are done",
+        "enjoy maths and machines",
+        "like working with teams on the shop floor"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Process thinking",
+        "Data analysis",
+        "Teamwork"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in Production, Industrial or Manufacturing Engineering",
+          "after": "Class 12",
+          "admission": "JEE Main, JEE Advanced or state entrance tests"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "State engineering entrance tests"
+      ],
+      "tryThisMonth": [
+        "Time how long a household task takes, then find a faster way",
+        "Read how assembly lines changed manufacturing"
+      ],
+      "keywords": [
+        "manufacturing",
+        "factories",
+        "production",
+        "efficiency",
+        "operations"
+      ],
+      "related": [
+        "mechanical-engineer",
+        "supply-chain-professional",
+        "automobile-engineer"
+      ],
+      "sources": [
+        "nta",
+        "jee-advanced",
         "aicte"
       ],
       "review": {

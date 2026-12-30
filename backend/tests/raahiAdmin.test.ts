@@ -257,7 +257,7 @@ describe('signed uploads', () => {
 
     const fake = await api().put(links[0].uploadUrl).set('Content-Type', 'application/pdf').send(Buffer.from('not a pdf'));
     expect(fake.body.error.code).toBe('FILE_TYPE_NOT_ALLOWED');
-    const tampered = await api().put(links[0].uploadUrl.replace(/sig=./, 'sig=0')).set('Content-Type', 'application/pdf').send(Buffer.from('%PDF-1.4 x'));
+    const tampered = await api().put(links[0].uploadUrl.replace(/sig=(.)/, (_m: string, c: string) => `sig=${c === '0' ? '1' : '0'}`)).set('Content-Type', 'application/pdf').send(Buffer.from('%PDF-1.4 x'));
     expect(tampered.status).toBe(403);
     const put = await api().put(links[0].uploadUrl).set('Content-Type', 'application/pdf').send(Buffer.from('%PDF-1.4 hello'));
     expect(put.status).toBe(200);

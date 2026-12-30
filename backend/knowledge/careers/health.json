@@ -583,7 +583,8 @@
         "social-worker",
         "teacher",
         "doctor-mbbs",
-        "career-counsellor"
+        "career-counsellor",
+        "psychiatrist"
       ],
       "sources": [
         "rci",
@@ -2042,6 +2043,230 @@
       ],
       "sources": [
         "skill-india",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "psychiatrist",
+      "title": "Psychiatrist",
+      "aliases": [
+        "psychiatry",
+        "mental health doctor"
+      ],
+      "cluster": "health",
+      "summary": "Psychiatrists are medical doctors who diagnose and treat mental illness, using therapy and, where needed, medicines.",
+      "dayToDay": [
+        "Assessing patients' mental health",
+        "Planning treatment, including medicines",
+        "Working with psychologists, families and hospitals"
+      ],
+      "goodFitIf": [
+        "want to be a doctor and care about mental health",
+        "are patient listeners",
+        "stay calm with people in distress"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Psychology"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics, Chemistry and Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Medical knowledge",
+        "Listening",
+        "Empathy",
+        "Judgement"
+      ],
+      "routes": [
+        {
+          "name": "MBBS",
+          "after": "Class 12",
+          "admission": "NEET-UG"
+        },
+        {
+          "name": "MD in Psychiatry",
+          "after": "MBBS"
+        }
+      ],
+      "exams": [
+        "NEET-UG"
+      ],
+      "licensing": "Registration as a medical practitioner is needed to practise.",
+      "tryThisMonth": [
+        "Read about common mental health conditions from a trusted health website",
+        "Learn how to support a friend who is stressed and when to involve an adult"
+      ],
+      "goodToKnow": [
+        "A psychiatrist is a medical doctor; a psychologist is not, and does not prescribe medicines"
+      ],
+      "keywords": [
+        "mental health",
+        "mind",
+        "psychiatry",
+        "doctor",
+        "mental illness"
+      ],
+      "related": [
+        "psychologist",
+        "doctor-mbbs",
+        "neuroscientist"
+      ],
+      "sources": [
+        "nta",
+        "nmc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "anm-midwife",
+      "title": "ANM (Auxiliary Nurse Midwife)",
+      "aliases": [
+        "ANM",
+        "auxiliary nurse midwife",
+        "midwife",
+        "community nurse"
+      ],
+      "cluster": "health",
+      "summary": "Auxiliary nurse midwives provide basic health care in villages and towns: care for mothers and babies, vaccinations and health education.",
+      "dayToDay": [
+        "Visiting families and running health camps",
+        "Supporting pregnant women and newborns",
+        "Giving vaccinations and keeping records"
+      ],
+      "goodFitIf": [
+        "want to serve your community's health",
+        "are caring and confident",
+        "like working close to home"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Home Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Basic nursing",
+        "Communication",
+        "Record-keeping",
+        "Compassion"
+      ],
+      "routes": [
+        {
+          "name": "Diploma in Auxiliary Nursing and Midwifery (ANM)",
+          "after": "Class 12"
+        }
+      ],
+      "licensing": "Registration with the State Nursing Council is needed to work as an ANM.",
+      "otherRoutes": [
+        "A step towards GNM or B.Sc Nursing later"
+      ],
+      "tryThisMonth": [
+        "Learn the vaccination schedule for babies",
+        "Volunteer at a local health camp with an adult"
+      ],
+      "keywords": [
+        "midwife",
+        "mothers",
+        "babies",
+        "village health",
+        "vaccination",
+        "nursing"
+      ],
+      "related": [
+        "nurse",
+        "public-health-professional",
+        "general-duty-assistant"
+      ],
+      "sources": [
+        "inc",
+        "mohfw"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "genetic-counsellor",
+      "title": "Genetic Counsellor",
+      "aliases": [
+        "genetic counselling",
+        "genetics counsellor"
+      ],
+      "cluster": "health",
+      "summary": "Genetic counsellors help families understand inherited conditions and genetic test results, and make informed health decisions.",
+      "dayToDay": [
+        "Explaining genetic tests and risks",
+        "Supporting families emotionally",
+        "Working with doctors and labs"
+      ],
+      "goodFitIf": [
+        "love genetics",
+        "explain complex ideas kindly",
+        "are good listeners"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Psychology"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Genetics knowledge",
+        "Clear explanation",
+        "Empathy",
+        "Ethics"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in life sciences, genetics or biotechnology",
+          "after": "Class 12"
+        },
+        {
+          "name": "M.Sc in Genetic Counselling",
+          "after": "B.Sc"
+        }
+      ],
+      "tryThisMonth": [
+        "Read how traits pass from parents to children",
+        "Draw a family tree for a simple trait such as earlobe shape"
+      ],
+      "keywords": [
+        "genetics",
+        "dna",
+        "heredity",
+        "counselling",
+        "genes"
+      ],
+      "related": [
+        "biotechnologist",
+        "doctor-mbbs",
+        "psychologist"
+      ],
+      "sources": [
+        "ugc",
         "ncs"
       ],
       "review": {

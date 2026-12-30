@@ -103,7 +103,6 @@
       "title": "Biotechnologist",
       "aliases": [
         "biotechnology",
-        "microbiologist",
         "genetic engineer",
         "biomedical scientist"
       ],
@@ -858,8 +857,6 @@
       "aliases": [
         "ITI",
         "fitter",
-        "welder",
-        "plumber",
         "technician",
         "apprentice",
         "mechanic"
@@ -1113,7 +1110,6 @@
       "aliases": [
         "archaeology",
         "historian",
-        "museum curator",
         "heritage conservation"
       ],
       "cluster": "education_communication",
@@ -2290,7 +2286,6 @@
         "handicrafts",
         "weaver",
         "potter",
-        "carpenter",
         "craftsman"
       ],
       "cluster": "vocational",
@@ -3964,6 +3959,699 @@
       ],
       "sources": [
         "csb",
+        "icar"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "microbiologist",
+      "title": "Microbiologist",
+      "aliases": [
+        "microbiology",
+        "microbiologist",
+        "virologist",
+        "bacteriologist"
+      ],
+      "cluster": "science_research",
+      "summary": "Microbiologists study bacteria, viruses and fungi, to fight disease, make food and medicines safely and protect the environment.",
+      "dayToDay": [
+        "Growing and testing microbes in labs",
+        "Quality testing in food and pharma companies",
+        "Research on infections and vaccines"
+      ],
+      "goodFitIf": [
+        "are fascinated by tiny living things",
+        "enjoy careful lab work",
+        "like biology"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Lab technique",
+        "Hygiene and safety",
+        "Observation"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Microbiology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc in Microbiology",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Grow mould on bread in a sealed bag and observe it daily (don't open it)",
+        "Read how antibiotics were discovered"
+      ],
+      "keywords": [
+        "microbes",
+        "bacteria",
+        "viruses",
+        "germs",
+        "lab"
+      ],
+      "related": [
+        "biotechnologist",
+        "medical-lab-technologist",
+        "food-technologist"
+      ],
+      "sources": [
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "botanist",
+      "title": "Botanist or Plant Scientist",
+      "aliases": [
+        "botany",
+        "botanist",
+        "plant scientist",
+        "plant biologist"
+      ],
+      "cluster": "science_research",
+      "summary": "Botanists study plants, from tiny algae to giant trees, for medicine, food, forests and climate research.",
+      "dayToDay": [
+        "Field trips to collect and identify plants",
+        "Lab research",
+        "Working in botanical gardens, research institutes or seed companies"
+      ],
+      "goodFitIf": [
+        "love plants and nature",
+        "enjoy careful observation",
+        "like biology"
+      ],
+      "streams": [
+        "science_pcb"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Chemistry",
+          "Geography"
+        ],
+        "requiredForCommonRoutes": [
+          "Biology in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Plant identification",
+        "Field work",
+        "Lab skills"
+      ],
+      "routes": [
+        {
+          "name": "B.Sc in Botany or Plant Sciences",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "M.Sc and PhD in Botany",
+          "after": "B.Sc"
+        }
+      ],
+      "exams": [
+        "CUET-UG"
+      ],
+      "tryThisMonth": [
+        "Identify ten plants near your home and make a pressed-leaf album",
+        "Grow the same seed in light and dark and compare"
+      ],
+      "keywords": [
+        "plants",
+        "trees",
+        "botany",
+        "flowers",
+        "nature"
+      ],
+      "related": [
+        "horticulturist",
+        "agricultural-scientist",
+        "environmental-scientist"
+      ],
+      "sources": [
+        "nta",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sociologist-anthropologist",
+      "title": "Sociologist or Anthropologist",
+      "aliases": [
+        "sociology",
+        "anthropology",
+        "sociologist",
+        "anthropologist",
+        "social researcher"
+      ],
+      "cluster": "education_communication",
+      "summary": "Sociologists and anthropologists study how people live in groups, communities and cultures, and use this to inform policy, business and design.",
+      "dayToDay": [
+        "Field research and interviews",
+        "Analysing data and writing reports",
+        "Teaching or advising organisations"
+      ],
+      "goodFitIf": [
+        "are curious about people and cultures",
+        "enjoy reading and discussion",
+        "like listening to stories"
+      ],
+      "streams": [
+        "humanities",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Sociology",
+          "History",
+          "Political Science",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Research",
+        "Interviewing",
+        "Writing",
+        "Critical thinking"
+      ],
+      "routes": [
+        {
+          "name": "BA in Sociology or Anthropology",
+          "after": "Class 12",
+          "admission": "CUET-UG or university admissions"
+        },
+        {
+          "name": "MA and PhD",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "CUET-UG",
+        "UGC-NET"
+      ],
+      "otherRoutes": [
+        "Research roles in NGOs, policy groups and companies"
+      ],
+      "tryThisMonth": [
+        "Interview three people of different ages about how festivals have changed",
+        "Observe a public place for an hour and note how people behave"
+      ],
+      "keywords": [
+        "society",
+        "culture",
+        "people",
+        "communities",
+        "tribes"
+      ],
+      "related": [
+        "social-worker",
+        "public-policy-professional",
+        "professor"
+      ],
+      "sources": [
+        "ansi",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "museum-curator",
+      "title": "Museum Curator",
+      "aliases": [
+        "curator",
+        "museologist",
+        "museum professional",
+        "heritage manager"
+      ],
+      "cluster": "education_communication",
+      "summary": "Museum curators look after collections of art, history or science, research them and design exhibitions for the public.",
+      "dayToDay": [
+        "Caring for and researching objects",
+        "Planning exhibitions",
+        "Running education programmes"
+      ],
+      "goodFitIf": [
+        "love history, art or science objects",
+        "enjoy research",
+        "like telling stories to visitors"
+      ],
+      "streams": [
+        "humanities",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "History",
+          "Art",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Research",
+        "Conservation basics",
+        "Exhibition design",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "BA in History, Archaeology or Fine Arts",
+          "after": "Class 12"
+        },
+        {
+          "name": "MA in Museology or Art History",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Set up a mini exhibition of five family objects with labels telling their story",
+        "Visit a museum and note how displays are arranged"
+      ],
+      "keywords": [
+        "museums",
+        "history",
+        "art",
+        "heritage",
+        "exhibitions",
+        "museum"
+      ],
+      "related": [
+        "archaeologist",
+        "fine-artist",
+        "librarian"
+      ],
+      "sources": [
+        "asi",
+        "ugc"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "plumber",
+      "title": "Plumber",
+      "aliases": [
+        "plumber",
+        "plumbing",
+        "pipe fitter"
+      ],
+      "cluster": "vocational",
+      "summary": "Plumbers install and repair water pipes, taps, drainage and sanitation in homes and buildings.",
+      "dayToDay": [
+        "Fitting and repairing pipes",
+        "Fixing leaks and blockages",
+        "Reading building plans"
+      ],
+      "goodFitIf": [
+        "like practical, hands-on work",
+        "enjoy solving problems",
+        "want a skill that is always needed"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Pipe fitting",
+        "Problem-solving",
+        "Safety",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI Plumber trade",
+          "after": "Class 8 or 10"
+        },
+        {
+          "name": "Apprenticeship with an employer",
+          "after": "ITI"
+        }
+      ],
+      "otherRoutes": [
+        "Starting your own plumbing service",
+        "Water and sanitation projects"
+      ],
+      "tryThisMonth": [
+        "Learn how a tap works by watching a repair with an adult",
+        "Find out where your home's water comes from and goes"
+      ],
+      "keywords": [
+        "plumbing",
+        "pipes",
+        "water",
+        "repair",
+        "iti"
+      ],
+      "related": [
+        "skilled-technician",
+        "electrician",
+        "carpenter"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "welder-fabricator",
+      "title": "Welder or Fabricator",
+      "aliases": [
+        "welder",
+        "welding",
+        "fabricator",
+        "sheet metal worker"
+      ],
+      "cluster": "vocational",
+      "summary": "Welders and fabricators join and shape metal to build structures, vehicles, ships and machines.",
+      "dayToDay": [
+        "Cutting and welding metal parts",
+        "Reading drawings",
+        "Following strict safety rules"
+      ],
+      "goodFitIf": [
+        "like working with your hands",
+        "are careful about safety",
+        "enjoy building strong things"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Welding techniques",
+        "Reading drawings",
+        "Safety",
+        "Precision"
+      ],
+      "routes": [
+        {
+          "name": "ITI Welder trade",
+          "after": "Class 8 or 10"
+        },
+        {
+          "name": "Apprenticeship with an employer",
+          "after": "ITI"
+        }
+      ],
+      "otherRoutes": [
+        "Specialised welding certifications for shipbuilding, pipelines and industry"
+      ],
+      "tryThisMonth": [
+        "Visit a fabrication workshop with an adult and watch safely",
+        "Learn why welders wear special protective gear"
+      ],
+      "keywords": [
+        "welding",
+        "metal",
+        "fabrication",
+        "iti",
+        "workshop"
+      ],
+      "related": [
+        "skilled-technician",
+        "mechanical-engineer",
+        "plumber"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "carpenter",
+      "title": "Carpenter or Furniture Maker",
+      "aliases": [
+        "carpenter",
+        "carpentry",
+        "furniture maker",
+        "woodworker"
+      ],
+      "cluster": "vocational",
+      "summary": "Carpenters and furniture makers build and repair furniture, doors, cabinets and wooden structures.",
+      "dayToDay": [
+        "Measuring, cutting and joining wood",
+        "Building and finishing furniture",
+        "Working on sites or in workshops"
+      ],
+      "goodFitIf": [
+        "love making things with wood",
+        "are precise with measurements",
+        "enjoy design and craft"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Mathematics",
+          "Art"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Woodworking",
+        "Measuring",
+        "Tool safety",
+        "Design sense"
+      ],
+      "routes": [
+        {
+          "name": "ITI Carpenter trade",
+          "after": "Class 8 or 10"
+        },
+        {
+          "name": "Apprenticeship or learning from a master carpenter",
+          "after": "Any time"
+        }
+      ],
+      "otherRoutes": [
+        "Furniture design courses",
+        "Starting a furniture business"
+      ],
+      "tryThisMonth": [
+        "Build a small box or shelf with an adult's help",
+        "Sketch a piece of furniture with measurements"
+      ],
+      "keywords": [
+        "wood",
+        "furniture",
+        "carpentry",
+        "making things"
+      ],
+      "related": [
+        "craftsperson-artisan",
+        "interior-designer",
+        "product-designer"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "ac-refrigeration-technician",
+      "title": "AC and Refrigeration Technician",
+      "aliases": [
+        "AC technician",
+        "AC mechanic",
+        "refrigeration technician",
+        "HVAC technician"
+      ],
+      "cluster": "vocational",
+      "summary": "AC and refrigeration technicians install and repair air conditioners, fridges and cold storage, essential in India's heat.",
+      "dayToDay": [
+        "Installing and servicing AC units and fridges",
+        "Finding and fixing faults",
+        "Handling refrigerants safely"
+      ],
+      "goodFitIf": [
+        "like machines and electrical work",
+        "enjoy fixing things",
+        "don't mind field work"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Mechanical and electrical skills",
+        "Diagnosis",
+        "Safety",
+        "Customer service"
+      ],
+      "routes": [
+        {
+          "name": "ITI Refrigeration and Air Conditioning Technician trade",
+          "after": "Class 10"
+        },
+        {
+          "name": "Apprenticeship with a service company",
+          "after": "ITI"
+        }
+      ],
+      "otherRoutes": [
+        "Cold-chain work for food and vaccines",
+        "Starting a repair service"
+      ],
+      "tryThisMonth": [
+        "Find out how a fridge keeps food cold",
+        "Learn why AC filters need regular cleaning"
+      ],
+      "keywords": [
+        "ac",
+        "air conditioner",
+        "refrigeration",
+        "fridge",
+        "cooling",
+        "repair",
+        "acs",
+        "fix ac",
+        "ac repair",
+        "air conditioners"
+      ],
+      "related": [
+        "electrician",
+        "skilled-technician",
+        "solar-technician"
+      ],
+      "sources": [
+        "dgt",
+        "apprenticeship"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "livestock-poultry-farmer",
+      "title": "Livestock and Poultry Farmer",
+      "aliases": [
+        "poultry farmer",
+        "dairy farmer",
+        "goat farming",
+        "animal husbandry",
+        "livestock farming"
+      ],
+      "cluster": "agriculture_environment",
+      "summary": "Livestock and poultry farmers raise cows, buffaloes, goats, sheep or chickens for milk, eggs and meat, often as a family business.",
+      "dayToDay": [
+        "Feeding and caring for animals",
+        "Keeping animals healthy with vets",
+        "Selling milk, eggs or animals"
+      ],
+      "goodFitIf": [
+        "love animals",
+        "are hardworking and routine-minded",
+        "want to run a rural business"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Biology",
+          "Agriculture",
+          "Business Studies"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Animal care",
+        "Hygiene",
+        "Business basics",
+        "Record-keeping"
+      ],
+      "routes": [
+        {
+          "name": "Training at Krishi Vigyan Kendras and state animal husbandry programmes",
+          "after": "Any time"
+        },
+        {
+          "name": "Diploma or B.Sc in dairy, animal husbandry or agriculture",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Government schemes for dairy and poultry entrepreneurs"
+      ],
+      "tryThisMonth": [
+        "Talk to a dairy or poultry farmer about their daily routine",
+        "Read how vaccines protect farm animals"
+      ],
+      "keywords": [
+        "animals",
+        "dairy",
+        "poultry",
+        "goats",
+        "farming",
+        "cows",
+        "poultry",
+        "poultry farming",
+        "chickens",
+        "eggs"
+      ],
+      "related": [
+        "veterinarian",
+        "agri-entrepreneur",
+        "dairy-technologist"
+      ],
+      "sources": [
+        "dahd",
         "icar"
       ],
       "review": {

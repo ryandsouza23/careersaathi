@@ -236,8 +236,7 @@
       "aliases": [
         "graphic design",
         "visual designer",
-        "communication design",
-        "illustrator"
+        "communication design"
       ],
       "cluster": "design_arts",
       "summary": "Graphic designers communicate ideas with images, colour and type, in logos, posters, books, apps and advertising.",
@@ -380,8 +379,7 @@
         "ui",
         "apps",
         "user experience",
-        "design",
-        "websites"
+        "design"
       ],
       "related": [
         "graphic-designer",
@@ -480,8 +478,7 @@
         "animation",
         "VFX",
         "3D artist",
-        "motion graphics",
-        "cartoonist"
+        "motion graphics"
       ],
       "cluster": "design_arts",
       "summary": "Animators and VFX artists bring characters and scenes to life for films, games, advertising and learning content.",
@@ -1650,6 +1647,307 @@
       ],
       "sources": [
         "nift"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "web-designer",
+      "title": "Web Designer",
+      "aliases": [
+        "website designer",
+        "web design",
+        "front-end designer"
+      ],
+      "cluster": "design_arts",
+      "summary": "Web designers plan how websites look and work, combining layout, colour, images and simple code.",
+      "dayToDay": [
+        "Designing page layouts",
+        "Building pages with web tools and code",
+        "Working with clients on changes"
+      ],
+      "goodFitIf": [
+        "like both art and computers",
+        "notice good and bad websites",
+        "enjoy quick, visible results"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Computer Science",
+          "Art",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Visual design",
+        "HTML and CSS",
+        "Design software",
+        "Client communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Des, BCA or a diploma in web design",
+          "after": "Class 12"
+        },
+        {
+          "name": "Skill India and online web design courses",
+          "after": "Class 10 or 12"
+        }
+      ],
+      "otherRoutes": [
+        "Freelancing with a portfolio of websites"
+      ],
+      "tryThisMonth": [
+        "Make a one-page website about your hobby with free tools",
+        "Redesign your school's homepage on paper"
+      ],
+      "keywords": [
+        "websites",
+        "web design",
+        "html",
+        "design",
+        "internet",
+        "design websites",
+        "website"
+      ],
+      "related": [
+        "ux-designer",
+        "graphic-designer",
+        "mobile-app-developer"
+      ],
+      "sources": [
+        "skill-india",
+        "nptel"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "technical-writer",
+      "title": "Technical Writer",
+      "aliases": [
+        "technical writing",
+        "documentation writer",
+        "content developer (technical)"
+      ],
+      "cluster": "media_performing",
+      "summary": "Technical writers explain complex products, such as software, machines or medicines, in clear guides and help pages.",
+      "dayToDay": [
+        "Learning how a product works",
+        "Writing manuals, guides and help articles",
+        "Working with engineers and designers"
+      ],
+      "goodFitIf": [
+        "write clearly",
+        "like technology or science",
+        "enjoy explaining things simply"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Computer Science",
+          "Science"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Clear writing",
+        "Research",
+        "Understanding technology",
+        "Organisation"
+      ],
+      "routes": [
+        {
+          "name": "Degree in English, journalism, engineering or science",
+          "after": "Class 12"
+        },
+        {
+          "name": "Technical writing courses",
+          "after": "Graduation"
+        }
+      ],
+      "tryThisMonth": [
+        "Write step-by-step instructions for something you can do, then have someone follow them",
+        "Rewrite a confusing manual in simple words"
+      ],
+      "keywords": [
+        "writing",
+        "documentation",
+        "manuals",
+        "technology",
+        "explaining"
+      ],
+      "related": [
+        "writer-author",
+        "software-engineer",
+        "instructional-designer"
+      ],
+      "sources": [
+        "ugc",
+        "ncs"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "illustrator-comic-artist",
+      "title": "Illustrator or Comic Artist",
+      "aliases": [
+        "illustrator",
+        "comic artist",
+        "cartoonist",
+        "children's book illustrator",
+        "manga artist"
+      ],
+      "cluster": "design_arts",
+      "summary": "Illustrators and comic artists draw pictures and stories for books, comics, magazines, games, ads and apps.",
+      "dayToDay": [
+        "Sketching and finishing drawings",
+        "Creating characters and storyboards",
+        "Working with writers and publishers"
+      ],
+      "goodFitIf": [
+        "draw all the time",
+        "love comics or picture books",
+        "like storytelling"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Art",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Drawing",
+        "Storytelling",
+        "Digital art tools",
+        "Consistency"
+      ],
+      "routes": [
+        {
+          "name": "BFA or B.Des in illustration, animation or communication design",
+          "after": "Class 12",
+          "admission": "NID design aptitude test, UCEED or institute tests"
+        }
+      ],
+      "exams": [
+        "NID design aptitude test",
+        "UCEED"
+      ],
+      "otherRoutes": [
+        "A strong portfolio and freelance work"
+      ],
+      "tryThisMonth": [
+        "Draw a four-panel comic about your day",
+        "Illustrate a short story for a younger child"
+      ],
+      "keywords": [
+        "drawing",
+        "comics",
+        "illustration",
+        "cartoons",
+        "sketching",
+        "art"
+      ],
+      "related": [
+        "graphic-designer",
+        "animator",
+        "fine-artist"
+      ],
+      "sources": [
+        "nid",
+        "uceed"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "sports-journalist",
+      "title": "Sports Journalist or Commentator",
+      "aliases": [
+        "sports journalist",
+        "commentator",
+        "sports commentator",
+        "sports anchor",
+        "sports writer"
+      ],
+      "cluster": "media_performing",
+      "summary": "Sports journalists and commentators report, analyse and describe matches on TV, radio, newspapers and online.",
+      "dayToDay": [
+        "Following matches and players",
+        "Writing reports or commentating live",
+        "Interviewing athletes"
+      ],
+      "goodFitIf": [
+        "love sport and know it deeply",
+        "speak or write well",
+        "think quickly"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "English",
+          "Hindi and other languages",
+          "Physical Education"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Sports knowledge",
+        "Writing or speaking",
+        "Quick thinking",
+        "Research"
+      ],
+      "routes": [
+        {
+          "name": "BA in Journalism and Mass Communication",
+          "after": "Class 12"
+        },
+        {
+          "name": "Postgraduate diploma in journalism, for example at IIMC",
+          "after": "Graduation"
+        }
+      ],
+      "otherRoutes": [
+        "Writing match reports for school or local papers and building a portfolio"
+      ],
+      "tryThisMonth": [
+        "Write a 200-word report of a school match",
+        "Record yourself commentating a few minutes of a game"
+      ],
+      "keywords": [
+        "sports",
+        "cricket",
+        "commentary",
+        "journalism",
+        "football",
+        "reporting"
+      ],
+      "related": [
+        "journalist",
+        "radio-jockey-anchor",
+        "sports-manager"
+      ],
+      "sources": [
+        "iimc",
+        "sai"
       ],
       "review": {
         "status": "draft"

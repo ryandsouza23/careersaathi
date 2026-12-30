@@ -630,6 +630,36 @@
       "name": "NITI Aayog",
       "url": "https://www.niti.gov.in",
       "covers": "Government policy think tank, including its internship scheme"
+    },
+    {
+      "id": "ansi",
+      "name": "Anthropological Survey of India",
+      "url": "https://ansi.gov.in",
+      "covers": "Anthropology research"
+    },
+    {
+      "id": "sebi",
+      "name": "Securities and Exchange Board of India (SEBI)",
+      "url": "https://www.sebi.gov.in",
+      "covers": "Regulation of the stock market and registration of market professionals"
+    },
+    {
+      "id": "nism",
+      "name": "National Institute of Securities Markets (NISM)",
+      "url": "https://www.nism.ac.in",
+      "covers": "Certifications required for many securities market jobs"
+    },
+    {
+      "id": "mohua",
+      "name": "Ministry of Housing and Urban Affairs",
+      "url": "https://mohua.gov.in",
+      "covers": "Urban housing and real estate regulation (RERA)"
+    },
+    {
+      "id": "dahd",
+      "name": "Department of Animal Husbandry and Dairying",
+      "url": "https://dahd.gov.in",
+      "covers": "Livestock, poultry and dairy programmes"
     }
   ]
 }

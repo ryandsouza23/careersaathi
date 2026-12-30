@@ -2644,6 +2644,247 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "engineering-services-officer",
+      "title": "Engineering Services Officer (UPSC ESE)",
+      "aliases": [
+        "IES officer",
+        "Indian Engineering Services",
+        "ESE",
+        "railway engineer",
+        "government engineer"
+      ],
+      "cluster": "law_public_service",
+      "summary": "Engineering services officers are government engineers who run railways, roads, telecom, defence engineering and public works.",
+      "dayToDay": [
+        "Planning and supervising public engineering projects",
+        "Managing teams and contractors",
+        "Maintaining national infrastructure"
+      ],
+      "goodFitIf": [
+        "want an engineering career in public service",
+        "like leading big projects",
+        "can prepare for competitive exams"
+      ],
+      "streams": [
+        "science_pcm"
+      ],
+      "subjects": {
+        "helpful": [
+          "Physics",
+          "Mathematics"
+        ],
+        "requiredForCommonRoutes": [
+          "Physics and Mathematics in Class 11-12"
+        ]
+      },
+      "skills": [
+        "Engineering knowledge",
+        "Leadership",
+        "Planning"
+      ],
+      "routes": [
+        {
+          "name": "B.Tech in civil, mechanical, electrical or electronics engineering",
+          "after": "Class 12",
+          "admission": "JEE Main or state entrance tests"
+        },
+        {
+          "name": "UPSC Engineering Services Examination",
+          "after": "B.Tech"
+        }
+      ],
+      "exams": [
+        "JEE Main",
+        "UPSC Engineering Services Examination"
+      ],
+      "otherRoutes": [
+        "Public sector companies and state engineering services"
+      ],
+      "tryThisMonth": [
+        "Find out who builds and maintains the railway line or road near you",
+        "Read about one big Indian infrastructure project"
+      ],
+      "keywords": [
+        "government",
+        "railways",
+        "public works",
+        "engineering",
+        "upsc"
+      ],
+      "related": [
+        "civil-engineer",
+        "electronics-engineer",
+        "civil-services"
+      ],
+      "sources": [
+        "upsc",
+        "nta"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "real-estate-professional",
+      "title": "Real Estate Professional",
+      "aliases": [
+        "real estate agent",
+        "property dealer",
+        "property consultant",
+        "realtor"
+      ],
+      "cluster": "business_finance",
+      "summary": "Real estate professionals help people buy, sell and rent homes and offices, and manage property projects.",
+      "dayToDay": [
+        "Showing properties to clients",
+        "Negotiating deals",
+        "Handling documents and legal checks"
+      ],
+      "goodFitIf": [
+        "enjoy meeting people",
+        "are good negotiators",
+        "like knowing your city well"
+      ],
+      "streams": [
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Business Studies",
+          "Economics",
+          "English"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Negotiation",
+        "Communication",
+        "Local knowledge",
+        "Honesty"
+      ],
+      "routes": [
+        {
+          "name": "Graduation in any subject, often commerce or business",
+          "after": "Class 12"
+        },
+        {
+          "name": "Skill courses in real estate",
+          "after": "Class 12"
+        }
+      ],
+      "licensing": "In most states, real estate agents must register with the state's real estate regulatory authority (RERA).",
+      "tryThisMonth": [
+        "Compare three rental listings in your area and list what makes each attractive",
+        "Learn what RERA protects buyers from"
+      ],
+      "keywords": [
+        "property",
+        "real estate",
+        "houses",
+        "buying and selling"
+      ],
+      "related": [
+        "retail-sales-professional",
+        "entrepreneur",
+        "urban-planner"
+      ],
+      "sources": [
+        "mohua",
+        "skill-india"
+      ],
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "stock-market-professional",
+      "title": "Stock Market Professional",
+      "aliases": [
+        "stock broker",
+        "equity analyst",
+        "research analyst",
+        "share market",
+        "stock market",
+        "investment advisor"
+      ],
+      "cluster": "business_finance",
+      "summary": "Stock market professionals research companies, advise investors and run trading and investment operations, under strict rules.",
+      "dayToDay": [
+        "Analysing companies and markets",
+        "Advising clients within regulations",
+        "Managing accounts and compliance"
+      ],
+      "goodFitIf": [
+        "are curious about companies and the economy",
+        "are comfortable with numbers",
+        "are careful and ethical"
+      ],
+      "streams": [
+        "commerce",
+        "any"
+      ],
+      "subjects": {
+        "helpful": [
+          "Economics",
+          "Mathematics",
+          "Accountancy"
+        ],
+        "requiredForCommonRoutes": []
+      },
+      "skills": [
+        "Financial analysis",
+        "Discipline",
+        "Ethics",
+        "Communication"
+      ],
+      "routes": [
+        {
+          "name": "B.Com, BBA, economics or another degree",
+          "after": "Class 12"
+        },
+        {
+          "name": "NISM certifications needed for many market jobs",
+          "after": "Class 12 or graduation"
+        },
+        {
+          "name": "MBA in Finance or other finance qualifications",
+          "after": "Graduation"
+        }
+      ],
+      "exams": [
+        "NISM certification exams",
+        "CAT"
+      ],
+      "licensing": "Many market roles, such as research analysts and advisers, need SEBI registration and NISM certification.",
+      "tryThisMonth": [
+        "Pick a listed company you know and read its business in simple words",
+        "Learn what a mutual fund is from the SEBI investor education pages"
+      ],
+      "goodToKnow": [
+        "Trading your own money is risky and is not the same as a career in finance"
+      ],
+      "keywords": [
+        "stocks",
+        "shares",
+        "stock market",
+        "investing",
+        "trading",
+        "finance"
+      ],
+      "related": [
+        "financial-analyst",
+        "chartered-accountant",
+        "economist"
+      ],
+      "sources": [
+        "sebi",
+        "nism"
+      ],
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
